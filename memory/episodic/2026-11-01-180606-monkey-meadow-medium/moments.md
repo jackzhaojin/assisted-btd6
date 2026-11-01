@@ -1,0 +1,5 @@
+- ![Silas placed at the center on round 1, $85 left](moments/01-r001-silas-placed-at-the-center-on-round-1-85.jpg) Round 1: Silas placed at the center on round 1, $85 left
+- ![Bouncing Bullet bought: Sniper 0-3-0 carries the crowds](moments/02-r018-bouncing-bullet-bought-sniper-0-3-0-carr.jpg) Round 18: Bouncing Bullet bought: Sniper 0-3-0 carries the crowds
+- ![First MOAB survived with no leak, frozen by Silas, Maim MOAB sniper ready](moments/03-r043-first-moab-survived-with-no-leak-frozen-.jpg) Round 43: First MOAB survived with no leak, frozen by Silas, Maim MOAB sniper ready
+- ![Mistake: a free Glue Gunner (Primary) got placed instead of an Ace; sold at once](moments/04-r052-mistake-a-free-glue-gunner-primary-got-p.jpg) Round 52: Mistake: a free Glue Gunner (Primary) got placed instead of an Ace; sold at once
+- ![Victory, 150 of 150 lives, 61,929 pops, Elite Sniper MVP](moments/05-r060-victory-150-of-150-lives-61-929-pops-eli.jpg) Round 60: Victory, 150 of 150 lives, 61,929 pops, Elite Sniper MVP

@@ -1,0 +1,15 @@
+{
+ "id": "2026-11-01-180606-monkey-meadow-medium",
+ "map": "Monkey Meadow",
+ "difficulty": "medium",
+ "mode": "think (Claude driving by hand via computer use)",
+ "player": "Jzyi1 (apple-arcade-plus)",
+ "started": "2026-11-01T18:06:06",
+ "result": "victory",
+ "account": "apple-arcade-plus",
+ "hero": "Silas",
+ "rule": "Military monkeys plus hero only (team goal)",
+ "harness": false,
+ "last_round": 60,
+ "ended": "2026-11-01T18:06:06"
+}
