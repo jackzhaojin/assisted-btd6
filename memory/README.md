@@ -15,6 +15,9 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
 - `game-basics.md`, `bloons-and-rounds.md`, `towers.md`, `strategies.md`, `coop.md`: the
   reference shelf, researched from the Bloons Wiki, Ninja Kiwi and community guides, with
   sources and dates. The agent reads them with `recall`.
+- `heroes-in-game.md`: every owned hero's levels in the game's own words, read off the Heroes screen of
+  this build (outranks `heroes.md` where they differ). `monkey-knowledge.md`: all 134 Monkey Knowledge
+  points and which ones change prices, cash and what the agent sees.
 - `towers.json`, `rounds.json`: the numbers (costs, roles, round danger and cash) it reasons
   with. `rounds.json` also decides which rounds count as "danger rounds", where it thinks
   harder and trusts habits less.

@@ -60,6 +60,7 @@ Military and Support are strongest; Primary and Magic have the most left. Indivi
 | Date | Map | Difficulty | Result | Notes |
 |---|---|---|---|---|
 | 2026-11-01 | Monkey Meadow | Medium (Standard) | Victory, 150/150 lives | Silas + Snipers, Military only except an accidental free Glue Gunner. 61,929 pops, +120 team stars, +206 Monkey Money. Episode: memory/episodic/2026-11-01-180606-monkey-meadow-medium |
+| 2026-11-01 | In The Loop | Easy (Standard) | Victory, 200/200 lives | Brickell + Sub 2-0-4 + Sniper 4-2-0 (+ an unupgraded Sniper), Military only. 12,050 pops, +40 team stars, +123 Monkey Money, first Easy medal on the map. Episode: memory/episodic/2026-11-01-183835-in-the-loop-easy |
 
 ## Account effects seen in game (this account is not fresh: rank 110, 80/134 Knowledge)
 
@@ -69,6 +70,33 @@ Military and Support are strongest; Primary and Magic have the most left. Indivi
 - Auto-start rounds is on, so rounds roll into each other; fast forward (>> button) works
 - Monkey Money after the game: about $28,215
 - Medium Military Only mode unlocks on a map only after beating Standard there (now unlocked on Monkey Meadow)
+
+## Achievements (2026-11-01)
+
+Second icon on the left of the home screen. Collected 3 on 2026-11-01 (free): When the Going Gets Tough (300 MM + 2 Super Monkey Storm), All About That Bling (150 MM + 2 Tech Bot), Season Starts (75 MM + 1 Cash Drop). Now 64/161, Monkey Money $28,740.
+
+Closest ones still open (progress shown in game):
+
+| Achievement | Goal | Progress | Reward |
+|---|---|---|---|
+| Dr. Monkey | Spend 106 Monkey Knowledge points | 75% | 1,500 MM |
+| Me Did a Job on DDT | Destroy 5,000 DDTs | 73% | 1,125 MM + 3 powers |
+| What Did It Cost? - Everything | Sacrifice every tower type to the Temple | 73% | 4 Insta Monkeys (tier 0-0-1 and 0-1-0) |
+| Co-op Popper | Pop 10,000,000 bloons in co-op | 70% | 450 MM |
+| Decorated Hero | 36 difficulty medals on Beginner maps | 69% | 375 MM + 2 powers |
+| Poppable | Win 25 games on Impoppable | 64% | 750 MM + 3 powers |
+| Red and Blue Makes... | Pop 100,000 purple bloons | 59% | 300 MM + 3 powers |
+| **War Monkeys** | **Win 10 games using only Military monkeys** | 50% | 3 powers + an Insta 2-0-2 |
+| 12 Tasks of Monk-ules | Complete 12 Odysseys | 41% | 150 MM + powers |
+
+War Monkeys is the Military-only quest; Decorated Hero fills from Easy wins on new Beginner maps.
+
+## After game 2 (2026-11-01)
+
+- Rank 111 (levelled mid-game), Monkey Money $28,863. **1 Monkey Knowledge point unspent**, kept for Jack to choose.
+- Advanced and Expert maps unlocked (popups on the map screen). Beginner maps Skull Tweak, Three Mines 'Round, Spa Pits and Tinkerton show "Click to unlock" (not clicked: may cost Monkey Money).
+- Heroes owned: 17; Rosalia is locked (5,000 Monkey Money, not bought). Selected hero is now Admiral Brickell.
+- War Monkeys achievement should be at 6/10 after this Military-only win (check in game).
 
 ## Goals after game 1
 

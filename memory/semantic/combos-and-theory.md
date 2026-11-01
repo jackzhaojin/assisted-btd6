@@ -10,6 +10,11 @@ Sources (retrieved 2026-11-01):
 - https://www.bloonswiki.com/Damage_type , https://www.bloonswiki.com/Bloon_immunity , https://www.bloonswiki.com/Glass_Bloon_(BTD6) (via search summaries; immunity details)
 - https://steamcommunity.com/app/960090/discussions/0/3887226396796027847 (military tips thread, Sep-Oct 2023)
 - https://www.pocketgamer.com/bloons-td-6/tier-list-best-heroes (updated 2026-11-01, v57.4; hero roles only)
+- Banana Farm stat sheet https://pastebin.com/raw/Es0nVqt1 (v52.2)
+- https://bloon.games/complete-guide-to-banana-farms-in-btd6/ (2026-05-05; farm paths, Banana Farmer power)
+- https://www.bloonswiki.com/EZ_Collect_(BTD6) , https://www.bloonswiki.com/Banana_Salvage_(BTD6) , https://www.bloonswiki.com/Banana_Farmer_(BTD6) , https://www.bloonswiki.com/Banana_Farm_(BTD5) (via search summaries; direct fetch blocked)
+- https://www.bloonswiki.com/Spa_Pits , https://www.bloonswiki.com/In_The_Loop , https://www.bloonswiki.com/Skates (via search summaries; map ease and water spots)
+- https://steamcommunity.com/app/960090/discussions/0/3041607080058110658/?ctp=3 (farm hover-cluster comment, date not shown)
 
 Code reading: `a-b-c` = tiers on path 1-2-3. Crosspath rule: one path to 5, one other to 2, third stays 0. Prices are Medium.
 
@@ -114,19 +119,100 @@ An example to reason from, not a script: adapt it to the actual board, cash and 
 | By round | Buy | Running spend / cash available |
 |---|---|---|
 | R1 | Mortar $600 aimed at the central bend where the track passes twice | 600 / 650 |
-| R6 | Silas $850 near the busiest bend (aura 30r slows bloons into the mortar) | 1,450 / 1,548 |
-| R8 | Sniper A $350, target First | 1,800 / 1,930 |
-| R13 | Mortar 0-1-0 $400, Sniper A 1-0-0 $350 (lead) | 2,550 / 3,106 |
-| R18 | Sniper B $350 + 1-0-0 $350; Sniper A 1-1-0 $250 (camo) | 3,500 / 4,422 |
-| R24 | Mortar 0-2-0 $500; Sniper A 2-2-0 $1,750 | 5,750 / 5,961 |
-| R28 | Mortar 0-3-0 $900 (normal shell: lead, black, ceramics) | 6,650 / 7,557 |
-| R33 | Sniper A 2-3-0 $2,100 (bounce); Sniper B 2-0-1 $1,750 | 10,500 / 9,652 - slip one buy to R35 if short |
-| R39 | Sniper B 2-0-2 $450 then 3-0-2 $2,200; set it to Strong | 13,150 / 16,985 |
+| R7 | Silas $850 near the busiest bend (aura 30r slows bloons into the mortar) | 1,450 / 1,548 |
+| R9 | Sniper A $350, target First | 1,800 / 1,930 |
+| R13 | Mortar 0-1-0 $400, Sniper A 1-0-0 $350 (lead) | 2,550 / 2,824 |
+| R18 | Sniper B $350 + 1-0-0 $350; Sniper A 1-1-0 $250 (camo) | 3,500 / 4,064 |
+| R24 | Mortar 0-2-0 $500; Sniper A 2-2-0 $1,750 | 5,750 / 5,794 |
+| R28 | Mortar 0-3-0 $900 (normal shell: lead, black, ceramics) | 6,650 / 7,291 |
+| R33 | Sniper A 2-3-0 $2,100 (bounce); Sniper B 2-0-1 $1,750 | 10,500 / 9,447 - short by about $1,000: finish 2-3-0 by R35 instead |
+| R39 | Sniper B 2-0-2 $450 then 3-0-2 $2,200; set it to Strong | 13,150 / 15,226 |
 | R40-R44 | Sniper B 4-0-2 Maim MOAB $6,300 | 19,450 / 22,918 |
-| R45-R48 | Sniper A 2-4-0 Supply Drop $7,600; use the drop every round it is ready | 27,050 / 30,536 |
+| R45-R48 | Sniper A 2-4-0 Supply Drop $7,600; use the drop every round it is ready | 27,050 / 27,693 |
 | R49-R59 | Sniper A 2-5-0 Elite Sniper $12,000; extra Sniper 2-0-3 or Mortar 0-2-3 if money remains | 39,050 / 38,310-54,212 |
 | R60 (BFB) | Maim MOAB stuns, Silas Frozen Burial (L10+) to freeze blimps 3 s, all snipers on Strong | - |
 
 R40 check with this build: Sniper 3-0-2 does 20 per 0.78 s to a MOAB (~26 DPS) and the MOAB has 200 HP, so about 8 s of fire, plus Sniper A and the mortar for the 4 ceramics [v53.1 math] [trust: medium].
 
 **Round 40 warning**: standard round data puts the first MOAB on R40 [~v52-53] [trust: high for Steam data]. In this account's BTD6+ build the game's own tip said the first MOAB comes the round after HUD round 41. Treat the MOAB round as unverified for BTD6+; read the in-game round preview/tip and have blimp damage ready one round early.
+
+## 7. Next quest: win with only Military monkeys and heroes
+
+Goal: a win on an easy map using only Military towers (Sniper, Sub, Buccaneer, Ace, Heli, Mortar, Dartling) plus a hero. This is a self-imposed rule in Standard mode, not a game mode.
+
+- **Difficulty**: Standard Easy is the one to play. Easy ends after R40 (fewest rounds), prices are x0.85 and you get 200 lives (`game-basics.md`) [~v52-56] [trust: high]. Easy's alternate modes are Primary Only and Deflation, so the game's own Military Only mode exists only on Medium [v46.3] [trust: medium]. If Jack wants the Military Only medal, that is Medium (see section 6).
+- **Already done once**: this account won Monkey Meadow Medium Standard with only Silas and Snipers (2-5-0 and 4-0-2), which is a Military-only win in practice [coordinator report 2026-11-01] [trust: high for this account]. Easy should be easier: 20 fewer rounds, cheaper towers, no BFB.
+- **Map**:
+  - Monkey Meadow: single lane, open, no water, already won here. Best first choice [trust: high for this account].
+  - Logs or Resort: the wiki rates them the two easiest maps in the game [version unstated] [trust: medium]. Logs has water for Subs and Buccaneers per `strategies.md` [trust: medium]; Resort's water was not checked (unverified).
+  - In The Loop has a water space for up to four Buccaneers or Subs [version unstated] [trust: medium].
+- **Final round warning**: the standard round data has the first MOAB on R40, which is also Easy's last round [~v52-53] [trust: high for Steam data]. This BTD6+ build's tip said the first MOAB comes after HUD round 41. On Easy that would mean no MOAB at all before the win, but plan as if R40 has one. Read the round preview in game (unverified).
+- **Hero**: Silas (owned, proven with snipers; his slow aura and freezes give one-shot snipers more time; sees camo from L1) [v50.2] [trust: high]. Alternatives if owned: Striker Jones with Mortars, Rosalia (10% off Aces/Helis), Brickell on water, Etienne (camo for every tower from L8), Benjamin for cash. See `heroes.md`.
+
+### Buy order by round (Easy, Monkey Meadow, Silas) - an example to reason from, not a script
+
+Easy prices are Medium x0.85, rounded to the nearest $5 (shown as "about"; the upgrade panel shows the real price). "By R" = done before that round starts, budget = cumulative cash after the round before (`rounds.json`; pop cash per bloon is assumed the same on Easy, unverified).
+
+| By round | Buy (about Easy price) | Covers | Running spend / cash |
+|---|---|---|---|
+| R1 | Mortar ($510) aimed at the central bend where the track passes twice | early crowds; explosive pops lead later | 510 / 650 |
+| R4 | Sniper A ($300), target First | leak catcher anywhere | 810 / 1,046 |
+| R7 | Silas ($720) at the busiest bend, ahead of the mortar's aim point | slow, freeze, camo vision | 1,530 / 1,548 |
+| R11 | Mortar 0-1-0 ($340), Sniper A 1-0-0 Full Metal Jacket ($300) | lead and every other type for the sniper | 2,170 / 2,443 |
+| R16 | Sniper A 1-1-0 Night Vision ($215); Sniper B ($300) + 1-0-0 ($300); Mortar 0-2-0 ($425) | **camo by R24 done early**; two normal-damage snipers | 3,410 / 3,631 |
+| R24 | Sniper A 2-1-0 ($1,105) then 2-2-0 shrapnel ($385); Sniper B 1-0-1 ($385) | R24 camo, R25 purples, crowd | 5,285 / 5,794 |
+| R28 | Mortar 0-3-0 Heavy Shells ($765) | **lead by R28**: 2 FMJ snipers + normal-type mortar shell | 6,050 / 7,291 |
+| R33 | Sniper B 2-0-1 ($1,105), 2-0-2 ($385) | R33 camo wave, R35 rainbows | 7,540 / 9,447 |
+| R38 | Sniper A 2-3-0 bounce ($1,785); Sniper B 3-0-2 Deadly Precision ($1,870), set to Strong | R38 ceramics (70 per hit) | 11,195 / 13,949 |
+| R40 | Sniper B 4-0-2 Maim MOAB (about $5,355) | R40 MOAB: stun 3 s per hit; save Silas Frozen Burial (L10) for it | 16,550 / 16,985 |
+
+Spare cash after R33 can go into a third Sniper 2-0-3 or Mortar 0-2-3 (Signal Flare, removes camo for everything) instead.
+
+### Water variant (Logs or In The Loop)
+
+- **Buccaneer 0-2-3** (about $3,740 Easy, $4,400 Medium): fire grapes pop lead, Crow's Nest sees camo, Merchantman pays $200 per round; the 0-2-3 grapes keep camo [v55.2] [trust: high]. One boat covers camo + lead + income.
+- **Sub 2-0-x**: Advanced Intel lets subs shoot anything another tower can see; 0-2-0 Heat-Tipped for lead; 3-0-0 sonar removes camo [v55.2] [trust: high].
+- **Buccaneer 0-4-0 MOAB Takedown**: hooks the strongest blimp every 45 s [v55.2] [trust: high]. A strong R40 answer on water (0-4-0 and 0-0-3 cannot both be on one boat; use two boats).
+
+## 8. Farming and collection
+
+### Banana Farm (Support - not allowed in Military-only games)
+
+Base $1,250: 4 bunches x $20 = $80 per round; bananas vanish after 15 s [v52.2] [trust: high]. Path names and prices from `towers.json` (~v56).
+
+| Upgrade | Price | What changes | Collects for you? |
+|---|---|---|---|
+| 1-0-0 / 2-0-0 / 3-0-0 / 4-0-0 | 500 / 600 / 3,000 / 19,000 | 6, 8, 16 bunches ($120, $160, $320); 4-0-0 = 5 crates x $300 ($1,500) | no; crates must be hovered or picked up [2026-05] [trust: medium] |
+| 0-1-0 Long Life Bananas | 300 | bananas last 30 s | no |
+| 0-2-0 Valuable Bananas | 800 | $25 bunches ($100/round) | no |
+| 0-3-0 Monkey Bank | 3,650 | $230/round into the bank + 15% interest per round, cap $7,000 | no: withdraw by hand from the farm panel (exact button unverified). Monkey Knowledge raises the cap (to $9,500 per one guide) [2026-05] [trust: medium] |
+| 0-4-0 IMF Loan | 7,200 | ability: instant loan, repaid by halving income; 85 s cooldown, cap $10,000 | n/a. Loan size: $9,000 [v52.2 sheet] vs $10,000 [2026-05 guide, newer] [trust: medium] |
+| 0-0-1 EZ Collect | 250 | larger pickup area; uncollected bananas still pay $10 (half) when they expire | partly: half value automatically [v52.2] [trust: high] |
+| 0-0-2 Banana Salvage | 400 | uncollected bananas pay $17; farm sells for 80% instead of 70%; banks auto-collect when full (wiki) | mostly [v52.2] [trust: high]; bank part [trust: medium] |
+| 0-0-3 Marketplace | 2,700 | $20 x 16 = $320 per round, paid with no bananas | **yes, fully automatic** [v52.2] [trust: high] |
+| 0-0-4 Central Market | 15,000 | $70 x 16 = $1,120 per round; each one gives Merchantmen +10% income (stacks 10) | yes [v52.2] [trust: high] |
+| 0-0-5 Monkey Wall Street | 70,000 | big lump sum; collects crates from nearby top-path farms [2026-05] [trust: medium] | yes |
+
+Payback (Medium, total spent / income per round; derived from the numbers above) [trust: medium]:
+- Base farm: 1,250 / 80 = about 16 rounds. 2-0-0: 2,350 / 160 = 15. 3-2-0 style: about 17. 4-x-0: marginal 19,000 / 1,180 = 16.
+- 0-0-3 Marketplace (2-0-3 is $400/round): 4,600 / 320 = 14.4 rounds, no clicking. Best farm for an agent that would otherwise have to chase bananas with the mouse.
+- 0-3-0 Bank: total $6,000; the balance reaches the $7,000 cap after about 12 rounds if never withdrawn (estimate), so payback is about 11-12 rounds, but only if you withdraw near the cap every time.
+- **When farming pays**: buy only if rounds left > payback. Medium ends at R60: last sensible farm buy about R44 (R46 for Marketplace). Easy ends at R40 and prices are x0.85 (income assumed unchanged, unverified): payback about 13 rounds (Marketplace about 12), so stop by about R26-R28. Never buy a farm in place of a missing camo, lead or MOAB answer.
+
+### Military income (allowed in Military-only games)
+
+- **Buccaneer 0-0-3 Merchantman**: $200 at the end of each round; damage doubles while you hold at least $10,000 [v55.2] [trust: high]. Total $3,350 Medium (400 + 200 + 350 + 2,400): about 17 rounds to pay back as pure income, about 12 counting only the $2,400 tier, and the boat still fights (camo from Crow's Nest). Crosspath 0-2-3 adds lead-popping fire grapes; 2-0-3 shoots faster.
+- **Buccaneer 0-0-4 Favored Trades** ($5,500): $500 per round, faster darts, towers in range sell for +4% (stacks to +12%) [v55.2] [trust: high]. Marginal payback 5,500 / 300 = about 18 rounds, so only before about R42 on Medium; on Easy (about $4,675, same income assumed) only before about R24.
+- **Sniper 0-4-0 Supply Drop** ($7,600): $1,100 per drop, 90 s cooldown, at most 3 per round and not after 180 s into a round; firing one fires all other ready drops [v53.1] [trust: high]. The only income path on land maps in Military-only play.
+- **Heroes**: Benjamin is the economy hero; Rosalia discounts Aces/Helis. See `heroes.md`.
+
+### Collecting bananas by hand
+
+- Move the mouse over the bananas; no click needed. Source: BTD5's in-game text; no BTD6-specific source was found, but players describe hovering over clustered farms [BTD5; Steam, date not shown] [trust: medium]. Verify on the first farm: if hovering does not collect, try a click.
+- Bananas vanish after 15 s (30 s with 0-1-0) [v52.2] [trust: high]. Collect during the round, not just at the end.
+- The base pickup radius is not published anywhere found (unverified). EZ Collect (0-0-1) makes it larger [v52.2] [trust: high].
+- Agent tip (composed): build farms next to each other so one mouse sweep covers them all, and sweep every 10 s or so during long rounds. Prefer Marketplace (0-0-3) to avoid the clicking.
+- **Auto-collect sources**:
+  - The **Banana Farmer** is real. It is a Power placed between rounds that gathers bananas in its radius; the Pro version has 25% more range [version unstated] [trust: medium]. It costs 50 Monkey Money [2026-05] [trust: medium]. **This project never uses Powers or Monkey Money**, so it is off the table.
+  - No Monkey Knowledge that auto-collects bananas was found. The only MK effect found raises bank capacity [trust: low].
+  - Allowed in-game options: EZ Collect / Banana Salvage (pay out on expiry), Marketplace / Central Market / Wall Street (no bananas at all), Banana Salvage auto-withdrawing a full bank.

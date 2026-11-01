@@ -117,6 +117,20 @@ Voodoo hero, $550 Medium per heroes.json 2026-07 (v45.3 sheet: $600, Hard $650).
 
 Wiki strategy page [v46.3] [trust: medium]: Striker Jones (Mortars), Admiral Brickell (Subs, Buccaneers) and Rosalia (Aces, Helis) buff military towers. Silas does not buff military towers; he helps by slowing and freezing, and pairs with normal-damage Snipers and Mortars.
 
+## Heroes that help economy
+
+- **Benjamin** ($1,200, 1.5x XP) is the only real economy hero [stat sheet, version unstated] [trust: high]:
+  - Income per round: $100 at L1, $150 at L2, $250 at L8, $300 at L11, $500 at L15, $800 at L17.
+  - L4 "skimming": +$1 for every new bloon that spawns ($2 at L12).
+  - L5 Banana Farm banks earn +5% (+12% at L9).
+  - L6 +5 lives per round (+10 at L14; can go 100 over the starting lives).
+  - L10 Syphon Funding: 2x cash for 10 s (3x for 20 s at L20).
+  - At $100-$250 per round he takes roughly 6-10 rounds to repay his price (estimate), and he barely attacks (camo only at L18). Best when the defense is already safe. He is allowed in Military-only games, which have no Banana Farms. In co-op his income goes only to his owner (`coop.md`).
+- **Rosalia** L6: Aces and Helis in her workshop range cost 90% to place and upgrade [v44.1] [trust: high]. That is a saving, not income, and useful in Military-only Ace/Heli builds. Her L20 "anti-discount" effect is unexplained in the sheet (unverified).
+- **Corvus** L20: his Nourishment spell gives cash instead of XP [v45.3] [trust: high]. Too late to matter on Easy or Medium.
+- **Geraldo**: his shop items cost cash and give none back (as far as the sheet shows) [v44.1] [trust: medium].
+- No income effect was found for Silas, Ezili or the other heroes. For Military-only income, use Buccaneer Merchantman or Sniper Supply Drop instead (`combos-and-theory.md` section 8).
+
 ## Could not confirm
 
 - Any Silas balance change after v50.2 (none found; the v57 / BTD6+ numbers may differ).
