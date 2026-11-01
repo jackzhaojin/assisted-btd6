@@ -1,0 +1,244 @@
+"""Semantic memory: what the agent knows about the game.
+
+Two layers. Reference knowledge (towers, bloons, rounds, strategies) is seeded from online
+guides and grows with research notes the agent saves when it gets stuck. Lessons are what
+it concluded from its own play; each one carries how often later play confirmed or
+contradicted it, so beliefs firm up or fade like a person's would.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+KINDS = ("do", "avoid", "fact")
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60] or "note"
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9 ]+", "", text.lower()).strip()
+
+
+@dataclass
+class Lesson:
+    id: str
+    text: str
+    scope: str  # general | map:<slug> | round:<n> | tower:<key>
+    kind: str  # do | avoid | fact
+    created: str
+    game: str | None = None
+    evidence: str | None = None
+    confirmed: int = 0
+    contradicted: int = 0
+    notes: list[str] = field(default_factory=list)
+    retired: bool = False
+
+    @property
+    def strength(self) -> float:
+        return 1.0 + self.confirmed - 1.5 * self.contradicted
+
+    def line(self) -> str:
+        return f"[{self.id}] ({self.kind}, {self.scope}, +{self.confirmed}/-{self.contradicted}) {self.text}"
+
+
+class LessonStore:
+    def __init__(self, jsonl: Path, markdown: Path):
+        self.jsonl = jsonl
+        self.markdown = markdown
+        self.items: list[Lesson] = []
+        if jsonl.exists():
+            for line in jsonl.read_text().splitlines():
+                if line.strip():
+                    self.items.append(Lesson(**json.loads(line)))
+
+    def _save(self) -> None:
+        self.jsonl.parent.mkdir(parents=True, exist_ok=True)
+        self.jsonl.write_text("".join(json.dumps(asdict(l)) + "\n" for l in self.items))
+        self.markdown.write_text(self.render())
+
+    def get(self, lesson_id: str) -> Lesson | None:
+        return next((l for l in self.items if l.id == lesson_id), None)
+
+    def add(self, text: str, scope: str, kind: str, evidence: str | None = None, game: str | None = None) -> tuple[Lesson, bool]:
+        """Store a lesson, or count it as confirmed if the same lesson is already known."""
+        text, scope = text.strip(), scope.strip().lower() or "general"
+        kind = kind if kind in KINDS else "fact"
+        for l in self.items:
+            if not l.retired and _norm(l.text) == _norm(text):
+                l.confirmed += 1
+                if evidence:
+                    l.notes.append(f"confirmed: {evidence}")
+                self._save()
+                return l, False
+        lesson = Lesson(
+            id=f"L{len(self.items) + 1:03d}",
+            text=text,
+            scope=scope,
+            kind=kind,
+            created=datetime.now().isoformat(timespec="seconds"),
+            game=game,
+            evidence=evidence,
+        )
+        self.items.append(lesson)
+        self._save()
+        return lesson, True
+
+    def judge(self, lesson_id: str, confirmed: bool, note: str = "") -> Lesson | None:
+        l = self.get(lesson_id)
+        if not l:
+            return None
+        if confirmed:
+            l.confirmed += 1
+        else:
+            l.contradicted += 1
+        if note:
+            l.notes.append(("confirmed: " if confirmed else "contradicted: ") + note)
+        self._save()
+        return l
+
+    def rewrite(self, lesson_id: str, text: str) -> Lesson | None:
+        l = self.get(lesson_id)
+        if l:
+            l.notes.append(f"was: {l.text}")
+            l.text = text.strip()
+            self._save()
+        return l
+
+    def retire(self, lesson_id: str, reason: str) -> Lesson | None:
+        l = self.get(lesson_id)
+        if l:
+            l.retired = True
+            l.notes.append(f"retired: {reason}")
+            self._save()
+        return l
+
+    def relevant(self, map_slug: str | None, round_no: int | None, towers: set[str], limit: int = 14) -> list[Lesson]:
+        def fits(l: Lesson) -> bool:
+            if l.retired or l.strength <= 0:
+                return False
+            if l.scope == "general":
+                return True
+            kind, _, value = l.scope.partition(":")
+            if kind == "map":
+                return value == map_slug
+            if kind == "tower":
+                return value in towers
+            if kind == "round" and round_no is not None and value.isdigit():
+                return round_no - 2 <= int(value) <= round_no + 6
+            return False
+
+        picked = [l for l in self.items if fits(l)]
+        picked.sort(key=lambda l: (l.strength, l.created), reverse=True)
+        return picked[:limit]
+
+    def render(self) -> str:
+        live = [l for l in self.items if not l.retired]
+        out = [
+            "# Lessons learned",
+            "",
+            "Written by the agent from its own play (`lessons.jsonl` is the source of truth).",
+            "Format: [id] (kind, scope, +confirmed/-contradicted) lesson.",
+            "",
+        ]
+        for scope in sorted({l.scope for l in live}):
+            out.append(f"## {scope}")
+            out.append("")
+            for l in sorted((l for l in live if l.scope == scope), key=lambda l: -l.strength):
+                out.append(f"- {l.line()}")
+            out.append("")
+        retired = [l for l in self.items if l.retired]
+        if retired:
+            out += ["## Retired", ""] + [f"- [{l.id}] {l.text} ({l.notes[-1]})" for l in retired] + [""]
+        return "\n".join(out)
+
+
+class Semantic:
+    def __init__(self, folder: Path):
+        self.dir = folder
+        self.lessons = LessonStore(folder / "lessons.jsonl", folder / "lessons.md")
+
+    def topics(self) -> list[str]:
+        skip = {"lessons", "README"}
+        names = [p.stem for p in sorted(self.dir.glob("*.md")) if p.stem not in skip]
+        names += [p.name for p in sorted(self.dir.glob("*.json"))]
+        names += [f"research/{p.stem}" for p in sorted((self.dir / "research").glob("*.md"))]
+        return names
+
+    def read(self, topic: str) -> str:
+        topic = topic.strip().removesuffix(".md")
+        if topic == "lessons":
+            return self.lessons.render()
+        for path in (self.dir / f"{topic}.md", self.dir / topic):
+            if path.is_file() and path.resolve().is_relative_to(self.dir.resolve()):
+                return path.read_text()
+        return f"No topic '{topic}'. Topics: {', '.join(self.topics())}"
+
+    def _json(self, name: str) -> Any:
+        path = self.dir / name
+        if not path.exists():
+            return None
+        try:
+            return json.loads(path.read_text())
+        except json.JSONDecodeError:
+            return None
+
+    def towers(self) -> list[dict[str, Any]]:
+        data = self._json("towers.json")
+        return data if isinstance(data, list) else []
+
+    def rounds(self) -> dict[int, dict[str, Any]]:
+        data = self._json("rounds.json") or {}
+        return {int(r["round"]): r for r in data.get("rounds", []) if "round" in r}
+
+    def is_danger(self, round_no: int | None) -> bool:
+        if round_no is None:
+            return False
+        r = self.rounds().get(round_no)
+        return bool(r and r.get("danger"))
+
+    def threats_ahead(self, round_no: int | None, horizon: int = 6) -> list[str]:
+        if round_no is None:
+            return []
+        rounds = self.rounds()
+        out = []
+        for n in range(round_no, round_no + horizon):
+            r = rounds.get(n)
+            if r and (r.get("danger") or r.get("notable")):
+                flag = " (danger)" if r.get("danger") else ""
+                out.append(f"R{n}{flag}: {r.get('notable') or 'hard round'}")
+        return out
+
+    def tower_card(self, keys: list[str]) -> str:
+        """One line per tower the agent can place: hotkey id, cost, what it is good for."""
+        known = {t.get("key"): t for t in self.towers()}
+        lines = []
+        for key in keys:
+            t = known.get(key)
+            if t:
+                cost = t.get("base_cost_medium")
+                roles = ", ".join(t.get("roles") or [])
+                lines.append(f"- {key}: {t.get('name', key)}, ${cost} on Medium, {t.get('placement', '?')}, good for {roles or '?'}")
+            else:
+                lines.append(f"- {key}")
+        return "\n".join(lines)
+
+    def save_research(self, topic: str, notes: str, sources: list[str], game: str | None = None) -> Path:
+        folder = self.dir / "research"
+        folder.mkdir(parents=True, exist_ok=True)
+        day = datetime.now().strftime("%Y-%m-%d")
+        path = folder / f"{day}-{slug(topic)}.md"
+        body = [f"# {topic}", "", f"Researched {day}" + (f" during {game}" if game else "") + ".", "", notes.strip(), ""]
+        if sources:
+            body += ["Sources:", ""] + [f"- {s}" for s in sources] + [""]
+        if path.exists():
+            path.write_text(path.read_text() + "\n---\n\n" + "\n".join(body))
+        else:
+            path.write_text("\n".join(body))
+        return path

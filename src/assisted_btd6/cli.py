@@ -1,0 +1,231 @@
+"""btd6: run the agent, calibrate a machine, check memory, host co-op."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from . import config as config_mod
+from .config import Settings
+
+
+def build_game(s: Settings, test: bool):
+    from .game import Btd6
+
+    if test:
+        from .testing import FakeWorld
+
+        world = FakeWorld({v: k for k, v in s.keys.towers.items()})
+        game = Btd6(s, world, world, None)
+        game.idle_template = world.idle_template(s.game.play_button)
+        return game, world
+
+    from .controls import PyAutoGuiControls
+    from .screen import Rect, Screen, find_window, init_dpi
+
+    init_dpi()
+    window = find_window(s.game.window_titles)
+    if s.game.rect:
+        rect = Rect(*s.game.rect)
+    elif window:
+        rect = window.rect
+    else:
+        sys.exit("BTD6 window not found. Start the game (windowed or borderless is easiest), or pass --rect to calibrate.")
+    return Btd6(s, Screen(rect), PyAutoGuiControls(), window), None
+
+
+def cmd_doctor(s: Settings, args) -> None:
+    from .memory import Memory
+    from .screen import can_capture, find_window, init_dpi
+
+    def line(ok, text):
+        print(f"[{'ok' if ok else ' !'}] {text}")
+
+    line(True, f"Python {sys.version.split()[0]} on {sys.platform}")
+    claude = shutil.which("claude")
+    version = subprocess.run([claude, "--version"], capture_output=True, text=True).stdout.strip() if claude else ""
+    line(bool(claude), f"Claude Code CLI: {version or 'not found; install it and run `claude` once to log in'}")
+    if args.login:
+        from .agent.sdk import AgentError, run_agent, text_block
+
+        schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"], "additionalProperties": False}
+        try:
+            run = asyncio.run(run_agent(content=[text_block("Answer ok=true.")], system="Reply with the structured answer only.",
+                                        model=s.agent.hud_model, effort="low", schema=schema, cwd=s.root, max_turns=2))
+            line(bool(run.output and run.output.get("ok")), f"Claude login works ({s.agent.hud_model} answered)")
+        except AgentError as e:
+            line(False, str(e))
+    cap = can_capture()
+    if cap is not None:
+        line(cap, "Screen Recording permission for this terminal" + ("" if cap else ": grant it in System Settings > Privacy & Security"))
+    init_dpi()
+    w = find_window(s.game.window_titles)
+    line(bool(w), f"BTD6 window: {w.owner} at {w.rect.as_tuple()}" if w else "BTD6 window: not found (start the game)")
+    tpl = s.game.idle_template and (s.root / s.game.idle_template).exists()
+    line(bool(tpl), "Play-button template: " + (s.game.idle_template if tpl else "missing, run `btd6 calibrate` between rounds"))
+    m = Memory.open(s.memory_dir)
+    topics = m.semantic.topics()
+    line(bool(topics), f"Semantic memory: {len(topics)} topics, {len(m.semantic.lessons.items)} lessons")
+    line(True, f"Episodic memory: {len(m.episodic.games())} games")
+    print("Check the tower hotkeys in config/btd6.toml against BTD6 Settings > Hotkeys before the first game.")
+
+
+def cmd_calibrate(s: Settings, args) -> None:
+    from .game import save_png
+    from .screen import Rect, Screen, find_window, init_dpi
+    from .vision import crop
+    from .grid import Grid
+
+    init_dpi()
+    rect = Rect(*map(float, args.rect.split(","))) if args.rect else None
+    if rect is None:
+        w = find_window(s.game.window_titles)
+        if not w:
+            sys.exit("BTD6 window not found. Start the game or pass --rect left,top,width,height")
+        rect = w.rect
+    print("Open a map and stay between rounds (green play button showing). Capturing in 3 seconds...")
+    time.sleep(3)
+    frame = Screen(rect).grab()
+    out = s.data_dir / "calibration"
+    save_png(frame, out / "frame.png")
+    save_png(crop(frame, s.game.play_button), out / "idle-button.png")
+    save_png(Grid.for_size(rect.width, rect.height, s.game.grid_rows).overlay(frame), out / "grid-preview.png")
+    path = config_mod.write_local(s, rect.as_tuple() if args.rect else None, "data/calibration/idle-button.png")
+    print(f"Wrote {path}. Check {out / 'idle-button.png'} shows the play button and {out / 'grid-preview.png'} lines up with the map.")
+
+
+def cmd_look(s: Settings, args) -> None:
+    from .game import save_png
+
+    game, _ = build_game(s, args.test)
+    game.focus()
+    time.sleep(0.3)
+    path = save_png(game.view(), Path(args.out))
+    print(f"Saved {path} ({game.grid.cols}x{game.grid.rows} grid). Idle: {game.is_idle()}")
+
+
+def cmd_hud(s: Settings, args) -> None:
+    from .hud import ClaudeHudReader
+
+    game, _ = build_game(s, args.test)
+    print(asyncio.run(ClaudeHudReader(s).read(game.frame())).line())
+
+
+def cmd_play(s: Settings, args) -> None:
+    from .agent.brain import ClaudeBrain
+    from .console import Console
+    from .hud import ClaudeHudReader
+    from .memory import Memory
+    from .session import Session
+
+    console = Console(quiet=args.quiet)
+    game, world = build_game(s, args.test)
+    coop = None
+    if args.coop:
+        from .coop.client import CoopClient
+
+        coop = CoopClient(args.coop, args.player or "agent")
+    memory_root = s.memory_dir if not args.test else s.data_dir / "test-memory"
+    if args.test:
+        seed = memory_root / "semantic"
+        seed.mkdir(parents=True, exist_ok=True)
+        for f in s.memory_dir.joinpath("semantic").glob("*.*"):
+            if f.suffix in (".md", ".json") and not f.stem.startswith("lessons") and not (seed / f.name).exists():
+                (seed / f.name).write_text(f.read_text())
+        console.say(f"Test mode: fake game window, memory under {memory_root}")
+    memory = Memory.open(memory_root)
+    brain = ClaudeBrain(s, on_text=console.text, on_tool=console.tool)
+    session = Session(
+        s, game, brain, ClaudeHudReader(s), memory, console,
+        map_name=args.map, difficulty=args.difficulty, mode=args.mode,
+        games=args.games, max_rounds=args.rounds, coop=coop, player=args.player,
+    )
+    if not args.test:
+        console.say(f"Starting in {args.countdown}s. The agent brings BTD6 to the front. Fling the mouse into a screen corner to stop it.")
+        time.sleep(args.countdown)
+    from .agent.sdk import AgentError
+
+    try:
+        results = asyncio.run(session.run())
+    except AgentError as e:
+        sys.exit(str(e))
+    console.say(f"Done: {', '.join(results)}")
+
+
+def cmd_memory(s: Settings, args) -> None:
+    from .memory import Memory
+
+    m = Memory.open(s.memory_dir)
+    print("Semantic topics:", ", ".join(m.semantic.topics()) or "none")
+    live = [l for l in m.semantic.lessons.items if not l.retired]
+    print(f"\nLessons ({len(live)}):")
+    for l in sorted(live, key=lambda l: -l.strength)[:20]:
+        print(" ", l.line())
+    print("\nGames:")
+    for g in m.episodic.games(args.map)[-10:]:
+        print(f"  {g['id']}: {g.get('result') or 'unfinished'} at round {g.get('last_round') or '?'}")
+    if args.map:
+        print(f"\nPlaybook ({args.map}, {args.difficulty}):\n{m.procedural.summary(args.map, args.difficulty)}")
+
+
+def cmd_coop_server(s: Settings, args) -> None:
+    from .coop.server import serve
+
+    server = serve(args.host, args.port, s.data_dir / "coop" / "team.json")
+    print(f"Co-op coordinator on http://{args.host}:{args.port}  (open it in a browser to see the team and ask for cash)")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(prog="btd6", description="An agent that plays BTD6 like a person and learns from it.")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    dr = sub.add_parser("doctor", help="check this machine is ready")
+    dr.add_argument("--login", action="store_true", help="also make one tiny Claude call to prove the login works")
+    c = sub.add_parser("calibrate", help="capture the play button and grid preview (run between rounds)")
+    c.add_argument("--rect", help="left,top,width,height of the game area if auto-detect fails")
+    lk = sub.add_parser("look", help="save what the agent sees")
+    lk.add_argument("--out", default="data/look.png")
+    lk.add_argument("--test", action="store_true")
+    hd = sub.add_parser("hud", help="read the HUD once")
+    hd.add_argument("--test", action="store_true")
+    pl = sub.add_parser("play", help="play: think every round, or auto (habits when confident)")
+    pl.add_argument("--map", required=True)
+    pl.add_argument("--difficulty", default="medium")
+    pl.add_argument("--mode", choices=["think", "auto"], default="auto")
+    pl.add_argument("--games", type=int, default=1, help="games in a row; after a loss it reviews and restarts")
+    pl.add_argument("--rounds", type=int, help="stop after this many rounds")
+    pl.add_argument("--coop", help="co-op coordinator URL, e.g. http://192.168.1.20:8765")
+    pl.add_argument("--player", help="this player's name in co-op")
+    pl.add_argument("--countdown", type=int, default=5)
+    pl.add_argument("--quiet", action="store_true", help="hide the agent's running commentary")
+    pl.add_argument("--test", action="store_true", help="fake game window, separate memory, real Claude")
+    mm = sub.add_parser("memory", help="what the agent remembers")
+    mm.add_argument("--map")
+    mm.add_argument("--difficulty", default="medium")
+    cs = sub.add_parser("coop-server", help="host the co-op coordinator")
+    cs.add_argument("--host", default="0.0.0.0")
+    cs.add_argument("--port", type=int, default=8765)
+
+    args = p.parse_args(argv)
+    s = config_mod.load()
+    {
+        "doctor": cmd_doctor,
+        "calibrate": cmd_calibrate,
+        "look": cmd_look,
+        "hud": cmd_hud,
+        "play": cmd_play,
+        "memory": cmd_memory,
+        "coop-server": cmd_coop_server,
+    }[args.cmd](s, args)
+
+
+if __name__ == "__main__":
+    main()

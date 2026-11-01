@@ -1,0 +1,45 @@
+# AGENTS.md - assisted-btd6
+
+Working agreements for AI sessions in this repo. Read [README.md](README.md) for how it
+works and [memory/README.md](memory/README.md) for the memory layout.
+
+## What this project is for
+
+Exploring how an AI learns a game the way a person does: look, plan, act, feel the result,
+reflect, remember, look things up when stuck, lose, try again. Bloons TD 6 is the testbed.
+Botting BTD6 is easy without AI; that is not the point.
+
+## Non-negotiables
+
+1. **No scripted play.** The harness never decides what to build. Moves come from the agent
+   thinking, or from habits it formed from its own earlier games (procedural memory). Do
+   not add hardcoded build orders, placement tables or "if round == 24 buy X" logic. Put
+   knowledge in semantic memory and let the agent reason with it.
+2. **Memory is plain, readable files** under `memory/`. Semantic, procedural and episodic
+   stay separate. Lessons are confirmed or contradicted by later play, never silently
+   overwritten.
+3. **Never spend account currency.** No Monkey Money, Trophies, Insta Monkeys, powers, real
+   money, store purchases, paid Continues or settings changes, by the agent or by code. The
+   prompts say so; keep it that way.
+4. **Stay out of competitive and public modes.** Solo play and private co-op lobbies with
+   Jack's own accounts only. No races, boss leaderboards, contested territory or public
+   matchmaking. Ninja Kiwi's Terms (5 April 2024) prohibit "autoplaying, botting" without
+   their written consent, with segregation or suspension as the penalty, so this carries
+   account risk even in solo play. See `memory/semantic/coop.md` for the details and sources.
+5. **Subscription, not API key.** Every model call goes through the Claude Agent SDK
+   (`src/assisted_btd6/agent/sdk.py`), which drops `ANTHROPIC_API_KEY` so the run uses the
+   Claude login on that machine.
+6. **A person can always stop it.** pyautogui's fail-safe stays on (mouse into a screen
+   corner). Hotkeys go only to the BTD6 window, which is brought to the front first.
+
+## Practice
+
+- Runs on Jack's gaming laptop (Windows) against the real game; this Mac is for research
+  and test mode (`btd6 play --test`, a fake window, memory under `data/test-memory/`).
+- `uv run pytest` before committing. The session test drives the real loop with a fake
+  window and a scripted brain, so keep `Brain` and `HudReader` injectable.
+- Research and decisions go in [knowledge/](knowledge/README.md), dated, with sources, in
+  the same change as the code they shaped. Game facts for the agent go in
+  `memory/semantic/` instead.
+- No em or en dashes in anything written (docs, prompts, memory). Plain hyphens.
+- Conventional Commits. Commit or push only when Jack asks.

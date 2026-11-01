@@ -1,0 +1,94 @@
+# Defaults shared by every machine. Per-machine values (the calibrated game rect,
+# the idle play-button template) go in config/local.toml, written by `btd6 calibrate`.
+
+[game]
+# Window title or process name substrings to look for (Steam on Windows: "BloonsTD6").
+window_titles = ["BloonsTD6", "Bloons TD 6", "BTD6"]
+# Rows in the agent's grid. Columns follow the window's aspect ratio (32 on 16:9).
+grid_rows = 18
+# Where to rest the cursor after a click, as a fraction of the game area. Should be
+# open map, away from the HUD and the side panels.
+neutral_point = [0.5, 0.12]
+# Normalized regions (x0, y0, x1, y1) of the game area.
+play_button = [0.915, 0.86, 0.995, 0.985]
+hud = [0.0, 0.0, 0.62, 0.09]
+left_panel = [0.0, 0.12, 0.26, 0.95]
+right_panel = [0.74, 0.12, 1.0, 0.95]
+# Mean absolute difference (0-255) under which the play button counts as idle.
+idle_threshold = 14.0
+# Pixel change (0-255) that counts as "something appeared" in a placement check.
+change_threshold = 10.0
+# Seconds to wait after a click or key for the game to react.
+action_delay = 0.18
+
+[keys]
+play = "space"
+cancel = "esc"
+sell = "backspace"
+targeting = "tab"
+upgrade = [",", ".", "/"]
+# Default PC hotkeys. Check them in BTD6 Settings > Hotkeys on the laptop and fix
+# any that differ; the agent places towers only through these.
+[keys.towers]
+dart = "q"
+boomerang = "w"
+bomb = "e"
+tack = "r"
+ice = "t"
+glue = "y"
+sniper = "z"
+sub = "x"
+buccaneer = "c"
+ace = "v"
+heli = "b"
+mortar = "n"
+dartling = "m"
+wizard = "a"
+super = "s"
+ninja = "d"
+alchemist = "f"
+druid = "g"
+farm = "h"
+spike = "j"
+village = "k"
+engineer = "l"
+beast = "i"
+hero = "u"
+# Desperado, Mermonkey and Skywarden have no default hotkey. Bind one in BTD6 and add
+# it here (desperado, mermonkey, skywarden) to let the agent place them.
+
+[agent]
+model = "claude-opus-5-5"
+# Effort on ordinary rounds, and on rounds that bring a new threat or follow a leak.
+effort = "medium"
+danger_effort = "high"
+# Cheap model that reads the HUD after every round (round, cash, lives, screen).
+hud_model = "claude-haiku-5-5"
+max_turns = 40
+# Width in pixels of the screenshots the agent sees.
+view_width = 1456
+# Let the agent look things up on the web between rounds when its memory has no answer.
+research_during_play = true
+
+[autoplay]
+# A habit is a move from a past game that started from the same board. Replay it
+# without thinking only when it went clean often enough.
+min_clean = 1
+min_clean_danger = 2
+min_confidence = 0.65
+
+[timing]
+poll_seconds = 0.75
+# Give up waiting for a round to start or finish after these many seconds.
+start_timeout = 12
+round_timeout = 420
+# Seconds of a frozen frame mid-round that mean a dialog (defeat, victory, level up).
+stall_seconds = 6
+# Mid-round screenshots kept per round for episodic memory.
+mid_round_shots = 3
+mid_round_every = 8
+
+[coop]
+# Shared coordinator for co-op: `btd6 coop-server` on one machine, then
+# `btd6 play --coop http://<host>:8765 --player <name>` on each.
+default_port = 8765

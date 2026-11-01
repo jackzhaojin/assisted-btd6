@@ -1,0 +1,74 @@
+from assisted_btd6.memory import Episode
+from assisted_btd6.models import Action, Board, Hud
+from assisted_btd6.rewards import feel
+from assisted_btd6.session import LastRound, should_autoplay
+
+
+def test_lessons_dedupe_and_strength(memory):
+    lessons = memory.semantic.lessons
+    a, new = lessons.add("Place camo detection before round 24.", "map:monkey-meadow", "do")
+    assert new and a.id == "L001"
+    b, new = lessons.add("place camo detection before round 24", "map:monkey-meadow", "do")
+    assert not new and b.id == "L001" and b.confirmed == 1
+    lessons.judge("L001", False, "leaked camo anyway")
+    lessons.judge("L001", False, "again")
+    assert lessons.get("L001").strength < 0
+    assert lessons.relevant("monkey-meadow", 22, set()) == []  # contradicted lessons fade
+
+
+def test_relevant_lessons_by_scope(memory):
+    ls = memory.semantic.lessons
+    ls.add("General thing", "general", "fact")
+    ls.add("Meadow thing", "map:monkey-meadow", "do")
+    ls.add("Logs thing", "map:logs", "do")
+    ls.add("Round 28 lead", "round:28", "fact")
+    ls.add("Ninja thing", "tower:ninja", "fact")
+    texts = {l.text for l in ls.relevant("monkey-meadow", 25, {"ninja"})}
+    assert texts == {"General thing", "Meadow thing", "Round 28 lead", "Ninja thing"}
+    assert (memory.semantic.dir / "lessons.md").read_text().startswith("# Lessons learned")
+
+
+def test_habits_match_board_not_history(memory):
+    p = memory.procedural
+    board = Board()
+    place = Action("place", cell="H4", tower="dart")
+    p.record("g1", "Monkey Meadow", "medium", round_no=1, board_before="", actions=[place], clean=True, lives_lost=0, mode="think")
+    board.apply(place)
+    p.record("g1", "Monkey Meadow", "medium", round_no=2, board_before=board.signature(), actions=[], clean=True, lives_lost=0, mode="think")
+    h = p.habit("Monkey Meadow", "medium", 1, "")
+    assert h and [a.signature() for a in h.actions] == ["place dart@H4"] and h.confidence > 0.65
+    assert p.habit("Monkey Meadow", "medium", 2, "something-else") is None
+    assert p.habit("Monkey Meadow", "medium", 1, "", exclude_game="g1") is None
+
+
+def test_autoplay_needs_confidence(memory, settings):
+    p = memory.procedural
+    p.record("g1", "M", "medium", round_no=5, board_before="b", actions=[], clean=True, lives_lost=0, mode="think")
+    habit = p.habit("M", "medium", 5, "b")
+    cfg = settings.autoplay
+    assert should_autoplay("auto", habit, False, None, cfg)[0]
+    assert not should_autoplay("think", habit, False, None, cfg)[0]
+    assert not should_autoplay("auto", habit, True, None, cfg)[0]  # danger round wants 2 clean
+    leaked = LastRound(4, "think", "", feel(Hud(lives=100), Hud(lives=90)), Hud(), Hud())
+    assert not should_autoplay("auto", habit, False, leaked, cfg)[0]
+    assert not should_autoplay("auto", habit, False, None, cfg, team_waiting=True)[0]
+
+
+def test_feelings():
+    assert feel(Hud(lives=150, cash=500), Hud(lives=150, cash=800)).outcome == "cleared"
+    hurt = feel(Hud(lives=150), Hud(lives=140))
+    assert hurt.outcome == "leaked" and hurt.lives_lost == 10 and hurt.reward < 0
+    assert feel(Hud(lives=3), Hud(lives=0, screen="defeat")).outcome == "defeat"
+
+
+def test_episode_files(memory):
+    from PIL import Image
+
+    ep = Episode.start(memory.episodic.dir, "Monkey Meadow", "medium", "think")
+    ep.log_round({"round": 1, "outcome": "cleared"})
+    ep.moment(Image.new("RGB", (200, 100)), "first leak", 7)
+    ep.finish("defeat", 7, "Lost to camo.")
+    games = memory.episodic.games("monkey meadow")
+    assert games[0]["result"] == "defeat" and games[0]["summary"].startswith("Lost")
+    assert len((ep.dir / "moments.md").read_text().splitlines()) == 1
+    assert "defeat at round 7" in memory.episodic.recollection("Monkey Meadow")

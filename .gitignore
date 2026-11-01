@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Per-machine calibration, screenshots, test-mode memory, co-op state
+config/local.toml
+data/
+
+# Every screenshot of every round stays local; the moments the agent keeps are committed
+memory/episodic/*/shots/
+
+.playwright-cli/
+.playwright-mcp/

@@ -1,0 +1,1120 @@
+{
+ "purpose": "Numeric round and economy reference for BTD6 standard (non-ABR) rounds 1-100, for planning purchases.",
+ "retrieved": "2026-11-01",
+ "game_version_note": "Round set data from CyberQuincy (commit 2026-02-25, ~v52-53). The standard round set has been stable for years, but re-check after major updates (current game ~v57 as of Oct 2026).",
+ "sources": [
+  "https://github.com/hemisemidemipresent/cyberquincy/blob/master/jsons/round_sets/regular.json",
+  "https://github.com/hemisemidemipresent/cyberquincy/blob/master/jsons/round_sets/round_contents.json",
+  "https://github.com/hemisemidemipresent/cyberquincy/blob/master/helpers/rounds.js",
+  "https://www.bloonswiki.com/Dart_Monkey_(BTD6) (price per difficulty, via search summary)",
+  "https://www.bloonswiki.com/Desperado_(BTD6) (price per difficulty, via search summary)",
+  "https://www.bloonswiki.com/Better_Sell_Deals (sell rate, via search summary)",
+  "https://www.bloonswiki.com/Lives (leak cost, via search summary)",
+  "https://www.bloonswiki.com/Double_Cash_Mode_(BTD6) (pop cash cuts, via search summary)"
+ ],
+ "coverage": "All rounds 1-100 have contents, rbe, cash_earned and cumulative_cash from CyberQuincy regular.json. Not independently re-verified in game. RBE for rounds 81+ uses super ceramics and freeplay health ramping, so it is not comparable 1:1 with earlier rounds.",
+ "cash_field_meaning": "cash_earned = pop cash + end-of-round bonus for that round on a standard game, assuming every bloon is popped by towers (no farms, no Monkey Knowledge, no Double Cash). cumulative_cash = $650 starting cash + sum of cash_earned from round 1 through this round. For Hard (starts R3) subtract 258 (R1+R2). For Impoppable/CHIMPS (start R6) subtract 735 (R1-R5).",
+ "difficulty_cost_multipliers": {
+  "easy": 0.85,
+  "medium": 1.0,
+  "hard": 1.08,
+  "impoppable": 1.2,
+  "chimps": 1.2,
+  "rounding": "nearest $5 (Dart 170/200/215/240; Desperado 255/300/325/360)"
+ },
+ "sell_rate": 0.7,
+ "sell_rate_notes": "70% of total cash spent on the tower. Better Sell Deals Monkey Knowledge +5% (75%); stacked bonuses cap at 95%. Selling is disabled in CHIMPS.",
+ "starting_cash": {
+  "easy": 650,
+  "medium": 650,
+  "hard": 650,
+  "impoppable": 650,
+  "chimps": 650,
+  "half_cash": 325,
+  "notes": "Impoppable 650 inferred (CHIMPS events confirm $650 at R6); half_cash derived from 'half of all income incl. starting cash'; deflation amount unverified (commonly $20,000)."
+ },
+ "starting_lives": {
+  "easy": 200,
+  "medium": 150,
+  "hard": 100,
+  "impoppable": 1,
+  "chimps": 1
+ },
+ "round_ranges": {
+  "easy": [
+   1,
+   40
+  ],
+  "medium": [
+   1,
+   60
+  ],
+  "hard": [
+   3,
+   80
+  ],
+  "impoppable": [
+   6,
+   100
+  ],
+  "chimps": [
+   6,
+   100
+  ]
+ },
+ "end_of_round_bonus": "$100 + round number (derived: R1 cash 121 = 20 pops + 101; R2 137 = 35 + 102; R4 175 = 71 + 104).",
+ "pop_cash_multiplier": [
+  {
+   "rounds": "1-50",
+   "multiplier": 1.0
+  },
+  {
+   "rounds": "51-60",
+   "multiplier": 0.5
+  },
+  {
+   "rounds": "61-85",
+   "multiplier": 0.2
+  },
+  {
+   "rounds": "86-100",
+   "multiplier": 0.1
+  },
+  {
+   "rounds": "101-120",
+   "multiplier": null,
+   "note": "sources disagree: 0.05 (wiki Rounds page) vs 0.08 (CyberQuincy)"
+  }
+ ],
+ "leak_lives_by_bloon": {
+  "red": 1,
+  "blue": 2,
+  "green": 3,
+  "yellow": 4,
+  "pink": 5,
+  "black": 11,
+  "white": 11,
+  "purple": 11,
+  "lead": 23,
+  "lead_fortified": 26,
+  "zebra": 23,
+  "rainbow": 47,
+  "ceramic": 104,
+  "ceramic_fortified": 114,
+  "super_ceramic_r81_plus": 65,
+  "super_ceramic_fortified_r81_plus": 75,
+  "moab": 616,
+  "moab_fortified": 856,
+  "bfb": 3164,
+  "bfb_fortified": 4824,
+  "zomg": 16656,
+  "zomg_fortified": 27296,
+  "ddt": 816,
+  "ddt_fortified": 1256,
+  "bad": 55760,
+  "bad_fortified": 98360,
+  "notes": "Lives lost usually equal the bloon's RBE (layer health + all children). MOAB-class values are for rounds <= 80 and are consistent with the wiki's fortified table (e.g. MOAB 200 HP + 4 x 104 = 616). Whether a damaged blimp leaks fewer lives is unverified."
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "contents": "20 Reds",
+   "rbe": 20,
+   "cash_earned": 121,
+   "cumulative_cash": 771,
+   "spawn_seconds": 17.512,
+   "notable": "Game start on Easy/Medium. 20 reds.",
+   "danger": false
+  },
+  {
+   "round": 2,
+   "contents": "35 Reds",
+   "rbe": 35,
+   "cash_earned": 137,
+   "cumulative_cash": 908,
+   "spawn_seconds": 19,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 3,
+   "contents": "25 Reds, 5 Blues",
+   "rbe": 35,
+   "cash_earned": 138,
+   "cumulative_cash": 1046,
+   "spawn_seconds": 16.71,
+   "notable": "Hard Standard starts here.",
+   "danger": false
+  },
+  {
+   "round": 4,
+   "contents": "35 Reds, 18 Blues",
+   "rbe": 71,
+   "cash_earned": 175,
+   "cumulative_cash": 1221,
+   "spawn_seconds": 17.31,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 5,
+   "contents": "27 Blues, 5 Reds",
+   "rbe": 59,
+   "cash_earned": 164,
+   "cumulative_cash": 1385,
+   "spawn_seconds": 16.5,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 6,
+   "contents": "4 Greens, 15 Reds, 15 Blues",
+   "rbe": 57,
+   "cash_earned": 163,
+   "cumulative_cash": 1548,
+   "spawn_seconds": 18.7,
+   "notable": "Impoppable/CHIMPS start here. First greens.",
+   "danger": false
+  },
+  {
+   "round": 7,
+   "contents": "20 Blues, 5 Greens, 20 Reds",
+   "rbe": 75,
+   "cash_earned": 182,
+   "cumulative_cash": 1730,
+   "spawn_seconds": 26.801,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 8,
+   "contents": "20 Blues, 14 Greens, 10 Reds",
+   "rbe": 92,
+   "cash_earned": 200,
+   "cumulative_cash": 1930,
+   "spawn_seconds": 28.872,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 9,
+   "contents": "30 Greens",
+   "rbe": 90,
+   "cash_earned": 199,
+   "cumulative_cash": 2129,
+   "spawn_seconds": 18.95,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 10,
+   "contents": "102 Blues",
+   "rbe": 204,
+   "cash_earned": 314,
+   "cumulative_cash": 2443,
+   "spawn_seconds": 47.987,
+   "notable": "102 blues - long round, tests early pierce.",
+   "danger": false
+  },
+  {
+   "round": 11,
+   "contents": "3 Yellows, 12 Greens, 10 Blues, 10 Reds",
+   "rbe": 78,
+   "cash_earned": 189,
+   "cumulative_cash": 2632,
+   "spawn_seconds": 19.16,
+   "notable": "First yellows (fast).",
+   "danger": false
+  },
+  {
+   "round": 12,
+   "contents": "10 Greens, 15 Blues, 5 Yellows",
+   "rbe": 80,
+   "cash_earned": 192,
+   "cumulative_cash": 2824,
+   "spawn_seconds": 17.387,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 13,
+   "contents": "50 Blues, 23 Greens",
+   "rbe": 169,
+   "cash_earned": 282,
+   "cumulative_cash": 3106,
+   "spawn_seconds": 32.21,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 14,
+   "contents": "49 Reds, 15 Blues, 10 Greens, 9 Yellows",
+   "rbe": 145,
+   "cash_earned": 259,
+   "cumulative_cash": 3365,
+   "spawn_seconds": 26.63,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 15,
+   "contents": "20 Reds, 15 Blues, 12 Greens, 10 Yellows, 5 Pinks",
+   "rbe": 151,
+   "cash_earned": 266,
+   "cumulative_cash": 3631,
+   "spawn_seconds": 25,
+   "notable": "First pinks (fastest small bloon).",
+   "danger": false
+  },
+  {
+   "round": 16,
+   "contents": "40 Greens, 8 Yellows",
+   "rbe": 152,
+   "cash_earned": 268,
+   "cumulative_cash": 3899,
+   "spawn_seconds": 16.023,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 17,
+   "contents": "12 Regrow Yellows",
+   "rbe": 48,
+   "cash_earned": 165,
+   "cumulative_cash": 4064,
+   "spawn_seconds": 5,
+   "notable": "First regrow bloons (12 regrow yellows).",
+   "danger": false
+  },
+  {
+   "round": 18,
+   "contents": "80 Greens",
+   "rbe": 240,
+   "cash_earned": 358,
+   "cumulative_cash": 4422,
+   "spawn_seconds": 26.817,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 19,
+   "contents": "10 Greens, 5 Regrow Yellows, 15 Pinks, 4 Yellows",
+   "rbe": 141,
+   "cash_earned": 260,
+   "cumulative_cash": 4682,
+   "spawn_seconds": 15.763,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 20,
+   "contents": "6 Blacks",
+   "rbe": 66,
+   "cash_earned": 186,
+   "cumulative_cash": 4868,
+   "spawn_seconds": 5.246,
+   "notable": "First blacks - explosion immune; bomb-only defenses fail.",
+   "danger": true
+  },
+  {
+   "round": 21,
+   "contents": "40 Yellows, 14 Pinks",
+   "rbe": 230,
+   "cash_earned": 351,
+   "cumulative_cash": 5219,
+   "spawn_seconds": 18.117,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 22,
+   "contents": "16 Whites",
+   "rbe": 176,
+   "cash_earned": 298,
+   "cumulative_cash": 5517,
+   "spawn_seconds": 8,
+   "notable": "First whites - freeze immune; ice-only defenses fail.",
+   "danger": true
+  },
+  {
+   "round": 23,
+   "contents": "7 Blacks, 7 Whites",
+   "rbe": 154,
+   "cash_earned": 277,
+   "cumulative_cash": 5794,
+   "spawn_seconds": 6.82,
+   "notable": "Blacks + whites together.",
+   "danger": false
+  },
+  {
+   "round": 24,
+   "contents": "1 Camo Green, 20 Blues",
+   "rbe": 43,
+   "cash_earned": 167,
+   "cumulative_cash": 5961,
+   "spawn_seconds": 9,
+   "notable": "FIRST CAMO (1 camo green). Leak costs only 3 lives on Medium but is fatal on 1-life modes.",
+   "danger": true
+  },
+  {
+   "round": 25,
+   "contents": "25 Regrow Yellows, 10 Purples",
+   "rbe": 210,
+   "cash_earned": 335,
+   "cumulative_cash": 6296,
+   "spawn_seconds": 21.14,
+   "notable": "First purples - immune to energy/fire/plasma (most magic). Regrow yellows.",
+   "danger": true
+  },
+  {
+   "round": 26,
+   "contents": "23 Pinks, 4 Zebras",
+   "rbe": 207,
+   "cash_earned": 333,
+   "cumulative_cash": 6629,
+   "spawn_seconds": 14.509,
+   "notable": "First zebras - immune to explosion and freeze.",
+   "danger": false
+  },
+  {
+   "round": 27,
+   "contents": "100 Reds, 60 Blues, 45 Greens, 45 Yellows",
+   "rbe": 535,
+   "cash_earned": 662,
+   "cumulative_cash": 7291,
+   "spawn_seconds": 34.255,
+   "notable": "250 mixed bloons, big crowd.",
+   "danger": false
+  },
+  {
+   "round": 28,
+   "contents": "6 Leads",
+   "rbe": 138,
+   "cash_earned": 266,
+   "cumulative_cash": 7557,
+   "spawn_seconds": 5,
+   "notable": "FIRST LEAD (6 leads) - sharp/shatter/energy cannot pop them.",
+   "danger": true
+  },
+  {
+   "round": 29,
+   "contents": "50 Yellows, 15 Regrow Yellows",
+   "rbe": 260,
+   "cash_earned": 389,
+   "cumulative_cash": 7946,
+   "spawn_seconds": 15.25,
+   "notable": "Yellows + regrow yellows.",
+   "danger": false
+  },
+  {
+   "round": 30,
+   "contents": "9 Leads",
+   "rbe": 207,
+   "cash_earned": 337,
+   "cumulative_cash": 8283,
+   "spawn_seconds": 13.07,
+   "notable": "9 leads.",
+   "danger": true
+  },
+  {
+   "round": 31,
+   "contents": "8 Blacks, 8 Whites, 8 Zebras, 2 Regrow Zebras",
+   "rbe": 406,
+   "cash_earned": 537,
+   "cumulative_cash": 8820,
+   "spawn_seconds": 15.913,
+   "notable": "Regrow zebras.",
+   "danger": false
+  },
+  {
+   "round": 32,
+   "contents": "15 Blacks, 20 Whites, 10 Purples",
+   "rbe": 495,
+   "cash_earned": 627,
+   "cumulative_cash": 9447,
+   "spawn_seconds": 27.96,
+   "notable": "Blacks, whites and purples together.",
+   "danger": false
+  },
+  {
+   "round": 33,
+   "contents": "20 Camo Reds, 13 Camo Yellows",
+   "rbe": 72,
+   "cash_earned": 205,
+   "cumulative_cash": 9652,
+   "spawn_seconds": 25.34,
+   "notable": "33 camo bloons (camo reds/yellows) - first real camo check.",
+   "danger": true
+  },
+  {
+   "round": 34,
+   "contents": "160 Yellows, 6 Zebras",
+   "rbe": 778,
+   "cash_earned": 912,
+   "cumulative_cash": 10564,
+   "spawn_seconds": 36,
+   "notable": "160 yellows + zebras.",
+   "danger": false
+  },
+  {
+   "round": 35,
+   "contents": "25 Whites, 5 Rainbows, 35 Pinks, 30 Blacks",
+   "rbe": 1015,
+   "cash_earned": 1150,
+   "cumulative_cash": 11714,
+   "spawn_seconds": 33.756,
+   "notable": "First rainbows; large mixed round (1015 RBE).",
+   "danger": false
+  },
+  {
+   "round": 36,
+   "contents": "140 Pinks, 20 Camo Regrow Greens",
+   "rbe": 760,
+   "cash_earned": 896,
+   "cumulative_cash": 12610,
+   "spawn_seconds": 20.99,
+   "notable": "Camo regrow greens + 140 pinks.",
+   "danger": true
+  },
+  {
+   "round": 37,
+   "contents": "25 Blacks, 25 Whites, 15 Leads, 10 Zebras, 7 Camo Whites",
+   "rbe": 1202,
+   "cash_earned": 1339,
+   "cumulative_cash": 13949,
+   "spawn_seconds": 43.508,
+   "notable": "Leads + camo whites + zebras.",
+   "danger": true
+  },
+  {
+   "round": 38,
+   "contents": "17 Whites, 42 Pinks, 14 Leads, 10 Zebras, 2 Ceramics",
+   "rbe": 1157,
+   "cash_earned": 1277,
+   "cumulative_cash": 15226,
+   "spawn_seconds": 29.06,
+   "notable": "First ceramics (2) + 14 leads.",
+   "danger": true
+  },
+  {
+   "round": 39,
+   "contents": "10 Blacks, 10 Whites, 20 Zebras, 18 Rainbows, 2 Regrow Rainbows",
+   "rbe": 1620,
+   "cash_earned": 1759,
+   "cumulative_cash": 16985,
+   "spawn_seconds": 37.93,
+   "notable": "Rainbow-heavy (1620 RBE).",
+   "danger": false
+  },
+  {
+   "round": 40,
+   "contents": "1 MOAB",
+   "rbe": 616,
+   "cash_earned": 521,
+   "cumulative_cash": 17506,
+   "spawn_seconds": 0.5,
+   "notable": "FIRST MOAB (616 RBE). Leak = 616 lives = game over on Medium. Easy final round.",
+   "danger": true
+  },
+  {
+   "round": 41,
+   "contents": "60 Blacks, 60 Zebras",
+   "rbe": 2040,
+   "cash_earned": 2181,
+   "cumulative_cash": 19687,
+   "spawn_seconds": 46.204,
+   "notable": "120 blacks/zebras (2040 RBE).",
+   "danger": false
+  },
+  {
+   "round": 42,
+   "contents": "6 Regrow Rainbows, 5 Camo Rainbows",
+   "rbe": 517,
+   "cash_earned": 659,
+   "cumulative_cash": 20346,
+   "spawn_seconds": 11.6,
+   "notable": "Camo rainbows + regrow rainbows.",
+   "danger": true
+  },
+  {
+   "round": 43,
+   "contents": "10 Rainbows, 7 Ceramics",
+   "rbe": 1198,
+   "cash_earned": 1278,
+   "cumulative_cash": 21624,
+   "spawn_seconds": 9.264,
+   "notable": "7 ceramics.",
+   "danger": false
+  },
+  {
+   "round": 44,
+   "contents": "50 Zebras",
+   "rbe": 1150,
+   "cash_earned": 1294,
+   "cumulative_cash": 22918,
+   "spawn_seconds": 23.667,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 45,
+   "contents": "25 Rainbows, 10 Camo Purples, 180 Pinks, 4 Fortified Leads",
+   "rbe": 2289,
+   "cash_earned": 2422,
+   "cumulative_cash": 25340,
+   "spawn_seconds": 53.1,
+   "notable": "Camo purples + first fortified bloons (fortified leads).",
+   "danger": true
+  },
+  {
+   "round": 46,
+   "contents": "6 Fortified Ceramics",
+   "rbe": 684,
+   "cash_earned": 716,
+   "cumulative_cash": 26056,
+   "spawn_seconds": 7,
+   "notable": "6 fortified ceramics (20 HP each).",
+   "danger": true
+  },
+  {
+   "round": 47,
+   "contents": "12 Ceramics, 70 Camo Pinks",
+   "rbe": 1598,
+   "cash_earned": 1637,
+   "cumulative_cash": 27693,
+   "spawn_seconds": 24.646,
+   "notable": "12 ceramics + 70 camo pinks.",
+   "danger": true
+  },
+  {
+   "round": 48,
+   "contents": "40 Regrow Pinks, 30 Camo Regrow Purples, 40 Rainbows, 3 Fortified Ceramics",
+   "rbe": 2752,
+   "cash_earned": 2843,
+   "cumulative_cash": 30536,
+   "spawn_seconds": 55.72,
+   "notable": "Camo regrow purples + fortified ceramics.",
+   "danger": true
+  },
+  {
+   "round": 49,
+   "contents": "343 Greens, 20 Rainbows, 18 Ceramics, 20 Zebras, 10 Regrow Rainbows",
+   "rbe": 4771,
+   "cash_earned": 4758,
+   "cumulative_cash": 35294,
+   "spawn_seconds": 50,
+   "notable": "Very high RBE (4771): 18 ceramics, 343 greens.",
+   "danger": true
+  },
+  {
+   "round": 50,
+   "contents": "2 MOABs, 8 Fortified Leads, 20 Reds, 20 Ceramics",
+   "rbe": 3540,
+   "cash_earned": 3016,
+   "cumulative_cash": 38310,
+   "spawn_seconds": 28.479,
+   "notable": "2 MOABs + 20 ceramics + fortified leads. Last round at full pop cash.",
+   "danger": true
+  },
+  {
+   "round": 51,
+   "contents": "15 Camo Ceramics, 10 Regrow Rainbows",
+   "rbe": 2030,
+   "cash_earned": 1098.5,
+   "cumulative_cash": 39408.5,
+   "spawn_seconds": 24.139,
+   "notable": "Pop cash halves from here. 15 camo ceramics.",
+   "danger": true
+  },
+  {
+   "round": 52,
+   "contents": "25 Rainbows, 2 MOABs, 10 Ceramics",
+   "rbe": 3447,
+   "cash_earned": 1595.5,
+   "cumulative_cash": 41004,
+   "spawn_seconds": 20.556,
+   "notable": "2 MOABs + ceramics.",
+   "danger": false
+  },
+  {
+   "round": 53,
+   "contents": "80 Camo Pinks, 3 MOABs",
+   "rbe": 2248,
+   "cash_earned": 924.5,
+   "cumulative_cash": 41928.5,
+   "spawn_seconds": 35,
+   "notable": "3 MOABs + 80 camo pinks.",
+   "danger": true
+  },
+  {
+   "round": 54,
+   "contents": "35 Ceramics, 2 MOABs",
+   "rbe": 4872,
+   "cash_earned": 2197.5,
+   "cumulative_cash": 44126,
+   "spawn_seconds": 19.414,
+   "notable": "35 ceramics + 2 MOABs.",
+   "danger": true
+  },
+  {
+   "round": 55,
+   "contents": "45 Ceramics, 1 MOAB",
+   "rbe": 5296,
+   "cash_earned": 2483,
+   "cumulative_cash": 46609,
+   "spawn_seconds": 29.283,
+   "notable": "45 ceramics + MOAB.",
+   "danger": true
+  },
+  {
+   "round": 56,
+   "contents": "40 Camo Rainbows, 1 MOAB",
+   "rbe": 2496,
+   "cash_earned": 1286.5,
+   "cumulative_cash": 47895.5,
+   "spawn_seconds": 15.679,
+   "notable": "40 camo rainbows + MOAB.",
+   "danger": true
+  },
+  {
+   "round": 57,
+   "contents": "4 MOABs, 40 Rainbows",
+   "rbe": 4344,
+   "cash_earned": 1859,
+   "cumulative_cash": 49754.5,
+   "spawn_seconds": 26.228,
+   "notable": "4 MOABs + 40 rainbows.",
+   "danger": true
+  },
+  {
+   "round": 58,
+   "contents": "15 Ceramics, 5 MOABs, 10 Fortified Ceramics",
+   "rbe": 5780,
+   "cash_earned": 2298,
+   "cumulative_cash": 52052.5,
+   "spawn_seconds": 43.983,
+   "notable": "5 MOABs + fortified ceramics.",
+   "danger": true
+  },
+  {
+   "round": 59,
+   "contents": "20 Ceramics, 50 Camo Leads, 10 Regrow Ceramics",
+   "rbe": 4270,
+   "cash_earned": 2159,
+   "cumulative_cash": 54211.5,
+   "spawn_seconds": 26.16,
+   "notable": "Camo leads (50) + regrow ceramics - needs camo AND lead in the same spot.",
+   "danger": true
+  },
+  {
+   "round": 60,
+   "contents": "1 BFB",
+   "rbe": 3164,
+   "cash_earned": 922.5,
+   "cumulative_cash": 55134,
+   "spawn_seconds": 0.5,
+   "notable": "FIRST BFB (3164 RBE). Medium final round.",
+   "danger": true
+  },
+  {
+   "round": 61,
+   "contents": "150 Regrow Zebras, 5 MOABs",
+   "rbe": 6530,
+   "cash_earned": 1232,
+   "cumulative_cash": 56366,
+   "spawn_seconds": 20,
+   "notable": "Pop cash drops to 20% from here. 150 regrow zebras + 5 MOABs.",
+   "danger": true
+  },
+  {
+   "round": 62,
+   "contents": "250 Purples, 5 MOABs, 2 Fortified MOABs, 15 Camo Regrow Rainbows",
+   "rbe": 8247,
+   "cash_earned": 1386.4,
+   "cumulative_cash": 57752.4,
+   "spawn_seconds": 48.294,
+   "notable": "First fortified MOABs; 250 purples; camo regrow rainbows.",
+   "danger": true
+  },
+  {
+   "round": 63,
+   "contents": "75 Leads, 122 Ceramics",
+   "rbe": 14413,
+   "cash_earned": 2826,
+   "cumulative_cash": 60578.4,
+   "spawn_seconds": 42.254,
+   "notable": "Infamous ceramic rush: 75 leads + 122 ceramics (14,413 RBE).",
+   "danger": true
+  },
+  {
+   "round": 64,
+   "contents": "6 MOABs, 3 Fortified MOABs",
+   "rbe": 6264,
+   "cash_earned": 849.8,
+   "cumulative_cash": 61428.2,
+   "spawn_seconds": 9.53,
+   "notable": "Fortified MOABs.",
+   "danger": true
+  },
+  {
+   "round": 65,
+   "contents": "100 Zebras, 70 Rainbows, 50 Ceramics, 3 MOABs, 2 BFBs",
+   "rbe": 18966,
+   "cash_earned": 3071.6,
+   "cumulative_cash": 64499.8,
+   "spawn_seconds": 62,
+   "notable": "2 BFBs + 50 ceramics + 70 rainbows.",
+   "danger": true
+  },
+  {
+   "round": 66,
+   "contents": "8 MOABs, 3 Fortified MOABs",
+   "rbe": 7496,
+   "cash_earned": 1004.2,
+   "cumulative_cash": 65504,
+   "spawn_seconds": 22.75,
+   "notable": "8 MOABs + 3 fortified MOABs.",
+   "danger": true
+  },
+  {
+   "round": 67,
+   "contents": "8 MOABs, 13 Fortified Camo Regrow Ceramics",
+   "rbe": 6410,
+   "cash_earned": 1023.6,
+   "cumulative_cash": 66527.6,
+   "spawn_seconds": 26.438,
+   "notable": "Fortified camo regrow ceramics + 8 MOABs.",
+   "danger": true
+  },
+  {
+   "round": 68,
+   "contents": "4 MOABs, 1 BFB",
+   "rbe": 5628,
+   "cash_earned": 777.8,
+   "cumulative_cash": 67305.4,
+   "spawn_seconds": 7.942,
+   "notable": "BFB + 4 MOABs.",
+   "danger": false
+  },
+  {
+   "round": 69,
+   "contents": "40 Fortified Leads, 40 Regrow Blacks, 50 Ceramics",
+   "rbe": 6680,
+   "cash_earned": 1391,
+   "cumulative_cash": 68696.4,
+   "spawn_seconds": 42.13,
+   "notable": "Fortified leads + regrow blacks + ceramics.",
+   "danger": false
+  },
+  {
+   "round": 70,
+   "contents": "120 Camo Regrow Whites, 200 Rainbows, 4 MOABs",
+   "rbe": 13184,
+   "cash_earned": 2618.8,
+   "cumulative_cash": 71315.2,
+   "spawn_seconds": 41.142,
+   "notable": "120 camo regrow whites + 200 rainbows + MOABs.",
+   "danger": true
+  },
+  {
+   "round": 71,
+   "contents": "30 Ceramics, 10 MOABs",
+   "rbe": 9280,
+   "cash_earned": 1503,
+   "cumulative_cash": 72818.2,
+   "spawn_seconds": 16.55,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 72,
+   "contents": "38 Regrow Ceramics, 2 BFBs",
+   "rbe": 10280,
+   "cash_earned": 1504,
+   "cumulative_cash": 74322.2,
+   "spawn_seconds": 21.698,
+   "notable": "38 regrow ceramics + 2 BFBs.",
+   "danger": true
+  },
+  {
+   "round": 73,
+   "contents": "8 MOABs, 2 BFBs",
+   "rbe": 11256,
+   "cash_earned": 1392.6,
+   "cumulative_cash": 75714.8,
+   "spawn_seconds": 26.669,
+   "notable": "2 BFBs + 8 MOABs.",
+   "danger": true
+  },
+  {
+   "round": 74,
+   "contents": "50 Ceramics, 25 Fortified Camo Regrow Ceramics, 1 BFB, 60 Fortified Ceramics",
+   "rbe": 18054,
+   "cash_earned": 3044,
+   "cumulative_cash": 78758.8,
+   "spawn_seconds": 82.385,
+   "notable": "Large ceramic mix incl. fortified camo regrow ceramics + BFB.",
+   "danger": true
+  },
+  {
+   "round": 75,
+   "contents": "7 BFBs, 14 Leads, 3 Fortified MOABs, 14 Fortified Leads",
+   "rbe": 25402,
+   "cash_earned": 2667.4,
+   "cumulative_cash": 81426.2,
+   "spawn_seconds": 22.587,
+   "notable": "7 BFBs + fortified MOABs.",
+   "danger": true
+  },
+  {
+   "round": 76,
+   "contents": "60 Regrow Ceramics",
+   "rbe": 6240,
+   "cash_earned": 1316,
+   "cumulative_cash": 82742.2,
+   "spawn_seconds": 1.777,
+   "notable": "Infamous fast rush: 60 regrow ceramics spawned in about 1.8 s.",
+   "danger": true
+  },
+  {
+   "round": 77,
+   "contents": "11 MOABs, 5 BFBs",
+   "rbe": 22596,
+   "cash_earned": 2540.2,
+   "cumulative_cash": 85282.4,
+   "spawn_seconds": 58.921,
+   "notable": "11 MOABs + 5 BFBs.",
+   "danger": true
+  },
+  {
+   "round": 78,
+   "contents": "150 Rainbows, 75 Ceramics, 1 BFB, 80 Purples, 72 Camo Ceramics",
+   "rbe": 26382,
+   "cash_earned": 4862,
+   "cumulative_cash": 90144.4,
+   "spawn_seconds": 90,
+   "notable": "72 camo ceramics + BFB + purples.",
+   "danger": true
+  },
+  {
+   "round": 79,
+   "contents": "500 Regrow Rainbows, 4 BFBs, 2 Fortified BFBs",
+   "rbe": 45804,
+   "cash_earned": 6709,
+   "cumulative_cash": 96853.4,
+   "spawn_seconds": 60,
+   "notable": "500 regrow rainbows + fortified BFBs (45,804 RBE).",
+   "danger": true
+  },
+  {
+   "round": 80,
+   "contents": "1 ZOMG",
+   "rbe": 16656,
+   "cash_earned": 1400.2,
+   "cumulative_cash": 98253.6,
+   "spawn_seconds": 1,
+   "notable": "FIRST ZOMG (16,656 RBE). Hard final round.",
+   "danger": true
+  },
+  {
+   "round": 81,
+   "contents": "17 BFBs",
+   "rbe": 44506,
+   "cash_earned": 5366,
+   "cumulative_cash": 103619.6,
+   "spawn_seconds": 26.47,
+   "notable": "17 BFBs. From R81 ceramics are 'super ceramics' (RBE 68, leak 65) and freeplay ramping starts.",
+   "danger": true
+  },
+  {
+   "round": 82,
+   "contents": "10 BFBs, 5 Fortified BFBs",
+   "rbe": 52320,
+   "cash_earned": 4757,
+   "cumulative_cash": 108376.6,
+   "spawn_seconds": 35.68,
+   "notable": "15 BFBs incl. fortified.",
+   "danger": true
+  },
+  {
+   "round": 83,
+   "contents": "40 Ceramics, 40 Regrow Ceramics, 40 Fortified Ceramics, 30 MOABs",
+   "rbe": 25080,
+   "cash_earned": 4749,
+   "cumulative_cash": 113125.6,
+   "spawn_seconds": 60.2,
+   "notable": "120 ceramics + 30 MOABs.",
+   "danger": true
+  },
+  {
+   "round": 84,
+   "contents": "50 MOABs, 10 BFBs",
+   "rbe": 51480,
+   "cash_earned": 7044,
+   "cumulative_cash": 120169.6,
+   "spawn_seconds": 25,
+   "notable": "50 MOABs + 10 BFBs.",
+   "danger": true
+  },
+  {
+   "round": 85,
+   "contents": "2 ZOMGs",
+   "rbe": 30704,
+   "cash_earned": 2625.4,
+   "cumulative_cash": 122795,
+   "spawn_seconds": 10,
+   "notable": "2 ZOMGs.",
+   "danger": true
+  },
+  {
+   "round": 86,
+   "contents": "5 Fortified BFBs",
+   "rbe": 27040,
+   "cash_earned": 948.5,
+   "cumulative_cash": 123743.5,
+   "spawn_seconds": 20.85,
+   "notable": "Pop cash drops to 10% from here. 5 fortified BFBs.",
+   "danger": true
+  },
+  {
+   "round": 87,
+   "contents": "4 ZOMGs",
+   "rbe": 63008,
+   "cash_earned": 2627.4,
+   "cumulative_cash": 126370.9,
+   "spawn_seconds": 10,
+   "notable": "4 ZOMGs.",
+   "danger": true
+  },
+  {
+   "round": 88,
+   "contents": "8 BFBs, 18 MOABs, 2 ZOMGs",
+   "rbe": 63600,
+   "cash_earned": 3314,
+   "cumulative_cash": 129684.9,
+   "spawn_seconds": 14.55,
+   "notable": "2 ZOMGs + 8 BFBs + 18 MOABs.",
+   "danger": true
+  },
+  {
+   "round": 89,
+   "contents": "20 Fortified MOABs, 8 Fortified BFBs",
+   "rbe": 64384,
+   "cash_earned": 2171,
+   "cumulative_cash": 131855.9,
+   "spawn_seconds": 20.74,
+   "notable": "Fortified MOABs and BFBs.",
+   "danger": true
+  },
+  {
+   "round": 90,
+   "contents": "50 Fortified Camo Regrow Leads, 3 DDTs",
+   "rbe": 2756,
+   "cash_earned": 339.3,
+   "cumulative_cash": 132195.2,
+   "spawn_seconds": 11.9,
+   "notable": "FIRST DDTs (camo + lead + black properties, very fast).",
+   "danger": true
+  },
+  {
+   "round": 91,
+   "contents": "100 Fortified Ceramics, 20 BFBs",
+   "rbe": 71160,
+   "cash_earned": 4191,
+   "cumulative_cash": 136386.2,
+   "spawn_seconds": 30,
+   "notable": "100 fortified ceramics + 20 BFBs.",
+   "danger": true
+  },
+  {
+   "round": 92,
+   "contents": "50 Fortified MOABs, 4 ZOMGs",
+   "rbe": 117408,
+   "cash_earned": 4537.4,
+   "cumulative_cash": 140923.6,
+   "spawn_seconds": 35,
+   "notable": "50 fortified MOABs + 4 ZOMGs.",
+   "danger": true
+  },
+  {
+   "round": 93,
+   "contents": "10 Fortified BFBs, 6 DDTs",
+   "rbe": 62936,
+   "cash_earned": 1946.6,
+   "cumulative_cash": 142870.2,
+   "spawn_seconds": 20,
+   "notable": "6 DDTs + fortified BFBs.",
+   "danger": true
+  },
+  {
+   "round": 94,
+   "contents": "25 BFBs, 6 ZOMGs",
+   "rbe": 178112,
+   "cash_earned": 7667.1,
+   "cumulative_cash": 150537.3,
+   "spawn_seconds": 15,
+   "notable": "25 BFBs + 6 ZOMGs (178k RBE).",
+   "danger": true
+  },
+  {
+   "round": 95,
+   "contents": "500 Camo Regrow Purples, 250 Fortified Camo Regrow Leads, 50 Fortified MOABs, 30 DDTs",
+   "rbe": 80860,
+   "cash_earned": 3718,
+   "cumulative_cash": 154255.3,
+   "spawn_seconds": 50.81,
+   "notable": "Infamous: 30 DDTs + 500 camo regrow purples + fortified camo regrow leads.",
+   "danger": true
+  },
+  {
+   "round": 96,
+   "contents": "30 BFBs, 40 Fortified MOABs, 6 ZOMGs",
+   "rbe": 238952,
+   "cash_earned": 9955.6,
+   "cumulative_cash": 164210.9,
+   "spawn_seconds": 32.12,
+   "notable": "30 BFBs + 40 fortified MOABs + 6 ZOMGs.",
+   "danger": true
+  },
+  {
+   "round": 97,
+   "contents": "2 Fortified ZOMGs",
+   "rbe": 69984,
+   "cash_earned": 1417.2,
+   "cumulative_cash": 165628.1,
+   "spawn_seconds": 5,
+   "notable": "2 fortified ZOMGs.",
+   "danger": true
+  },
+  {
+   "round": 98,
+   "contents": "8 ZOMGs, 30 Fortified BFBs",
+   "rbe": 327456,
+   "cash_earned": 9653.8,
+   "cumulative_cash": 175281.9,
+   "spawn_seconds": 30,
+   "notable": "Highest RBE round to 100: 8 ZOMGs + 30 fortified BFBs (327k RBE).",
+   "danger": true
+  },
+  {
+   "round": 99,
+   "contents": "60 MOABs, 9 Fortified DDTs",
+   "rbe": 47424,
+   "cash_earned": 2827.9,
+   "cumulative_cash": 178109.8,
+   "spawn_seconds": 12,
+   "notable": "9 fortified DDTs + 60 MOABs.",
+   "danger": true
+  },
+  {
+   "round": 100,
+   "contents": "1 BAD",
+   "rbe": 67200,
+   "cash_earned": 1534.6,
+   "cumulative_cash": 179644.4,
+   "spawn_seconds": 0.05,
+   "notable": "FIRST BAD (spawns 2 ZOMG + 3 DDT). Impoppable/CHIMPS final round.",
+   "danger": true
+  }
+ ]
+}

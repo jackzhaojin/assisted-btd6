@@ -1,0 +1,73 @@
+Purpose: how BTD6 co-op works (lobbies, map split, cash, lives, gifting) and what Ninja Kiwi's rules say about mods, bots, automation and multiple accounts.
+
+Sources (retrieved 2026-11-01):
+- https://www.bloonswiki.com/Co-op_(BTD6) (via search summaries; direct fetch blocked) - players, unlock, starting cash, income split, cash sending
+- https://bloons.fandom.com/wiki/Co-Op_Mode_(BTD6) (via search summaries; older notes)
+- https://www.bloonswiki.com/Monkey_Philanthropist and https://www.trueachievements.com/a325174/bill-greates-achievement (gifting achievements, via search summaries)
+- https://steamcommunity.com/app/960090/discussions/0/4364628673432470010/ ("How to play Co-Op", May 2024)
+- https://gamertweak.com/how-play-friends-btd6/amp/ (create/join private match with a code, via search summary)
+- https://support.ninjakiwi.com/hc/en-us/articles/4429135549329-If-I-m-playing-Bloons-TD-6-can-I-play-co-op-with-someone-on-the-normal-version-of-the-game (official, via search summary)
+- https://support.ninjakiwi.com/hc/en-us/articles/13527646104722-If-I-m-playing-Bloons-TD-6-on-console-can-I-play-co-op-with-someone-on-the-normal-version-of-the-game (official, via search summary)
+- https://support.ninjakiwi.com/hc/en-us/articles/8174850681745-Account-Flagged-for-Hacking (official, via search summary; direct fetch returned 403)
+- https://store.steampowered.com/eula/2876550_eula_0 (Ninja Kiwi Terms of Service, last updated 5 April 2024, fetched in full); older versions https://store.steampowered.com/eula/1276390_eula_0 (1 Sep 2021) and https://store.steampowered.com/eula/979060_eula_0 (15 Aug 2018); canonical page https://ninjakiwi.com/terms (did not render for the fetcher)
+- https://www.bloonswiki.com/Hacker_flag and https://breezewiki.discard.no/bloons/wiki/Hacking (hacker flag details, via search summaries)
+- https://en.wikipedia.org/wiki/Bloons_TD_6 (up to four players)
+- https://btd6apk.com/btd6-coop-guide/ (third-party APK site, May 2026 - used only where it agrees with others; low confidence)
+
+## Lobbies
+
+- **2 to 4 players** per game. Co-op unlocks at player level 20 (added in v11.0). Players are numbered P1-P4 in join order.
+- **Quick Match** = public matchmaking. **Private Match** = invite-only by code. Host flow (2023 guide): Play Social -> Co-Op box -> Create Match -> pick map and mode -> set Private -> copy the code and send it. Joiners: Join Match -> enter the code -> wait in the lobby. Code length/format unverified. This project only uses private lobbies with Jack's own accounts.
+- **Cross-platform**: Ninja Kiwi support says BTD6+ and standard BTD6 can play quick and private co-op together when both run the latest version. BTD6 on console uses a separate system and cannot co-op with other platforms. PC and mobile play together per several guides.
+- All players must be on the same game version (update both machines before a session).
+- Community etiquette (Steam 2024): host waits for everyone to pick a hero; avoid powers and Insta Monkeys.
+
+## Map split
+
+- The map is divided into **per-player territories**; each map has its own boundaries. Usually only the owning player can place towers in an area, though some sections are shared (Steam 2024). Exact boundaries per map are unverified - the agent must read its own zone from the screen (placement is refused outside it).
+- All players defend **one shared track**.
+
+## Lives
+
+- **Shared pool**: everyone loses lives together on a leak. One player's weak zone can lose the game for all.
+
+## Cash
+
+- **Separate wallets.** Each player has their own cash and buys their own towers.
+- **Starting cash**: the mode's default minus $50 per player per the current wiki; older Fandom notes say -$100 for two players and -$50 per extra player. Sources disagree - read the HUD at game start. In Deflation, boss events and co-op daily challenges the starting cash is instead split evenly.
+- **Income split**: cash from popping bloons and the end-of-round bonus are **split evenly** among players (a Steam comment describes 2-player income as alternating one dollar each). Income from your own Banana Farms, hero, Benjamin, Druid/Engineer income upgrades and similar goes **only to the owner**.
+- **Double Cash** applies only to players who own it, after the split.
+- **Leaving**: if a player leaves, their towers are handed to the remaining players.
+
+### Sending and requesting cash
+- Open the Co-op communication menu (button on the right side of the screen), then the cash/coin tab; each partner's name shows the amount that will be sent.
+- Amount is not chosen freely (wiki): with **$500 or more you send 20% of your current cash** (rounded down); with **less than $100 you send everything**. For $100-$499 an older changelog says the lesser of your balance or $100 - unverified for current versions.
+- You can also **request** cash from a partner. Sending is not available in Deflation.
+- No cooldown or cap is documented beyond the 20% rule (unverified). Because only 20% goes per click, a big transfer takes several clicks (the "Bill Greates" achievement for sending $500,000 at once implies holding $2.5M).
+- Achievement "Monkey Philanthropist": give $1,000,000 in total across co-op games.
+- Unverified community claim: Monkey Knowledge activated by any player applies to everyone; hero XP is split between the heroes on screen.
+
+## What can and cannot move between accounts
+
+- **Only in-match cash** can be shared, and only during a co-op game.
+- **Cannot be transferred**: Monkey Money, Trophies, Insta Monkeys, Powers, Monkey Knowledge, tower/hero unlocks, progress, or the account itself. Ninja Kiwi's Terms say virtual currency and items are usable only where obtained, have no cash value, and selling, exchanging or attempting to transfer them (or progress) can lead to suspension. Sharing, gifting, trading or selling a Ninja Kiwi login or game data is also prohibited.
+
+## Ninja Kiwi rules: mods, bots, automation, multiple accounts
+
+Terms of Service (5 April 2024 version):
+- **Prohibited without Ninja Kiwi's written consent**: modifying, hacking, cheating, **autoplaying, botting**, data sniffing/capture, scraping, cloning accounts or characters. Doing so ends the license and can bring automated or manual **segregation** (separate matchmaking) or **suspension**. Promoting these activities in videos/streams is also prohibited.
+- **Multiplayer, leaderboards and player-vs-player** must use legitimate, unmodified clients; modified activity there leads to segregation or suspension.
+- Modified clients: the Terms say "use of modified clients is tolerated for private single player use" (and private co-op), but such use may still lead to automated segregation or suspension; appeals go through Ninja Kiwi's community management support request form.
+- **Alternate accounts** must not be used to tamper with multiplayer (for example joining clans, parties or teams to block players or weaken their scores).
+- No separate rule names "macros"; the closest wording is autoplaying/botting. A 2018 Battles-era forum thread asked about macros but did not load for verification.
+
+Official support article "Account Flagged for Hacking" (summary via search):
+- The anti-cheat can flag an account for third-party programs that edit the game, **any** mods (even cosmetic or speed mods such as 4x speed), or a pirated client.
+- A flagged account loses Contested Territory, public co-op lobbies, online boss leaderboards and online race leaderboards. The article suggests a separate account for modding.
+
+Community wiki on the flag ("hacker pool"):
+- Flagged players are matched in co-op only with other flagged players, cannot enter competitive events, have profile stats reset and event scores removed. The flag is stored per game save. Only Ninja Kiwi support can remove it; false flags happen (often after extreme legitimate scores in races/boss events).
+
+What this means for this project (interpretation, not legal advice):
+- The agent does not modify the game client, so the anti-cheat flag (which targets modified/pirated clients) is not the main risk. The Terms still list **autoplaying and botting** as prohibited without written consent, and an AI that plays through screenshots and clicks plausibly falls under that wording.
+- The project's own rules already keep it to solo play and private co-op with Jack's accounts, away from races, boss leaderboards, Contested Territory and public matchmaking - the areas Ninja Kiwi polices hardest. Asking Ninja Kiwi for written consent would remove the remaining ambiguity.
