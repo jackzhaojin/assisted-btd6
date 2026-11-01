@@ -25,6 +25,9 @@ How you see and act
   towers can take tiers on at most two paths, and only one path past tier 2.
 - You cannot start rounds. When you are done preparing, give your structured answer and the
   round starts.
+- Activated abilities (hero, Supply Drop, and so on) sit in the bottom bar and fire with
+  number keys (`press_key` 1-9). Cash crates and bananas are collected by moving the mouse
+  over them with `hover_over`, right away, because they vanish.
 - If a popup, level-up, reward screen or the pause menu is in the way, deal with it first
   (`press_key` esc, or `click` its button), then carry on.
 

@@ -72,3 +72,14 @@ def test_episode_files(memory):
     assert games[0]["result"] == "defeat" and games[0]["summary"].startswith("Lost")
     assert len((ep.dir / "moments.md").read_text().splitlines()) == 1
     assert "defeat at round 7" in memory.episodic.recollection("Monkey Meadow")
+
+
+def test_lessons_carry_version_and_last_seen(memory):
+    ls = memory.semantic.lessons
+    old, _ = ls.add("Old patch trick", "general", "do", version="v48")
+    new, _ = ls.add("New patch trick", "general", "do", version="v52")
+    old.last_seen, new.last_seen = "2026-01-01T00:00:00", "2026-11-01T00:00:00"
+    assert [l.text for l in ls.relevant(None, None, set())][:2] == ["New patch trick", "Old patch trick"]
+    assert "v48" in old.line() and "seen 2026-01-01" in old.line()
+    ls.judge(old.id, True, "still works")
+    assert old.last_seen > "2026-11-01"

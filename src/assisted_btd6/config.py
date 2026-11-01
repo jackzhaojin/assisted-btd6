@@ -24,6 +24,7 @@ def _merge(base: dict[str, Any], over: dict[str, Any]) -> dict[str, Any]:
 @dataclass(frozen=True)
 class GameCfg:
     window_titles: list[str]
+    version: str
     grid_rows: int
     neutral_point: tuple[float, float]
     play_button: Region
@@ -112,6 +113,7 @@ def load(root: Path = ROOT) -> Settings:
         root=root,
         game=GameCfg(
             window_titles=list(g["window_titles"]),
+            version=str(g.get("version", "")),
             grid_rows=int(g["grid_rows"]),
             neutral_point=tuple(g["neutral_point"]),
             play_button=tuple(g["play_button"]),

@@ -206,6 +206,18 @@ class Btd6:
         self._rest((x, y))
         return ActionResult(True, f"Clicked {cell}.", action, self.view())
 
+    def sweep(self, cells: list[str]) -> ActionResult:
+        """Pass the cursor over cells. Supply Drop crates and farm bananas are collected by
+        moving the mouse over them, and they vanish if left too long."""
+        action = Action("sweep", cell=",".join(cells))
+        points = [self.grid.center(c) for c in cells]
+        self.focus()
+        for p in points:
+            self.controls.move(*self._pt(*p))
+            self._pause()
+        self._rest(points[-1] if points else None)
+        return ActionResult(True, f"Moved the cursor over {', '.join(cells)}.", action, self.view())
+
     def press(self, key: str) -> ActionResult:
         action = Action("key", key=key)
         if key not in FREE_KEYS:
@@ -226,6 +238,8 @@ class Btd6:
             return self.target(action.cell or "", action.times)
         if action.op == "click":
             return self.click(action.cell or "", action.dx, action.dy)
+        if action.op == "sweep":
+            return self.sweep((action.cell or "").split(","))
         return self.press(action.key or "")
 
     # -- rounds -------------------------------------------------------------

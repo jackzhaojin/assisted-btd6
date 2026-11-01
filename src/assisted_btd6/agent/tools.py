@@ -84,6 +84,11 @@ def build(hands: Hands, *, play: bool = True, memory_edit: bool = False) -> tupl
             return acted(await asyncio.to_thread(hands.click, args["cell"], float(args.get("dx", 0)), float(args.get("dy", 0))))
 
         @add
+        @tool("hover_over", "Move the mouse over cells to collect Supply Drop crates and farm bananas (collected by hovering; they disappear if left).", _obj({"cells": {"type": "array", "items": CELL, "minItems": 1, "maxItems": 12}}, ["cells"]))
+        async def hover_over(args):
+            return acted(await asyncio.to_thread(hands.sweep, list(args["cells"])))
+
+        @add
         @tool("press_key", "Press a key: esc closes popups or a selection, number keys fire abilities.", _obj({"key": {"type": "string", "enum": ["esc", "enter", "tab", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]}}, ["key"]))
         async def press_key(args):
             return acted(await asyncio.to_thread(hands.press, args["key"]))

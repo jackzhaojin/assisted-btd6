@@ -67,6 +67,8 @@ class Action:
             return f"target {self.cell}x{self.times}"
         if self.op == "click":
             return f"click {self.cell}"
+        if self.op == "sweep":
+            return f"hover {self.cell}"
         return f"key {self.key}"
 
     def to_dict(self) -> dict[str, Any]:

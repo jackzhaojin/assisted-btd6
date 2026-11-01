@@ -43,3 +43,9 @@ def test_round_ends_on_idle_button(game, world):
 
 def test_free_keys_exclude_space(game):
     assert not game.press("space").ok
+
+
+def test_sweep_moves_over_cells(game, world):
+    r = game.sweep(["H4", "H5", "H6"])
+    assert r.ok and r.action.signature() == "hover H4,H5,H6"
+    assert world.cursor == game.s.game.neutral_point  # rests afterwards

@@ -8,6 +8,7 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
 | Semantic | What do I know? | `semantic/` | Seeded from online guides; grows with lessons and research |
 | Procedural | How do I do it? | `procedural/playbooks/` | Recorded automatically from every round played |
 | Episodic | What happened? | `episodic/<game>/` | Recorded automatically, plus moments the agent chooses to keep |
+| Account | What is true of this account? | `accounts/<name>/` | Unlocks, Monkey Knowledge, currencies, goals, per-account settings |
 
 ## Semantic
 
@@ -37,6 +38,23 @@ One folder per game: `game.json`, `rounds.jsonl` (plan, expectation, result, rew
 every round), `journal.md` (the story, good for reading along), `summary.md` (the post-game
 review), `moments/` (screenshots it chose to keep, committed) and `shots/` (every
 screenshot, kept local only).
+
+## Trust and aging
+
+The agent learns the way a player does: it reads guides, but its own experience counts more,
+and both go stale when the game is patched.
+
+- **Reference vs organic.** Files from research are reference notes, tagged with the game
+  version and how much to trust the source. `lessons.*` is organic: learned from play.
+  Confirmed organic lessons outrank reference notes; a reference claim that play contradicts
+  becomes a lesson that says so.
+- **Version and recency.** Every lesson records the game version it was learned on
+  (`[game] version` in `config/btd6.toml`) and when play last confirmed or contradicted it.
+  The brief shows both, and newer, confirmed lessons come first. After a patch, old lessons
+  are kept but trusted less until play confirms them again.
+- **Accounts.** `accounts/<name>/` holds what is true of one account only: unlocks, Monkey
+  Knowledge, currencies, goals, settings. Account bonuses change cash and prices, so results
+  on one account do not transfer one to one to another.
 
 ## Resetting
 

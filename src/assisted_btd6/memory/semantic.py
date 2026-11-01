@@ -39,13 +39,19 @@ class Lesson:
     contradicted: int = 0
     notes: list[str] = field(default_factory=list)
     retired: bool = False
+    # When play last confirmed or contradicted it, and the game version it was learned on.
+    # Patches change the game, so an old, unconfirmed lesson deserves less trust.
+    last_seen: str | None = None
+    version: str | None = None
 
     @property
     def strength(self) -> float:
         return 1.0 + self.confirmed - 1.5 * self.contradicted
 
     def line(self) -> str:
-        return f"[{self.id}] ({self.kind}, {self.scope}, +{self.confirmed}/-{self.contradicted}) {self.text}"
+        seen = (self.last_seen or self.created)[:10]
+        ver = f", {self.version}" if self.version else ""
+        return f"[{self.id}] ({self.kind}, {self.scope}, +{self.confirmed}/-{self.contradicted}, seen {seen}{ver}) {self.text}"
 
 
 class LessonStore:
@@ -66,13 +72,16 @@ class LessonStore:
     def get(self, lesson_id: str) -> Lesson | None:
         return next((l for l in self.items if l.id == lesson_id), None)
 
-    def add(self, text: str, scope: str, kind: str, evidence: str | None = None, game: str | None = None) -> tuple[Lesson, bool]:
+    def add(self, text: str, scope: str, kind: str, evidence: str | None = None, game: str | None = None,
+            version: str | None = None) -> tuple[Lesson, bool]:
         """Store a lesson, or count it as confirmed if the same lesson is already known."""
         text, scope = text.strip(), scope.strip().lower() or "general"
         kind = kind if kind in KINDS else "fact"
+        now = datetime.now().isoformat(timespec="seconds")
         for l in self.items:
             if not l.retired and _norm(l.text) == _norm(text):
                 l.confirmed += 1
+                l.last_seen = now
                 if evidence:
                     l.notes.append(f"confirmed: {evidence}")
                 self._save()
@@ -82,9 +91,11 @@ class LessonStore:
             text=text,
             scope=scope,
             kind=kind,
-            created=datetime.now().isoformat(timespec="seconds"),
+            created=now,
             game=game,
             evidence=evidence,
+            last_seen=now,
+            version=version or None,
         )
         self.items.append(lesson)
         self._save()
@@ -98,6 +109,7 @@ class LessonStore:
             l.confirmed += 1
         else:
             l.contradicted += 1
+        l.last_seen = datetime.now().isoformat(timespec="seconds")
         if note:
             l.notes.append(("confirmed: " if confirmed else "contradicted: ") + note)
         self._save()
@@ -135,7 +147,7 @@ class LessonStore:
             return False
 
         picked = [l for l in self.items if fits(l)]
-        picked.sort(key=lambda l: (l.strength, l.created), reverse=True)
+        picked.sort(key=lambda l: (l.strength, l.last_seen or l.created), reverse=True)
         return picked[:limit]
 
     def render(self) -> str:

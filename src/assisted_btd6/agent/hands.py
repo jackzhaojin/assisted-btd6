@@ -83,6 +83,9 @@ class Hands:
     def click(self, cell: str, dx: float = 0.0, dy: float = 0.0) -> ActionResult:
         return self._done(self.game.click(cell, dx, dy))
 
+    def sweep(self, cells: list[str]) -> ActionResult:
+        return self._done(self.game.sweep(cells))
+
     def press(self, key: str) -> ActionResult:
         return self._done(self.game.press(key))
 
@@ -100,7 +103,7 @@ class Hands:
 
     def remember(self, text: str, scope: str, kind: str, evidence: str = "") -> str:
         evidence = evidence or (f"{self.game_id} round {self.round_no}" if self.game_id else "")
-        lesson, new = self.memory.semantic.lessons.add(text, scope, kind, evidence, self.game_id)
+        lesson, new = self.memory.semantic.lessons.add(text, scope, kind, evidence, self.game_id, self.game.s.game.version)
         return f"{'Learned' if new else 'Already knew this; counted it as confirmed'}: {lesson.line()}"
 
     def judge(self, lesson_id: str, confirmed: bool, note: str = "") -> str:
