@@ -29,6 +29,17 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L038] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Heroes and towers that shoot straight lines (Striker Jones' shells, Bomb Shooters, Dart Monkeys) hit more bloons when the lane runs along or through the line of fire; a crossing lets the same shot hit bloons on two legs.
 - [L039] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) The free Dart Monkey card must be clicked, then the mouse moved, before the ghost shows; the card is at the second slot of the top row of the tower panel. Place it on grass inside a loop where track surrounds it.
 - [L040] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Straight-line shooters (Dart Monkey, Bomb Shooter, Striker Jones) should be placed so their shot travels DOWN a lane, along a straight stretch, so each projectile pierces several bloons. Radial towers like the Tack Shooter can go anywhere with lane on many sides, e.g. an inside corner or crossing.
+- [L042] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) When two towers of the same kind are placed, upgrade the one that covers more track and leave the other; compare range circles over the lane before spending. Jack's Bomb Shooter beside the hero covered much more track than mine in a side loop.
+- [L043] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Map unlock costs: research found Intermediate needs 5 unique map wins, Advanced 12, Expert 20, with no Monkey Money price named (search snippets, unverified); do not click Click-to-unlock tiles without checking the cost.
+- [L046] (avoid, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) After a win, the Next button leads to a Victory popup with Home/Review Map/Freeplay; my batched clicks wandered into the Candy Collection event page, which has no back button and only a Collect button that spends 20 candy. Click one button per call after a win and check the screen.
+- [L047] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Event crates and candy collections are free to open (Jack: always collect). Choose the Banana Farm or Super Monkey as the featured Insta. Click each face-down card one at a time and wait about 3 seconds per reveal; Collect spends event candy, not Monkey Money.
+- [L048] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Procedural skills (how to operate the game safely and judge placements) now live in memory/procedural/skills/; read its README at the start of a session.
+- [L050] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) For hard modes turn Auto Start off in the pause menu (Settings), then start each round yourself with Space; this gives time to spend cash and think between rounds, and Jack says it is the better way to learn. The pause menu title shows the mode, so check it says Alternate Bloons Rounds before playing.
+- [L051] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Tower hotkeys stop working when a tower card is already selected; click the panel's X (top right of the panel, about 948,155) first, then press the hotkey or click the card. The tower panel scrolls with the mouse wheel; the Alchemist, Druid and Ninja cards sit further down and must be identified by the name in the panel header after selecting.
+- [L052] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Unlocking Beginner maps is free: clicking a Click-to-unlock tile reveals it with no price and no Monkey Money change (24,963 before and after). All 24 Beginner maps on this account are now open.
+- [L053] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Golden Bloons (standard games, once per 10 rounds from round 21 per search snippets): every hit does 1 damage and the bloon warps to a random spot after each hit; Ice freezes it so it cannot warp, Glue slows it; 0-2-2 Ice is the common answer with camo support by round 30; avoid Snipers and rapid-fire towers. Needs verification in play.
+- [L055] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Before placing, take a quick map overview: find where the lane enters (arrow chevrons, green and orange for two entrances) and where it loops, then pick spots with lane on several sides. A map that did not match the tile I clicked (Resort instead of Monkey Meadow) means the map list had paged; read the map name in the first screenshot of every game.
+- [L057] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) An Easy 40-round game did not produce a Golden Bloon pop even with two Ice Monkeys 0-2-2; yellow bloons did appear in rounds 28 to 31 but the goal stayed 0/1. Golden Bloons may need Medium or Hard, a later round, or a different tower; check the round tips and the Goals screen right after the round they appear.
 
 ## map:in-the-loop
 
@@ -43,6 +54,15 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L001] (do, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Monkey Meadow Medium with only Military monkeys: Silas at the center plus Snipers won with no leaks. Sniper A went 0-1-0, 0-2-0, 0-3-0 by R16, 1-3-0 by R18, 2-3-0 by R25, 2-4-0 by R45 and 2-5-0 by R54; Sniper B 4-0-2 Maim MOAB by R41.
 - [L033] (do, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A good default defense on Monkey Meadow Medium: the free Dart Monkey on the upper loop's inside corner, a Tack Shooter in the left loop, a hero at the lane entrance, and two Snipers in the open ground right of the lane with camo, lead, Bouncing Bullet and Maim MOAB; held 150/150 lives with two different heroes.
+- [L044] (fact, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Hard-mode win on a map is what unlocks Alternate Bloons Rounds (and other Hard variants) on that map; Hard is 80 rounds, 100 lives +25, prices about 8% higher. Sauda, Sniper-heavy towers, an Alchemist top path and bombs held it at 127 lives.
+
+## map:resort
+
+- [L054] (do, map:resort, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Open-interior maps (Resort: a long lane wraps around a big sand area with a pool): the hero goes in the middle of the open area right beside the nearest lane stretch, not in a far corner. A prop (lounge chairs, table, pool) shows a red ghost, so test two or three nearby grey spots and take the one nearest the lane and the centre. Jack's coaching: try the middle first.
+
+## tower:banana-farm
+
+- [L045] (do, tower:banana-farm, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Marketplace (Banana Farm 2-0-3) pays about  per tick automatically with no collecting; build it early on Hard (before round 20) because income compounds, instead of banking 20k+ by round 70.
 
 ## tower:buccaneer
 
@@ -60,11 +80,14 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L023] (fact, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Benjamin L4 Cyber Security restores lives each round (71 to 150 over about 25 rounds on Medium). Deliberate early leaks are safe with him, and it fills the 'generate lives' team goal.
 - [L028] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Put Ezili (and other short-range heroes) near the FRONT of the track (where bloons enter), not at the exit, so her curses and abilities hit bloons early and often.
 - [L035] (fact, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Corvus has a 15-spell Spellbook (button on his panel) and an 800 mana pool; Spirit Walk asks for a target (cancel with its X). Simple heroes (Obyn, Quincy, Benjamin) are better while learning; use Corvus only when a quest needs him.
+- [L041] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Sauda is a melee hero: put her in a loop or at a crossing where the lane passes on several sides. A top-path Alchemist (Berserker Brew, 1,190) within range buffs her damage and speed; the Alchemist's top path is what makes it worthwhile.
+- [L049] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Hard and Alternate Bloons Rounds on this account start at round 3 and prices are about 8% above Medium (Sauda 585, Alchemist 595, Ninja and Druid 430, Ice 430). A buff tower must sit inside the hero's range: put the Alchemist right beside Sauda, not across the loop, or Berserker Brew does not reach her.
 
 ## tower:sniper
 
 - [L002] (do, tower:sniper, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Buy Sniper Night Vision (0-1-0) early: it covers camo long before round 24 and leads into Shrapnel and Bouncing Bullet, the Sniper's crowd path.
 - [L003] (fact, tower:sniper, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Sniper 4-0-2 (Maim MOAB) stuns and shreds MOABs; one was enough for every MOAB on Medium up to round 60.
+- [L056] (avoid, tower:sniper, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Do not buy a Sniper when the plan is a Golden Bloon pop: it is the one tower the guides and Jack say not to use against them. Read the research note for the quest before the first purchase.
 
 ## tower:sub
 

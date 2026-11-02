@@ -28,6 +28,8 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
 
 ## Procedural
 
+`skills/` holds how-to notes (UI safety, placing towers, upgrades, game flow, rewards, team goals) written by hand from play and Jack's coaching; read `skills/README.md`.
+
 `playbooks/<map>__<difficulty>.json` holds every game as a run of steps: the board before
 the round, the moves made, whether the round went clean. A **habit** is a move from a past
 game that started from the exact same board on the same round. In `auto` mode the agent

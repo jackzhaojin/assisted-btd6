@@ -127,3 +127,25 @@ Lesson: never click anywhere on a store, skin or unlock screen except one delibe
 ## After game 8 (Striker Jones, Easy Monkey Meadow, 2026-11-01)
 
 - Win with the Biker Bones skin paid +400: team stars 1,400. Remaining: camo pops 37,012/75,000 (+400), Survive 100 damage 90/100, Generate Cash tier 2 19,186/50,000, new hero tier 5 needs the Jiangshi Sauda skin (+800, not owned), Dartling-only win, Alternate Bloons Rounds with at most 4 monkeys, Pop Golden Bloons, Win with Monkey Teams. Monkey Money 26,935.
+
+## Sauda skin (2026-11-01 late)
+
+Jack bought the Jiangshi Sauda skin himself (2,500 Monkey Money, balance 26,959 to 24,459); the agent did not spend it. It unlocks the tier 5 "win games with Jiangshi Sauda Skin" team goal (+800 stars, +20 trophies). Jack's placement advice: put Sauda in a loop or the middle of the map, so play her on an easy map with her inside the loop.
+
+After the Sauda win (Easy Monkey Meadow, 200/200): +800 stars (team stars 2,200) and +80 trophies (120). Remaining team goals: camo pops 37,224/75,000 (+400), Survive 100 damage 90/100, Generate Cash tier 2 19,186/50,000, Dartling-only win, Alternate Bloons Rounds with at most 4 monkeys, Pop Golden Bloons, Win with Monkey Teams. Monkey Money 24,459. Event ends about 2026-11-02.
+
+## After the Hard Sauda win (2026-11-01 late)
+
+- Hard Standard win on Monkey Meadow (80 rounds, 127 lives left, 261,036 pops, 35 abilities). Rewards: 330 Monkey Money, 4 candy. Monkey Money 24,813. This should unlock Alternate Bloons Rounds (and other Hard modes) on Monkey Meadow.
+- Collection Event: collected the 20-candy crate, featured Insta Banana Farm, got Banana Farm 0-2-1 and 1-0-1 Instas. Jack says collecting is always fine.
+- Team stars 2,200+; Alternate Bloons Rounds with at most 4 monkeys is the next goal (Mixed Bag tier 3, +180 +20).
+
+## Maps and goals (2026-11-02 early)
+
+- Unlocked every Beginner map (free, no Monkey Money spent). Intermediate/Advanced/Expert tabs not yet checked. Monkey Money 24,963.
+- Team goals now: camo pops 56,214/75,000 (+400), Generate Cash 30,103/50,000 (+80), Survive 100 damage 90/100, Pop Golden Bloons 0/1 (+40), Win with Monkey Teams 0/1, Mixed Bag tier 3 (ABR with at most 4 monkeys) 0/1, Dartling-only 0/1. Event ends in 1 day.
+- A Hard ABR game (Sauda, Alchemist) was abandoned at round 8 for these.
+
+## After the Resort Easy game (2026-11-02 early)
+
+Won Resort Easy at 200/200 (123 Monkey Money, 1 candy); Monkey Money 25,086. Pop Golden Bloons still 0/1. Goals: camo pops 56,426/75,000 (+400), Generate Cash 30,103/50,000 (+80), Survive 100 damage 90/100, ABR with at most 4 monkeys 0/1, Monkey Teams 0/1. Event ends in about 1 day.
