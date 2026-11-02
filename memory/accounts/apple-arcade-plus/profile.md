@@ -20,8 +20,12 @@ Goals as of 2026-11-01 (chests opened by the agent, no Monkey Money spent, balan
 | Mermonkey 1-4-0 | Generate $40,000 in-game cash across completed games | 820 |
 | Boomerang 0-4-0 | Win games with a level 15+ hero | 725 |
 
-Cheapest progress: the Mermonkey cash goal fills from normal play; the 6-monkey win fits an Easy game on a beginner map; camo removal needs a camo-stripping tower (MOAB Glue path or Ice/Alchemist options, check towers.md).
+Cheapest progress: the Mermonkey cash goal fills from normal play; the 6-monkey win fits an Easy game on a beginner map; camo removal needs a camo-stripping tower: Ice 3-0-0 Ice Shards or higher, Mortar 0-0-3 Signal Flare, Engineer 0-3-0 Cleansing Foam, Ninja 0-2-0, Wizard 0-0-3 Shimmer or Sub 3-0-0 (no Glue or Alchemist upgrade removes camo).
 - Map challenge offered: X Factor, Hard, beat round 100 for an Insta Monkey (Monkey Sub 1-0-1 x5, Alchemist 4-0-0 x3, Alchemist 2-4-0 x3)
+
+## Game build
+
+Treated as v57.x (2026-11-02): the Gift Box offers Skywarden (added in v56.0), and the store has the Insta Store tab and round-100 "pick one of three Insta Monkeys" challenges that v57.0 introduced. The wiki still lists v55.1 as the latest BTD6+ update, but that page was last edited in June 2026. Read the exact version off Settings and put it in `[game] version` in `config/btd6.toml`.
 
 ## Monkeys (2026-11-01)
 

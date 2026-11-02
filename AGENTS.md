@@ -41,5 +41,9 @@ Botting BTD6 is easy without AI; that is not the point.
 - Research and decisions go in [knowledge/](knowledge/README.md), dated, with sources, in
   the same change as the code they shaped. Game facts for the agent go in
   `memory/semantic/` instead.
+- Tower knowledge is core memory: `memory/semantic/towers-core.md` is loaded into every game's
+  instructions, and the `towers-<category>.md` guides under it hold the detail (see
+  `knowledge/2026-11-02-tower-guides-research.md`). When BTD6 patches, re-check the guides
+  against the patch notes, then update `towers-core.md`, `towers.json` and `[game] version`.
 - No em or en dashes in anything written (docs, prompts, memory). Plain hyphens.
 - Conventional Commits. Commit or push only when Jack asks.

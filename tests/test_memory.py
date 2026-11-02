@@ -83,3 +83,48 @@ def test_lessons_carry_version_and_last_seen(memory):
     assert "v48" in old.line() and "seen 2026-01-01" in old.line()
     ls.judge(old.id, True, "still works")
     assert old.last_seen > "2026-11-01"
+
+
+def test_recall_one_section(memory):
+    sem = memory.semantic
+    sem.dir.mkdir(parents=True, exist_ok=True)
+    (sem.dir / "towers-primary.md").write_text("# Primary\n\nintro\n\n## Dart Monkey (Primary, $200)\n\ndart text\n\n## Tack Shooter (Primary)\n\ntack text\n")
+    (sem.dir / "towers-military.md").write_text("# Military\n\n## Dartling Gunner (Military)\n\ndartling text\n\n## Monkey Sub (Military)\n\nsub text\n")
+    assert sem.read("towers-primary").startswith("# Primary")
+    one = sem.read("towers-primary#tack")
+    assert "tack text" in one and "dart text" not in one
+    assert "dart text" in sem.read("Dart") and "dartling" not in sem.read("Dart")  # exact title wins
+    assert "dartling text" in sem.read("dartling") and "dartling text" in sem.read("#Dartling")
+    assert "sub text" in sem.read("sub")  # a whole word inside the title
+    (sem.dir / "coop.md").write_text("# Co-op\n\n## Ninja Kiwi rules\n\nrules text\n")
+    (sem.dir / "towers-magic.md").write_text("# Magic\n\n## Ninja Monkey (Magic)\n\nninja text\n")
+    assert "ninja text" in sem.read("ninja")  # tower guides win ties
+    assert "Sections: Dart Monkey, Tack Shooter" in sem.read("towers-primary#ninja")
+    assert sem.read("nothing-like-this").startswith("No topic")
+
+
+def test_core_tower_knowledge_is_always_in_the_instructions(memory):
+    from assisted_btd6.agent import prompts
+
+    sem = memory.semantic
+    assert sem.core() == ""  # nothing to load yet
+    assert "What you always know about towers" not in prompts.player_system(False, sem.core())
+    sem.dir.mkdir(parents=True, exist_ok=True)
+    (sem.dir / "towers-core.md").write_text("# Tower core\n\n| Ninja | sees camo {braces stay} |\n")
+    for system in (prompts.player_system(False, sem.core()), prompts.reviewer_system(True, sem.core())):
+        assert "What you always know about towers" in system and "sees camo {braces stay}" in system
+    assert "towers-core" in sem.topics()  # still recallable like any topic
+
+
+def test_shipped_core_matches_the_guides():
+    """towers-core.md is the distilled layer: every tower in the guides has a row, and no dashes."""
+    from pathlib import Path
+
+    sem_dir = Path(__file__).resolve().parents[1] / "memory" / "semantic"
+    core = (sem_dir / "towers-core.md").read_text()
+    for guide in ("towers-primary", "towers-military", "towers-magic", "towers-support"):
+        for line in (sem_dir / f"{guide}.md").read_text().splitlines():
+            if line.startswith("## ") and "$" in line:  # tower sections: "## Monkey Sub (Military, $325, ..."
+                word = next(w for w in line[3:].split(" (")[0].split() if w != "Monkey")
+                assert word in core, f"{line[3:40]} from {guide} has no row in towers-core.md"
+    assert chr(0x2013) not in core and chr(0x2014) not in core  # en and em dash

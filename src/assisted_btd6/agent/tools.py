@@ -99,7 +99,7 @@ def build(hands: Hands, *, play: bool = True, memory_edit: bool = False) -> tupl
             return _reply(hands.keep_moment(args["caption"]))
 
     @add
-    @tool("recall", "Read a topic from semantic memory: towers, bloons and rounds, strategies, game basics, co-op, lessons, research notes.", _obj({"topic": {"type": "string", "description": "Topic name, or 'list' to see topics."}}, ["topic"]))
+    @tool("recall", "Read a topic from semantic memory: towers, tower guides (towers-primary, towers-military, towers-magic, towers-support, towers-meta: why and when each monkey is built, crosspaths, ratings), bloons and rounds, strategies, game basics, co-op, lessons, research notes.", _obj({"topic": {"type": "string", "description": "Topic name, 'list' to see topics, 'topic#Section' for one section, or a tower name ('Sniper') for that tower's guide section."}}, ["topic"]))
     async def recall(args):
         topic = args["topic"].strip()
         if topic == "list":
