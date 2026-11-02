@@ -15,10 +15,15 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
 - `game-basics.md`, `bloons-and-rounds.md`, `towers.md`, `strategies.md`, `coop.md`: the
   reference shelf, researched from the Bloons Wiki, Ninja Kiwi and community guides, with
   sources and dates. The agent reads them with `recall`.
-- `towers-primary.md`, `towers-military.md`, `towers-magic.md`, `towers-support.md`: why and when
-  players build each monkey, the crosspaths they pick and why, ranges, buffs, ratings and patch
-  changes (v57.4). `towers-meta.md`: patch state, tier lists, carries by stage, crosspath principles,
-  threat answers. `recall Sniper` or `recall towers-military#Heli` returns one tower's section.
+- **Tower knowledge, in two layers (core memory).** `towers-core.md` is the fundamental layer: one
+  line per monkey (why and when it is built, go-to builds, the catch), the patch facts that change
+  play, and the gotchas for an agent. It is loaded into the player's and reviewer's instructions every
+  game, so it never depends on a `recall`. Underneath it, `towers-primary.md`, `towers-military.md`,
+  `towers-magic.md` and `towers-support.md` give each monkey in depth: the crosspaths players pick and
+  why, ranges, buffs, ratings and patch changes (v57.4); `towers-meta.md` covers patch state, tier
+  lists, carries by stage, crosspath principles and threat answers. `recall Sniper` or
+  `recall towers-military#Heli` returns one tower's section. When a patch lands, update the guides
+  and then the core, in the same change.
 - `heroes-in-game.md`: every owned hero's levels in the game's own words, read off the Heroes screen of
   this build (outranks `heroes.md` where they differ). `monkey-knowledge.md`: all 134 Monkey Knowledge
   points and which ones change prices, cash and what the agent sees.

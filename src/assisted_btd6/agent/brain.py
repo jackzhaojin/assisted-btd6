@@ -63,7 +63,7 @@ class ClaudeBrain:
         content = [text_block(brief)] + [image_block(i) for i in images]
         run = await run_agent(
             content=content,
-            system=prompts.player_system(research),
+            system=prompts.player_system(research, hands.memory.semantic.core()),
             model=self.s.agent.model,
             effort=self.s.agent.danger_effort if careful else self.s.agent.effort,
             schema=prompts.ROUND_SCHEMA,
@@ -81,7 +81,7 @@ class ClaudeBrain:
         servers, names = tools.build(hands, play=False, memory_edit=True)
         run = await run_agent(
             content=[text_block(record)],
-            system=prompts.reviewer_system(research),
+            system=prompts.reviewer_system(research, hands.memory.semantic.core()),
             model=self.s.agent.model,
             effort=self.s.agent.danger_effort,
             schema=prompts.REVIEW_SCHEMA,

@@ -2,13 +2,15 @@
 
 Jack asked for grounded, current-patch research on every monkey: crosspaths, usage, ratings, strengths,
 buffs, ranges, strategies, and above all the general consensus on why and when each one gets built. The
-result is five new semantic files the agent reads with `recall`, corrections to the older reference files,
-and a small change so the agent can recall one tower instead of a 70 KB file.
+result is tower knowledge in two layers: a short core (`towers-core.md`) loaded into the agent's
+instructions every game, and five detailed guides it reads with `recall`. Plus corrections to the older
+reference files, and a change so the agent can recall one tower instead of a 70 KB file.
 
 ## What changed
 
 | File | What |
 |---|---|
+| `memory/semantic/towers-core.md` | the fundamental layer, always loaded: one line per monkey (why and when, go-to builds, the catch), patch facts that change play, agent gotchas; about 10 KB |
 | `memory/semantic/towers-primary.md` | Dart, Boomerang, Bomb, Tack, Ice, Glue, Desperado |
 | `memory/semantic/towers-military.md` | Sniper, Sub, Buccaneer, Ace, Heli, Mortar, Dartling, plus Military Only coverage |
 | `memory/semantic/towers-magic.md` | Wizard, Super, Ninja, Alchemist, Druid, Mermonkey, Skywarden |
@@ -17,7 +19,9 @@ and a small change so the agent can recall one tower instead of a 70 KB file.
 | `memory/semantic/towers.json` | v57 prices (earlier commit), `xp_to_unlock` per upgrade, corrected notes and camo/lead fields |
 | `towers.md`, `combos-and-theory.md`, `bloons-and-rounds.md`, `strategies.md`, `monkey-knowledge.md`, `lessons.*` | corrections listed below |
 | `src/assisted_btd6/memory/semantic.py` | `recall` takes `file#section` or a bare tower name and returns one `## ` section |
-| `agent/tools.py`, `agent/prompts.py` | tell the agent the guides exist and how to recall one tower |
+| `agent/prompts.py`, `agent/brain.py` | `towers-core.md` is appended to the player and reviewer system prompts (read per call, constant within a game, so the prompt still caches) |
+| `agent/tools.py` | the `recall` description names the guides and the section syntax |
+| `AGENTS.md` | working agreement: tower knowledge is core memory; update guides, core, `towers.json` and `[game] version` after a patch |
 
 Every tower section follows one template: why and when people build it (the core), strengths and weaknesses,
 paths at a glance, a crosspath table (Medium totals, what the side path adds, when, rating), range and key
@@ -48,6 +52,12 @@ abilities, water, footprint, tower XP, clicking).
   `towers-military#Heli` picks a section in one file. Exact title beats a whole-word prefix, then any prefix,
   then a whole word inside the title ("Village" finds "Monkey Village"); tower guides win ties ("Ninja" is the
   monkey, not the Ninja Kiwi rules in `coop.md`). A tower section is 6-12 KB.
+- **Two layers, and the core is always loaded.** Jack asked for this research to be fundamental, not
+  something the agent has to remember to look up. `towers-core.md` distils the guides into about 10 KB
+  (26 rows plus patch facts and gotchas) and goes into the system prompt of every play and review call.
+  It sits after the fixed instructions and only changes between games, so caching still works. Its prices
+  were checked by script (30 totals) and a test fails if a guide gains a tower the core lacks. The
+  detailed guides stay behind `recall` because all five together are about 300 KB.
 - **`towers.md` stays** as the quick table (prices, hotkeys, controls, role matrix, heroes) and now points to
   the guides.
 - **Ratings are labelled by source.** No trustworthy 2025-26 tier list exists: most "2026 tier list" pages

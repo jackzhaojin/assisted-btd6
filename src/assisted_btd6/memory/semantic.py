@@ -227,6 +227,8 @@ class Semantic:
             return self.lessons.render()
         name, _, heading = topic.partition("#")
         name = name.strip().removesuffix(".md")
+        if not name:  # "#Sniper": no file named, search every file for the section
+            topic = heading.strip()
         for path in (self.dir / f"{name}.md", self.dir / name):
             if path.is_file() and path.resolve().is_relative_to(self.dir.resolve()):
                 text = path.read_text()
@@ -248,6 +250,12 @@ class Semantic:
             *_, stem, text = min(hits, key=lambda h: h[:2])
             return f"(from {stem})\n{text}"
         return f"No topic '{topic}'. Topics: {', '.join(self.topics())}"
+
+    def core(self) -> str:
+        """The always-loaded tower knowledge (towers-core.md): goes into the player's and reviewer's
+        instructions every game, so the basics never depend on remembering to recall them."""
+        path = self.dir / "towers-core.md"
+        return path.read_text().strip() if path.is_file() else ""
 
     def _json(self, name: str) -> Any:
         path = self.dir / name

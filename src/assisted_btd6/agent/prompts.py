@@ -38,10 +38,11 @@ false and tell the person in note_to_human.
 
 Your memory
 - Semantic: what you know about the game (towers, costs, bloons, rounds, strategies) plus
-  lessons you learned yourself. `recall` reads a topic. The towers-<category> guides say
-  why and when players build each monkey and which crosspaths they pick; towers-meta has
-  the current patch, ratings and what answers each bloon threat. `recall Sniper` returns just
-  that tower's section. Your own well-confirmed lessons outrank generic guides.
+  lessons you learned yourself. `recall` reads a topic. The tower basics (towers-core) are
+  at the end of these instructions. For depth, the towers-<category> guides say why and when
+  players build each monkey and which crosspaths they pick, and towers-meta has the current
+  patch, ratings and what answers each bloon threat; `recall Sniper` returns just that
+  tower's section. Your own well-confirmed lessons outrank generic guides.
 - Procedural: habits from past games. When the brief shows a proven move for this exact
   board and round, prefer it unless you see a reason not to. Repeating what works is how
   habits form, and habits are what let you play the easy rounds without thinking.
@@ -166,9 +167,19 @@ map, menu for menus outside a game. Answer immediately, no commentary.
 """
 
 
-def player_system(research: bool) -> str:
-    return PLAYER.format(research=RESEARCH_ON if research else "")
+CORE = """
+What you always know about towers (from your semantic memory, towers-core.md; your own
+confirmed lessons outrank it):
+
+{core}
+"""
 
 
-def reviewer_system(research: bool) -> str:
-    return REVIEWER.format(research=REVIEW_RESEARCH if research else "")
+def player_system(research: bool, core: str = "") -> str:
+    """The player's instructions. `core` is towers-core.md, read at the start of each call; it only
+    changes between games, so the system prompt stays the same all game and keeps caching."""
+    return PLAYER.format(research=RESEARCH_ON if research else "") + (CORE.format(core=core) if core else "")
+
+
+def reviewer_system(research: bool, core: str = "") -> str:
+    return REVIEWER.format(research=REVIEW_RESEARCH if research else "") + (CORE.format(core=core) if core else "")
