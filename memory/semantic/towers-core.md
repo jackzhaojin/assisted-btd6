@@ -152,3 +152,17 @@ Full notes: knowledge/2026-11-02-magic-builds-research.md, knowledge/2026-11-02-
 - Opening: free Dart, a second Dart and a Boomerang or Bomb, Village around round 12-15, spare money into a second tier-3 carry rather than a solo tier 4.
 - Plan the BFB answer by round 45 (Ninja Sticky Bomb 1-0-4, Bomb 0-4-0 Mauler, MOAB Glue slow).
 - Placement: on The Cabin the pond is split by the bridge; trees, the car and the cabin block placement and sight; valid land spots found in play were on the left grass beside the track. Park Path and Cubism ponds suit boats (track on all sides). Record exact anchor spots from wins with a board screenshot.
+
+## Abilities on cooldown (Jack, 2026-11-02)
+Use every ability as soon as it is ready unless you know what you are saving it for. After each round look at the ability bar and press the hotkeys (1-6) for anything lit. Stopping is a known flaw of mine.
+
+## Pick the path by the job (research 2026-11-02, plus Jack)
+Before buying any tier, name the job, then take the path that does it. Always read the tower's section in towers-<category>.md (use `recall`) before the first upgrade of a new tower type.
+- Camo (round 24): Sniper 0-1-0, Ninja (native), Dart 0-0-2, Village radar, Wizard 0-0-2, Mermonkey 0-0-1. Lead (round 28): Sniper 1-0-0, Bomb, Boomerang 0-0-2/Red Hot, Alchemist 2-0-0, Wizard Wall of Fire. Purple (round 25+): Sniper, Bomb, Dart, Ninja; never fire, energy or plasma alone (Laser Cannon, Wizard fire).
+- Sniper: spam 2-3 base Snipers early, then 2-3-0 (groups, self-sufficient) or 0-3-2 / 3-0-2 (ceramic one-shots, R40 MOAB), 4-2-0 for blimp stun, 2-5-0 Elite later. Sniper cares about line of sight only.
+- Dartling: middle path (Hydra Rocket Pods, Rocket Storm) over Laser; set Locked aim. Boomerang 4-0-2 / 4-2-0. Bomb 2-4-0 (ceramic) or 0-4-0 (blimps). Ninja 4-0-2 with an Alchemist 3-2-0 beside it. Buccaneer 3-2-0 or 4-2-0 mid-pond. Glue 0-2-3 or 3-2-0. Tack only on bends. Ice as support.
+- Hero: Benjamin default; Obyn or Quincy are fine simple heroes on easy maps. Obyn's pierce buff only helps Druids and Skywardens.
+- Fire abilities on cooldown; spend cash every round; verify each buy against the cash change.
+
+## Collection event / expert Impoppable (Jack, 2026-11-02)
+Primary guide: memory/procedural/skills/collection-event-expert-impoppable.md (BTD6 Fenix video, Benjamin on every expert map). Copy the video's base towers exactly, then spend extra cash on safety and new paths. Keep Benjamin with line of sight to the track. After any Village, check fortified-lead defense.

@@ -31,6 +31,12 @@ Botting BTD6 is easy without AI; that is not the point.
    Claude login on that machine.
 6. **A person can always stop it.** pyautogui's fail-safe stays on (mouse into a screen
    corner). Hotkeys go only to the BTD6 window, which is brought to the front first.
+7. **Load the knowledge before you play, every run.** The base model has no BTD6 training, so
+   starting a game blind plays badly. Before the first tower of any game, run
+   `uv run python scripts/preflight.py <towers you plan to use>` (prints towers-core.md plus each
+   tower's section), and read the relevant `knowledge/` research. Choose each tower's path by its
+   job (camo, lead, blimps, crowds) from that text, not from memory of other games. The harness
+   already puts towers-core.md in every call; interactive sessions must do this by hand.
 
 ## Practice
 

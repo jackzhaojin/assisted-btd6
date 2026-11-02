@@ -94,6 +94,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L117] (fact, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Experiment game 8: farm 2-0-3 by round 22 raised cash generated to 12,075 (earlier games 9-11k) but ended lives did not improve (138). More income without more attackers does not make the defense stronger. Next experiment: Village before the Bomb Shooter and a third and fourth attacker by round 35.
 - [L118] (fact, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Game 10 (no farm, all cash into 3 Boomerangs 4-0-2, Bomb 3-2-0, Ice, Village+Radar): won at 120 lives with $21k idle and zero leaks until round 49. Leaks come from the round 49-57 waves, so keep $6k aside for Bomb Shooter tier 4 and Ezili level 10 before round 48. The farm is not needed to win Medium; it only helps the Generate Cash goal.
 - [L122] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Web research for build orders is thin (bloonswiki and reddit block fetch). Trust Jack's coaching and my own wins over web summaries; record exact placements and results from play, with a board screenshot at round 10, 30 and the win.
+- [L124] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Use abilities on cooldown (Jack, 2026-11-02): I stopped pressing ability hotkeys. If you do not know what you are saving an ability for, use it as soon as it is ready. After every round check the ability bar and fire anything that is lit (hotkeys 1-6).
+- [L125] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Next experiment (Jack): play Logs (easy map) with Sniper and a simple hero, Quincy or Obyn, and fire abilities on cooldown.
 
 ## map:in-the-loop
 
@@ -166,6 +168,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L002] (do, tower:sniper, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Buy Sniper Night Vision (0-1-0) early: it covers camo long before round 24 and leads into Shrapnel and Bouncing Bullet, the Sniper's crowd path.
 - [L003] (fact, tower:sniper, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Sniper 4-0-2 (Maim MOAB) stuns and shreds MOABs; one was enough for every MOAB on Medium up to round 60.
 - [L056] (avoid, tower:sniper, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Do not buy a Sniper when the plan is a Golden Bloon pop: it is the one tower the guides and Jack say not to use against them. Read the research note for the quest before the first purchase.
+- [L126] (do, tower:sniper, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Sniper (Jack, 2026-11-02): Bouncing Bullet (0-3-0 path) triples the damage on groups; the top path to Maim MOAB (4-x-x) is good for stunning MOABs. On Logs Easy, Obyn plus two Snipers (2-3-0 and 3-2-0 with Maim) won at 200 lives with abilities fired on cooldown.
 
 ## tower:sub
 
