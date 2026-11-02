@@ -88,7 +88,9 @@ class Btd6:
     # -- hands --------------------------------------------------------------
 
     def focus(self) -> None:
-        screen_mod.focus(self.window)
+        # Fake controls do not operate a desktop; real controls verify focus before input.
+        if self.window is not None:
+            screen_mod.focus(self.window)
 
     def _pt(self, x: float, y: float) -> tuple[float, float]:
         return self.screen.rect.point(x, y)

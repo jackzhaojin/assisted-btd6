@@ -440,7 +440,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 - v56.0: Standoff and Wanderer penalties reduced; Big Iron/Twin Sixes sharp -> normal (pop lead); Desert Phantom shrapnel pierce 10 -> 6 [trust: high].
 - v57.2: pistol pierce capped to 1 (no gameplay effect; fixes a Skywarden interaction) [trust: high].
 
-**Agent notes**: locked on this account. No default hotkey, and binding one is a settings change the agent must not make; the agent places towers only by hotkey, so it cannot place a Desperado until Jack binds a key. Land, medium footprint (r7). Place it far from the track (Quickdraw, Bullseye) and away from other towers if using Wanderer. Take Aim: activate it, then click the tower you want to buff; Marked to Pop is a second ability. XP to unlock: Big Iron 2,100, Deadeye 3,750, Enforcer 3,000, Bounty Hunter 18,000 [trust: high].
+**Agent notes**: locked on this account. No default hotkey, so `place_tower` cannot pick it: drag its card from the tower panel instead (procedural/skills/placing-towers.md); binding a key is a settings change the agent never makes. Land, medium footprint (r7). Place it far from the track (Quickdraw, Bullseye) and away from other towers if using Wanderer. Take Aim: activate it, then click the tower you want to buff; Marked to Pop is a second ability. XP to unlock: Big Iron 2,100, Deadeye 3,750, Enforcer 3,000, Bounty Hunter 18,000 [trust: high].
 
 ## Source conflicts noted while writing
 

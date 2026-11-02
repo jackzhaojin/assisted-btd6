@@ -70,11 +70,14 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 
 ## Gotchas when playing through screenshots and hotkeys
 
+- Placing: drag a card or use its hotkey, move in small steps, release only on a non-red ghost, then check
+  that the cash dropped (procedural skill placing-towers).
 - Aim-dependent towers: Mortar needs a target point (re-aim after the defense moves); Dartling follows the
   cursor unless Locked; Heli follows the mouse unless locked or on Pursuit; Ace flies a set pattern.
 - Abilities (Supply Drop, MOAB Assassin, Overclock, Sabotage, hero) fire with the number keys and do nothing
   until pressed.
 - Water: Sub and Buccaneer need water; Mermonkey works on both.
 - Locked upgrades: each tier needs tower XP; an upgrade can be greyed out even with the cash.
-- Not placeable by the agent on this account: Desperado, Mermonkey and Skywarden are locked and have no
-  hotkey. Never bind keys or change settings yourself.
+- Desperado, Mermonkey and Skywarden are locked on this account. They also have no hotkey, so `place_tower`
+  cannot pick them even once unlocked; dragging the card from the tower panel works (procedural skill
+  placing-towers). Never bind keys or change settings yourself.

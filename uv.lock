@@ -38,6 +38,7 @@ dependencies = [
     { name = "numpy" },
     { name = "pillow" },
     { name = "pyautogui" },
+    { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'" },
     { name = "pyobjc-framework-quartz", marker = "sys_platform == 'darwin'" },
     { name = "rich" },
 ]
@@ -55,6 +56,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=2.2" },
     { name = "pillow", specifier = ">=11" },
     { name = "pyautogui", specifier = ">=0.9.54" },
+    { name = "pyobjc-framework-cocoa", marker = "sys_platform == 'darwin'", specifier = ">=11" },
     { name = "pyobjc-framework-quartz", marker = "sys_platform == 'darwin'", specifier = ">=11" },
     { name = "rich", specifier = ">=14" },
 ]

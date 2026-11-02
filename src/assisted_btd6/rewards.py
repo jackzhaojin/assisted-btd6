@@ -26,7 +26,7 @@ def feel(before: Hud, after: Hud) -> Feeling:
     if after.screen == "defeat" or after.lives == 0:
         return Feeling(-10.0, lost, cash, False, "defeat", "Defeat. The bloons got through. Time to work out why.")
     if after.screen == "victory":
-        return Feeling(10.0, lost, cash, not lost, "victory", "Victory! Every round survived.")
+        return Feeling(10.0, lost, cash, lost == 0, "victory", "Victory! Every round survived.")
     if lost is None:
         return Feeling(0.0, None, cash, False, "unknown", "Could not read lives, so not sure how that went.")
     if lost == 0:

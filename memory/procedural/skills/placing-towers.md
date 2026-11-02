@@ -9,3 +9,32 @@ Steps: press the tower's hotkey (or click its card; heroes need a second click o
 - Always place the free Dart Monkey (in unrestricted games) close to the road in a loop.
 - When two towers of the same kind exist, compare range circles and upgrade the one that covers more track.
 - Hotkeys: Q dart, W boomerang, E bomb, R tack, T ice, Y glue, Z sniper, X sub, C buccaneer, V ace, B heli, N mortar, M dartling (avoid for now), F alchemist, G druid, H farm, J spike, K village, L engineer, U hero.
+
+## Jack's hero-card tip (2026-11-01)
+
+- To get back to the hero card, click an empty part of the middle of the map to minimize
+  open panels, then find and click the hero card. First make sure no tower ghost is held:
+  a map click while holding a ghost can place a tower instead of closing a panel. Verify the
+  resulting card and placement visually.
+- Jack wants experiments with a wider variety of monkeys and teams. Dartling aiming is a
+  bit off, so stay cautious with it. Generally avoid water towers unless the map or Monkey
+  Teams calls for them. Keep the specific team restriction intact for the current game.
+
+## Hover and drag placement (Jack's coaching, 2026-11-02)
+
+- Much of BTD6 is played by hovering. Pick the card (or drag it out of the panel), then move the cursor a few pixels at a time, screenshot, and only release or click when the ghost is not red. No big jerky moves, no blind clicks.
+- Drag and Drop is on in the pause menu. Prefer mouse down on the card, small mouse moves across the map, mouse up on a clear spot. Red ghost means on a tower or on the track.
+- A tower inside a Monkey Village shows buff icons beside it; that means the buff is active.
+- Click any tower to see its range circle before trusting it. Short-range towers (Sauda, Ice, Glue) need the lane inside the circle.
+- Cash over about 5,000: Escape to pause, Auto Start off, plan and spend, Auto Start on, Continue.
+- After a Village (Bigger Radius, Jungle Drums, Radar Scanner, Primary Training) the primary towers all gain range and camo.
+
+## Drag and drop that works (confirmed 2026-11-02)
+
+pyautogui: moveTo the tower card, mouseDown, wait 0.2s, then 30 small moveTo steps (0.03s apart) to the target, wait 0.4s, mouseUp. A Dart Monkey dropped exactly where released, with no red ghost problems. This replaces the click-hover-click method for placing. Take a screenshot after every drop.
+
+## Pack towers tight, in a hex (Jack's coaching, 2026-11-02)
+
+- Most towers have round footprints, so the tightest packing is a hexagonal ring: one tower in the middle and up to six touching around it, the way circles pack. Fit as many monkeys as possible inside the range circle of one Village, Alchemist or hero, because every buff is range-based.
+- Place pixel by pixel: drag slowly (small steps, pause, screenshot), nudge a few pixels at a time, and stop as soon as the ghost goes red; then back off one step. Drag and drop precision is the core mechanic, so every future session must start by confirming drag works (see "Drag and drop that works" above, and knowledge/2026-11-02-btd6-drag-and-drop-placement.md).
+- Order: buffer first (Village or Alchemist beside the hero), then pack damage towers inside its circle, then check for buff icons.

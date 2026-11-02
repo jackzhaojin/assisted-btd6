@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Protocol
 
 
@@ -12,21 +13,26 @@ class Controls(Protocol):
 
 
 class PyAutoGuiControls:
-    def __init__(self, pause: float = 0.05):
+    def __init__(self, ensure_focus: Callable[[], None], pause: float = 0.05):
         import pyautogui
 
         pyautogui.FAILSAFE = True
         pyautogui.PAUSE = pause
         self._g = pyautogui
+        self._ensure_focus = ensure_focus
 
     def click(self, x: float, y: float) -> None:
+        self._ensure_focus()
         self._g.moveTo(x, y, duration=0.08)
+        self._ensure_focus()
         self._g.click()
 
     def move(self, x: float, y: float) -> None:
+        self._ensure_focus()
         self._g.moveTo(x, y, duration=0.05)
 
     def key(self, name: str) -> None:
+        self._ensure_focus()
         self._g.press(name)
 
 

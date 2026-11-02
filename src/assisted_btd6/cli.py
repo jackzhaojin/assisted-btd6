@@ -26,17 +26,19 @@ def build_game(s: Settings, test: bool):
         return game, world
 
     from .controls import PyAutoGuiControls
-    from .screen import Rect, Screen, find_window, init_dpi
+    from .screen import Rect, Screen, find_window, focus, init_dpi
 
     init_dpi()
     window = find_window(s.game.window_titles)
+    if not window:
+        sys.exit("BTD6 window not found. Start the game before using real-game controls.")
     if s.game.rect:
         rect = Rect(*s.game.rect)
     elif window:
         rect = window.rect
     else:
         sys.exit("BTD6 window not found. Start the game (windowed or borderless is easiest), or pass --rect to calibrate.")
-    return Btd6(s, Screen(rect), PyAutoGuiControls(), window), None
+    return Btd6(s, Screen(rect), PyAutoGuiControls(lambda: focus(window)), window), None
 
 
 def cmd_doctor(s: Settings, args) -> None:
@@ -149,10 +151,11 @@ def cmd_play(s: Settings, args) -> None:
         console.say(f"Starting in {args.countdown}s. The agent brings BTD6 to the front. Fling the mouse into a screen corner to stop it.")
         time.sleep(args.countdown)
     from .agent.sdk import AgentError
+    from .screen import FocusError
 
     try:
         results = asyncio.run(session.run())
-    except AgentError as e:
+    except (AgentError, FocusError) as e:
         sys.exit(str(e))
     console.say(f"Done: {', '.join(results)}")
 

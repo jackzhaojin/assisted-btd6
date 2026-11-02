@@ -32,7 +32,7 @@ Numbers per upgrade (all 15 per tower, Medium price, what each solves) are in `t
 | Activated abilities (hero and towers) | 1-9, 0, -, = | one source (2022) |
 | Powers | Shift+number (2022 source); a 2018 source said plain 1-9 | unverified - and this project never uses powers |
 
-- Towers added recently have NO default hotkey: Desperado, Mermonkey, Skywarden. The agent places towers only by hotkey, so it cannot place these unless Jack binds a key in Settings > Hotkeys (a settings change the agent never makes). Ninja Kiwi stopped assigning defaults to new towers from Mermonkey (v44.0) onward; Beast Handler (v36.0) still has one.
+- Towers added recently have NO default hotkey: Desperado, Mermonkey, Skywarden. `place_tower` picks towers by hotkey, so it cannot place these; dragging the tower's card from the panel works instead (see procedural/skills/placing-towers.md). Binding a key in Settings > Hotkeys is Jack's call; the agent never changes settings. Ninja Kiwi stopped assigning defaults to new towers from Mermonkey (v44.0) onward; Beast Handler (v36.0) still has one.
 - A 2022 guide says placement hotkeys need the "click and drop" placement style; current behavior unverified. Settings > Hotkeys can restore defaults.
 - Placement feel (general knowledge, verify in game): after choosing a tower, its range circle follows the cursor; an invalid spot shows the tower red; click to place; Esc cancels.
 

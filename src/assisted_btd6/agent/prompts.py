@@ -82,9 +82,9 @@ Do this:
 2. Explain each with game knowledge: which bloon properties beat which towers, where the
    money went, what was missing and when it was needed. `recall` your semantic memory.
 {research}3. Consolidate your lessons like sleep does: write new ones with `remember_lesson`,
-   `judge_lesson` those this game confirmed or contradicted, merge overlapping ones with
-   `rewrite_lesson` and retire wrong ones with `retire_lesson`. Aim for a short list of
-   sharp, specific lessons that would change what you do next game.
+   `judge_lesson` those this game confirmed or contradicted, and retire wrong ones with
+   `retire_lesson`. Keep prior claims and evidence visible; do not silently rewrite them.
+   Aim for sharp, specific lessons that would change what you do next game.
 4. Finish with the structured summary: a short story of the game, what worked, what failed,
    and the concrete plan for next time.
 """

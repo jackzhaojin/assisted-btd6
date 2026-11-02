@@ -3,6 +3,11 @@
 Written by the agent from its own play (`lessons.jsonl` is the source of truth).
 Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
+## game
+
+- [L058] (do, game, +0/-0, seen 2026-11-01, 2026-11) Golden Bloon plan from research (unconfirmed in play): spawns one per 10-round block from round 21, so only aim for round 21+. Ice Monkey 0-1-2 to 0-2-2 near the track start with a camo village (x-2-x) beside it, plus a top-path Glue Gunner. No global-range towers (Sniper, Sub with Intel, Heli): they make the bloon jump past the defense. Camo support by round 30, Lead by 40.
+- [L059] (avoid, game, +0/-0, seen 2026-11-01, 2026-11) When mouse clicks stop landing but keyboard works (Escape backs out), stop retrying: ask Jack to restore full screen on one monitor. See skills/ui-safety.md.
+
 ## general
 
 - [L011] (do, general, +1/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Spend cash at the start of the final round, not near its end: the game ends the instant the final round's last bloon pops, and unspent cash is wasted ($19,884 on Monkey Meadow Medium, $3,181 on In The Loop Easy).
@@ -40,6 +45,16 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L053] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Golden Bloons (standard games, once per 10 rounds from round 21 per search snippets): every hit does 1 damage and the bloon warps to a random spot after each hit; Ice freezes it so it cannot warp, Glue slows it; 0-2-2 Ice is the common answer with camo support by round 30; avoid Snipers and rapid-fire towers. Needs verification in play.
 - [L055] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Before placing, take a quick map overview: find where the lane enters (arrow chevrons, green and orange for two entrances) and where it loops, then pick spots with lane on several sides. A map that did not match the tile I clicked (Resort instead of Monkey Meadow) means the map list had paged; read the map name in the first screenshot of every game.
 - [L057] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) An Easy 40-round game did not produce a Golden Bloon pop even with two Ice Monkeys 0-2-2; yellow bloons did appear in rounds 28 to 31 but the goal stayed 0/1. Golden Bloons may need Medium or Hard, a later round, or a different tower; check the round tips and the Goals screen right after the round they appear.
+- [L060] (avoid, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Easy In The Loop at fast forward: a thin defense (Sauda, 2 Boomerangs, free Dart, Ice 0-2-2, Glue, Village, Alchemist) held until round 38 then lost all 200 lives in about 10 seconds at round 39 to a zebra/rainbow/ceramic wave. Cash piled up to 11,000 unspent. Spend cash every round; real damage towers must exist by round 30, not support pieces only.
+- [L061] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Golden Bloon plan check: even with Ice 0-2-2 and a camo village at round 22-38 the Goals screen was not checked mid-run, so it is unknown whether a pop happened. After each round 21 to 40 look for the Pop Golden Bloons counter, and slow the game to normal speed around the rounds where a gold bloon is expected.
+- [L062] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) The Python click loop (capture, read, click) works: pyautogui clicks need a tower card click, then two small mouse moves over the spot, then a click to place. Window rect factor f = 1440/1100 when screenshots are downscaled to 1100 wide.
+- [L064] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Generate Cash team goal does not count cash from popping; the victory card showed Cash Generated 0 and the goal stayed 30,103. It needs income-type cash (Banana Farms, Benjamin, Merchantman).
+- [L065] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Easy rounds 21 to 39 showed no distinct Golden Bloon (yellow bloons are ordinary). Pop Golden Bloons stayed 0/1 after two Easy games; try Medium or Hard, and watch for a gold-coloured bloon with a sparkle.
+- [L068] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Placement must be done by dragging slowly: pick the card, move the mouse a few pixels at a time, screenshot, and only click when the ghost is not red. Never click blindly.
+- [L069] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) When cash is over about 5,000 stop: press Escape to pause, turn Auto Start off in the pause menu, make a spending plan, spend it all, turn Auto Start back on and press Continue. Unspent cash in the late rounds is how both Easy and Medium runs nearly died.
+- [L070] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Real drag and drop works for placing towers: mouse down on the card, 30 small mouse moves (0.03s each) to the spot, short pause, mouse up. It beat click, hover, click and avoids stuck red ghosts.
+- [L071] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Pack towers in a hex (one in the middle, up to six touching around it) inside the range circle of a Village, Alchemist or hero, because every buff is range-based. Place pixel by pixel with slow drag and drop.
+- [L072] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Drag and drop research (unverified, fan sources): Nudge mode keeps the tower where it was if you release on an invalid spot; to fine-tune press away from the tower and drag in tiny steps. Hotkey placement: hover, press the tower key, then click; Shift may keep the tower selected for more.
 
 ## map:in-the-loop
 
@@ -64,6 +79,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L045] (do, tower:banana-farm, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Marketplace (Banana Farm 0-0-3) pays $320 per round ($400 at 2-0-3) automatically with no collecting; build it early on Hard (before round 20) because income compounds, instead of banking 20k+ by round 70.
 
+## tower:bomb
+
+- [L063] (do, tower:bomb, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Two Bomb Shooters (4-0-2 and 2-0-3) beside the lower lane plus an Ice 0-2-2 won In The Loop Easy at 200 lives where the support-heavy build died at round 39. Buy Bomb Shooters by round 10 and upgrade each round.
+
 ## tower:buccaneer
 
 - [L020] (fact, tower:buccaneer, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Merchantman (Buccaneer 0-2-3) income counts toward the Generate Cash social-season goal: about 6,600 cash generated across a Medium game with one Merchantman from R30.
@@ -82,6 +101,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L035] (fact, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Corvus has a 15-spell Spellbook (button on his panel) and an 800 mana pool; Spirit Walk asks for a target (cancel with its X). Simple heroes (Obyn, Quincy, Benjamin) are better while learning; use Corvus only when a quest needs him.
 - [L041] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Sauda is a melee hero: put her in a loop or at a crossing where the lane passes on several sides. A top-path Alchemist (Berserker Brew, 1,190) within range buffs her damage and speed; the Alchemist's top path is what makes it worthwhile.
 - [L049] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Hard and Alternate Bloons Rounds on this account start at round 3 and prices are about 8% above Medium (Sauda 585, Alchemist 595, Ninja and Druid 430, Ice 430). A buff tower must sit inside the hero's range: put the Alchemist right beside Sauda, not across the loop, or Berserker Brew does not reach her.
+- [L066] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Click a tower to see its range circle before relying on it. Sauda's melee range is short and only touches part of one lane, so she needs buffs (Monkey Village for range, a top-path Alchemist next to her) or she contributes little. A tower that is buffed shows small buff icons beside it.
 
 ## tower:sniper
 
@@ -92,3 +112,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:sub
 
 - [L012] (do, tower:sub, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Monkey Sub with Advanced Intel (2-0-x) shoots any bloon another tower can see, so next to an infinite-range Sniper even a Sub in a tiny pond covers the whole map. Sub 2-0-4 plus Sniper 4-2-0 and Brickell won In The Loop Easy with no leaks.
+
+## tower:village
+
+- [L067] (do, tower:village, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Primary monkeys (Dart, Boomerang, Bomb Shooter, Tack, Ice, Glue) are all buffed by a Monkey Village: Bigger Radius, Jungle Drums, Radar Scanner (camo) and Primary Training. Place the Village so its circle covers the main towers and the hero; if the ghost is red you are on a tower or the track, so nudge a few pixels at a time.
