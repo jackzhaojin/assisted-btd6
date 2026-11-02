@@ -22,8 +22,8 @@ Account build: Bloons TD 6+ (Apple Arcade) "tends to receive updates later and s
 |---|---|---|
 | v57.4 | 22 Oct 2026 | Current. Bug fixes only (Another Brick Halloween crash, featured-challenge auto-complete, crate visual) [v57.4] [trust: high] |
 | v57.3 | 20 Oct 2026 | S.P.I.D.E.R. could one-shot bosses (fixed); Halloween crash introduced [trust: high] |
-| v57.2 | 15 Oct 2026 | Skywarden, Supply Drop, cash-counter and S.P.I.D.E.R. fixes; Sniper/Desperado pistol pierce capped at 1 (no gameplay effect) [trust: high] |
-| v57.1 | 12 Oct 2026 | x-4-x Sniper bullets default to Sharp again (1-x-x restores Normal); Elite Defender passive restored to 4x; Rubber to Gold and Bloon Trap exploit fixes; Skywarden fixes [trust: high] |
+| v57.2 | 15 Oct 2026 | Skywarden, Supply Drop, cash-counter and S.P.I.D.E.R. fixes; Sniper bullet and Desperado pistol pierce capped at 1 (no gameplay effect) [trust: high] |
+| v57.1 | 12 Oct 2026 | x-4-x Sniper bullets now Sharp by default (were Normal; 1-x-x restores Normal); Elite Defender passive restored to 4x; Rubber to Gold and Bloon Trap exploit fixes; Skywarden fixes [trust: high] |
 | v57.0 | 6 Oct 2026 | Sniper Paragon S.P.I.D.E.R. Monkey, map Ship Capture, Insta Monkey store rework, Paragon power rework, Monkey Knowledge can be toggled one by one; balance on 14 towers [v57.0] [trust: high] |
 | v56.1-56.3 | 12-20 Aug 2026 | Skywarden bug fixes, Skywarden allowed in most Quests, Geraldo and Impoppable price bugs (56.2) and their fix (56.3) [trust: high] |
 | v56.0 | 4 Aug 2026 | Added **Skywarden** (Magic, $205). Short balance list "to see the impact the new Skywarden has" [v56.0] [trust: high] |
@@ -44,7 +44,7 @@ Account build: Bloons TD 6+ (Apple Arcade) "tends to receive updates later and s
 | Ver | Tower | Change | Practical effect | Buff/nerf |
 |---|---|---|---|---|
 | 57.0 | Dart | 0-0-3 Crossbow pierce 4 to 5 (+1 on 1-0-3/2-0-3); 0-0-4 crit 50 to 60; 0-0-5 Crossbow Master fires 2 parallel bolts at half speed | Crossbow line hits groups better; Crossbow Master scales better with pierce buffs | Buff |
-| 57.0 | Bomb | 0-x-2 frags (Mauler/Assassin/Elim): +1 pierce penalty per bloon, ability frags 16 to 8; 3/4/5-0-2 frag pierce +1; **Bomb Blitz passive triggers once per round**; missile spawn heights lowered | Frag blimp damage scales less with pierce buffs; Blitz is a one-leak-per-round safety net, not repeated insurance | Nerf (mid frag, Blitz) |
+| 57.0 | Bomb | Frags on 0-x-2 (Mauler/Assassin/Elim included) and 1/2-0-2: pierce 1 to 2 but a new +1 pierce penalty per bloon; Assassin/Elim ability frags 16 to 8; 3/4/5-0-2 frag pierce +1; **Bomb Blitz passive triggers once per round**; missile spawn heights lowered | Frag blimp damage scales less with pierce buffs; Blitz is a one-leak-per-round safety net, not repeated insurance | Nerf (mid frag, Blitz) |
 | 57.0 | Ice | Freeze now applies after damage (all tiers) | Buffed Ice (perks, artifacts) no longer fails to freeze; neutral in normal play | Fix |
 | 57.0 | Glue | 0-2-0 Glue Splatter $970 to $650; 0-4-0 Glue Strike $4,000 to $4,500 (+$180 overall); 0-0-1+ glue 24 s to 18 s; blimp glue 9 to 6.75 s (MOAB Glue), 12 to 9 s (Relentless), 18 to 13.5 s (Super Glue); Liquefier/Solver puddles with 0-0-1 16.8 to 12.6 s | MOAB Glue 0-2-3 is $320 cheaper ($5,255) but holds blimps 25% shorter | Mixed |
 | 57.0/57.1 | Sniper | Supply Drop gets "Ammo Swap": cash crate ($1,100; $3,000 at Elite) OR ammo crate (+3 pierce, 2x damage, 2x lifespan, Normal type, 6 shots; Elite shares it with 2 nearby Snipers). 57.1: x-4-x bullets Sharp by default, 1-x-x restores Normal | **0-4-x / 0-5-x Snipers no longer pop lead without the top path** (or a live ammo crate). The account's 2-5-0 still pops lead; a 0-5-2 does not | Mixed |
@@ -180,7 +180,7 @@ Round ends: Easy R40, Medium R60, Hard R80, Impoppable/CHIMPS R100. The wiki use
 | Buccaneer 0-1-0 Grape Shot ($950); 3-1-0/3-2-0 Destroyer ($5,000/$5,500) | Grape Shot excels where the track surrounds the boat; Destroyer handles R40 and beyond | Water maps [trust: medium] |
 | Druid 1-3-0 Druid of the Jungle ($2,400) | "Immensely powerful" on one-lane-per-round maps; weak on multi-lane | All [trust: medium] |
 | Wizard 1-2-0 Wall of Fire ($1,525) or 0-3-2 Dragon's Breath ($5,250) | Fire wall pops everything passing except purple (and camo without x-x-2) | All; needs a purple answer [trust: medium] |
-| Beast Handler Barracuda / Adasaurus at Power 6 | Wipe the early game except camo (Adasaurus also pops lead) | CHIMPS favourite; heavy micro [trust: medium] |
+| Beast Handler Barracuda / Adasaurus at Power 6 | Wipe the early game except camo and lead (Adasaurus pops lead; Barracuda does not) | CHIMPS favourite; heavy micro [trust: medium] |
 | Engineer 1-0-0 Sentry Gun | Good early tower under $1,000 | All [trust: medium] |
 | Mermonkey base / 3-0-1 Abyss Dweller | Cheap high grouped damage; water bonus | All [trust: medium] |
 | Spike Factory 0-0-0/1-0-0 | Tanks leaks and early camos (to about R37 on single lanes) | All [trust: medium] |
@@ -203,7 +203,7 @@ Round ends: Easy R40, Medium R60, Hard R80, Impoppable/CHIMPS R100. The wiki use
 | Spectre (Ace 2-0-4) with a 2-2-0 Village | "Solos the first 80 rounds on nearly all maps"; simplifies Hard and ABR | Standard Hard [trust: medium] |
 | Glaive Lord 5-2-0 / 5-0-2 ($36,320 for 5-2-0) | Affordable in the 70s, wipes mid game, strong late | All [trust: medium] |
 | Monkey Bank 0-3-0 farms, Monkeyopolis | Best cash in its price range; Monkeyopolis recommended for Impoppable | Standard only [trust: medium] |
-| Problem rounds: 63 (122 ceramics in 3 waves), 64 (9 MOABs), 75 (6 BFBs), 76 (75 regrow ceramics), 78 (72 camo ceramics) | Need grouped popping and spare abilities | All [trust: high for round contents] |
+| Problem rounds: 63 (122 ceramics in 3 waves), 64 (9 MOABs), 75 (6 BFBs), 76 (75 regrow ceramics), 78 (72 camo ceramics) | Need grouped popping and spare abilities | All [trust: medium for round contents: counts from the wiki strategy page; `rounds.json` says R75 has 7 BFBs and R76 60 regrow ceramics] |
 
 ### Late game (R81-100) and the win-condition idea
 
@@ -215,7 +215,7 @@ bought by the early 80s, then support them. [trust: medium]
 |---|---|
 | Perma-Spike 1-0-5 ($37,250) | Tanks leaks on almost any map; pair with Drums + 3-0-1 Brew |
 | Glaive Lord | Simple on beginner maps, strong on expert maps |
-| Comanche Commander 1-0-5 ($49,800) | Best on single-lane alternating maps; pair with Geraldo and Glue Storm |
+| Comanche Commander 1-0-5 ($49,800; the CHIMPS page itself says 2-0-5, $50,300, Quad Darts plus Pursuit) | Best on single-lane alternating maps; pair with Geraldo and Glue Storm |
 | Carrier Flagship, Pirate Lord | Water; pair with Brickell |
 | The Bloon Solver 5-2-0 | Best vs clumped low blimps and super ceramics; pair with Carpet of Spikes |
 | BEZ 2-0-5 | Clears late game with camo, Stim and lead support |
@@ -249,7 +249,7 @@ carry), Shattering Shells (R98). Keep money for R100: Spike Storm or First Strik
 | Village 2-0-0 Jungle Drums / 2-2-0 | $3,100 / $5,350 | +17.6% attack speed (0.85x cooldown) to everything in radius; 0-2-0 Radar adds camo to all of them; cheaper than buying camo on several towers separately [trust: high for numbers] |
 | Village 0-3-0 MIB | $10,950 | Everything in radius deals Normal damage: lead, black, purple, frozen stop mattering; the "permanent, no timing" DDT answer, pricier than Embrittlement or Glue Strike [v57.3] [trust: medium] |
 | Alchemist 3-2-0 Brew / 4-2-0 Stim | $3,275 / $6,125 | Brew: +1 dmg, +2 pierce, +10% range, 0.9x cooldown for 25 shots or 5 s; Stim: +1, +3, +15%, 0.85x for 40 shots or 12 s. Flat buffs favour fast, multi-projectile towers (Bloonjitsu, Triple Guns, Destroyer, Tack Zone); very fast towers burn the shot limit. 2-0-0 Acidic Dip alone gives lead popping [v51.2] [trust: high for numbers] |
-| Glue 0-2-3 MOAB Glue | $5,255 | Cheap blimp slow (0.625x) that also works on DDTs; 0-2-4 Relentless and 0-2-5 Super Glue chain-stun groups. Holds blimps 25% shorter since v57.0 [trust: medium] |
+| Glue 0-2-3 MOAB Glue | $5,255 | Cheap blimp slow (0.625x) that also works on DDTs once something gives it camo detection (Glue Gunner cannot target camo; e.g. Village Radar); 0-2-4 Relentless and 0-2-5 Super Glue chain-stun groups. Holds blimps 25% shorter since v57.0 [trust: medium] |
 | Glue 1-4-0 / 2-4-0 Glue Strike | $7,625 / $7,925 | Screen-wide glue that removes Lead immunity and makes bloons take more damage; 1-4-0 soaks all layers (dense rounds), 2-4-0 for midgame [trust: medium] |
 | Ice 4-2-0 Embrittlement | $5,200 | Debuffed bloons take +1 from everything and lose lead and frozen immunity; removes camo and regrow; "a MIB skip" in a small area [trust: medium] |
 | Engineer 0-4-0 Overclock | $15,350 | Big temporary buff to one tower; full uptime on tier-4 towers (Orca); best on the single most expensive carry; heroes only 30 s since v54 [trust: medium] |
@@ -257,7 +257,7 @@ carry), Shattering Shells (R98). Keep money for R100: Spike Storm or First Strik
 | Ninja 0-4-0 Bloon Sabotage | $7,450 | Ability halves bloon speed (strongest vs DDT rounds); does not slow children that spawn during it [trust: medium] |
 | Boomerang 2-0-4 / 0-2-4 MOAB Press | $5,195 / $5,140 | Knocks blimps back; 2-0-4 on one-entrance maps, 0-2-4 with several entrances [trust: medium] |
 | Sniper 4-2-0 Maim MOAB | $11,200 | Stuns blimps (MOAB 3 s, BFB 1.5 s per hit), shrapnel spreads stuns to groups and DDTs [trust: medium] |
-| Beast Handler Giant Condor 0-0-4 | (power-dependent) | Grabs blimps back and onto other lanes; needs Power 17+ for a second BFB [v43] [trust: medium] |
+| Beast Handler Giant Condor 0-0-4 | $12,420 (plus merged handlers for more Power) | Grabs blimps back and onto other lanes; needs Power 17+ for a second BFB [v43] [trust: medium] |
 
 Standard vs CHIMPS differences (synthesized from WK and CP): in standard modes you may sell and rebuy (a temporary fix
 costs only the 30% you lose), and income works (farms, Merchantman, Monkey Town, Supply Drop cash, Bloon Trap), so
@@ -270,16 +270,16 @@ for Impoppable, CHIMPS and freeplay. [trust: medium]
 
 ## 4. How to choose a crosspath
 
-The rule: one path to 5, one to 2, the third stays 0. The side path's two tiers are cheap (usually $100-$1,300 total)
+The rule: one path to 5, one to 2, the third stays 0. The side path's two tiers are cheap (usually about $300-$1,300 total; Village and Super side paths cost $1,900-$4,500)
 compared with the main path, so they are about what the main path is missing, not about raw power. [trust: high for the rule]
 
 What the 2-tier side path usually adds (from the per-upgrade wiki strategy sections, synthesized):
 - **Camo**: Dart 0-0-2, Sniper 0-1-0, Desperado 0-1-0, Mermonkey 0-0-1, Mortar 0-0-1 (since v56), Buccaneer 0-0-2,
   Ace 0-2-0, Heli 0-2-0, Dartling 0-1-0, Wizard 0-0-2, Super 0-0-2, Skywarden 2-0-0, Beast 0-0-2 (Horned Owl).
-- **Lead / Normal damage**: Sniper 1-0-0, Boomerang 0-0-2, Buccaneer 0-2-0 (fire), Sub 0-2-0, Spike 2-0-0 (White Hot),
+- **Lead / Normal damage**: Sniper 1-0-0, Boomerang 0-0-2, Buccaneer 0-2-0 (fire grapes only), Sub 0-2-0, Spike 2-0-0 (White Hot),
   Druid 1-0-0, Ice 2-0-0, Skywarden 0-2-0 (plasma, since v57), Beast 0-2-0 (Adasaurus), Alchemist 2-0-0 (gives it).
-- **Attack speed**: Bomb 0-1-0/0-2-0, Ninja 1-0-0, Sniper 0-0-1/0-0-2, Buccaneer 1-0-0, Ice 1-0-0, Dartling 0-2-0,
-  Glue 0-x-0 (speed + pierce), Heli 1-0-0/2-0-0.
+- **Attack speed**: Bomb 0-1-0/0-2-0, Ninja 1-0-0, Sniper 0-0-1/0-0-2, Buccaneer 1-0-0, Ice 0-1-0, Dartling 0-2-0,
+  Heli 0-0-2 (Heli 1-0-0 instead doubles darts per volley; 2-0-0 is Pursuit).
 - **Pierce / area**: Glue 0-1-0/0-2-0, Boomerang 2-0-0, Ninja 0-0-1/0-0-2, Mortar 1-0-0/2-0-0, Bomb 1-0-0/2-0-0, Tack 0-0-x.
 - **Range or reach**: Dart 0-0-1, Bomb 0-0-1, Sub 1-0-0 and 2-0-0 (Intel), Buccaneer 0-0-1, Village 1-0-0, Skywarden
   1-0-0 (also buffs others' range).
@@ -288,8 +288,9 @@ What the 2-tier side path usually adds (from the per-upgrade wiki strategy secti
 
 Principles the wiki and community repeat [trust: medium unless marked]:
 1. **Fix the main path's limiting stat.** Slow, hard-hitting attacks want attack speed (Bomb Blitz 0-2-5, Elite Sniper
-   0-5-2, Pop and Awe 2-5-0, Dark Champion 2-0-4, Comanche Commander 1-0-5). Attacks that run out of pierce want
-   pierce (MOAB Glue 0-2-3, Relentless 0-2-4, Solver 5-2-0, MOAB Press 2-0-4 on single-entrance maps).
+   0-5-2, Dark Champion 2-0-4; Comanche Commander 1-0-5 takes Quad Darts' doubled darts instead). Attacks that run
+   out of pierce want pierce (MOAB Glue 0-2-3, Relentless 0-2-4, Solver 5-2-0, MOAB Press 2-0-4 on single-entrance
+   maps, Pop and Awe 2-5-0 for its extra damage, pierce and blast radius).
 2. **Self-sufficiency vs strength.** Take the camo or lead side path when nothing nearby provides it; take the stronger
    damage side path when a Village Radar/MIB, Glue Strike or an Alchemist covers the gap (Glaive Lord 5-2-0 with MIB or
    Glue support, else 5-0-2; Sky Shredder 5-2-0 for camo and double camo damage vs DDTs, else 5-0-2).
@@ -334,17 +335,17 @@ This adds current-patch consensus and corrections to `combos-and-theory.md` sect
 
 | Threat (first round) | Cheap answers now (Medium total) | Strong / late answers | Current-patch notes and corrections |
 |---|---|---|---|
-| Camo detect (R24, R33) | Ninja $400, Desperado 0-1-0 $450, Dart 0-0-2 $490, Mermonkey 0-0-1 $500, **Skywarden 2-0-0 $520**, Sniper 0-1-0 $600, **Mortar 0-0-1 $800** | Village 0-2-0 Radar $3,450 for a cluster; Etienne L8 global; Druid 4-0-0 Ball Lightning ($7,800) | Mortar 0-0-1 detects camo since v56.0 (memory lists 0-0-3). Druid camo is at 4-0-0 since v54.0 (towers.json says tier 5). Sub only borrows vision (2-0-0); its own camo needs the Paragon [v56.0] [trust: high] |
+| Camo detect (R24, R33) | Ninja $400, Desperado 0-1-0 $450, Dart 0-0-2 $490, Mermonkey 0-0-1 $500, **Skywarden 2-0-0 $520**, Sniper 0-1-0 $600, **Mortar 0-0-1 $800** | Village 0-2-0 Radar $3,450 for a cluster; Etienne L8 global; Druid 4-0-0 Ball Lightning ($7,800) | Mortar 0-0-1 detects camo since v56.0. Druid camo is at 4-0-0 since v54.0 (towers.md and towers.json agree as of 2026-11-02). Sub only borrows vision (2-0-0); its own camo needs the Paragon [v56.0] [trust: high] |
 | Decamo (R78, R90+ DDTs) | Ninja 0-2-0 $1,050; Sub 3-0-0 $1,655 (3-0-1 $2,105 more consistent); Engineer 0-3-0 Foam $1,850; Signal Flare 0-0-3 $2,300; **Ice 3-0-0 Ice Shards $2,400** | Ice 4-x-x Embrittlement; Mermonkey 0-0-3 ($2,780, non-blimp); Skywarden 4-0-0 Galesage disables camo in range ($4,720); Temple Storm Blast (v57) | Ice decamo starts at 3-0-0, not 4-0-0. CP43: Foam decamos DDTs if aimed off-track; Signal Flare's pierce can leak R78; Shimmer whiffs; Submerge is slow. Galesage now also decamos DDT children (v57.0 fix) [trust: medium] |
 | Lead (R28) | Bomb $375, Alchemist $550, Wizard 0-1-0 $550, Mortar $600, **Skywarden 0-2-0 $655** (plasma), Sniper 1-0-0 $700, Boomerang 0-0-2 $715, Druid 1-0-0 $750, Ice 2-0-0 $900 | Glue Strike removes lead immunity screen-wide; MIB; Alchemist Acidic Dip (2-0-0 $1,150) for a carry | New: Desperado 3-0-0 Big Iron pops lead ($1,900, v56.0); Skywarden Thundering Arc is plasma since v57.0. Lost: 0-4-x/0-5-x Sniper bullets are Sharp since v57.1 unless 1-x-x [trust: high] |
-| Purple (R25) | Anything sharp, normal or explosive: Sniper, Dart, Bomb, Mortar, Ninja | MIB makes fire/energy towers work | Traps: Wizard fire paths, Buccaneer Hot Shot, Dartling Laser Cannon, Druid lightning, Super 2-0-0, and now Skywarden 0-1-0 (energy) and 0-2-0 (plasma) [v57.0] [trust: high] |
+| Purple (R25) | Anything sharp, normal or explosive: Sniper, Dart, Bomb, Mortar, Ninja | MIB makes fire/energy towers work | Traps: Wizard fire paths, Buccaneer Hot Shot, Dartling Laser Cannon, Druid lightning, Super 1-0-0+ (Laser Blasts are energy), and now Skywarden 0-1-0 (energy) and 0-2-0 (plasma) [v57.0] [trust: high] |
 | Fortified (R45 leads, R46 ceramics, R62 MOABs) | Alchemist 0-2-0 Perishing Potions $1,275 strips Fortified from non-blimps and adds blimp damage | Mortar 0-0-4 Shattering Shells $11,800 de-fortifies blimps up to BFB (R98 niche; 2-3 MOAB Presses often better) | No 2026 changes found [trust: medium] |
-| Regrow (R17; regrow ceramics R59, R63, R76) | Village 0-1-0 Grow Blocker $1,450 (pauses in radius); Druid 0-2-0 Heart of Oak $1,000 (removes); Foam $1,850 | Ice 3-0-0+ removes; Mortar 0-0-4/0-0-5 decamo blast removes regrow from any bloon (v55.2); Druid Paragon blocks globally (v56.0) | R76 (75 regrow ceramics) is a common dead end when abilities were spent on R75 [trust: medium] |
+| Regrow (R17; regrow ceramics R59, R72, R76) | Village 0-1-0 Grow Blocker $1,450 (pauses in radius); Druid 0-2-0 Heart of Oak $1,000 (removes); Foam $1,850 | Ice 3-0-0+ removes; Mortar 0-0-4/0-0-5 decamo blast removes regrow from any bloon (v55.2); Druid Paragon blocks globally (v56.0) | R76 (75 regrow ceramics per the wiki strategy page, 60 per `rounds.json`) is a common dead end when abilities were spent on R75 [trust: medium] |
 | Ceramic rush (R63, R76, R78) | Druid 3-0-0 Druid of the Storm $3,300 ("cheap and strong ceramic counter"); Ice 0-3-2 Arctic Wind stall $4,000; Heli 0-3-0 Downdraft $5,900; Dragon's Breath | Artillery Battery 2-4-0 ($9,700) ability; Spiked Mines; Glaive Lord; Striker L3 "shuts down 63" | R63's three waves are too close for one ability: needs raw group popping. The Steam-era "Ice 0-2-4 Icicles for R63" predates the v54.0 Icicles rework; treat as unverified [trust: medium] |
 | MOAB (R40, Easy final) | Bomb 0-3-0 Mauler $2,025 (2-3-0 $2,925); Fighter Plane 3-0-0 $2,800 (obstacle maps); Beast 3-0-0 Great White $3,230 (band-aid); Druid of the Storm; hero ability | Destroyer 3-1-0 ($5,000); brewed Triple Guns; Sniper 3-0-x/4-0-x | Wiki: "the hardest challenge of the early game": prepare single-target damage plus ceramic cleanup [trust: medium] |
 | BFB (R60, Medium final) | Heli 0-1-3 MOAB Shove $5,800 ("can essentially stop a single BFB"); MOAB Glue 0-2-3 $5,255 slow | Bomb 2-4-0 Assassin ability ($6,375); Sniper 4-2-0 Maim (BFB stun 1.5 s); Buccaneer 0-4-0 Monkey Pirates hook ($6,250); Orca (BFB instakill); Condor | MOAB Shove still works on BFBs; blimp glue now 6.75 s [v57.0] [trust: high] |
 | ZOMG (R80, Hard final) | (none cheap) | Bomb 0-5-0 MOAB Eliminator ($31,475 for 0-5-0); Orca 64 one-shots ZOMGs; Pirate Lord hooks 2; Tsar Bomba stuns; Thunder's Decree combo stun reaches ZOMGs (wiki: easiest with three same-path Skywardens together); Tech Terror knockback | **MOAB Shove no longer pushes ZOMGs (v57.0, undocumented)**; Ice Snowstorm/Glue still slow them [trust: high] |
-| DDT (R90+; camo + lead + black, pink speed) | Glue 0-2-3 MOAB Glue slows them; Foam decamo; Perma-Spike with 1-x-x (White Hot pops lead, spikes hit camo) | MIB; Embrittlement + Sabotage; Glue Strike/Storm (wiki: Storm covers all CHIMPS DDT rounds; CP43: less reliable after Storm nerfs); Maim 4-2-0; Spike Storm 1/2-4-0; Pre-emptive Strike; Orca 64; Snowstorm 2-4-0 | Only Impoppable, CHIMPS and freeplay reach R90. Sources disagree on Glue Storm reliability [trust: medium] |
+| DDT (R90+; camo + lead + black, pink speed) | Glue 0-2-3 MOAB Glue slows them (needs camo detection from elsewhere); Foam decamo; Perma-Spike (spikes hit camo; lead needs 2-0-5 White Hot Spikes or an Acidic Mixture Dip, the usual 1-0-5 does not pop lead) | MIB; Embrittlement + Sabotage; Glue Strike/Storm (wiki: Storm covers all CHIMPS DDT rounds; CP43: less reliable after Storm nerfs); Maim 4-2-0; Spike Storm 1/2-4-0; Pre-emptive Strike; Orca 64; Snowstorm 2-4-0 | Only Impoppable, CHIMPS and freeplay reach R90. Sources disagree on Glue Storm reliability [trust: medium] |
 | BAD (R100) | (none cheap) | Single-target burst: Sub 0-4-0 First Strike ($15,425; can one-shot the BAD's insides if fired just after the BAD reaches its last damage phase), Spike 0-4-0 Spike Storm ($11,900), Desperado 5-0-0 Blazing Sun ($24,200), Ezili L20 Hex, MOAB Eliminator with Striker L20, Cripple MOAB 5-0-2 debuff | BAD is immune to all tower slowdowns (wiki); stall-based defenses fail here. Save money for it [v55.1] [trust: medium] |
 
 ---

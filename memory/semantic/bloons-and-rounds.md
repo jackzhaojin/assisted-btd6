@@ -75,7 +75,7 @@ Rule of thumb: every defense needs, at the spot where bloons pass, (1) something
 | **Ceramic** | **38** (2) | 43, 46 (fortified), 47, 49, 51 (camo) |
 | **MOAB** | **40** | 50, 52-58 |
 | Fortified | 45 (leads), 46 (ceramics), 62 (MOABs) | |
-| Regrow ceramic | 59 | 63, 72, 74, 76 |
+| Regrow ceramic | 59 | 67 (fortified camo), 72, 74, 76, 83 (per `rounds.json`; R63 is 75 leads + 122 plain ceramics) |
 | Camo lead | 59 | 90, 95 (fortified camo regrow leads) |
 | **BFB** | **60** | 65, 68, 72-79 |
 | **ZOMG** | **80** | 85, 87, 88 |

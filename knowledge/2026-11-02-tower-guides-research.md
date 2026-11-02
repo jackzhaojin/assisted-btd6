@@ -109,7 +109,7 @@ currency advice). They fixed only what a source showed wrong, in place.
 | towers-military | about 450 | all correct | 13 |
 | towers-magic | about 400 | all correct | 15 |
 | towers-support | about 350 | all correct | 8 |
-| towers-meta | (review running) | | |
+| towers-meta | about 200 | all correct except the Condor cell and the side-path cost range | 18 |
 
 Typical fixes: an impossible upgrade sequence in a summary (2-3-0 to 0-4-1), wrong version tags on quotes,
 the Elite Sniper's targeting rule, Ice's blimp interactions (Snowstorm), Skywarden being the second-cheapest
@@ -142,6 +142,9 @@ camo-removal options. Conflicts the wiki itself cannot settle are tagged [unveri
 - Whether one Supply Drop still fires the others after v57.0 (the wiki says yes; confirm in a game with two).
 - Whether Ice 0-2-4 Icicles is still the R63 answer after its v54.0 rework.
 - Skywarden has almost no community consensus yet and is locked on the account; its section is provisional.
+- `rounds.json` (CyberQuincy, from game data, ~v52-53) and the wiki strategy prose disagree on R75 (7 vs 6
+  BFBs), R76 (60 vs 75 regrow ceramics) and R90 (50 vs 500 fortified camo regrow leads). `rounds.json` stays
+  the reference; watch those rounds in play.
 - v58 is due at the end of 2026 with a new Support tower; redo the affected sections when it lands.
 
 ## Sources
