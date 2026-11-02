@@ -93,6 +93,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L116] (fact, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Farming is a gamble on harder maps (Jack): the farm pays back only with 2-0-3 and enough rounds left. On Medium Three Mines it paid; on harder difficulty put money into defense first.
 - [L117] (fact, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Experiment game 8: farm 2-0-3 by round 22 raised cash generated to 12,075 (earlier games 9-11k) but ended lives did not improve (138). More income without more attackers does not make the defense stronger. Next experiment: Village before the Bomb Shooter and a third and fourth attacker by round 35.
 - [L118] (fact, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Game 10 (no farm, all cash into 3 Boomerangs 4-0-2, Bomb 3-2-0, Ice, Village+Radar): won at 120 lives with $21k idle and zero leaks until round 49. Leaks come from the round 49-57 waves, so keep $6k aside for Bomb Shooter tier 4 and Ezili level 10 before round 48. The farm is not needed to win Medium; it only helps the Generate Cash goal.
+- [L122] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Web research for build orders is thin (bloonswiki and reddit block fetch). Trust Jack's coaching and my own wins over web summaries; record exact placements and results from play, with a board screenshot at round 10, 30 and the win.
 
 ## map:in-the-loop
 
@@ -139,6 +140,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L022] (fact, tower:dartling, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Dartling Gunners fire toward the mouse cursor in Normal targeting. Park the cursor on the lane every monkey must pass (the exit lane worked) and do not move it; every Dartling then fires along that line.
 - [L030] (avoid, tower:dartling, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Do not use Dartling Gunners until the agent is better at mouse control: they aim at the cursor and every mistake leaks. Prefer Snipers (unlimited range), Dart Monkeys beside the road, Subs and Buccaneers on water.
+- [L123] (do, tower:dartling, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Few-monkeys goal (no more than 4 Monkeys, Alternate Bloons Rounds, Easy, 40 rounds): one locked Dartling Gunner taken to 2-4-0 (Hydra Rocket Pods then Rocket Storm, press 1 for the ability) won Spa Pits Easy at 200 lives with only hero plus Dartling placed. Choose the middle path over Laser Cannon (energy is a purple trap). Wait for cash instead of placing more monkeys.
 
 ## tower:farm
 

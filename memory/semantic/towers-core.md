@@ -142,3 +142,13 @@ Use Benjamin as the default hero in every non-CHIMPS game. Ezili is the weakest 
 - Monkey Buccaneer is very strong when it can use both sides of the water: put it in the middle of a pond or lake with track on both sides (The Cabin: the pond beside the bridge). 3-2-0 and 4-2-0 are both good.
 - Almost never buy hero level-ups with cash. Spend on towers and tower upgrades.
 - Whenever a map has water, build boats early (Jack: "boats are very good"; he dropped two on The Cabin). Do not skip them for land towers. Read the Buccaneer section of towers-military.md (3-2-0, 4-2-0, 1-4-0, 0-2-3 lines) before choosing a path; all three paths can be fun.
+
+## Build menu from research (2026-11-02, medium trust; confirm in play)
+Full notes: knowledge/2026-11-02-magic-builds-research.md, knowledge/2026-11-02-primary-village-builds-research.md, knowledge/2026-11-02-placement-research.md. Jack's coaching outranks all of this.
+- Village naming: Jungle Drums 2-0-0, Primary Training 3-0-0 ($3,900 cumulative), Radar Scanner is the middle path 0-2-0 (needs Grow Blocker first, about $3,450 total), 3-2-0 about $6,150. Primary Training and Mentoring buff only Primary towers (+1 pierce, +10% range, +25% projectile speed). Heroes, boats, Magic and Military get only generic buffs (range, Drums, radar).
+- Best-supported magic pair: Ninja 4-0-2 plus Alchemist 3-2-0 (about $8.8k). Put the Alchemist next to the carry (the Brew goes to the nearest unbrewed tower). Ninja sees camo from purchase; Alchemist 2-0-0+ lets it pop lead.
+- Cheap magic workhorses: Wizard 3-0-2 and 0-2-2; they cannot pop purple alone (pair with Ninja or Alchemist). Druid: Jack calls the 1-3-0 path strong; the research found it situational (single-lane maps). Test it in play before ranking it.
+- Strong primary crosspaths: Boomerang 4-0-2 / 4-2-0, Bomb 2-4-0 (ceramics) or 0-4-0 (blimps), Dart 0-2-3, Tack 3-2-0 only on bends, Glue 0-2-3 or 3-2-0, Ice 4-2-0 as support. Low-pierce many-projectile towers (Tack, Glue, Sharp Shooter) gain most from Primary Training; high-pierce Glaives barely notice.
+- Opening: free Dart, a second Dart and a Boomerang or Bomb, Village around round 12-15, spare money into a second tier-3 carry rather than a solo tier 4.
+- Plan the BFB answer by round 45 (Ninja Sticky Bomb 1-0-4, Bomb 0-4-0 Mauler, MOAB Glue slow).
+- Placement: on The Cabin the pond is split by the bridge; trees, the car and the cabin block placement and sight; valid land spots found in play were on the left grass beside the track. Park Path and Cubism ponds suit boats (track on all sides). Record exact anchor spots from wins with a board screenshot.
