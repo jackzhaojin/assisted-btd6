@@ -166,3 +166,6 @@ Before buying any tier, name the job, then take the path that does it. Always re
 
 ## Collection event / expert Impoppable (Jack, 2026-11-02)
 Primary guide: memory/procedural/skills/collection-event-expert-impoppable.md (BTD6 Fenix video, Benjamin on every expert map). Copy the video's base towers exactly, then spend extra cash on safety and new paths. Keep Benjamin with line of sight to the track. After any Village, check fortified-lead defense.
+
+## Druid of the Jungle (Jack, 2026-11-02)
+Druid of the Jungle (middle path tier 3, $895 on Easy) has global vine range: one of the strongest early-mid towers, and the fix for line-of-sight maps (Midnight Mansion). Jack said "132"; in his Midnight Mansion game he bought Hard Thorns and Heart of Oak (1-2-0) and then went for Druid of the Jungle, so the build is 1-3-0 (Hard Thorns lets the vines grab lead). Use several, and put the Druid where the MOABs travel. This overrides the older research note that called Druid situational.

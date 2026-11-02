@@ -1,0 +1,62 @@
+# Map notes: how the track runs and where towers go
+
+Per-map placement knowledge from my games and Jack's demos. Positions are described relative to map landmarks; pixel numbers (when given) are for the default window in the 1372x891 full-screen frame and shift if the window moves. Full builds and results live in the episodes listed in `memory/episodic/maps-beaten.md`. Read the map's section here before placing the first tower.
+
+## General (Jack, 2026-11-02)
+- Build more Druids of the Jungle (1-3-0). The middle tier 3 vine has global range, and Hard Thorns (top tier 1) lets it pop lead. Very strong on almost any map.
+- Defend where the lanes are: at entrances, where lanes overlap, and on the path the MOABs travel. Never only at the exit.
+- Spike Factory goes near the EXIT (Jack): it is strongest there, best on single-exit maps, and weaker on 2-lane tracks. A high spot with sight lines is for Snipers, not spikes.
+- Water with track on both sides: boats.
+
+## Midnight Mansion (advanced) - Jack's demo, specific to this map
+- Track: 2 entrance portals (top-left, top-right). Both lanes run along the top strip (they overlap there), down the side staircases, along the bottom, then up the centre into the exit portal under the skull. Flames and walls block line of sight. Most floor is invalid. Big towers fit only on the two $250 drawers (top corners). No Heli, no Banana Farm.
+- What works (Jack, Easy, 200 lives at round 24): put towers at the TOP by the entrance portals, where every bloon passes.
+  - Top-left portal: Ben beside the portal on the dark strip above the top lane, with the free Dart just below him (0-3-2 Triple Shot path, camo, Last targeting).
+  - Top-right portal: a Druid just below the portal beside the lane (1-2-0, then 1-3-0 Druid of the Jungle), plus a Wizard next to it (0-2-2, Wall of Fire and Monkey Sense, Shimmer later).
+- The two drawers (top corners, $250 each to remove) are optional. A cleared drawer is a high spot: Jack says Snipers there can see over the walls, which gives them effectively global range. Big towers (Spike Factory, Village) also fit there. I put a Spike Factory on the top-right drawer at round 33. Jack: it works, but it is not optimal. A Spike Factory belongs near the exit, where it is stronger, and on a 2-lane track it is weaker anyway. The drawer is a Sniper spot.
+- What fails: defending only the inner room by the exit (I lost about 10 lives a round and was down to 24 by round 13).
+
+## Dark Castle (expert)
+- Lanes leave the left forest and merge into one road to the castle gate (single exit). Defend along the merged road: Ben above it, Druids of the Jungle (two by round 20), Boomerang 4-0-2 below it, Spike Factory and a Bomb at the gate. 200/200 on Easy.
+
+## Muddy Puddles (expert)
+- Four wavy vertical lanes. Sub in the centre puddle covers lanes 2-3; Druids of the Jungle (global vines) between the lanes cover all four. Put camo on BOTH halves by round 24: rounds 36-39 cost me 82 lives with camo only on the right half.
+
+## Workshop (expert)
+- Single exit. Spike Factory at the exit (Jack). The machines block line of sight; place attackers right beside the belt.
+
+## #Ouch (expert)
+- Monkey Sub in the middle of the central pond reaches all four roads. Spike Factory where two exit roads meet (bottom-right block).
+
+## Infernal (expert)
+- Bloons enter at the top-left ramp and exit down the bottom-left ramp. Ben on the left cliff, Sub on the bottom-left water pad, Spike Factory on the left cliff by the exit from round 10 with White Hot. Round 37 (lead plus camo) kills a build with no lead popping on the lane.
+
+## Dark Dungeons (expert)
+- Better plan (2nd win, 126 lives, first try): two Druids of the Jungle by rounds 7 and 14 (below the Dart, upper-right room) held 196-200 lives to round 35. Add the Sharp Shooter and Bomb by round 33.
+- Three entrances at the bottom and walls everywhere; placement is very limited. Camo and damage are needed on every lane by round 24-30. Valid: left of the centre-left lane beside Ben, the doorway sides, the upper-right room, the pond (Sub).
+
+## Tricky Tracks (expert)
+- Towers only on the brick platforms between the tracks. Bloons clump and pause at the centre, so short-range towers next to the middle of the tracks hit all three lanes.
+
+## Cargo (advanced)
+- One lane until round 39, then a MOAB-only lane down the middle (trucks move). Towers right of the MOAB lane and below its first bend. Spend the bank on MOAB damage before rounds 55-60 on Medium.
+
+## Another Brick (advanced)
+- One long lane around the brick wall. Sub in the lower pothole, Boomerang inside the lower loop, Bomb at the bottom-left exit.
+
+## Underground (advanced)
+- Two short lanes through the centre. Everything in the central space; two Boomerang 4-0-2 cover both lanes.
+
+## Cornfield (advanced)
+- One long lane. Pay to clear the $350 middle-side corn patches next to the lane for Boomerang and Bomb spots.
+
+## Dark Path (advanced)
+- The track is the dark stream, ending in a diagonal down to the bottom-left exit. The left slope above that diagonal is the key spot (Boomerang, Spike Factory, Bomb).
+
+## Ship Capture (advanced)
+- Left and right ships alternate every 5 rounds (right 1-4, left 5-9, ...; both from 45). Keep both sides upgraded. The lanes merge down the middle of the deck.
+
+## Sanctuary (expert)
+- Bloons enter top-left and top-right, merge in the centre, and leave by four bottom exits. Towers fit on the stone pillars, which MOVE between rounds, and in the top basin when it holds water (it was dry at times). The dark floor is invalid.
+- Win (3rd attempt, 193/200): two Druids of the Jungle on the bottom pillars plus a Sniper 4-2-0 for camo. Drop towers onto a pillar's CURRENT spot and confirm at once, or place between rounds with Auto Start off.
+- First try (Easy): lost 167 lives by round 8 while placing with Auto Start on; restarted. Second try: Jack stopped me at round 1 ("Dart has to be closer to the track"). Turn Auto Start off before placing here, and keep short-range towers right next to the lanes.

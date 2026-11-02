@@ -1,20 +1,32 @@
-# Collection event: expert maps on Impoppable with Benjamin (from BTD6 Fenix)
+# Collection event farming: expert and advanced bonus maps with Benjamin
 
-Primary guide (Jack, 2026-11-02). Full breakdown and per-map frames:
-knowledge/2026-11-02-fenix-collection-event-expert-impoppable.md and knowledge/2026-11-02-fenix-collection-frames/.
+Primary guide (Jack, 2026-11-02): the BTD6 Fenix video breakdown in
+knowledge/2026-11-02-fenix-collection-event-expert-impoppable.md and its frames in
+knowledge/2026-11-02-fenix-collection-frames/. On 2026-11-02 I won 16 bonus-map games on Easy with the
+build below; results and builds are in memory/episodic/maps-beaten.md.
 
-Before the game: run preflight, open the frames for the map (named by map and round), read the
-chapter notes. Hero Benjamin. Impoppable = 1 life, no mistakes: verify every drop and upgrade.
+## Before each game
+- Run preflight: `uv run python scripts/preflight.py collection druid sniper` (prints towers-core, maps.md and this skill).
+- Read the map's section in memory/semantic/maps.md: track route, valid spots, and what failed. If the map is new, read its bloonswiki page (map layout, lanes, line of sight, recommended towers) in the in-app browser. WebFetch gets 403.
+- Pick the map with the BONUS REWARDS badge. Easy is the best candy rate for me: 12 candies on Easy expert (40 rounds, about 10 minutes) vs 15 on Medium advanced (60 rounds, about 25 minutes, and I lost Cargo Medium at round 59). Overwriting a saved game on the bonus map is allowed (Jack).
+- Window check: the default game window starts at x=92, y=70 in the 1372x891 frame. If it has moved, drag the title bar back before clicking map coordinates.
 
-Order (copy the video exactly, then add safety):
-1. Free Dart; Sub in water (Twin Guns, then 2-0-x Advanced Intel) or the map's opener from the frames.
-2. Benjamin about round 10-15, on the spot shown, with line of sight to the track (Trojan needs it).
-3. Camo by round 24 (Dart 0-0-2, Sniper NVG, or Sub Advanced Intel).
-4. Water maps: Buccaneer Grape Shot by r28, later 0-3-2.
-5. Sniper carry to 0-2-4 Full Auto (Strong targeting on Quad).
-6. Alchemist 3-2-0 touching only the Sniper.
-7. Village (2-0-4/2-0-5 with a farm, or the map's path); then CHECK FORTIFIED LEAD DEFENSE
-   (Buccaneer 0-3-2, Sub 4-2-0, or Perishing Potions).
-8. From about r87: Spike Factory 2-4-0/2-5-0 spam near the exit, spend the bank.
-After each base step: extra cash goes to safety (more camo, more lead, Glue slows) and to trying new
-paths. Fire abilities on cooldown. Save board screenshots at r10, r30, r60 and the win.
+## Settings while playing (Jack)
+- Speed x3 almost always. The button cycles speeds; check the icon after starting.
+- Auto Start ON by default. Turn it OFF whenever I am struggling (placements failing, lives dropping, a lot of unspent cash), place and upgrade, then turn it back on.
+- Fire abilities on cooldown (hotkeys 1-3).
+- Close tower panels with Escape, not the X (the X spot is the pause gear when no panel is open). Click on the game first so key presses reach it.
+
+## The build that worked (Easy, Benjamin)
+1. Ben first (Cheap Starter -25%), then the free Dart RIGHT NEXT TO the track (Jack: Darts must be close; check the range circle covers lane).
+2. Water map: Sub in the water early (2-0-2 by r8, 2-0-4 by r24-33; Advanced Intel gives camo coverage).
+3. Druid of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 on Easy) by round 7-13, and a SECOND one by round 14-20 (Jack: "build more 1-3 druids"; global vine range, lead with Hard Thorns). Then Heart of Thunder (2-3-0, $725) on each. This carried Dark Castle, Muddy Puddles, Sanctuary and Dark Dungeons.
+4. Camo by round 24 on EVERY lane: Druids cannot hit camo. Use Dart 0-0-2 / 2-0-4 Sharp Shooter, Sniper 0-1-0 / 4-2-0, or Sub Advanced Intel.
+5. Lead before rounds 28 and 37: Hard Thorns, Red Hot Rangs, White Hot spikes, Bomb.
+6. Boomerang 4-0-2 M.O.A.R Glaives is a good second carry on bends and crossings.
+7. Spike Factory near the EXIT (single-exit maps especially; 3-0-2 Spiked Balls, later Spiked Mines). Not on high spots: those are for Snipers.
+8. Round-40 MOAB: Bomb 2-4-0 MOAB Assassin (or Sniper Maim MOAB) bought by round 35-38. Spend the bank before the last MOAB rounds; never sit on more than about $3k after round 35 (Easy) or round 50 (Medium).
+
+## After each game
+- Write the episode summary (result, map route, build with coordinates, what leaked and why), add a row to maps-beaten.md, update the map's section in maps.md, and add lessons for anything new.
+- Restart is free (time only); never pay a Continue.

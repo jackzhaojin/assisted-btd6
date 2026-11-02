@@ -1,0 +1,6 @@
+# Ship Capture, Easy, Standard, Benjamin (collection bonus advanced map, 2026-11-02)
+
+Result: WON round 40 at 113/200. 7 towers, pops 11,153, Ben cash 6,855, $20,115 spent, 9 abilities.
+Map (bloonswiki, added in v57): a ship deck. Enemy ships on the left and right board via two planks each. The right ship invades rounds 1-4, 10-14, 20-24, 30-34; the left ship invades rounds 5-9, 15-19, 25-29, 35-39; both from round 45. The lanes merge and run down the middle of the deck to the stern. There is a $1,000 hatch that reveals water. The crow's nest fits small towers.
+Build: Ben by the mast (560,420); Dart right of the hatch (720,520), 2-0-4 by r34; Boomerang right of centre (615,465), 4-0-2 by r15; Dart left of the hatch (455,520), left at 0-0-0 until r39 (mistake); Boomerang left of centre (500,450), 4-0-2 by r22; Bomb below the hatch (560,600), 2-4-0 by r35; second Bomb on the left (400,440), 1-3-0 at r39.
+What went wrong: lives fell 200 to 103 on rounds 35-39, when the LEFT ship lanes were active. The left Dart had no upgrades and no camo, and the right-side towers did not reach the left planks. Fix: upgrade the towers on the side of the active ship before its 5-round block starts (the left ship starts at 5, 15, 25, 35).

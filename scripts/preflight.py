@@ -32,6 +32,7 @@ def skill(name: str) -> str | None:
 
 def main(names: list[str]) -> None:
     print((SEM / "towers-core.md").read_text())
+    print((SEM / "maps.md").read_text())
     for n in names:
         s = section(n) or skill(n)
         print(f"\n===== {n} =====\n{s if s else 'NO SECTION FOUND: use recall or towers-meta.md'}")
