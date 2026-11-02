@@ -95,6 +95,30 @@ abilities, water, footprint, tower XP, clicking).
   Darts, Ninja 4-0-1/4-0-2 with an Alchemist 4-2-0, Sniper (needs no careful placement), Sub 2-0-3 and
   Buccaneer on water, Druid 1-3-0 and Heli on single-lane maps, Bomb 2-3-0 for the first MOAB.
 
+## Review pass (fresh fact-checkers, 2026-11-02)
+
+Because these files are core memory, each guide got a second, independent agent that did not write it and
+was told not to trust it. Each checked prices and build totals by script against the wiki, patch claims
+against the update histories and v54.0-v57.4 notes, mechanics against the tower and stats pages, crosspath
+picks against the upgrade strategy sections, and policy (no dashes, no scripted build orders, no settings or
+currency advice). They fixed only what a source showed wrong, in place.
+
+| Guide | Claims checked | Prices and totals | Fixes |
+|---|---|---|---|
+| towers-primary | about 350 | all correct except the Fan Club headcount (itself plus 9 others) | 12 |
+| towers-military | about 450 | all correct | 13 |
+| towers-magic | about 400 | all correct | 15 |
+| towers-support | about 350 | all correct | 8 |
+| towers-meta | (review running) | | |
+
+Typical fixes: an impossible upgrade sequence in a summary (2-3-0 to 0-4-1), wrong version tags on quotes,
+the Elite Sniper's targeting rule, Ice's blimp interactions (Snowstorm), Skywarden being the second-cheapest
+tower (after the Dart), and Icicles R63 advice predating its v54.0 rework. They also found advice in
+`towers.md` and `towers.json` to bind hotkeys in Settings, which the agent must never do; reworded to say
+the agent places towers only by hotkey and Jack decides about binding keys. Other cross-file fixes: Monkey
+Bank pays $225 per round, no Glue or Bomb path sees camo, Sub footprint radius 7, and the account profile's
+camo-removal options. Conflicts the wiki itself cannot settle are tagged [unverified] in place.
+
 ## Corrections to older notes (all verified against bloonswiki pages or patch notes)
 
 - `towers.md`, `towers.json`: Mortar camo and Heavy Shells code; Ice Cold Snap, Arctic Wind, Embrittlement;

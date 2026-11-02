@@ -2,7 +2,7 @@
 
 Purpose: why and when players build each support tower (Banana Farm, Spike Factory, Village, Engineer, Beast Handler), the crosspaths they pick and why, strengths, weaknesses, ranges, buffs, ratings and recent patch changes, for game v57.4. Researched 2026-11-02 from bloonswiki (tower, stats, upgrade and update-history pages, patch notes v54.0-v57.4) plus community sources; see knowledge/2026-11-02-tower-guides-research.md. Reference notes: your own confirmed lessons outrank them. Cross-tower ratings, patch summary and threat answers are in towers-meta.md; prices per upgrade in towers.json.
 
-Account build: the Apple Arcade account (BTD6+) shows v57.0 features (the Insta Store tab and round-100 Insta Monkey challenges), so the v56 and v57 changes below apply to it. Check the version in Settings if something does not match.
+Account build: the Apple Arcade account (BTD6+) shows v57.0 features (the Insta Store tab and round-100 Insta Monkey challenges), so the v56 and v57 changes below apply to it. If something does not match, the game wins; Jack can read the exact version in Settings (the agent changes nothing there).
 
 Support towers win games indirectly: they make money (Farm, Engineer Bloon Trap, Village Monkey Town/City), make other towers stronger (Village, Engineer Overclock), catch what the main defense leaks (Spike Factory), or control the Bloons' position (Beast Handler). None of them is excluded by being weak; they are excluded by mode rules (all five are banned in Primary Only, Military Only and Magic Only) and by CHIMPS rules (no income, so farms cannot be placed and traps earn nothing). Prices are Medium; facts come from bloonswiki pages checked against patch notes through v57.4 (22 Oct 2026) unless tagged otherwise.
 
@@ -44,7 +44,7 @@ Support towers win games indirectly: they make money (Farm, Engineer Bloon Trap,
 | 0-2-3 Marketplace | $5,700 | $25 packets: $400/round ($416 with MK) | slightly better only with MK, revenue over $500/round, never sold, no City nearby [v55.2] | situational |
 | 2-3-0 Monkey Bank | $7,100 | $325/round into bank | about $700/round average if withdrawn when it reaches the $7,000 cap (~10 rounds; ~$860 with MK) [synthesized sim, matches wiki's MK figure v50.2] | high value, needs timing |
 | 0-3-2 Bank | $6,650 | auto-withdraws when full | hands-off Bank, still beats Marketplace on average [v50.2] | ok for agents |
-| 4-2-0 BRF | $25,450 | $375 crates: $1,875/round, 13.6 rounds | long games; the BRF to keep or sacrifice to Monkeyopolis [v50.2] | strong |
+| 4-2-0 BRF | $25,450 | $375 crates: $1,875/round, 13.6 rounds | long games; the BRF to keep or sacrifice to Monkeyopolis [BRF page, unversioned; Monkeyopolis v54.0] | strong |
 | 5-2-0 Banana Central | $140,450 | $1,500 crates: $7,500/round | wiki: always 5-2-0; get it ~R50-60 in long games by selling Marketplaces | late/boss core |
 | 2-0-4 Central Market | $20,700 | $1,400/round, 14.8 rounds | set-and-forget, more space-efficient; 10 of them for Trade Empire setups [v49.3] | ok |
 | 2-4-0 / 0-4-2 IMF | $14,300 / $13,850 | top for income; bottom for Bank Deposits MK | advanced; mainly boss events [v54.0] | niche |
@@ -53,7 +53,7 @@ Payback by difficulty (rounds): base 13.3 Easy / 15.6 Medium / 16.9 Hard; 2-0-0 
 
 **Range and key numbers**: range 40 (banana spawn area), Wall Street 75. Bananas spawn at each quarter of the round (short rounds like R40/R60/R80 dump them almost at once) [wiki]. Overclock raises banana/crate count: base 4 -> 7, 2-0-0 8 -> 14, tier 3 16 -> 27, BRF/Central 5 -> 9 crates (+80%), 2-0-3 20 -> 34 [v55.2 Overclock table] [trust: high].
 
-**Buffs it wants / buffs it gives**: wants Monkey City (+20%, additive with Valuable Bananas), Overclock on BRF/Central (full value), Ultraboost stacks (permanent), Geraldo Fertilizer, a 0-0-2 discount Village (farm placement and tiers 1-3 15% cheaper), Benjamin (Bank income) [wiki] [trust: high]. Gives: Banana Central +25% to all BRFs; Central Market +10% Merchantman income each; Wall Street auto-collect. MK: More Valuable Bananas, Bigger Banks (+$2,500 cap), Farm Subsidy (first farm -$100), Backroom Deals (IMF +$1,000, repay 40%), Healthy Bananas (Marketplace +1 life, Central Market +3), Bank Deposits [wiki] [trust: high].
+**Buffs it wants / buffs it gives**: wants Monkey City (+20%, additive with Valuable Bananas), Overclock on BRF (one Overclock = full uptime on a tier 4) and Banana Central (tier 5: two Overclocks for full uptime) [v51.1, v55.2], Ultraboost stacks (permanent), Geraldo Fertilizer, a 0-0-2 discount Village (farm placement and tiers 1-3 15% cheaper), Benjamin (Bank income) [wiki] [trust: high]. Gives: Banana Central +25% to all BRFs; Central Market +10% Merchantman income each; Wall Street auto-collect. MK: More Valuable Bananas, Bigger Banks (+$2,500 cap), Farm Subsidy (first farm -$100), Backroom Deals (IMF +$1,000, repay 40%), Healthy Bananas (Marketplace +1 life, Central Market +3), Bank Deposits [wiki] [trust: high].
 
 **Rating** (synthesized, no versioned source gives letters): Early n/a (not defense); Mid A on Easy/Medium/Hard standard (Marketplace/Bank pay back well before R45/R64); Late A in Hard/long games, D in the last ~15 rounds of any game; Bosses S (wiki: farming and Monkeyopolis central to boss events, v54.0); CHIMPS not allowed.
 
@@ -61,7 +61,7 @@ Payback by difficulty (rounds): base 13.3 Easy / 15.6 Medium / 16.9 Hard; 2-0-0 
 
 **Agent notes**
 - Collecting: bananas magnetize to the pointer within 50 units (75 with EZ Collect) [wiki EZ Collect] [trust: high]; the account's lesson L004 confirms hovering collects on BTD6+. BRF/Central crates are collectibles too. Sweep the cursor over a tight farm cluster every ~10 s in long rounds.
-- Needs clicking: path 1 (all tiers, including crates) and path 2 tiers 1-2 (bananas); Bank tiers need a manual withdraw from the farm panel unless 0-3-2 (auto when full) or 0-3-1 (glows when full; exact button unverified); IMF/Nomics are abilities. Zero clicks: path 3 tier 3+ (Marketplace, Central Market, Wall Street), and Wall Street collects for farms in its 75 range.
+- Needs clicking: path 1 (all tiers, including crates) and path 2 tiers 1-2 (bananas); Bank tiers need a manual withdraw from the farm panel (exact button unverified) unless 0-3-2 (auto-withdraws when full); 0-3-1 only makes the full Bank glow, it still needs the manual withdraw; IMF/Nomics are abilities. Zero clicks: path 3 tier 3+ (Marketplace, Central Market, Wall Street), and Wall Street collects for farms in its 75 range.
 - Footprint is huge (XXL 30x30); place farms in a corner away from the best track spots, and inside a discount Village's circle if one exists.
 - XP: tier 3 needs 3,000-3,500 XP, tier 4 20,000, tier 5 50,000 [wiki] [trust: high].
 
@@ -108,9 +108,9 @@ Payback by difficulty (rounds): base 13.3 Easy / 15.6 Medium / 16.9 Hard; 2-0-0 
 
 **Rating** (synthesized from wiki strategy text): Early C (backup only, expensive); Mid B (Mines/SHREDR good, need support); Late A (Perma-Spike, Spike Storm); Bosses A (Carpet, SHREDR in Boss Rush, Super Mines); CHIMPS A (Perma-Spike as win condition, v56.3). One SEO tier list (vintagevinylnews, "July 2026") puts it S [trust: low].
 
-**Recent patch changes (v54.0 to v57.4)**: no changes to tiers 1-5 or prices (the v55/v56/v57 Perma-Spike entries are jokes). v55.0: Boss entrance no longer lets destroyed projectiles spawn sub-projectiles (nerf to the Paragon in boss events). v57.0: Paragon mini-spike MOAB bonus +100 -> +200; First Last Line of Defense and Hi-Value Mines discounts now correct outside Medium [high].
+**Recent patch changes (v54.0 to v57.4)**: no changes to tiers 1-5 or prices (the v54/v55/v56/v57 Perma-Spike entries are jokes). v55.0: Boss entrance no longer lets destroyed projectiles spawn sub-projectiles (nerf to the Paragon in boss events). v57.0: Paragon mini-spike MOAB bonus +100 -> +200; First Last Line of Defense and Hi-Value Mines discounts now correct outside Medium [high].
 
-**Agent notes**: no aiming needed at base; place so the range circle barely touches the last stretch of track before the exit (minimises random spread) [wiki tip]. Smart Spikes adds targeting modes (Normal, Close, Smart, Set Target, Automatic); Set Target needs a click on a point. Spike Storm is an ability to save for blimps/DDTs/the BAD. Piles only persist across rounds from Long Life Spikes up. XP: T3 2,100-2,500, T4 9,000-15,000, T5 29,500-35,000.
+**Agent notes**: no aiming needed at base; place so the range circle barely touches the last stretch of track before the exit (minimises random spread) [wiki tip]. Smart Spikes adds targeting modes (Normal, Close, Smart, Set Target, Automatic); Set Target needs a click on a point. Spike Storm is an ability to save for blimps/DDTs/the BAD. Main-attack piles only persist across rounds from Long Life Spikes up; Spike Storm and Carpet of Spikes storm spikes also carry over 1 round [wiki Spike Storm stats, Carpet page]. XP: T3 2,100-2,500, T4 9,000-15,000, T5 29,500-35,000.
 
 ## Monkey Village (Support, $1,200, key K, range 40, land)
 
@@ -125,7 +125,7 @@ Payback by difficulty (rounds): base 13.3 Easy / 15.6 Medium / 16.9 Hard; 2-0-0 
 - Primary path (3-0-0 Primary Training) for Primary-heavy defenses (Tack Zone, Perma Charge, MOAB Glue); 4-0-0 only if Primaries have abilities [v55.2, v57.0] [trust: medium].
 - When NOT: before you have 3+ worthwhile towers to cover; when the plan is one or two towers far apart; Grow Blocker as a regrow answer (too small and weak) [v55.0] [trust: medium].
 
-**Strengths**: one purchase fixes camo or damage type for many towers; multiplicative attack speed; discounts compound; income path. **Weaknesses**: no damage; XL footprint; buffs only inside a 40-55 circle; same-type buffs from a second village add nothing.
+**Strengths**: one purchase fixes camo or damage type for many towers; multiplicative attack speed; discounts compound; income path. **Weaknesses**: no damage; XL footprint; buffs only inside a 40-58 circle; same-type buffs from a second village add nothing.
 
 **Paths at a glance**
 - Path 1: 1-0-0 Bigger Radius $400 (40 -> 48), 2-0-0 Jungle Drums $1,500 (cooldown x0.85 = ~17.6% faster), 3-0-0 Primary Training $800 (Primaries: +1 pierce, +10% range, +25% projectile speed), 4-0-0 Primary Mentoring $2,500 (village radius 55; Primaries +5 range, free tier 1 upgrades, -15% ability cooldowns), 5-0-0 Primary Expertise $25,000 (+3 pierce, free tiers 1-2, -25% ability cooldowns, Mega Ballista) [wiki] [trust: high].
@@ -184,7 +184,7 @@ Payback by difficulty (rounds): base 13.3 Easy / 15.6 Medium / 16.9 Hard; 2-0-0 
 **Paths at a glance**
 - Path 1 Sentries: 1-0-0 Sentry Gun $500 (a sentry every 10 s, lasts 25 s, 2 pierce, range 45), 2-0-0 Faster Engineering $400 (every 5 s; also halves foam and trap cooldowns), 3-0-0 Sprockets $575 (doubles Engineer and sentry attack speed), 4-0-0 Sentry Expert $2,500 (Crushing, Boom, Cold, Energy sentries), 5-0-0 Sentry Champion $32,000 (0.06 s plasma sentries that explode on expiry) [wiki] [trust: high].
 - Path 2 Support: 0-1-0 Larger Service Area $250 (range 40 -> 60; trap gets a target point), 0-2-0 Deconstruction $350 (+1 MOAB and Fortified damage), 0-3-0 Cleansing Foam $900, 0-4-0 Overclock $13,500 (ability, 45 s cooldown: target tower cooldown x0.6 for 60 s if tier 3 or lower, 45 s tier 4, 30 s tier 5 or a hero; Village +10% range; farms make more), 0-5-0 Ultraboost $72,000 (Overclock lasting 60 s on anything, plus permanent -4% cooldown per use, max 10 stacks (+66.7%), 35 s cooldown, 10 uses per round) [wiki] [trust: high].
-- Path 3 Nails/Trap: 0-0-1 Oversize Nails $450 (+5 pierce, Shatter: pops frozen), 0-0-2 Pin $220 (1 s stun on non-blimps), 0-0-3 Double Gun $450 (0.35 s attack), 0-0-4 Bloon Trap $3,600 (trap kills up to 500 RBE of non-blimp Bloons, +100% cash on collection), 0-0-5 XXXL Trap $45,000 (10,000 RBE, catches blimps except BAD and bosses, +200% cash) [wiki] [trust: high].
+- Path 3 Nails/Trap: 0-0-1 Oversize Nails $450 (+5 pierce, Shatter: pops frozen), 0-0-2 Pin $220 (1 s stun on non-blimps; the Pin and Strategy pages say it does not stun Ceramics, the mechanics text does not say so [unverified]), 0-0-3 Double Gun $450 (0.35 s attack), 0-0-4 Bloon Trap $3,600 (trap kills up to 500 RBE of non-blimp Bloons, +100% cash on collection), 0-0-5 XXXL Trap $45,000 (10,000 RBE, catches blimps except BAD and bosses, +200% cash) [wiki] [trust: high].
 
 **Crosspaths that matter**
 
@@ -198,7 +198,7 @@ Payback by difficulty (rounds): base 13.3 Easy / 15.6 Medium / 16.9 Hard; 2-0-0 
 | 0-3-2 Cleansing Foam | $2,520 | slow via Pin | standard foam build, also late Super Ceramic slow [v55.2] | best utility build |
 | 2-3-0 | $2,750 | faster foam, sentries | more reliable regrow removal [v55.2] | situational |
 | 0-4-0 Overclock | $15,350 | none needed | crosspaths do not affect the ability [v55.2] | strong late |
-| 0-5-0 Ultraboost | $87,350 | none needed | freeplay, bosses, Least Tiers [v52.2] | boss S |
+| 0-5-0 Ultraboost | $87,350 | none needed | freeplay, bosses [v52.2]; Least Tiers boss events [Strategy page v51.2] | boss S |
 | 0-1-4 Bloon Trap | $5,320 | movable trap, auto-collect | standard income build; aim near the entrance [v49.3] | best income build |
 | 2-0-4 | $5,970 | faster traps | only if Engineer is behind an obstacle (sentries steal pops) [v49.3] | niche |
 | 0-1-5 / 0-2-5 XXXL | $50,320 / $50,670 | reposition / fortified | after about R78 [wiki strategy v51.2] | late income |

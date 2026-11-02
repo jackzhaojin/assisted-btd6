@@ -32,7 +32,7 @@ Numbers per upgrade (all 15 per tower, Medium price, what each solves) are in `t
 | Activated abilities (hero and towers) | 1-9, 0, -, = | one source (2022) |
 | Powers | Shift+number (2022 source); a 2018 source said plain 1-9 | unverified - and this project never uses powers |
 
-- Towers added recently have NO default hotkey: Desperado, Mermonkey, Skywarden (bind them manually in Settings > Hotkeys). Ninja Kiwi stopped assigning defaults to new towers from Mermonkey (v44.0) onward; Beast Handler (v36.0) still has one.
+- Towers added recently have NO default hotkey: Desperado, Mermonkey, Skywarden. The agent places towers only by hotkey, so it cannot place these unless Jack binds a key in Settings > Hotkeys (a settings change the agent never makes). Ninja Kiwi stopped assigning defaults to new towers from Mermonkey (v44.0) onward; Beast Handler (v36.0) still has one.
 - A 2022 guide says placement hotkeys need the "click and drop" placement style; current behavior unverified. Settings > Hotkeys can restore defaults.
 - Placement feel (general knowledge, verify in game): after choosing a tower, its range circle follows the cursor; an invalid spot shows the tower red; click to place; Esc cancels.
 
@@ -96,7 +96,7 @@ Format: `path code` Name ($ for that tier) - what it solves. "Total" = tower + a
 - **Druid**: 1-0-0 Hard Thorns - lead, total $750. 2-0-0 Heart of Thunder (plasma lightning, not purple). 0-2-0 Heart of Oak - removes regrow. 0-4-0 Jungle's Bounty - income. 4-0-0 Ball Lightning - camo on all attacks since v54.0, total $7,800.
 - **Mermonkey**: 0-0-1 Echosense Precision - camo, total $500. Shatter base cannot pop lead. Place in water when possible for range.
 - **Skywarden**: 2-0-0 Zephyr Sense - camo, total $520; 1-0-0 Aerial Attunement - own range 58 and +3 range to nearby towers (stacks 3); 0-2-0 Thundering Arc - plasma blast over walls (pops lead, not purple), total $655. Attack speed ramps up while it keeps hitting.
-- **Banana Farm**: base $80/round (4 x $20 bananas that must be collected within 15 s). 2-0-0 $160/round (total $2,350). 0-0-3 Marketplace $320/round paid automatically, no clicking (total $4,600). 0-3-0 Monkey Bank $230/round + 15% interest, cap $7,000, withdraw manually. Disabled in CHIMPS.
+- **Banana Farm**: base $80/round (4 x $20 bananas that must be collected within 15 s). 2-0-0 $160/round (total $2,350). 0-0-3 Marketplace $320/round paid automatically, no clicking (total $4,600). 0-3-0 Monkey Bank $225/round + 15% interest, cap $7,000, withdraw manually. Disabled in CHIMPS.
 - **Spike Factory**: spikes hit camo (but the tower has no camo detection to share, e.g. with Sub Advanced Intel). 2-0-0 White Hot Spikes - lead, total $2,400. 0-3-0 MOAB SHREDR - blimps, total $4,900. Best near the exit as a leak catcher.
 - **Village**: 0-2-0 Radar Scanner - camo for every tower in radius, total $3,450. 2-0-0 Jungle Drums - 15% shorter cooldown (about 17.6% faster attacks) for towers in range. 0-3-0 MIB - all towers in range deal normal damage (pop lead/black/white/purple), total $10,950. 0-0-1 Monkey Business - towers placed and tier 1-3 upgrades in range 10% cheaper (never hero levels). 0-0-3 Monkey Town - +50% pop cash.
 - **Engineer**: 1-0-0 Sentry Gun - extra sentries early. 0-3-0 Cleansing Foam - removes camo, regrow and lead layers, total $1,850. 0-2-0 Deconstruction - +1 MOAB/fortified damage. 0-0-4 Bloon Trap - income.

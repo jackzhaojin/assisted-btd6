@@ -2,21 +2,21 @@
 
 Purpose: why and when players build each military tower (Sniper, Sub, Buccaneer, Ace, Heli, Mortar, Dartling), the crosspaths they pick and why, strengths, weaknesses, ranges, buffs, ratings and recent patch changes, for game v57.4. Researched 2026-11-02 from bloonswiki (tower, stats, upgrade and update-history pages, patch notes v54.0-v57.4) plus community sources; see knowledge/2026-11-02-tower-guides-research.md. Reference notes: your own confirmed lessons outrank them. Cross-tower ratings, patch summary and threat answers are in towers-meta.md; prices per upgrade in towers.json.
 
-Account build: the Apple Arcade account (BTD6+) shows v57.0 features (the Insta Store tab and round-100 Insta Monkey challenges), so the v56 and v57 changes below apply to it. Check the version in Settings if something does not match.
+Account build: the Apple Arcade account (BTD6+) shows v57.0 features (the Insta Store tab and round-100 Insta Monkey challenges), so the v56 and v57 changes below apply to it. If something does not match, the game wins; Jack can read the exact version in Settings (the agent changes nothing there).
 
 Military is the long-range and specialist category: global or near-global attackers (Sniper, Mortar, Dartling, Ace, Heli), two water-only towers (Sub, Buccaneer), and several cheap answers to camo, lead and blimps. Most military towers either need a decision from the player (a target point, a flight path, cursor aim, an ability press, water) or need line of sight, so placement and setup matter more than for primary towers. Prices are Medium and were checked against bloonswiki tower pages (v57) and `towers.json`: every military price matched, and no military price moved in v57.x. Tags: [vX.Y] = version a source states; [trust: high|medium|low]; "synthesized" = my own reasoning from the cited facts.
 
 | Tower | Role | Built for | Go-to builds (codes) | When it comes out | Overall verdict |
 |---|---|---|---|---|---|
 | Sniper Monkey | global single-target, blimp control, income | leak catching, camo/lead early, ceramics, MOAB stun, Supply Drop cash | 2-3-0, 3-0-2, 4-0-2 / 4-2-0, 2-5-0 / 0-5-2, 2-0-4 | R1-R10 base spam on some maps; core by R20-40; Maim before R40 | Flexible everywhere with line of sight; the account's proven carry with Silas. Weak to dense crowds without path 2 |
-| Monkey Sub | homing early damage, decamo, ability support (water) | early lanes, Advanced Intel coverage, decamo, BAD/boss burst | 2-0-2, 2-0-3, 2-0-4, 3-0-1, 4-0-1, 2-3-0 / 0-3-2, 0-4-x | R1 on water maps (Dart + Sub start); mid-game spam | Excellent early and as support; falls off late; water only |
-| Monkey Buccaneer | two-sided DPS, blimp hooks, income (water) | early crowds (Grape Shot), mid-game DPS (Destroyer), Merchantman income | 3-2-0 / 3-1-0, 2-4-0, 4-2-0 / 4-0-2, 0-2-3 / 0-0-3 | R5-R20 Grape/Hot Shot; Destroyer or Pirates mid; Flagship late | Strong value per dollar where water touches the track; the water income option |
+| Monkey Sub | homing early damage, decamo, ability support (water) | early lanes, Advanced Intel coverage, decamo, BAD/boss burst | 2-0-2, 2-0-3, 2-0-4, 3-0-1, 4-0-1, 2-3-0 / 0-3-1, 0-4-x | R1 on water maps (Dart + Sub start); mid-game spam | Excellent early and as support; falls off late; water only |
+| Monkey Buccaneer | two-sided DPS, blimp hooks, income (water) | early crowds (Grape Shot), mid-game DPS (Destroyer), Merchantman income | 3-2-0 / 3-1-0, 1-4-0 / 2-4-0, 4-2-0 / 4-0-2, 0-2-3 / 0-0-3 | R5-R20 Grape/Hot Shot; Destroyer or Pirates mid; Flagship late | Strong value per dollar where water touches the track; the water income option |
 | Monkey Ace | obstacle-ignoring flying DPS | maps with line-of-sight problems, R40 MOAB (Fighter Plane), late carry | 3-0-0 / 4-0-2, 1-3-0 / 1-4-0, 2-0-3, 2-0-4 -> 2-0-5 | Rarely early ($800, misses); mid-game Fighter/Dart Storm; late T5s | Inconsistent until high tiers; Flying Fortress/Sky Shredder are strong late. Big runway |
 | Heli Pilot | mobile all-type damage, blimp stall, utility | single-lane maps, MOAB Shove stall, Chinook utility | 3-0-2 / 3-2-0, 4-0-2, 0-1-3, 0-4-x, 1-0-4 | Mid-game ($1,500 base); Razor Rotors R25-40 | Good mid-game carry or support on one-lane-per-round maps; must not be left on Follow Mouse |
 | Mortar Monkey | global splash at a chosen point | bends/loops, decamo for the team, mid-late carry (Artillery, Pop and Awe) | 0-3-2 / 2-3-0, 2-4-0 -> 2-5-0, 3-0-2, 0-0-1 / 0-2-3, 2-0-5 | R1 in CHIMPS on tight-bend maps; decamo by R24-33; Artillery mid | Strong if re-aimed; Pop and Awe is a top T5 for its cost. Needs a target point |
 | Dartling Gunner | infinite-range stream, aim-dependent | open maps with straights, mid-game (Hydra, BADS), bosses (M.A.D) | 0-3-0 / 1-4-0, 4-2-0, 2-0-4 -> 2-0-5, 1-5-0 | Mid-game; T5s are late (expensive) | Powerful but cursor-aimed by default; use Locked or BADS Target Independent |
 
-**Military Only coverage at a glance** (Medium, 60 rounds; only military towers and heroes allowed; unlocked after a Medium Standard win on that map [v46.3 wiki strategy page] [trust: medium]):
+**Military Only coverage at a glance** (Medium, 60 rounds [v46.3 wiki strategy page]; only military towers and heroes allowed; unlocked after a Medium Standard win on that map [game-basics.md; not on the strategy page] [trust: medium]):
 
 | Tower | Camo (cheapest, total) | Lead / black | Ceramic | MOAB-class | Land/water | Military Only verdict |
 |---|---|---|---|---|---|---|
@@ -38,7 +38,7 @@ Military is the long-range and specialist category: global or near-global attack
 - **Leak catcher and early fixer**: base Snipers are good on spaced bloons (R6, R8) and bad on dense clumps (R10); "spamming Snipers is better than upgrading them early", e.g. Geared runs up to 4 base Snipers [v51.2 strategy page] [trust: medium]. FMJ 1-0-0 ($700) and Night Vision 0-1-0 ($600) are the cheap lead and camo fixes; NVG handles the camo green on R24 and yellows on R33 [v51.2] [trust: medium].
 - **Mid-game choice of identity** [v51.2-v57.1 wiki] [trust: medium]: x-0-2 crosspaths "are more consistent during mid-game to snipe key targets"; x-2-0 does group damage and later area stun. 2-3-0 Bouncing Bullet is a mid-game cleanup tower on maps without simultaneous lanes, useless vs a lone tough target like the R40 MOAB. 3-0-2 Deadly Precision one-shots ceramics in the 40s and early 50s (70 to ceramics) and is cheaper and stronger than 2-0-3 for MOAB and ceramic damage [v56.3] [trust: medium].
 - **Blimp control**: 4-x-x Maim MOAB is "a flexible method of stunning blimps across any range" and a good support from mid-game to R150 [v55.2] [trust: medium]. Consensus crosspath is 4-2-0 (shrapnel stuns several blimps, can stun DDTs; loves Berserker Brew); 4-0-2 stalls a single blimp and is the boss-event choice [v55.2] [trust: medium]. A Steam answer (Feb 2021) and the Round 65 wiki page also favor 4-2-0 on Strong [trust: low-medium].
-- **Income and late support**: 0-4-0 Supply Drop gives "weak cash generation by itself" and is mainly a stepping stone; Elite Sniper (x-5-x) is "a relatively cheap T5 for mid-game that handles bloon rushes well but struggles against blimps" and is "good for general gameplay ... generating solid amounts of income" [v57.1] [trust: medium]. Pair it with Maim or Cripple MOAB. Elite's global x0.75 cooldown buff speeds every other Sniper.
+- **Income and late support**: 0-4-0 Supply Drop gives "weak cash generation by itself" and is mainly a stepping stone; Elite Sniper (x-5-x) is "a relatively cheap T5 for mid-game that handles bloon rushes well but struggles against blimps" [Strategy page v51.2]. The Supply Drop page (v57.0) adds that with stalled rounds (2+ drops per round) it out-earns Banana Farms, and is sub-par without stalling; the Elite Sniper page calls it "good for general gameplay ... generating solid amounts of income" [v57.1] [trust: medium]. Pair it with Maim or Cripple MOAB. Elite's global x0.75 cooldown buff speeds every other Sniper.
 - **Bosses**: 2-0-4 Full Auto and 2-0-5 Elite Defender are the single-target boss builds and ignore Vortex's shield; Cripple MOAB (5-x-x) is the boss/BAD debuff (+5 damage from all sources) [v52.1-v55.2] [trust: medium].
 - **Map features**: needs line of sight; elevated spots (Water Park lifeguard seat) are prized; path 2 wants to face oncoming bloons so shrapnel flies into the crowd [v51.2] [trust: medium]. It does not care where it stands, so it is the natural tower to put inside a Village or Alchemist radius (synthesized).
 - **Modes**: Race events (3-0-0 instantly pops the last bloon), Least Cash boss events (4-0-x on Last to stall), CHIMPS (Elite Sniper spam strategies; Supply Drop cash disabled) [v53.0-v57.1] [trust: medium].
@@ -62,7 +62,7 @@ Military is the long-range and specialist category: global or near-global attack
 | 2-2-0 | $2,700 | 7-dmg normal bullet + normal shrapnel (3 dmg) | early-mid allrounder; leads into 2-3-0 or 4-2-0 | good (synthesized) |
 | 2-3-0 | $4,800 | bounce range 80, normal shrapnel | self-sufficient cleanup; better on simultaneous-lane maps than 0-3-2 [v52.2] | wiki: preferred self-sufficient |
 | 0-3-2 | $4,050 | attack speed | preferred with Berserker Brew [v52.2] | wiki: preferred with brew |
-| 3-0-2 | $5,100 | faster one-shots of ceramics | R38-R55 ceramics, R40 MOAB on short maps; Strong targeting [v53.0] | wiki: preferred for 3-x-x |
+| 3-0-2 | $5,100 | faster one-shots of ceramics | ceramics in the R40s and early 50s (CHIMPS on short maps like #Ouch), the R40 MOAB; Strong targeting [v51.2-v53.0] | wiki: preferred for 3-x-x |
 | 4-2-0 | $11,200 | shrapnel stuns more blimps (66% duration), DDT stun | general blimp support; best with Berserker Brew [v55.2] | wiki: generally recommended |
 | 4-0-2 | $11,400 ($10,400 with Cheaper Maiming MK) | faster single-blimp stun | stalling one blimp; boss events; this account's Maim build | wiki: niche, but strong with Elite buff (synthesized) |
 | 2-4-0 | $12,400 | normal bullets (lead) after v57.1 | stepping stone to 2-5-0; better ammo-crate synergy [v57.0] | stepping stone |
@@ -77,7 +77,7 @@ Military is the long-range and specialist category: global or near-global attack
 - Base: 2 dmg sharp, 1.59 s, cannot see camo, cannot pop lead/frozen.
 - 2-3-0: 7-dmg normal bullet hitting up to 3 bloons (80 bounce range), 5 shrapnel per impact (3 dmg, 2 pierce, +2 camo), 1.59 s.
 - 3-0-2: 20 dmg (70 to ceramics) every 0.779 s, about 90 DPS to ceramics (synthesized).
-- 4-0-2: 30 dmg (80 to ceramics) every 0.779 s; with an Elite Sniper anywhere, 0.584 s. Since 0.584 s is shorter than the 0.75 s ZOMG/DDT stun, one 4-0-2 under the Elite buff can in principle keep a single ZOMG stunned (synthesized; unverified whether repeated stuns chain without gaps).
+- 4-0-2: 30 dmg (80 to ceramics) every 0.779 s; with an Elite Sniper anywhere, 0.584 s. Since 0.584 s is shorter than the 0.75 s ZOMG/DDT stun, one 4-0-2 under the Elite buff can in principle keep a single ZOMG stunned (synthesized; supported by the Maim MOAB page v55.2: 4-0-2, or 4-0-1 with enough speed buffs, keeps full stun uptime on ZOMGs in boss events).
 - 2-5-0: 0.636 s; bullets hit up to 5 bloons, shrapnel pierce 5; cash crate $3,000.
 - Supply Drop: 90 s cooldown (full at purchase), max 3 uses per round per Sniper, stops recharging 180 s into a round; crate lands after 1.5 s and lasts 15 s; firing one fires every other ready cash Supply Drop; upgrading to Elite resets the cooldown to 90 s [v57 wiki] [trust: high].
 
@@ -94,7 +94,7 @@ Military is the long-range and specialist category: global or near-global attack
 - Context (v53.0): Deadly Precision $2,500 -> $2,200 and +50 ceramic; Maim $6,000 -> $6,300 (total unchanged). Dev note in v57.0: v58 may move x-4-x shrapnel pierce into the ammo crate.
 
 **Agent notes**:
-- Needs no aiming; set targeting with Tab: Strong for ceramic/MOAB snipers, First for leak catchers; Elite option = Strong until a bloon passes 75% of the track, then First [Targeting priority page v53.2] [trust: high].
+- Needs no aiming; set targeting with Tab: Strong for ceramic/MOAB snipers, First for leak catchers; Elite option = First if any visible bloon is past 75% of the track; otherwise the strongest non-MOAB bloon that splits into several children (ceramic, rainbow, lead/zebra, white/black/purple; only before R81), so it shoots ceramics before MOABs; otherwise Strong [Elite Sniper page] [trust: high].
 - Supply Drop/Elite: press the ability key (key 1 worked when BTD6 was frontmost, account journal), then hover the crate within 15 s (lesson L004). Check the cash/ammo toggle before firing; default not verified. Fire it every time it is ready; buy Elite right after using a drop since the upgrade resets the cooldown to 90 s.
 - Small footprint (r6); place on leftover spots with line of sight, ideally inside buff radii. On path 2, face it toward oncoming bloons.
 - XP to unlock: Maim 10,500, Supply Drop 11,000, Elite Sniper 35,000, Full Auto 10,000, Elite Defender 30,000, Cripple 37,500 (account Sniper XP reported very high).
@@ -133,7 +133,7 @@ Military is the long-range and specialist category: global or near-global attack
 | 3-0-1 | $2,105 | faster decamo pulse (0.945 s) | decamo vs fast camo bloons [v54.3] | wiki: greatly improves consistency |
 | 4-0-1 | $4,505 | faster damage pulse (0.196 s) | cleanup + DDT decamo + cooldowns [v53.2] | wiki: optimal outside races |
 | 2-3-0 / 0-3-1 | $3,055 / $2,875 | Intel reach / missile speed | 2-3-0 when Intel is needed to reach lanes, 0-3-1 when base range suffices [v54.3] | wiki: map-dependent |
-| 0-4-2 / 2-4-0 | $16,875 / $16,055 | ability unaffected by crosspath | buy for the First Strike ability (R99 in CHIMPS) [v57.2] | niche burst |
+| 0-4-2 / 2-4-0 | $16,875 / $16,055 | ability unaffected by crosspath | bought for the First Strike ability (wiki: during R99 in CHIMPS, for the R100 BAD) [v57.2] | niche burst |
 | 0-5-2 | $45,875 | missile damage | DDT/BAD answer with Sub Commander and Brickell [v57.0] | niche CHIMPS |
 | 5-0-1 | $32,505 | speed | hero leveling, freeplay, bosses [v51.0] | niche |
 | 2-0-5 | $31,005 | Intel range | Sub Commander army center [v51.0] | decent T5 |
@@ -189,7 +189,7 @@ Military is the long-range and specialist category: global or near-global attack
 | 0-2-0 | $1,450 | lead + burn | cheap early lead answer | staple |
 | 3-2-0 / 3-1-0 | $5,500 / $5,000 | grapes fired at Destroyer speed; one Hot Shot for lead | mid-game Destroyer spam; grape crosspaths preferred over path 3 [v56.3] | wiki: strong, versatile |
 | 1-3-0 / 0-3-1 | $2,625 / $2,550 | speed / pierce | Cannon Ship: Faster Shooting for general play, Long Range for races [v55.2] | wiki |
-| 2-4-0 / 1-4-0 | $6,950 / $6,525 | speed, extra grape | Monkey Pirates; R60 BFB hook; Military Only finisher [v46.3, v55.2] | wiki: decent T4 |
+| 1-4-0 / 2-4-0 | $6,525 / $6,950 | speed / speed + extra grape | Monkey Pirates; R60 BFB hook; Military Only finisher. Monkey Pirates page (v55.2) and Strategy page (v51.2) prefer Faster Shooting (1-4-0) and call Double Shot unnecessary at this tier; the Military Only page (v46.3) says Double Shot; 2-4-0 is also the step to 2-5-0 | wiki: decent T4 |
 | 0-4-2 | $6,800 | camo, DDT hooks without camo support | when innate camo is needed [v55.2]; strategies.md lists 0-4-2 as a community carry | situational |
 | 4-2-0 | $13,500 | Hot Shot planes and ship | Carrier when base range reaches all lanes [v54.0] | wiki: superior if lanes in range |
 | 4-0-2 | $13,000 | plane pierce + camo | Carrier when water is far from lanes [v54.0] | wiki: stronger otherwise |
@@ -201,7 +201,7 @@ Military is the long-range and specialist category: global or near-global attack
 **Range and key numbers** [Stats v55.1 plus v56 changes] [trust: high]:
 - Range 60 (71 with Long Range); footprint radius 8; targeting First/Last/Close/Strong (+Camo prioritization with Crow's Nest).
 - Base: darts 1 dmg, 4 pierce, 1 s, both sides.
-- 3-2-0: twin darts every 0.15 s; fire grapes (6 with Big Bunch, +1 from Double Shot) every 0.2025 s (v56.0), burn 2 per tick.
+- 3-2-0: twin darts every 0.15 s; 6 fire grapes per volley (5 base + 1 from Double Shot; 7 with Big Bunch MK) every 0.2025 s (v56.0), burn 2 per tick.
 - 2-4-0: 3 bombs (3 dmg explosive, +5 MOAB, 20 explosion pierce after v56.0), grapes 4 dmg +2 ceramic, hook 45 s (40 s with Faster Takedowns MK).
 - Merchantman: $200 per round ($220 with Trade Agreements MK), paid automatically at round end.
 - Pirate Lord hooks: up to 6 MOAB/BFB/DDT (camo needed for DDTs) or 2 ZOMGs, 30 s.
@@ -271,11 +271,11 @@ Military is the long-range and specialist category: global or near-global attack
 
 **Rating** (synthesized from wiki strategy text v49.3-v55.2): Early D / Mid B- (Fighter Plane, Dart Storm on obstacle maps; Spectre pricey) / Late A (Sky Shredder, Flying Fortress) / Bosses A (Flying Fortress) / CHIMPS B (Rosalia line, Tsar ability).
 
-**Recent patch changes (v54.0 to v57.4)** [trust: high]: v54.0: pineapple radius 25 -> 35. v55.0: Spectre darts 8 -> 6 dmg and bomb ceramic bonus +5 -> +4; Flying Fortress $85,000 -> $90,000 and darts 8 -> 6 (save-up to FF made harder). v56.0 to v57.4: no Ace change found (MK Accelerated Aerodarts reportedly also affects Goliath Doomship darts in v57, per monkey-knowledge.md).
+**Recent patch changes (v54.0 to v57.4)** [trust: high]: v54.0: pineapple radius 25 -> 35. v55.0: Spectre darts 8 -> 6 dmg and bomb ceramic bonus +5 -> +4; Flying Fortress $85,000 -> $90,000 and darts 8 -> 6 (save-up to FF made harder). v56.0 to v57.4: no Ace tower change found (v57.0 patch notes: MK Accelerated Aerodarts now also affects Goliath Doomship frontal darts).
 
 **Agent notes**:
 - Needs a big flat land spot for the runway (28 x 18); the plane itself flies anywhere, so the runway can sit off the track.
-- No target point needed at base, but the pattern decides damage: pick the flight pattern (Tab cycles Circle / Figure Infinite / Figure Eight) that crosses the most track; with 0-0-2 set the Centered Path point on the busiest section (this needs a click on the map after choosing it; unverified flow).
+- No target point needed at base, but the pattern decides damage: pick the flight pattern (Tab cycles Circle / Figure Infinite / Figure Eight) that crosses the most track; with 0-0-2 set the Centered Path point on the busiest section. Buying Centered Path switches the Ace to it with the point at the map center [Ace page]; moving the point needs a click on the map after choosing it (unverified flow).
 - Ground Zero/Tsar Bomba: ability key; save it for dense waves or blimps.
 - Cursor does not matter. Screenshots will show the plane moving; do not read its position as placement.
 - XP: Spy Plane 600, Fighter Plane 2,700, Bomber Ace 2,500, Neva-Miss 3,000, Dart Storm 8,000, Ground Zero 15,000, Spectre 19,000, Tsar Bomba 30,000, Sky Shredder 35,000, Flying Fortress 45,000.

@@ -2,9 +2,9 @@
 
 Purpose: why and when players build each primary tower (Dart, Boomerang, Bomb, Tack, Ice, Glue, Desperado), the crosspaths they pick and why, strengths, weaknesses, ranges, buffs, ratings and recent patch changes, for game v57.4. Researched 2026-11-02 from bloonswiki (tower, stats, upgrade and update-history pages, patch notes v54.0-v57.4) plus community sources; see knowledge/2026-11-02-tower-guides-research.md. Reference notes: your own confirmed lessons outrank them. Cross-tower ratings, patch summary and threat answers are in towers-meta.md; prices per upgrade in towers.json.
 
-Account build: the Apple Arcade account (BTD6+) shows v57.0 features (the Insta Store tab and round-100 Insta Monkey challenges), so the v56 and v57 changes below apply to it. Check the version in Settings if something does not match.
+Account build: the Apple Arcade account (BTD6+) shows v57.0 features (the Insta Store tab and round-100 Insta Monkey challenges), so the v56 and v57 changes below apply to it. If something does not match, the game wins; Jack can read the exact version in Settings (the agent changes nothing there).
 
-The seven Primary towers (Dart, Boomerang, Bomb, Tack, Ice, Glue, Desperado) are the cheap, short-to-mid range backbone of most early games and the only towers allowed in Primary Monkeys Only. Each one has a damage-type gap that decides where it fits: sharp (Dart, Boomerang, Tack, Desperado) cannot pop lead or frozen, explosion (Bomb) cannot pop black, zebra or DDT, cold (Ice) cannot pop white, zebra or lead, and Glue does no damage at all at base. Prices are Medium, current to v57.4 on Steam; this account plays BTD6+ (Apple Arcade), whose build may lag Steam (the wiki's BTD6+ page lists 55.1, possibly stale), so any v56/v57 change flagged below may not be live there yet. The in-game upgrade panel is always the final word on price and wording.
+The seven Primary towers (Dart, Boomerang, Bomb, Tack, Ice, Glue, Desperado) are the cheap, short-to-mid range backbone of most early games and the only towers allowed in Primary Monkeys Only. Each one has a damage-type gap that decides where it fits: sharp (Dart, Boomerang, Tack, Desperado) cannot pop lead or frozen, explosion (Bomb) cannot pop black, zebra or DDT, cold (Ice) cannot pop white, zebra or lead, and Glue does no damage at all at base. Prices are Medium, current to v57.4 on Steam; this account plays BTD6+ (Apple Arcade), treated as v57.x from the in-game evidence above (the wiki's BTD6+ page still lists 55.1 but is stale), so the v56/v57 changes below apply. The in-game upgrade panel is always the final word on price and wording.
 
 Reading guide: codes are path1-path2-path3. "Total" = tower + every upgrade bought, Medium. Tags: [vX.Y] = version the source states; [trust: high] = patch notes, stat pages, wiki mechanics; [trust: medium] = wiki strategy sections, established guides, broad community agreement; [trust: low] = one post, SEO site, or synthesis (marked "synthesized").
 
@@ -17,14 +17,14 @@ Reading guide: codes are path1-path2-path3. "Total" = tower + every upgrade boug
 | Bomb Shooter | splash that pops lead, blimp damage | clumps, R28 leads, R40 and R60 blimps | 0-3-0/0-3-1, 0-4-0 or 0-4-2 (classic 2-3-0/2-4-0), 0-2-4, 4-2-0 | R15-R40 | the beginner R40/R60 answer via MOAB Mauler/Assassin; never alone (no black, no camo) |
 | Tack Shooter | 360-degree short-range shotgun | tight bends and crossings | 2-0-3, 3-2-0 (lead), 4-2-0, 2-0-4 | R1-R30 on bend maps | great on bends, bad on open maps; needs buffs late |
 | Ice Monkey | freeze/slow support, debuffs | R63-type dense rounds, camo/lead removal, blimp stall | 0-2-4, 4-2-0, 2-1-0/2-0-x utility, 0-3-x water, 2-5-0/1-5-0 | R40-R80 support | support first, damage second; never next to plain sharp towers |
-| Glue Gunner | slow (no damage at base) | buying time on strong bloons and blimps | 2-2-0/3-2-0, 2-3-0 -> 0-4-1/2-4-0, 0-2-3 MOAB Glue, 5-2-0 | R20-R60 support, R80+ blimp slow | multiplies everyone else's damage; weak where damage is the bottleneck |
+| Glue Gunner | slow (no damage at base) | buying time on strong bloons and blimps | 2-2-0/3-2-0, 2-3-0 -> 2-4-0 (or 0-3-1 -> 0-4-1), 0-2-3 MOAB Glue, 5-2-0 | R20-R60 support, R80+ blimp slow | multiplies everyone else's damage; weak where damage is the bottleneck |
 | Desperado | long-range hitscan, cheapest camo | early strays, camo spotting, single targets | 0-1-0, 3-2-0, 2-3-0, 2-0-3/0-2-3, 5-2-0 | R1-R40 | strong cheap opener; locked on this account |
 
 Primary Only quick coverage (who can do what inside this category) [trust: high, from the wiki pages cited per tower]:
-- Camo detection: Dart 0-0-2 ($490), Desperado 0-1-0 ($450), Ice 2-0-0 ($900). Camo removal: Ice 3-0-0 ($2,400). Tack, Bomb, Boomerang (except Glaive Lord's orbit) and Glue have no camo detection on any path.
+- Camo detection: Dart 0-0-2 ($490), Desperado 0-1-0 ($450), Ice 2-0-0 ($900). Camo removal: Ice 3-0-0 ($2,400). Tack, Bomb, Boomerang (except Glaive Lord's orbit, and Turbo/Perma Charge while the ability runs if the Bionic Augmentation MK is owned) and Glue have no camo detection on any path.
 - Lead: Bomb base ($375), Boomerang 0-0-2 ($715), Ice 2-0-0 ($900), Tack 3-0-0 ($1,230), Desperado 3-0-0 ($1,900, since v56.0), Dart 4-0-0 ($2,660) or 0-0-5; Glue Strike ability removes lead immunity from everything on screen.
 - Black/zebra: anything not explosion (zebra also needs not-cold). Purple: anything not fire/plasma/energy (Ring of Fire and Inferno Ring cannot). White: anything not cold/glacier.
-- Dedicated blimp damage: Bomb 0-3-0+ (+15 and up), Dart 0-0-4 crits, Boomerang 0-3-0 (+1) and 0-0-4 heavy kylies, Ice 0-0-4 (+8), Desperado 3-2-0 against single blimps; Ice and Glue cannot even target blimps at base. Blimp slows: Glue 0-0-3, Ice 0-5-0.
+- Dedicated blimp damage: Bomb 0-3-0+ (+15 and up), Dart 0-0-4 crits, Boomerang 0-3-0 (+1) and 0-0-4 heavy kylies, Ice 0-0-4 (+8), Desperado 3-2-0 against single blimps; Ice and Glue cannot even target blimps at base. Blimp slows: Glue 0-0-3, Ice 0-5-0 (plus the Ice 0-4-0 Snowstorm ability while it lasts).
 
 ## Dart Monkey (Primary, $200, key Q, range 32, land)
 
@@ -37,7 +37,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 - Casual late game: 0-2-5 Crossbow Master "can carry a defense to round 80" on most Beginner maps and some single-lane Intermediate maps, but it pierce-caps on R63-type ceramic rushes without support and lacks damage for R81+ Super Ceramics [v57.4] [trust: medium]. That is exactly this account's typical setting (Easy/Medium/Hard on beginner maps).
 - Obstacle maps: the top path (Spike-o-pult, Juggernaut, Ultra-Juggernaut) bounces balls off walls and shines on Cornfield, Ravine, Dark Dungeons, Hedge, Encrypted; on open maps it "falls short" [v55.2] [trust: medium]. Juggernaut is the first top-path tier that pops lead.
 - Triple Shot (0-3-0) is cheap early DPS used mainly on Dark Dungeons and Ravine; 2-3-0 for pierce, 0-3-2 if camo is needed [v52.2] [trust: medium].
-- Fan Club (0-4-0, 0-5-0) is a CHIMPS/boss burst tool needing about 10 other Darts at 2-2-0 and stalling for ability downtime; not a beginner build [v57.4] [trust: medium].
+- Fan Club (0-4-0, 0-5-0) is a CHIMPS/boss burst tool needing 9 other Darts at 2-2-0 (the ability converts itself plus up to 9 others; 0-5-0 converts more) and stalling for ability downtime; not a beginner build [v57.4] [trust: medium].
 - When NOT: as the answer to leads (sharp, no lead until 4-0-0 or 0-0-5), next to an Ice Monkey (sharp cannot pop frozen), on twisty maps with the crossbow (slow bolts miss off straight lines), or as a late-game main carry.
 
 **Strengths**: cheapest tower and upgrades; cheap camo with long range; Crossbow line has 60-80 range and crits; Crossbow Master and Juggernaut deal normal damage (pop everything); tiny footprint.
@@ -64,7 +64,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 | 3-2-0 / 3-0-2 | $1,150 | DPS / camo | obstacle maps, races [v55.2] | map-dependent |
 | 4-2-0 / 4-0-2 | $2,950 | DPS / camo + stronger knockback + range | obstacle maps; 4-0-2 better late utility [v55.2] | map-dependent [trust: medium] |
 | 5-2-0 | $17,950 | DPS | Cornfield, Hedge, Encrypted; can rival pricier T5s there [v52.2] | strong on wall maps only |
-| 0-4-0 + 10 Darts at 2-2-0 | $8,140 + $8,300 | (fan club) | CHIMPS BAD/boss burst with Super Brittle, Glue Strike [v57.4] | niche, advanced |
+| 0-4-0 + 9 Darts at 2-2-0 | $8,140 + $7,470 | (fan club) | CHIMPS BAD/boss burst with Super Brittle, Glue Strike [v57.4] | niche, advanced |
 
 **Range and key numbers** [trust: high; stat page v55.1, v57.0 changes applied from patch notes]:
 - Range: base 32; 0-0-1 40; 0-0-2 48; Crossbow 60; Crossbow Master 80; Spike-o-pult/Juggernaut 36.8. Footprint radius 6.
@@ -77,7 +77,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 **Buffs it wants / buffs it gives**:
 - Wants: attack speed (Very Quick Shots is the best crosspath for almost every tier 3+) [v50.2] [trust: medium]; Alchemist Berserker Brew lets Crossbow Master one-shot ceramics, but brew makes Sharp Shooter worse [v57.4, v52.2] [trust: medium]; Village Primary Training (pierce, speed); Super Brittle and Primary Mentoring for Fan Club [v57.4].
 - Monkey Knowledge: Extra Dart Pops (+1 pierce), Crossbow Reach (+3 range on 0-0-3+), 4 and 4 (Triple Shot fires 4 every 4th shot), Master Double Cross (second Crossbow Master), Bonus Monkey! (free Dart) [trust: high]. Synthesized (low): this account shows Bonus Monkey!, which sits behind Come On Everybody!, Master Double Cross, 4 and 4, Crossbow Reach and Extra Dart Pops, so it probably owns those too (unconfirmed whether all arrows are required).
-- Gives: Fan Club turns nearby Darts into Super/Plasma Monkeys; base Darts can act as camo "spotters" for Advanced Intel Subs, though Desperado Eagle Eye does that better [v55.2].
+- Gives: Fan Club turns nearby Darts into Super/Plasma Monkeys; 0-0-2 Enhanced Eyesight Darts can act as camo "spotters" for Advanced Intel Subs (base Darts cannot see camo), though Desperado Eagle Eye does that better [v55.2].
 
 **Rating** (synthesized, low: no current per-path tier list found; reasons from the wiki texts above): Early A (cheap, free here, camo at $490). Mid B (0-2-4 decent, Crossbow Master carries casual maps). Late C (Crossbow Master falls off R81; Ultra-Juggernaut only on wall maps). Bosses B (Fan Club with debuffs; Apex Plasma Master is the cheapest paragon). CHIMPS: A for openers, C for late tiers.
 
@@ -99,7 +99,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 - Mid-game cleanup: 4-0-2 M.O.A.R Glaives ($3,795) "excels against rounds such as 63" but does practically nothing to blimps [v55.2] [trust: medium].
 - Single target and blimps: 2-3-0 Bionic ($2,470) for loop maps and decent MOAB damage; 2-4-0 Turbo Charge ($6,670) adds a 10 s burst ability for R63 clumps or the R40 MOAB, but needs other towers during downtime [v53.0] [trust: medium]. Steam players in 2024 also list 0-2-4 Boomerang as a cheap MOAB holder [trust: medium].
 - Late: Glaive Lord (5-x-x) is "among the most powerful Tier 5 towers for its cost" [v49.2] [trust: medium]; MOAB Press (0-0-4) is a staple late-game blimp staller for dense rounds 94/96/98 [v52.2]. On Medium (ends R60) neither is needed; on Hard (R80) a MOAB Press helps the R7x blimp rounds (synthesized, low).
-- When NOT: camo (no path detects camo; only Glaive Lord's orbiting area hits it), lead without the 0-0-2 crosspath, Kylie Boomerang without Recurring 'Rangs ("much weaker") [v55.2], Bionic/Turbo on maps with blockers and no loops [v53.0].
+- When NOT: camo (no path detects camo; only Glaive Lord's orbiting area hits it, plus Turbo/Perma Charge during the ability with the Bionic Augmentation MK), lead without the 0-0-2 crosspath, Kylie Boomerang without Recurring 'Rangs ("much weaker") [v55.2], Bionic/Turbo on maps with blockers and no loops [v53.0].
 
 **Strengths**: efficient low tiers; normal damage from $715 total; Glaive Ricochet passes walls; strong mid-game crowd cleanup; flexible late options (Glaive Lord damage, MOAB Press stall).
 **Weaknesses**: no camo detection; sharp until 0-0-2; top path has no blimp damage before tier 5; boomerang arcs make placement fussy; Turbo Charge has downtime; MOAB Press cannot push BADs and is weak to fast DDTs.
@@ -155,7 +155,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 **Why and when people build it**:
 - Clumps and early lead: explosions pop lead natively and hit groups, so a Bomb near a bend handles R28 leads and dense early rounds. But the bare 0-0-0 is called "a sub-par 0-0-0 base tower" and Heavy Bombs (2-0-0) "extremely weak for its cost" standalone [v49.2, v50.2] [trust: medium]: buy them as steps toward tier 3+, not as an end state.
 - Why it misses blacks and zebras: its explosion damage type cannot damage Black bloons, and Zebras and DDTs carry the black property [Damage types page] [trust: high]. It also cannot see camo on any path. So a Bomb must share the lane with sharp or normal damage (R20 has 6 blacks). Frag Bombs (0-0-2) throw sharp frags that can hit blacks, but frags never hit the bomb's own target [v57.0] [trust: high]. Striker Jones removes black immunity and buffs Bombs; the wiki names him the recommended hero for nearly every Bomb build [v57.0] [trust: medium].
-- R40 first MOAB: "Usually, a 0-3-0 MOAB Mauler is enough, but extra range can be obtained with 0-3-1"; it "cannot be expected to solo blimps" but is cheap assistance at R40 [v57.0] [trust: medium]. Steam (2020-2024) agrees Mauler is the cheapest common MOAB answer [trust: medium].
+- R40 first MOAB: "Usually, a 0-3-0 MOAB Mauler is enough, but extra range can be obtained with 0-3-1"; it "cannot be expected to solo blimps" but is cheap assistance at R40 [v57.0] [trust: medium]. Steam (2021, 2024 threads) agrees Mauler is the cheapest common MOAB answer [trust: medium].
 - R40 and R60: 0-4-0 MOAB Assassin "is a guaranteed solution to Round 40 and Round 60", its ability one-shotting MOABs and moderately damaged BFBs [v54.1] [trust: medium]. Fire the ability at the blimp.
 - Crosspath shift since v54.0: frags on 0-3-2/0-4-2/0-5-2 now deal bonus MOAB damage ("Mauling Frags"). The wiki now says 0-4-2 is recommended for late Assassin spam and that "1-4-0 is actually not as good at grouped MOAB damage" [v54.1] [trust: medium]; v57.0 trimmed frag pierce. The older community "classic" is 2-3-0 then 2-4-0 (Heavy Bombs add damage and pierce against the ceramics inside blimps); both work for Medium/Hard standard play. Synthesized (low): 0-4-2 ($5,975) is $400 cheaper than 2-4-0 ($6,375) and adds frag damage and range; 2-x-0 is the better choice when the Bomb must also clear ceramic crowds.
 - Mid-game crowds: 0-2-4 Recursive Cluster is "a good mid-game tower to counter clumped Bloons" but black-weak and falls off at R81 [v57.0]; 3-2-0 Really Big Bombs is strong against R63 but weak to blimps [v57.0]; 4-2-0 Bloon Impact is ceramic control (stun), "not for damage" [v56.3] [trust: medium].
@@ -179,7 +179,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 | 0-3-2 | $2,525 | frags +4 MOAB damage, range | Mauler spam with Striker + Primary Expertise [v57.0] | situational |
 | 0-4-0 | $5,475 | (none) | serves its purpose mid-game [v54.1] | strong R40/R60 answer |
 | 0-4-2 | $5,975 | frags +9 MOAB, ability frags, range | recommended for spam into late game [v54.1] | current wiki pick [trust: medium] |
-| 2-4-0 | $6,375 | pierce, damage vs ceramics | the long-standing community classic | still fine [trust: medium] |
+| 2-4-0 | $6,375 | pierce, damage vs ceramics | the long-standing community classic | still fine [trust: medium]; the wiki's Heavy Bombs page says to skip this crosspath on path 2 unless Primary Expertise is bought [v50.2] |
 | 0-5-2 | $31,975 | range, collateral vs dense blimps | "optimal crosspath" [v54.1] | CHIMPS R100 answer |
 | 3-2-0 | $3,025 | rate, reliability, knockback | R63-type clumps [v57.0] | situational |
 | 4-2-0 | $5,825 | more reliable stuns | ceramic control support [v56.3] | good support |
@@ -266,12 +266,12 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 
 **In one line**: a support tower that freezes and slows bloons in a small circle; its upgrades add camo and regrow removal (3-0-0), lead removal plus a damage debuff (4-0-0), dense-round damage (0-2-4 Icicles) and a blimp stall (Absolute Zero).
 
-**Why it cannot hit whites, zebras, lead or blimps at base** [trust: high]: its damage type is Cold, which cannot damage White or Lead bloons (and Zebra has the white property); black is fine. Its targeting also skips camo, MOAB-class and already-frozen bloons. 2-0-0 Cold Snap changes the type to Glacier (now pops Lead) and adds camo detection, but Glacier still cannot pop White or Zebra. Only Embrittlement (4-x-x), Icicles (x-x-4) and Absolute Zero (x-5-x) can hit blimps. Super Brittle (5-x-x) is normal type.
+**Why it cannot hit whites, zebras, lead or blimps at base** [trust: high]: its damage type is Cold, which cannot damage White or Lead bloons (and Zebra has the white property); black is fine. Its targeting also skips camo, MOAB-class and already-frozen bloons. 2-0-0 Cold Snap changes the type to Glacier (now pops Lead) and adds camo detection, but Glacier still cannot pop White or Zebra. Only Embrittlement (4-x-x), Icicles (x-x-4) and Absolute Zero (x-5-x) can attack blimps with the main attack; the Snowstorm ability (x-4-x) also deals 1 damage to and slows them. Super Brittle (5-x-x) is normal type.
 
 **Why and when people build it**:
 - Support, not damage: "best used for their slowing and freezing utility" [wiki] [trust: medium]. A freeze stops bloons for 1.5 s, so they stay longer in every other tower's range.
 - Pairing rule: frozen bloons are immune to sharp damage, so an Ice Monkey next to Darts, Boomerangs or Tacks can cost pops. Pair it with normal, explosive or shatter damage, with Tacks that have Hard Tacks MK, or use Embrittlement, which removes frozen immunity [wiki] [trust: medium].
-- R63 ceramic rush: 0-2-4 Icicles next to a Village with radar is the community answer (Steam, Apr 2025) [trust: medium]; the wiki recommends 0-2-4 for general play and calls Icicles strong in CHIMPS and a good dense-round mid-game tower held back by whites/zebras [v52.2]. Icicles needs outside camo detection.
+- R63 ceramic rush: 0-2-4 Icicles next to a Village with radar is the community answer (Steam, Apr 2025) [trust: medium]; the wiki recommends 0-2-4 for general play and calls Icicles strong in CHIMPS and a good dense-round mid-game tower held back by whites/zebras [v52.2]. Both predate the v54.0 Icicles rework (25% icicle chance, stronger icicles), so this pick is [unverified] for v57. Icicles needs outside camo detection.
 - Versatile support: 4-2-0 Embrittlement ($5,200) at a 90-degree bend gives de-camo, de-regrow, de-lead and +1 damage taken for a cheap price; best with fast many-projectile towers like Overdrive [v55.2] [trust: medium].
 - Camo/regrow removal: 3-0-0 Ice Shards ($2,400) already strips camo and regrow permanently with its freeze, but is otherwise race-only and a stepping stone [v51.2] [trust: medium].
 - Water maps: 0-3-0 Arctic Wind freezes nearby water so land towers can be placed on it (the only option for some spots on Flooded Valley) and slows bloons in an aura [v49.3] [trust: medium].
@@ -440,7 +440,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 - v56.0: Standoff and Wanderer penalties reduced; Big Iron/Twin Sixes sharp -> normal (pop lead); Desert Phantom shrapnel pierce 10 -> 6 [trust: high].
 - v57.2: pistol pierce capped to 1 (no gameplay effect; fixes a Skywarden interaction) [trust: high].
 
-**Agent notes**: locked on this account. No default hotkey, and binding one is a settings change the agent must not make, so place it by clicking its tile. Land, medium footprint (r7). Place it far from the track (Quickdraw, Bullseye) and away from other towers if using Wanderer. Take Aim needs a second click on the tower to buff; Marked to Pop is a second ability. XP to unlock: Big Iron 2,100, Deadeye 3,750, Enforcer 3,000, Bounty Hunter 18,000 [trust: high].
+**Agent notes**: locked on this account. No default hotkey, and binding one is a settings change the agent must not make; the agent places towers only by hotkey, so it cannot place a Desperado until Jack binds a key. Land, medium footprint (r7). Place it far from the track (Quickdraw, Bullseye) and away from other towers if using Wanderer. Take Aim: activate it, then click the tower you want to buff; Marked to Pop is a second ability. XP to unlock: Big Iron 2,100, Deadeye 3,750, Enforcer 3,000, Bounty Hunter 18,000 [trust: high].
 
 ## Source conflicts noted while writing
 
@@ -467,4 +467,4 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 - https://steamcommunity.com/app/960090/discussions/0/4962398753451820729 (13 Nov 2021) - mid-path Bomb / MOAB Assassin spam as cheap mid-game blimp answer (old, CHIMPS context).
 - https://nerdlodge.com/best-dart-monkey-path-btd6 (30 Aug 2021) - older view that Crossbow Master is the best Dart path [trust: low, outdated].
 - Checked and not trusted: https://findingdulcinea.com/bloons-tower-defense-6-tier-list/ and https://vintagevinylnews.com/bloons-td-6-tier-list/ (2026 "tier lists" with no per-path detail, SEO filler); r/btd6 "Comprehensive tier list for CHIMPS by path" threads exist but the newest found is v45.x and could not be fetched (Reddit and its mirrors blocked).
-- Repo files: memory/semantic/towers.json (CyberQuincy Medium prices, ~v56), memory/semantic/monkey-knowledge.md (MK effects), memory/accounts/apple-arcade-plus/profile.md (tower XP, locked towers, free Dart/Glue).
+- Repo files: memory/semantic/towers.json (CyberQuincy Medium prices, ~v56, re-checked for v57.4), memory/semantic/monkey-knowledge.md (MK effects), memory/accounts/apple-arcade-plus/profile.md (tower XP, locked towers, free Dart/Glue).
