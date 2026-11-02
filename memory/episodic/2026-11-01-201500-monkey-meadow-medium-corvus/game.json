@@ -1,0 +1,13 @@
+{
+ "id": "2026-11-01-201500-monkey-meadow-medium-corvus",
+ "map": "Monkey Meadow",
+ "difficulty": "medium",
+ "mode": "think (Claude driving by hand via computer use, Jack coaching live)",
+ "player": "Jzyi1 (apple-arcade-plus)",
+ "result": "victory",
+ "account": "apple-arcade-plus",
+ "hero": "Corvus",
+ "rule": "none (Dark Magic Club: win with a new hero)",
+ "harness": false,
+ "last_round": 60
+}

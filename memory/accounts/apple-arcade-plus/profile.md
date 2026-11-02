@@ -103,3 +103,27 @@ War Monkeys is the Military-only quest; Decorated Hero fills from Easy wins on n
 - Dark Magic Club team goals (ends about 2026-11-02): phase 1 camo pops toward 200 and phase 2 Military-only win: check the Goals screen, the Glue Gunner slip may have voided the Military-only win
 - Gift Box: Mermonkey, about 61,929 of 3,000,000 pops
 - Insta goals: Mermonkey 1-4-0 cash goal progress unknown (the end screen showed "Cash Generated 0", which may count only farms and drops)
+
+## After the Dark Magic Club session (2026-11-01 evening)
+
+- Games 3-5 (all Medium wins): Luminous Cove (Brickell + Buccaneers, 150/150), Monkey Meadow (Benjamin + Dartlings, 150/150, Jack added a Boomerang), Monkey Meadow (Ezili + Snipers, 38/150 after a defeat at R5 on the first try). Episodes under memory/episodic/.
+- Team stars (profile): 160 to 280 (Buccaneers-only 80 + Mixed Bag lvl10 hero 40) to 520 (cash tier 1, 50 lives generated, survive 20 damage) to 560 (win with Ezili 40). Team goal total rose from 31,840 to 32,440+ (other teammates play too).
+- Open goals as of 560 stars: Camo pops 24,616/25,000 (tier 3, +180 +20), Survive 100 damage 90/100 (tier 3, +180 +20), Dartling-only win (+180 +20; Jack says avoid Dartlings for now), Generate Cash tier 2 at 18,086/50,000 (+80), win with Obyn Greenfoot (+80), Alternate Bloons Rounds with at most 4 monkeys (+180 +20). Event ends about 2026-11-02.
+- Hero panel allows buying the next hero level with in-game cash; Heroes owned include Benjamin, Ezili, Brickell, Obyn Greenfoot, Quincy, Gwendolin, Striker Jones, Pat Fusty, Captain Churchill, Etienne, Dan D'Monke.
+- Monkey Money about 29,300; 1 Monkey Knowledge point still unspent.
+- In-game hotkeys (Settings > Hotkeys): Space play/fast forward, backquote pause, 1-0 abilities, Q Dart, W Boomerang, E Bomb, R Tack, T Ice, Y Glue, Z Sniper, X Sub, C Buccaneer, V Ace, B Heli, N Mortar, M Dartling, F Alchemist, G Druid, H Farm, J Spike, K Village, L Engineer, I Beast Handler, U heroes.
+
+## After games 6-7 (Obyn and Corvus, 2026-11-01 late)
+
+- Both Medium wins on Monkey Meadow at 150/150 lives. Team stars (profile) 560 to 820 (Obyn +80, camo tier 3 +200 ...) to 1,000 (Corvus +180). Team goal bar was 32,440 earlier.
+- Open as of 1,000 stars: Camo pops tier 4, 36,800 of 75,000 (+400); Survive 100 damage 90/100 (tier 3, +180 +20); Generate Cash tier 2 19,186 of 50,000 (+80); win with Biker Bones skin (tier 4, +400); Dartling-only win; at most 4 monkeys on Alternate Bloons Rounds. Event ends about 2026-11-02.
+- Monkey Money about 29,400 (not spent). 1 Monkey Knowledge point still unspent.
+
+## Unintended purchase (2026-11-01 late)
+
+The Biker Bones skin for Striker Jones (2,500 Monkey Money) was bought by accident. Jack had said not to buy it; the agent stopped at the Unlock screen, then back-out clicks (around the top-left back arrow and the home screen) appear to have triggered the purchase or its confirm. Monkey Money went 29,435 to 26,935 and the skin is equipped on Striker Jones. This breaks the project rule against spending account currency. It counts toward the tier 4 "win games with Biker Bones skin" team goal, which is now playable (+400 stars) but only with Striker Jones, a harder hero.
+Lesson: never click anywhere on a store, skin or unlock screen except one deliberate Back press, and take a screenshot after each click there. Leave such screens by pressing Escape only if the pause menu cannot open, otherwise use the back arrow once and verify.
+
+## After game 8 (Striker Jones, Easy Monkey Meadow, 2026-11-01)
+
+- Win with the Biker Bones skin paid +400: team stars 1,400. Remaining: camo pops 37,012/75,000 (+400), Survive 100 damage 90/100, Generate Cash tier 2 19,186/50,000, new hero tier 5 needs the Jiangshi Sauda skin (+800, not owned), Dartling-only win, Alternate Bloons Rounds with at most 4 monkeys, Pop Golden Bloons, Win with Monkey Teams. Monkey Money 26,935.

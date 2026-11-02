@@ -1,0 +1,13 @@
+{
+ "id": "2026-11-01-193000-monkey-meadow-medium-ezili",
+ "map": "Monkey Meadow",
+ "difficulty": "medium",
+ "mode": "think (Claude driving by hand via computer use, Jack coaching live)",
+ "player": "Jzyi1 (apple-arcade-plus)",
+ "result": "victory",
+ "account": "apple-arcade-plus",
+ "hero": "Ezili",
+ "rule": "none (Dark Magic Club: win with Ezili, survive 100 damage, camo pops)",
+ "harness": false,
+ "last_round": 60
+}

@@ -1,0 +1,13 @@
+{
+ "id": "2026-11-01-185600-luminous-cove-medium",
+ "map": "Luminous Cove",
+ "difficulty": "medium",
+ "mode": "think (Claude driving by hand via computer use)",
+ "player": "Jzyi1 (apple-arcade-plus)",
+ "result": "victory",
+ "account": "apple-arcade-plus",
+ "hero": "Admiral Brickell",
+ "rule": "Monkey Buccaneers plus hero only (Dark Magic Club team goal, phase 2)",
+ "harness": false,
+ "last_round": 60
+}

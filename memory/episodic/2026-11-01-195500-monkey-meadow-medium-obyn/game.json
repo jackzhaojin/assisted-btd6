@@ -1,0 +1,13 @@
+{
+ "id": "2026-11-01-195500-monkey-meadow-medium-obyn",
+ "map": "Monkey Meadow",
+ "difficulty": "medium",
+ "mode": "think (Claude driving by hand via computer use, Jack coaching live)",
+ "player": "Jzyi1 (apple-arcade-plus)",
+ "result": "victory",
+ "account": "apple-arcade-plus",
+ "hero": "Obyn Greenfoot",
+ "rule": "none (Dark Magic Club: win with a new hero)",
+ "harness": false,
+ "last_round": 60
+}

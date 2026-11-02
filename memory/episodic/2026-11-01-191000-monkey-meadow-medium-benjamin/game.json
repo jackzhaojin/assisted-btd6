@@ -1,0 +1,13 @@
+{
+ "id": "2026-11-01-191000-monkey-meadow-medium-benjamin",
+ "map": "Monkey Meadow",
+ "difficulty": "medium",
+ "mode": "think (Claude driving by hand via computer use)",
+ "player": "Jzyi1 (apple-arcade-plus)",
+ "result": "victory",
+ "account": "apple-arcade-plus",
+ "hero": "Benjamin",
+ "rule": "Dartling Gunners plus hero only attempted; Jack built a Boomerang at R30 so the Dartling-only goal is probably void",
+ "harness": false,
+ "last_round": 60
+}
