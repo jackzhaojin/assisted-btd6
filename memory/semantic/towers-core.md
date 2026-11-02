@@ -134,3 +134,11 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 7. Take one screenshot per screen change when navigating menus. Never batch clicks across screens. Back out of Goals with three single clicks and stay off Contested Territory.
 8. Farm only when the defense already holds early rounds. On harder maps farming is a gamble.
 9. Save a board screenshot at round 10, round 30 and the win. Compare layouts between games and change one thing per game.
+
+## Default hero (Jack, 2026-11-02)
+Use Benjamin as the default hero in every non-CHIMPS game. Ezili is the weakest hero; stop picking her.
+
+## Boats and hero level-ups (Jack, 2026-11-02)
+- Monkey Buccaneer is very strong when it can use both sides of the water: put it in the middle of a pond or lake with track on both sides (The Cabin: the pond beside the bridge). 3-2-0 and 4-2-0 are both good.
+- Almost never buy hero level-ups with cash. Spend on towers and tower upgrades.
+- Whenever a map has water, build boats early (Jack: "boats are very good"; he dropped two on The Cabin). Do not skip them for land towers. Read the Buccaneer section of towers-military.md (3-2-0, 4-2-0, 1-4-0, 0-2-3 lines) before choosing a path; all three paths can be fun.

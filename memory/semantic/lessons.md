@@ -133,6 +133,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:buccaneer
 
 - [L020] (fact, tower:buccaneer, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Merchantman (Buccaneer 0-2-3) income counts toward the Generate Cash social-season goal: about 6,600 cash generated across a Medium game with one Merchantman from R30.
+- [L120] (do, tower:buccaneer, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Boats are super strong when they can use both sides of the water. On The Cabin, Jack dropped a Monkey Buccaneer in the middle of the pond beside the bridge (about the lake centre), where its range reaches the path on both sides of the water. Buccaneer 3-2-0 (Destroyer + Hot Shot) can be good; a 4-2-0 Aircraft Carrier was dropped there as well. Look for water with track on both sides, and put a Buccaneer in the middle of it.
 
 ## tower:dartling
 
@@ -155,6 +156,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L049] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Hard and Alternate Bloons Rounds on this account start at round 3 and prices are about 8% above Medium (Sauda 585, Alchemist 595, Ninja and Druid 430, Ice 430). A buff tower must sit inside the hero's range: put the Alchemist right beside Sauda, not across the loop, or Berserker Brew does not reach her.
 - [L066] (do, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Click a tower to see its range circle before relying on it. Sauda's melee range is short and only touches part of one lane, so she needs buffs (Monkey Village for range, a top-path Alchemist next to her) or she contributes little. A tower that is buffed shows small buff icons beside it.
 - [L073] (fact, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Ezili placed in the middle of In The Loop Easy cleared the first 8 rounds with no towers and no leaks, so she cannot be used to take damage on Easy. For Survive 100 damage use Hard or a hero-free opening and leak on purpose, then recover with Benjamin.
+- [L119] (do, tower:hero, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Default hero is Benjamin, not Ezili (Jack, 2026-11-02): Ezili is the weakest hero; Benjamin is super good for everything except CHIMPS. Pick Benjamin for every non-CHIMPS game unless a quest needs another hero. His income also fills Generate Cash and his L4 restores lives.
+- [L121] (avoid, tower:hero, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Almost never buy hero level-ups with cash (Jack, 2026-11-02). I paid $3,613 for Ezili level 8 on The Cabin; spend that on towers and tower upgrades instead.
 
 ## tower:sniper
 
