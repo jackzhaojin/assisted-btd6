@@ -153,3 +153,29 @@ After the Sauda win (Easy Monkey Meadow, 200/200): +800 stars (team stars 2,200)
 ## After the Resort Easy game (2026-11-02 early)
 
 Won Resort Easy at 200/200 (123 Monkey Money, 1 candy); Monkey Money 25,086. Pop Golden Bloons still 0/1. Goals: camo pops 56,426/75,000 (+400), Generate Cash 30,103/50,000 (+80), Survive 100 damage 90/100, ABR with at most 4 monkeys 0/1, Monkey Teams 0/1. Event ends in about 1 day.
+
+## Goals check (2026-11-02 evening, after a game on Three Mines 'Round that Jack played)
+
+Team stars 38,120 (Jzyi1 2,280). Camo pops 63,964/75,000 (+400). Generate Cash tier 2 34,354/50,000 (cash from games does count; my earlier note was wrong). Pop Golden Bloons tier 1 completed, tier 2 1/2 (+80): a Golden Bloon WAS popped in that Easy win. Win with only Dartling Gunners and Heroes 0/1 (+180 +20). Mixed Bag (ABR, at most 4 monkeys) 0/1. Survive 100 damage 90/100. Win with Monkey Teams tier 2: win 1 Monkey Teams game on Reverse mode. Event ends in about 1 day.
+
+## After the Three Mines 'Round Medium win (2026-11-02 night)
+
+Camo pops 70,056/75,000 (+6,092 in that one Medium win). Generate Cash stayed 34,354/50,000: the end card shows Cash Generated 0 for my wins, so the goal counts income the game labels Cash Generated (farms, Benjamin, Merchantman, Supply Drop), not pop cash; Jack's earlier game (with Benjamin or a farm) is what added cash. Pop Golden Bloons 1/2. Team stars 38,120. Survive 100 damage 90/100, ABR 4 monkeys 0/1, Dartling-only 0/1. Event ends in about 1 day. Monkey Money 25,799.
+
+## After the second Three Mines Round Medium win (2026-11-02 night)
+
+Camo tier 4 completed (+400 stars, Jzyi1 stars 2,680). Camo tier 5 now 76,269/150,000 (+800 +80). Other goals unchanged: Generate Cash 34,354/50,000, Pop Golden Bloons 1/2, Survive 100 damage 90/100, Mixed Bag 0/1, Dartling-only 0/1, Monkey Teams tier 2. Event ends in about 1 day.
+
+## After the farm run (2026-11-02 late)
+
+Generate Cash tier 2 38,691/50,000 (+4,337 from one 0-0-3 farm, confirming farm income counts). Camo tier 5 82,469/150,000. Pop Golden Bloons 1/2, Survive 90/100, ABR 4 monkeys 0/1, Dartling-only 0/1. Event ends in about 1 day.
+
+## After the two-farm Three Mines Medium win (2026-11-02 night)
+
+Generate Cash tier 2 48,099/50,000 (+9,408 from two farms). Camo tier 5 88,588/150,000. Pop Golden Bloons 1/2, Survive 90/100, ABR 4 monkeys 0/1, Dartling-only 0/1. Team stars 39,320. Event ends in about 1 day. Monkey Money 25,919. Do not touch Contested Territory (competitive mode) on the team island.
+
+## Goal check 2026-11-02 late
+- Stars 2,980. Done: Generate Cash tier 2, Survive Bloon Damage tier 3. Camo 94,936/150,000, Generate Cash tier 3 62,781/500,000, Golden Bloons 1/2, Dartling-only and Mixed Bag untouched. Event ends in 1 day.
+
+## Goal check 2026-11-02 end of session
+- Stars 2,980. Camo tier 5: 107,157/150,000 (about 5,000 per Medium win, roughly 9 more wins). Generate Cash tier 3: 82,423/500,000. Golden Bloons 1/2. Survive damage tier 4: 46/250 (needs 250 in one game, not reachable). Dartling-only, Mixed Bag, Monkey Teams untouched. Event ends in 1 day.

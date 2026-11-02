@@ -20,3 +20,19 @@
   team badges. The sidebar also scrolls vertically; check the badge before placing a tower.
 - The Goals screen says Freeplay, Advanced Challenges, Deflation, Quests, Legends and Races
   do not contribute to the Social Season. Use an eligible solo mode.
+
+- Map choice (Jack, 2026-11-02): for achievements and goals use Resort, Logs, Monkey Meadow (easiest Beginner maps, rotational placement). Research note: knowledge/2026-11-02-easiest-beginner-maps.md.
+
+- Research result: Logs and Resort supported; Monkey Meadow weak (try Frozen Over, Candy Falls, Park Path as third). Avoid Middle of the Road and End of the Road.
+
+## Session recipe (2026-11-02, Three Mines Round Medium, three 60-round wins)
+
+1. Map: Three Mines 'Round (Beginner), Medium, hero Ezili in the middle, Auto Start on.
+2. By round 15: one Banana Farm to Marketplace; Dart or Boomerang beside the hero. Two farms gave 9,408 Cash Generated, one gave 4,337.
+3. By round 21-24: Monkey Village middle path twice (Radar Scanner, camo), top path (Jungle Drums, Primary Training).
+4. Rounds 25-45: Boomerangs to 4-0-2 (M.O.A.R. glaives), Bomb Shooter 4-2-0 or 5-2-0, Ice 2-2-0 or 4-2-0.
+5. Number keys 1-6 for abilities every 15 seconds; Escape to pause when cash tops 5,000; plan the spend.
+6. Each 60-round win adds about 6,000 camo pops and 4,000-9,000 Cash Generated.
+7. If a dialog from another app steals focus (frontmost app is not BTD6+), screencapture the full screen, decline the prompt and re-activate the game.
+
+Navigation note (2026-11-02): from the Goals screen, the back arrow (50,60) goes to the event page, then the Team island (Contested Territory is there, never click it), then home. Three backs, one screenshot between each.

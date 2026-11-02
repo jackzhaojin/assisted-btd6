@@ -38,3 +38,10 @@ pyautogui: moveTo the tower card, mouseDown, wait 0.2s, then 30 small moveTo ste
 - Most towers have round footprints, so the tightest packing is a hexagonal ring: one tower in the middle and up to six touching around it, the way circles pack. Fit as many monkeys as possible inside the range circle of one Village, Alchemist or hero, because every buff is range-based.
 - Place pixel by pixel: drag slowly (small steps, pause, screenshot), nudge a few pixels at a time, and stop as soon as the ghost goes red; then back off one step. Drag and drop precision is the core mechanic, so every future session must start by confirming drag works (see "Drag and drop that works" above, and knowledge/2026-11-02-btd6-drag-and-drop-placement.md).
 - Order: buffer first (Village or Alchemist beside the hero), then pack damage towers inside its circle, then check for buff icons.
+
+## More coaching (2026-11-02, later)
+
+- Placement is hard: turn Auto Start off when you need time, place, then turn it back on. Pausing (Escape) and upgrading mid round is fine.
+- If you might lose and have cash, stop auto start and spend it all (core rule in towers-core.md).
+- Alchemist top path is almost always worth it; check its range circle first.
+- A ghost that stays red after a drag means you are over a tower or the lane: cancel with the red X on the right, then retry a few pixels away.

@@ -81,3 +81,56 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 - Desperado, Mermonkey and Skywarden are locked on this account. They also have no hotkey, so `place_tower`
   cannot pick them even once unlocked; dragging the card from the tower panel works (procedural skill
   placing-towers). Never bind keys or change settings yourself.
+
+## Cash safety rule (Jack's coaching, 2026-11-02, core)
+
+- If you think you might lose and you hold cash you can place, turn Auto Start off right away (Escape, toggle Auto Start, Continue), so the game waits between rounds while you place, upgrade and check ghosts and range circles. Turn Auto Start back on after you finish spending. Pausing to place and upgrade mid-round is also fine.
+- Never carry more than about 5,000 unspent into rounds 25+. Cash on the screen at defeat has been the common factor in every loss so far.
+- Placement is hard: go slowly, pixel by pixel, drag with small steps, never click blind.
+
+## Jack's rules of thumb (2026-11-02, core)
+
+- Check the range circle of every buff (Village, Alchemist) before placing carriers; click a tower to see its range. Buffed towers show small buff icons beside them.
+- A top-path Alchemist (Berserker Brew) is overpowered and almost always worth buying beside the strongest carrier or hero. Make it a default in every game.
+- Pack towers in a hex inside the buff circle (see procedural skill placing-towers).
+
+## Always use abilities (Jack's coaching, 2026-11-02, core)
+
+- Use every ability (hero and tower) almost every time it is ready. Hoarding an ability for ten rounds is a mistake; the only exceptions are abilities that are harmful or clearly better kept for a named danger round. Press the number key for each ability after every round starts. The 60-round Medium win on Three Mines 'Round used 0 abilities (the end card said Abilities Used 0): do not repeat that.
+
+## Village camo detection (Jack's coaching, 2026-11-02, core)
+
+- A Monkey Village gives camo detection only at the SECOND tier of the middle path (Radar Scanner, 2-2-0 in the middle-path naming used here: buy the middle-path upgrade twice). The first middle-path tier is weak and gives no camo sight. Check the panel after buying: the village should show a radar dish.
+- The Village top path is also very good for primary monkeys: Bigger Radius, Jungle Drums (faster attacks), then Primary Training (range, pierce and projectile speed for all primaries in radius). Buy the middle path twice (camo) and the top path two or three tiers early. Buying order that worked 2026-11-02: Jungle Drums, Radar Scanner, Primary Training, then MIB when cash is idle.
+
+## Crosspath rule (Jack, 2026-11-02, core)
+
+- A tower can have only ONE path past tier 2. The legal shapes are 5-2-0, 4-2-0, 3-2-0 and the like (one path up to 5, a second path up to 2, the third path 0). You can NOT have 3-3-x or two paths at 3 or more. Plan every upgrade as a main path plus one cheap side path to tier 2, and when a button reads Path Closed with a padlock, that path is closed for good.
+- Map obstacles (crystals, rocks) can be clicked and offer a Remove option that costs real in-game cash ($50,000 for a crystal here). Never confirm it: press the red X.
+
+## Banana Farm (Jack, 2026-11-02, core)
+
+- The third level of the Banana Farm bottom path (Marketplace, 0-0-3) is the key for efficiency: it pays automatically with no collecting. Make it the farm default and buy it early; Increased Production and Long Life Bananas only matter if you will collect by hand. Farm income is what the Generate Cash team goal counts.
+- Farm builds to aim for (Jack, 2026-11-02): 2-0-3 or 0-2-3 (Marketplace plus a tier 2 on one side path). Buy the 0-0-3 first, then the side path. The 2026-11-02 Medium farm run had one farm at 0-0-3 and earned Cash Generated 4,337 in 60 rounds: plan 3 or more farms by round 15 for the 50,000 goal.
+
+## Every dollar has a purpose (Jack, 2026-11-02, core)
+
+- Never sit on cash. Either farm with it (Banana Farms, Marketplace, early) or spend it toward a named goal: the next tier of the carry, the next gap in the danger list (camo, lead, ceramics, MOAB), or a new tower packed inside a buff circle. At the end of the 2026-11-02 Medium games I held $19k to $36k unspent because every tower in the build was already at its crosspath cap. Plan the cap in advance: decide by round 30 what the money after that will buy (more towers in the hex, a second Village, a Marketplace farm early so the cash is not wasted).
+- Late cash with nothing to buy means farms were bought too late or the build was too narrow.
+
+- Harder modes are less forgiving: holding cash without a goal is a bad habit that Hard and Impoppable will punish (Jack, 2026-11-02).
+
+## Farms are a gamble on harder maps (Jack, 2026-11-02)
+- A Banana Farm earns nothing you keep until it is 2-0-3 (Increased Production, Marketplace) or you hover to collect. Buy those together right after placing it.
+- On harder maps and modes farming is a gamble: money spent on a farm is not defending. Only farm when the defense already holds the early rounds, and tie the cash to a goal.
+
+## Play discipline (imperatives, from Jack's coaching and my day-one mistakes, 2026-11-02)
+1. Draw a buff tower's radius first, then put attackers inside it. Never place a Village or Alchemist where it buffs nothing.
+2. Buy a Banana Farm and its 2-0-3 upgrades together. A farm without them earns nothing.
+3. Place the Village with Radar Scanner by round 18, before camo at round 24.
+4. Decide where late cash goes by round 40 (hero level 10, more attackers inside the buff circle). Never end a game with idle cash.
+5. Take a screenshot after every drop and every upgrade. Confirm the tower exists and the cash dropped.
+6. Buy tier 2 of a chosen path or nothing. Skip lone first tiers and Monkey Intelligence Bureau (CHIMPS and Impoppable only).
+7. Take one screenshot per screen change when navigating menus. Never batch clicks across screens. Back out of Goals with three single clicks and stay off Contested Territory.
+8. Farm only when the defense already holds early rounds. On harder maps farming is a gamble.
+9. Save a board screenshot at round 10, round 30 and the win. Compare layouts between games and change one thing per game.
