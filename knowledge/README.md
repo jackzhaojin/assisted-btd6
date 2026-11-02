@@ -5,3 +5,4 @@ rather than starting a new one. BTD6 game facts for the agent go in `memory/sema
 
 - [2026-11-01-design.md](2026-11-01-design.md) - how the agent plays and learns, why, and what to verify on the first real game
 - [2026-11-01-game-state-capture.md](2026-11-01-game-state-capture.md) - better ways to see the game: local OCR, cash arithmetic to verify actions, map geometry, the Open Data API (not for Apple Arcade)
+- [2026-11-01-mac-input-recovery.md](2026-11-01-mac-input-recovery.md) - verified Mac Accessibility and logical-coordinate input recovery, with limits

@@ -9,6 +9,7 @@ from __future__ import annotations
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -35,6 +36,11 @@ class GameWindow:
     rect: Rect
     owner: str
     handle: int | None = None
+    pid: int | None = None
+
+
+class FocusError(RuntimeError):
+    """Input was withheld because the game could not be verified as foreground."""
 
 
 def init_dpi() -> None:
@@ -74,7 +80,7 @@ def _find_mac(titles: list[str]) -> GameWindow | None:
         b = info["kCGWindowBounds"]
         rect = _strip_title_bar(Rect(b["X"], b["Y"], b["Width"], b["Height"]))
         if best is None or rect.width * rect.height > best.rect.width * best.rect.height:
-            best = GameWindow(rect=rect, owner=owner)
+            best = GameWindow(rect=rect, owner=owner, pid=int(info["kCGWindowOwnerPID"]))
     return best
 
 
@@ -116,15 +122,25 @@ def _find_win(titles: list[str]) -> GameWindow | None:
 
 
 def focus(window: GameWindow | None) -> None:
-    """Bring the game to the front so hotkeys land in it, not in the terminal."""
+    """Bring the identified game to the front and verify it before sending input."""
     if window is None:
-        return
+        raise FocusError("BTD6 window is not identified; refusing to send input.")
     if sys.platform == "darwin":
-        subprocess.run(
-            ["osascript", "-e", f'tell application "{window.owner}" to activate'],
-            capture_output=True,
-            timeout=5,
-        )
+        from AppKit import NSApplicationActivateIgnoringOtherApps, NSRunningApplication, NSWorkspace
+
+        if not window.pid:
+            raise FocusError("BTD6 process is not identified; refusing to send input.")
+        app = NSRunningApplication.runningApplicationWithProcessIdentifier_(window.pid)
+        if app is None:
+            raise FocusError("BTD6 process is no longer running; refusing to send input.")
+        app.activateWithOptions_(NSApplicationActivateIgnoringOtherApps)
+        deadline = time.monotonic() + 1.0
+        while time.monotonic() < deadline:
+            front = NSWorkspace.sharedWorkspace().frontmostApplication()
+            if front is not None and front.processIdentifier() == window.pid:
+                return
+            time.sleep(0.05)
+        raise FocusError("Could not bring BTD6 to the foreground; refusing to send input.")
     elif sys.platform == "win32" and window.handle:
         import ctypes
 
@@ -137,6 +153,10 @@ def focus(window: GameWindow | None) -> None:
         user32.keybd_event(0x12, 0, 2, 0)
         user32.ShowWindow(window.handle, 9)  # SW_RESTORE
         user32.SetForegroundWindow(window.handle)
+        if user32.GetForegroundWindow() != window.handle:
+            raise FocusError("Could not bring BTD6 to the foreground; refusing to send input.")
+    else:
+        raise FocusError("Cannot verify the BTD6 foreground window on this platform.")
 
 
 class Screen:

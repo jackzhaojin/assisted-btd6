@@ -1,0 +1,3 @@
+- Input fixed: Python pyautogui clicks plus Screen capture, with computer-use full screen released (see skills/ui-safety.md).
+- Placement: card click, two small moves over the spot, click. A red ghost that does not follow the cursor means cancel (X) and select the card again.
+- Game speed is real time at fast forward: about 3 rounds pass while I read a screenshot, so batch spending into one command and buy damage early.

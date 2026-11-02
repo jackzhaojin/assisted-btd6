@@ -2,6 +2,13 @@
 
 Research note. Game facts for the agent belong in `memory/semantic/` once confirmed in play.
 
+## Correction from this account, 2026-11-01 evening
+
+The Beginner map selector simultaneously displayed a Monkey Teams badge on Frozen Over and
+a Golden Bloon icon on Cubism. The claims below that the events never overlap, or that
+Monkey Teams is unavailable on Sunday, do not describe this observed BTD6+ state. Preserve
+the old research as context, but rely on the live map markers for this account.
+
 ## Method and limits
 
 bloonswiki.com returned 403 on every direct fetch, and dotesports.com also returned 403. I did not try

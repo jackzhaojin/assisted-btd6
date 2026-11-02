@@ -1,0 +1,2 @@
+- Fix for input: release computer-use full screen, pyautogui from the claude.app shell with Accessibility and Screen Recording.
+- Jack coaching saved to semantic L-lessons and skills/placing-towers.md.

@@ -12,6 +12,7 @@ dependencies = [
   "pyautogui>=0.9.54",
   "rich>=14",
   "pyobjc-framework-Quartz>=11; sys_platform == 'darwin'",
+  "pyobjc-framework-Cocoa>=11; sys_platform == 'darwin'",
 ]
 
 [project.scripts]

@@ -94,7 +94,13 @@ class Session:
         round_no = hud.round or 1
         prev_after = hud
         last: LastRound | None = None
-        result, played, misses = "stopped", 0, 0
+        result, played = "stopped", 0
+
+        if hud.screen != "between_rounds":
+            self.console.warn(f"Expected a game between rounds, saw {hud.screen}; stopping before acting.")
+            ep.journal(f"Stopped before acting: initial screen was {hud.screen}.")
+            ep.finish("stuck", hud.round)
+            return "stuck", hands
 
         while True:
             semantic = self.memory.semantic
@@ -136,22 +142,34 @@ class Session:
                 cash=(thought.hud.cash if thought and thought.hud.cash is not None else prev_after.cash),
                 lives=prev_after.lives if prev_after.lives is not None else (thought.hud.lives if thought else None),
             )
-            ep.shot(f"r{round_no:03d}-ready", await asyncio.to_thread(self.game.frame))
+            ready_frame = await asyncio.to_thread(self.game.frame)
+            ep.shot(f"r{round_no:03d}-ready", ready_frame)
+            ready = await self.hud.read(ready_frame)
+            idle = self.game.is_idle(ready_frame)
+            if ready.screen != "between_rounds" or idle is not True:
+                result = "stuck"
+                reason = f"screen={ready.screen}, idle button={idle}"
+                self.console.warn(f"Cannot verify that the game is ready ({reason}); not pressing play.")
+                ep.journal(f"Stopped before round {round_no}: cannot verify readiness ({reason}).")
+                break
             self.game.start_round()
             watch = await asyncio.to_thread(self.game.wait_round)
             if not watch.started:
-                misses += 1
-                self.console.warn("The round did not start (popup, menu, or the play key missed).")
-                if misses >= 2:
-                    result = "stuck"
-                    break
-                continue
-            misses = 0
+                result = "stuck"
+                self.console.warn("The round did not start; stopping rather than retrying an uncertain board.")
+                ep.journal(f"Stopped during round {round_no}: play did not start ({watch.how}).")
+                break
             end = await asyncio.to_thread(self.game.frame)
             for i, f in enumerate(watch.frames):
                 ep.shot(f"r{round_no:03d}-mid{i + 1}", f)
             ep.shot(f"r{round_no:03d}-end", end)
             after = await self.hud.read(end)
+            if not watch.ended or after.screen not in ("between_rounds", "victory", "defeat"):
+                result = "stuck"
+                reason = f"watch={watch.how}, screen={after.screen}"
+                self.console.warn(f"Round outcome is uncertain ({reason}); stopping without learning a habit.")
+                ep.journal(f"Stopped during round {round_no}: outcome uncertain ({reason}).")
+                break
             feeling = feel(before, after)
             self.console.feeling(round_no, feeling, watch.seconds)
 
