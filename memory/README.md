@@ -15,10 +15,14 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
 - `game-basics.md`, `bloons-and-rounds.md`, `towers.md`, `strategies.md`, `coop.md`: the
   reference shelf, researched from the Bloons Wiki, Ninja Kiwi and community guides, with
   sources and dates. The agent reads them with `recall`.
+- `towers-primary.md`, `towers-military.md`, `towers-magic.md`, `towers-support.md`: why and when
+  players build each monkey, the crosspaths they pick and why, ranges, buffs, ratings and patch
+  changes (v57.4). `towers-meta.md`: patch state, tier lists, carries by stage, crosspath principles,
+  threat answers. `recall Sniper` or `recall towers-military#Heli` returns one tower's section.
 - `heroes-in-game.md`: every owned hero's levels in the game's own words, read off the Heroes screen of
   this build (outranks `heroes.md` where they differ). `monkey-knowledge.md`: all 134 Monkey Knowledge
   points and which ones change prices, cash and what the agent sees.
-- `towers.json`, `rounds.json`: the numbers (costs, roles, round danger and cash) it reasons
+- `towers.json`, `rounds.json`: the numbers (costs, tower XP to unlock, roles, round danger and cash) it reasons
   with. `rounds.json` also decides which rounds count as "danger rounds", where it thinks
   harder and trusts habits less.
 - `lessons.jsonl` (source of truth) and `lessons.md` (readable): what it concluded from its

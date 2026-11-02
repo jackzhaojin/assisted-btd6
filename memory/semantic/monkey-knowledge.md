@@ -62,7 +62,7 @@ Legend: Tier "1-2" = no points gate. Needs = the arrow(s) into the point ("-" = 
 | Big Inferno | 3 | Poppy Blades | Inferno Ring (5-0-0) range and burst radius +3 | [version unstated] [trust: medium] |
 | Icy Chill | 3 | Hard Tacks | Ice Monkey range and freeze radius +3 | [version unstated] [trust: medium] |
 | More Splatty Glue | 3 | Fast Glue | Glue Splatter (0-2-0) hits 2 more bloons per shot | [v45 text] [trust: high] |
-| Budget Clusters | 3 | Fraggy Frags | Cluster Bombs (0-0-3) -$100: Easy $680 -> $580, Medium $800 -> $700 | [v57 fix] [trust: high] |
+| Budget Clusters | 3 | Fraggy Frags | Cluster Bombs (0-0-3) -$100. The base price has been $700 Medium since v47.0 (the wiki MK table still says $800), so about $600 Medium and $495 Easy with it; check the upgrade panel | [corrected 2026-11-02 from Bomb update history] [trust: medium] |
 | Extra Bounce | 3 | Cheap 'Rangs | Glaive Ricochet (3-0-0) and up +30 pierce (15 -> 45; M.O.A.R. Glaives 60 -> 90). v57: no longer on the Glaive Dominus orbit glaives | [v57] [trust: high] |
 | Recurring 'Rangs | 3 | Extra Bounce | Boomerangs that come back fly a second loop (same projectile, same pierce, no re-hits); not Glaive Ricochet and up. Replaced Ambidextrous 'Rangs in v22 | [v22] [trust: high] |
 | Master Double Cross | 4 | 4 and 4 | Allows two Crossbow Masters (0-0-5) at once | [v53] [trust: high] |
@@ -95,7 +95,7 @@ Legend: Tier "1-2" = no points gate. Needs = the arrow(s) into the point ("-" = 
 | Extra Burny Stuff | 3 | - | Mortar Burny Stuff (0-0-2) and Blooncineration burn ticks 0.25s faster (v28: was 0.5s) | [added v6] [trust: high] |
 | Breaking Ballistic | 3 | Naval Upgrades | Ballistic Missile (0-3-0) and up +1 Ceramic damage | [version unstated] [trust: medium] |
 | Faster Takedowns | 3 | Big Bunch | Monkey Pirates (0-4-0), Pirate Lord, Navarch ability cooldown -5s | [version unstated] [trust: high] |
-| Cheaper Maiming | 3 | Ceramic Shock | Maim MOAB (4-0-0) -$1,000: Easy $4,800 -> $3,800, Medium $5,650 -> $4,650 | [v57 fix] [trust: high] |
+| Cheaper Maiming | 3 | Ceramic Shock | Maim MOAB (4-0-0) -$1,000 on Medium: $6,300 -> $5,300 (seen in game in the Ezili Medium game). Easy is $5,355 without it, so about $4,355-$4,505 with it (unverified whether the discount scales) | [corrected 2026-11-02] [trust: high for Medium] |
 | Gorgon Storm | 3 | Emergency Unlock | Rocket Storm (0-4-0) ability rockets stun bloons 0.5s and MOAB-class 0.1s (v29: was 0.5s); never BADs (v56 fix) | [added v22] [trust: high] |
 | Rapid Razors | 3 | Airforce Upgrades | Razor Rotors (3-0-0) attack cooldown 0.45s -> 0.3s | [version unstated] [trust: medium] |
 | Targeted Pineapples | 3 | Accelerated Aerodarts | Exploding Pineapple (0-1-0) drops only over the track; the wiki says this can mean fewer pineapples on maps with little track | [version unstated] [trust: high] |
@@ -276,7 +276,7 @@ These are effects in screenshots and the journal, not a reading of the tree. [20
 3. **Bonus Monkey! / Bonus Glue Gunner**: do not take the FREE Primary tiles.
 4. **Mana Shield**: 25 spare lives on top of Easy's 200.
 5. **Hero points** (heroes are allowed in Military-only): Hero Favors, Empowered Heroes (level 3 from round 1), Heroic Reach, Quick Hands, Big Bloon Blueprints (Silas main attack +1 MOAB), Weak Point, More 'Splody (Striker Jones shells).
-6. **Sniper**: Ceramic Shock (slows ceramics), Flanking Maneuvers (~11% faster on Last targeting, also Sub and Buccaneer), Cheaper Maiming (Maim MOAB $3,800 on Easy), Master Defender.
+6. **Sniper**: Ceramic Shock (slows ceramics), Flanking Maneuvers (~11% faster on Last targeting, also Sub and Buccaneer), Cheaper Maiming (Maim MOAB about $4,355-$4,505 on Easy, $5,300 on Medium), Master Defender.
 7. **Sub / Buccaneer**: Naval Upgrades, Big Bunch, Breaking Ballistic, Quad Burst, Sub Admiral, Trade Agreements (Merchantman income), Faster Takedowns.
 8. **Ace / Heli / Mortar / Dartling**: Airforce Upgrades (tier 3+), Accelerated Aerodarts, Gun Coolant, Targeted Pineapples, Rapid Razors, Charged Chinooks, Extra Burny Stuff, Budget Battery, Gorgon Storm.
 9. **All towers**: Veteran Monkey Training (+3% attack speed), Global Ability Cooldowns (-3%), Big Bloon Sabotage (MOAB-class -10% health), Better Sell Deals (75% back when repositioning).

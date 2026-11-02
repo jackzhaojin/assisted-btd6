@@ -5,7 +5,7 @@ Sources (retrieved 2026-11-01):
 - https://github.com/hemisemidemipresent/cyberquincy/blob/master/jsons/round_sets/round_contents.json and .../regular.json (round contents, RBE, cash)
 - https://basicallyaverage.com/what-pops-bloons/ (immunities and counters, updated Oct 2023)
 - https://www.dexerto.com/gaming/bloons-td-6-pop-purple-bloons-btd6-1765576/ (purple immunities, Nov 2023)
-- https://www.bloonswiki.com/Damage_type (via search summary: cold type can pop lead, glacier type merged in v25.0)
+- https://www.bloonswiki.com/Damage_type (via search summary: cold type can pop lead, glacier type merged in v25.0); superseded 2026-11-02 by the damage-type table on https://www.bloonswiki.com/Damage_types (cold cannot pop lead or white; glacier pops lead)
 - https://www.bloonswiki.com/Ceramic_(BTD6) and https://www.bloonswiki.com/Lives (via search summaries)
 - https://www.bloonswiki.com/Camo_detection (via search summary)
 - Bloonology stat sheets linked from CyberQuincy, e.g. https://pastebin.com/raw/FK4a9ZSi (damage type of each upgrade)
@@ -35,7 +35,7 @@ Speed is relative to a red bloon (CyberQuincy `enemies.js`, rounds <= 80). RBE =
 | BFB | 3,164 | 700 | 4 MOAB | 0.25 | slow but huge |
 | ZOMG | 16,656 | 4,000 | 4 BFB | 0.18 | |
 | DDT | 816 | 400 | 4 camo regrow Ceramics | 2.64 | always camo; has lead and black properties (immune to sharp AND explosion); very fast |
-| BAD | 55,760 | 20,000 | 2 ZOMG + 3 DDT | 0.18 | final boss blimp at R100; resists most slows/stuns (details unverified) |
+| BAD | 55,760 | 20,000 | 2 ZOMG + 3 DDT | 0.18 | final boss blimp at R100; immune to all tower slowdowns (bloonswiki CHIMPS page, v55.1) |
 
 ### Properties (can be added to most bloons)
 - **Camo**: invisible to towers without camo detection. Fix: a camo tower (Ninja natively; see `towers.md` for cheapest per tower) or a camo-removal effect (Ninja 0-2-0, Sub 3-0-0, Wizard 0-0-3, Engineer 0-3-0, Mortar 0-0-3). Village 0-2-0 gives camo detection to every tower in its radius.
@@ -54,8 +54,9 @@ Speed is relative to a red bloon (CyberQuincy `enemies.js`, rounds <= 80). RBE =
 | Fire | Purple | Wall of Fire, Ring of Fire, Hot Shot (Buccaneer) |
 | Energy | Lead, Purple | Wizard base bolt, Super Monkey Laser Blasts, Dartling Laser Cannon |
 | Plasma | Purple | Super Monkey Plasma Blasts, Druid lightning |
-| Cold | White, Zebra (wiki says cold can pop lead; a 2023 guide says lead resists ice - check in game) | Ice Monkey |
-| Acid, Frigid | unverified | Alchemist (acid), Druid tornado / Mermonkey (frigid) |
+| Cold | White and Lead (so Zebra too); Black is fine. Ice 2-0-0 Cold Snap switches to Glacier, which pops Lead but still not White (bloonswiki damage-type table, 2026-11-02) | Ice Monkey |
+| Acid | nothing in standard play (only Frontier Legends Glass); pops lead and purple | Alchemist |
+| Frigid | White and Zebra (passes through them) | Mermonkey Riptide line, Silas ice |
 
 Rule of thumb: every defense needs, at the spot where bloons pass, (1) something that sees camo, (2) something that pops lead, (3) something that is not explosion-only (for black/zebra) and not magic-only (for purple), and (4) from R38 enough raw damage for ceramics.
 

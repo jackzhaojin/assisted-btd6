@@ -62,7 +62,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:banana-farm
 
-- [L045] (do, tower:banana-farm, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Marketplace (Banana Farm 2-0-3) pays about  per tick automatically with no collecting; build it early on Hard (before round 20) because income compounds, instead of banking 20k+ by round 70.
+- [L045] (do, tower:banana-farm, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Marketplace (Banana Farm 0-0-3) pays $320 per round ($400 at 2-0-3) automatically with no collecting; build it early on Hard (before round 20) because income compounds, instead of banking 20k+ by round 70.
 
 ## tower:buccaneer
 

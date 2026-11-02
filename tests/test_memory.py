@@ -83,3 +83,21 @@ def test_lessons_carry_version_and_last_seen(memory):
     assert "v48" in old.line() and "seen 2026-01-01" in old.line()
     ls.judge(old.id, True, "still works")
     assert old.last_seen > "2026-11-01"
+
+
+def test_recall_one_section(memory):
+    sem = memory.semantic
+    sem.dir.mkdir(parents=True, exist_ok=True)
+    (sem.dir / "towers-primary.md").write_text("# Primary\n\nintro\n\n## Dart Monkey (Primary, $200)\n\ndart text\n\n## Tack Shooter (Primary)\n\ntack text\n")
+    (sem.dir / "towers-military.md").write_text("# Military\n\n## Dartling Gunner (Military)\n\ndartling text\n\n## Monkey Sub (Military)\n\nsub text\n")
+    assert sem.read("towers-primary").startswith("# Primary")
+    one = sem.read("towers-primary#tack")
+    assert "tack text" in one and "dart text" not in one
+    assert "dart text" in sem.read("Dart") and "dartling" not in sem.read("Dart")  # exact title wins
+    assert "dartling text" in sem.read("dartling")
+    assert "sub text" in sem.read("sub")  # a whole word inside the title
+    (sem.dir / "coop.md").write_text("# Co-op\n\n## Ninja Kiwi rules\n\nrules text\n")
+    (sem.dir / "towers-magic.md").write_text("# Magic\n\n## Ninja Monkey (Magic)\n\nninja text\n")
+    assert "ninja text" in sem.read("ninja")  # tower guides win ties
+    assert "Sections: Dart Monkey, Tack Shooter" in sem.read("towers-primary#ninja")
+    assert sem.read("nothing-like-this").startswith("No topic")

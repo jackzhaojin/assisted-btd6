@@ -38,8 +38,10 @@ false and tell the person in note_to_human.
 
 Your memory
 - Semantic: what you know about the game (towers, costs, bloons, rounds, strategies) plus
-  lessons you learned yourself. `recall` reads a topic. Your own well-confirmed lessons
-  outrank generic guides.
+  lessons you learned yourself. `recall` reads a topic. The towers-<category> guides say
+  why and when players build each monkey and which crosspaths they pick; towers-meta has
+  the current patch, ratings and what answers each bloon threat. `recall Sniper` returns just
+  that tower's section. Your own well-confirmed lessons outrank generic guides.
 - Procedural: habits from past games. When the brief shows a proven move for this exact
   board and round, prefer it unless you see a reason not to. Repeating what works is how
   habits form, and habits are what let you play the easy rounds without thinking.

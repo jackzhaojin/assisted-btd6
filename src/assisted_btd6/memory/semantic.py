@@ -171,6 +171,41 @@ class LessonStore:
         return "\n".join(out)
 
 
+def _section(text: str, heading: str, scored: bool = False):
+    """The `## ` section whose title starts with `heading` (case-insensitive), up to the next `## `
+    or `# ` line. An exact title (before any " (") beats a whole-word prefix, which beats any prefix,
+    which beats a whole word inside the title: "Dart" finds "Dart Monkey", not "Dartling Gunner", and
+    "Village" finds "Monkey Village". With `scored`, returns (rank, section)."""
+    want = heading.strip().lower()
+    if not want:
+        return None
+    lines = text.splitlines()
+    best = None
+    for i, line in enumerate(lines):
+        if not line.startswith("## "):
+            continue
+        title = line[3:].strip().lower()
+        short = title.split(" (")[0]
+        if short == want:
+            rank = 0
+        elif title.startswith(want + " ") or title.startswith(want + "("):
+            rank = 1
+        elif title.startswith(want):
+            rank = 2
+        elif re.search(rf"\b{re.escape(want)}\b", short):
+            rank = 3
+        else:
+            continue
+        if best is None or rank < best[0]:
+            best = (rank, i)
+    if best is None:
+        return None
+    rank, start = best
+    end = next((j for j in range(start + 1, len(lines)) if lines[j].startswith(("## ", "# "))), len(lines))
+    body = "\n".join(lines[start:end]).strip()
+    return (rank, body) if scored else body
+
+
 class Semantic:
     def __init__(self, folder: Path):
         self.dir = folder
@@ -184,12 +219,34 @@ class Semantic:
         return names
 
     def read(self, topic: str) -> str:
+        """A whole topic, one `## ` section of it ("towers-military#Sniper"), or, when no topic has
+        that name, the section whose heading starts with it ("Sniper"). Sections keep a recall small:
+        the tower guides run to 70 KB each."""
         topic = topic.strip().removesuffix(".md")
         if topic == "lessons":
             return self.lessons.render()
-        for path in (self.dir / f"{topic}.md", self.dir / topic):
+        name, _, heading = topic.partition("#")
+        name = name.strip().removesuffix(".md")
+        for path in (self.dir / f"{name}.md", self.dir / name):
             if path.is_file() and path.resolve().is_relative_to(self.dir.resolve()):
-                return path.read_text()
+                text = path.read_text()
+                if not heading.strip():
+                    return text
+                found = _section(text, heading)
+                if found:
+                    return f"(from {path.stem})\n{found}"
+                heads = [l[3:].split(" (")[0] for l in text.splitlines() if l.startswith("## ")]
+                return f"No section '{heading.strip()}' in {path.stem}. Sections: {', '.join(heads)}"
+        hits = []
+        for path in sorted(self.dir.glob("*.md")):
+            if path.stem in {"lessons", "README"}:
+                continue
+            found = _section(path.read_text(), topic, scored=True)
+            if found:
+                hits.append((found[0], not path.stem.startswith("towers"), path.stem, found[1]))
+        if hits:  # best match; on a tie the tower guides win ("Ninja" is the monkey, not Ninja Kiwi)
+            *_, stem, text = min(hits, key=lambda h: h[:2])
+            return f"(from {stem})\n{text}"
         return f"No topic '{topic}'. Topics: {', '.join(self.topics())}"
 
     def _json(self, name: str) -> Any:
