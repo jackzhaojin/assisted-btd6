@@ -4,6 +4,10 @@ Read this before picking a map. Each line links the episode with the full build.
 
 | Date | Map | Category | Difficulty / mode | Hero | Lives left | Core build | Help | Episode |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-03 | Tree Stump | Beginner | Easy Standard | Benjamin | 200/200 (engine, fullscreen) | Two Druid 2-3-0 in the ring gaps, Dart 0-0-2, Spike Factory 3-0-2 at the exit, Bomb 2-4-0 | none (Jack asleep) | 2026-11-03-4130-tree-stump-easy-engine-fullscreen |
+| 2026-11-03 | Workshop (2nd time) | Expert | Easy Standard | Benjamin | 200/200 (engine, fullscreen, 1st try) | Two Druid 2-3-0 by the belt, Spike Factory 2-0-0 at the exit by r13, Dart 0-0-2 | none (Jack asleep) | 2026-11-03-4120-workshop-easy-engine-fullscreen |
+| 2026-11-03 | Spa Pits (engine test) | Beginner | Easy Standard | none | about 20/200 (rounds 33-39 leaked) | Sub 2-0-4 in the left pool, two Druids 2-3-0 on stone, Dart, Bomb 0-3-0 late | none (Jack asleep) | 2026-11-03-4110-spa-pits-easy-engine-test |
+| 2026-11-03 | In The Loop | Beginner | Easy Standard | Benjamin | 200/200 (1st try, all input through the engine) | Two Druid 2-3-0 inside the loops, Dart 0-0-2 at the crossing, Ninja 3-0-2, Spike Factory 3-0-2 by the exit, Bomb 2-4-0 | none (Jack asleep) | 2026-11-03-4100-in-the-loop-easy-engine-first-game |
 | 2026-11-02 | Dark Dungeons (2nd time) | Expert | Easy Standard | Benjamin | 126/200 (1st try) | Druid 2-3-0 x2 + Druid 1-3-0, Sub 2-0-4, Dart 2-0-4, Bomb 2-4-0 | Jack set x3 | 2026-11-02-4010-dark-dungeons-easy-ben-druids-collection |
 | 2026-11-02 | Sanctuary | Expert | Easy Standard | Benjamin | 193/200 (3rd attempt) | Two Druid 2-3-0 on the moving pillars, Sniper 4-2-0, Dart 2-0-4 | Jack paused me after attempt 2's first round | 2026-11-02-4000-sanctuary-easy-ben-druids-collection |
 | 2026-11-02 | Muddy Puddles | Expert | Easy Standard | Benjamin | 128/200 (rounds 36-39 leaked) | Two Druid of the Jungle 1-3-0, Sub 2-0-4 centre puddle, Boomerang 4-0-2 far left, Dart 2-0-4, Bomb 2-4-0 | none | 2026-11-02-3990-muddy-puddles-easy-ben-druids-collection |

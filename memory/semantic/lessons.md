@@ -134,10 +134,18 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L054] (do, map:resort, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Open-interior maps (Resort: a long lane wraps around a big sand area with a pool): the hero goes in the middle of the open area right beside the nearest lane stretch, not in a far corner. A prop (lounge chairs, table, pool) shows a red ghost, so test two or three nearby grey spots and take the one nearest the lane and the centre. Jack's coaching: try the middle first.
 
+## map:spa-pits
+
+- [L156] (fact, map:spa-pits, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) On Spa Pits all the cobblestone between the pools is track; land towers fit only on the plain stone areas, and a Monkey Sub fits in any pool.
+
 ## map:three-mines-round
 
 - [L092] (fact, map:three-mines-round, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Three Mines 'Round Medium win (60/60, 150 lives, no leak): Ezili middle of the ring, Village 2-2-0 plus Primary Training (Mentoring), Boomerang 4-2-4 and a second built to M.O.A.R. glaives, Spike Factory 4-0-4, Ice 2-2-0, Dart 0-2-3 and spent 38,365. Camo came from the Village Radar Scanner, damage from boomerangs and spikes. Cash still reached 16,969 at the end.
 - [L095] (do, map:three-mines-round, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Winning recipe, Three Mines 'Round Medium (twice, 150 then 120 lives): Ezili in the middle of the ring, Village by round 22 with Jungle Drums and Radar Scanner, two Boomerangs upgraded to Bionic and Turbo Charge, a Bomb Shooter 4-2-0 outside the ring on the right, Ice 4-2-0 near the Village. Use the abilities with number keys 1 to 6 every 15 seconds from round 36. A 60-round win adds about 6,000 camo pops.
+
+## map:workshop
+
+- [L157] (do, map:workshop, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) On Workshop, a Spike Factory at the single exit by round 13 plus two Druids of the Jungle beside the main belt held 200/200 on Easy with no help (the day before it needed Jack's exit Spike Factory to win).
 
 ## tower:alchemist
 
@@ -213,3 +221,19 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L067] (do, tower:village, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Primary monkeys (Dart, Boomerang, Bomb Shooter, Tack, Ice, Glue) are all buffed by a Monkey Village: Bigger Radius, Jungle Drums, Radar Scanner (camo) and Primary Training. Place the Village so its circle covers the main towers and the hero; if the ghost is red you are on a tower or the track, so nudge a few pixels at a time.
 - [L097] (do, tower:village, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Monkey Village camo detection (Radar Scanner) only arrives at the second tier of the middle path; the first middle tier is weak. Buy the middle path twice and look for the radar dish on the village.
 - [L098] (do, tower:village, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Village top path is also super good for primary monkeys (Jungle Drums, Primary Training). In the last run I forgot the middle path until round 50 and had no camo sight for most of the game; buy Radar Scanner (middle path tier 2, $2,000 here) before round 24.
+
+## ui:defeat
+
+- [L154] (fact, ui:defeat, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) The defeat screen's 'Continue?' costs Monkey Money (shows a $ price above it). Restart is free and asks 'Are you sure you wish to restart?' first.
+
+## ui:hotkeys
+
+- [L153] (fact, ui:hotkeys, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) Tower hotkeys arm a placement ghost only once the cursor moves over the map after the key. The hero key U selects a hero that is already placed; an unplaced hero is placed from its shop card. Y is Glue Gunner.
+
+## ui:menus
+
+- [L155] (fact, ui:menus, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) Many BTD6 buttons are an icon with its label underneath; clicking the label does nothing, click the icon about 70 points above it (Restart, Home, Sandbox).
+
+## ui:placement
+
+- [L152] (fact, ui:placement, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) A held tower's ghost is outlined in white on a spot the game accepts and in red on a spot it refuses. Check the outline before clicking; the range circle's colour alone misleads over water (a valid grey circle looks less green).
