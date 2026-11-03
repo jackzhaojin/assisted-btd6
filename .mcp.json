@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "btd6engine": {
+      "command": "uv",
+      "args": ["run", "btd6-mcp"]
+    }
+  }
+}

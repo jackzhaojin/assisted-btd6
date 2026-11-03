@@ -1,0 +1,241 @@
+"""The control engine's maths and detectors, without the game: geometry and title bars, the
+input gate's refusals, and the pixel detectors on small crops cut from real BTD6+ frames
+(2026-11-03, 1440x900 layout)."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+from PIL import Image
+
+from assisted_btd6.engine import geometry, perceive
+from assisted_btd6.engine.capture import Frame
+from assisted_btd6.engine.geometry import Box, Display, Game, Layout
+
+FIX = Path(__file__).parent / "fixtures" / "engine"
+
+# Jack's Mac on 2026-11-03: DELL main at the origin, the laptop screen below it at 2x.
+DELL = Display(2, Box(0, 0, 2560, 1440), 1.0, True)
+LAPTOP = Display(1, Box(0, 1440, 1800, 1169), 2.0, False)
+LAYOUT = Layout((DELL, LAPTOP))
+
+
+def game_at(x: float, y: float, layout: Layout = LAYOUT) -> Game:
+    window = Box(x, y, 1440, 932)
+    return Game(pid=111, wid=222, window=window, content=geometry.content_box(window, layout), layout=layout)
+
+
+def frame_with(pieces: list[tuple[str, tuple[int, int]]], game: Game | None = None) -> Frame:
+    """A 1440x900 frame (hires = same size) with fixture crops pasted at their positions."""
+    img = Image.new("RGB", (1440, 900), (120, 90, 40))
+    for name, at in pieces:
+        img.paste(Image.open(FIX / name).convert("RGB"), at)
+    return Frame(game or game_at(195, 1479), img, img)
+
+
+# -- geometry -----------------------------------------------------------------------------------
+
+
+def test_title_bar_is_stripped_for_16_10_content(monkeypatch):
+    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
+    g = game_at(195, 1479)
+    assert g.title_bar == 32
+    assert g.size == (1440, 900)
+    assert g.to_global(0, 0) == (195, 1511)
+
+
+def test_fullscreen_window_has_no_title_bar():
+    window = LAPTOP.bounds
+    assert geometry.content_box(window, LAYOUT) == window
+
+
+def test_same_place_detects_window_and_monitor_changes(monkeypatch):
+    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
+    a = game_at(195, 1479)
+    assert a.same_place(game_at(195, 1479))
+    assert not a.same_place(game_at(195, 30))  # moved to the DELL
+    unplugged = Layout((Display(1, Box(0, 0, 1800, 1169), 2.0, True),))
+    assert not a.same_place(game_at(195, 1479, unplugged))
+
+
+def test_negative_origin_display_maps_points(monkeypatch):
+    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
+    left = Layout((DELL, Display(3, Box(-1800, 100, 1800, 1169), 2.0, False)))
+    g = game_at(-1700, 200, left)
+    assert g.to_global(10, 10) == (-1690, 242)
+    assert left.display_at(*g.to_global(720, 450)).id == 3
+
+
+# -- gate ---------------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def gate(monkeypatch):
+    from assisted_btd6.engine.gate import Gate
+
+    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
+    return Gate()
+
+
+def test_gate_refuses_points_outside_the_game(gate):
+    from assisted_btd6.engine.gate import Blocked
+
+    g = game_at(195, 1479)
+    with pytest.raises(Blocked) as e:
+        gate.point(g, 720, -20)  # the title bar
+    assert e.value.code == "outside"
+    with pytest.raises(Blocked):
+        gate.point(g, 1441, 450)
+
+
+def test_gate_refuses_when_something_covers_the_point(gate, monkeypatch):
+    from assisted_btd6.engine.gate import Blocked
+
+    g = game_at(195, 1479)
+    monkeypatch.setattr(geometry, "window_at", lambda x, y: {"kCGWindowNumber": 9, "kCGWindowOwnerName": "Control Center"})
+    with pytest.raises(Blocked) as e:
+        gate.point(g, 720, 450)
+    assert e.value.code == "covered" and "Control Center" in e.value.reason
+
+
+def test_gate_refuses_when_another_app_owns_the_spot(gate, monkeypatch):
+    from assisted_btd6.engine.gate import Blocked
+
+    g = game_at(195, 1479)
+    monkeypatch.setattr(geometry, "window_at", lambda x, y: {"kCGWindowNumber": 222})
+    monkeypatch.setattr(geometry, "ax_owner", lambda x, y: 668)  # the Dock
+    with pytest.raises(Blocked) as e:
+        gate.point(g, 720, 450)
+    assert e.value.code == "covered"
+    monkeypatch.setattr(geometry, "ax_owner", lambda x, y: 111)
+    assert gate.point(g, 720, 450) == (915, 1961)
+
+
+def test_gate_waits_for_a_person(gate):
+    from assisted_btd6.engine.gate import Blocked
+
+    class Watching:
+        alive = True
+        last_seen = (5, 0)
+
+        def person_idle(self):
+            return 0.4
+
+    gate.watcher = Watching()
+    with pytest.raises(Blocked) as e:
+        gate.person()
+    assert e.value.code == "person" and "mouse or keyboard" in e.value.reason
+
+
+def test_gate_refuses_after_a_move(gate, monkeypatch):
+    from assisted_btd6.engine.gate import Blocked
+
+    planned = game_at(195, 1479)
+    monkeypatch.setattr(geometry, "refresh", lambda g: game_at(195, 30))
+    with pytest.raises(Blocked) as e:
+        gate.place(planned)
+    assert e.value.code == "moved"
+
+
+# -- detectors on real crops ----------------------------------------------------------------------
+
+
+def test_held_tower_cancel_x():
+    assert perceive.red_x(frame_with([("held_x.png", (1150, 95))]))
+    assert not perceive.red_x(frame_with([("gear.png", (1150, 95))]))
+
+
+@pytest.mark.parametrize("name, want", [("play_idle.png", "idle"), ("play_normal.png", "normal"), ("play_fast.png", "fast")])
+def test_play_button_state(name, want):
+    assert perceive.play_state(frame_with([(name, (1330, 760))])) == want
+
+
+def test_tier_pips():
+    from assisted_btd6.engine.actions import tiers
+
+    assert tiers(frame_with([("pips_020.png", (0, 360))]), "left") == [0, 2, 0]
+
+
+def test_red_ring_means_invalid_spot():
+    from assisted_btd6.engine.placement import INVALID_MIN, VALID_MAX, redness
+
+    base = frame_with([("ground.jpg", (180, 300))])
+    red = frame_with([("ground_red.jpg", (180, 300))])
+    valid = frame_with([("ground_valid.jpg", (180, 300))])
+    assert redness(base, red, 305, 430) >= INVALID_MIN
+    assert redness(base, valid, 530, 400) <= VALID_MAX
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_never_click_guards_the_hero_level_up():
+    from assisted_btd6.engine.ocr import Text
+
+    f = frame_with([])
+    f._texts = [Text("UnLOCK LeveL 4", 1.0, 990, 525, 1140, 548), Text("$1,179", 1.0, 990, 575, 1050, 598)]  # type: ignore[attr-defined]
+    assert perceive.forbidden_at(f, 1020, 586)
+    assert perceive.forbidden_at(f, 600, 300) is None
+    f._texts = [Text("DEFEAT", 1.0, 600, 270, 840, 310), Text("ConTInue?", 1.0, 930, 735, 1060, 760)]  # type: ignore[attr-defined]
+    assert perceive.forbidden_at(f, 995, 690)  # the Monkey Money price above it
+
+
+@pytest.mark.parametrize("name, at, want", [
+    ("spa_sub_valid.jpg", (620, 480), "valid"),  # Monkey Sub over a pool: grey circle, white outline
+    ("spa_dart_invalid.jpg", (455, 420), "invalid"),  # Dart on the cobblestone track: red outline
+])
+def test_ghost_outline_on_water_and_stone(name, at, want):
+    from assisted_btd6.engine.placement import Probe, outline, redness
+
+    base = frame_with([("spa_base.jpg", (380, 320))])
+    now = frame_with([(name, (380, 320))])
+    red, white = outline(base, now, *at)
+    assert Probe(*at, redness(base, now, *at), red, white).verdict == want
+
+
+@pytest.mark.parametrize("words, want", [
+    (["Towers Placed", "Pop Count", "Next"], "victory"),  # the stats card: the VICTORY title does not OCR
+    (["Congratulations! You completed this track on: Easy", "Home", "Review maP", "FReePLAY"], "victory"),
+    (["DEFEAT", "Bloons Leaked", "RESTART", "ConTInue?"], "defeat"),
+    (["RESTART?", "Are you sure you wish to restart?", "CANCEL", "RESTART"], "confirm"),
+    (["EASY", "MEDIUM", "HARD", "REWARDS:"], "difficulty"),
+])
+def test_screen_from_text(words, want):
+    from assisted_btd6.engine.ocr import Text
+
+    f = frame_with([])
+    f._texts = [Text(w, 1.0, 0, 0, 10, 10) for w in words]  # type: ignore[attr-defined]
+    assert perceive.screen(f) == want
+
+
+def test_ingame_from_the_upgrades_button():
+    f = frame_with([])
+    f.image.paste((60, 200, 40), (1262, 50, 1410, 92))  # the bright green UPGRADES button
+    f._texts = []  # type: ignore[attr-defined]
+    assert perceive.screen(f) == "ingame"
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_coop_panel_partner_row():
+    from assisted_btd6.engine import coop
+
+    f = frame_with([("coop_panel.jpg", (900, 120))])
+    assert coop.panel_open(f)
+    rows = coop.partners(f)
+    assert rows and rows[0].name == "NobleSquire76"
+    assert rows[0].cash == 1150 and rows[0].send_amount == 230
+    x, y = rows[0].send_at
+    assert abs(x - 1111) < 15 and abs(y - 274) < 15
+
+
+def test_fullscreen_fill_has_no_title_bar_and_scales_game_points(monkeypatch):
+    # The game's Window > Fullscreen on the laptop: 1800x1130 under the menu bar, no title bar
+    # (the 32 pt strip is a separate window that slides in). Game points stay 1440x900.
+    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
+    window = Box(0, 1479, 1800, 1130)
+    g = Game(pid=111, wid=222, window=window, content=geometry.content_box(window, LAYOUT), layout=LAYOUT)
+    assert g.content == window
+    assert g.size == (1440, 900) and g.real_size == (1800, 1130)
+    assert g.to_global(720, 450) == (900, 1479 + 565)
+    assert g.to_game(*g.to_global(1194, 134)) == pytest.approx((1194, 134))

@@ -1,0 +1,108 @@
+"""Co-op cash sending (private co-op with Jack's own accounts only, AGENTS.md rule 4).
+
+The co-op sidebar (coin tab) lists each partner: name, their cash, and a green button labelled
+with exactly what one press sends (20% of your cash at $500 or more, $100 from $100 to $499,
+everything below $100). Layout read from the 2026-11-02 co-op game: partner name about
+(1089, 179), their cash (1148, 219), send button (1111, 274), 'Request $' (1094, 367), close X
+(928, 168); with the panel closed, the two-monkey co-op button sits at about (1173, 198).
+Verification is the wallets, not the click: own cash must fall and the partner's must rise.
+"""
+
+from __future__ import annotations
+
+import re
+import time
+from dataclasses import dataclass
+
+from . import perceive
+from .actions import Result, _cash, _ingame
+from .capture import Frame
+from .core import Engine
+from .gate import Blocked
+
+COOP_BUTTON = (1173, 198)
+PANEL_X = (900, 1235)
+MONEY = re.compile(r"^\$\s*[\d,\.]+$")
+
+
+@dataclass
+class Partner:
+    name: str
+    cash: int | None
+    send_amount: int | None
+    send_at: tuple[float, float] | None
+
+
+def panel_open(frame: Frame) -> bool:
+    return any("REQUEST" in t.text.upper() and PANEL_X[0] <= t.center[0] <= PANEL_X[1] for t in perceive.texts(frame))
+
+
+def partners(frame: Frame) -> list[Partner]:
+    """Partner rows in the open panel, top to bottom. A row is a name, then a $ amount (their
+    cash) to its right, then the send button's $ amount below."""
+    texts = [t for t in perceive.texts(frame) if PANEL_X[0] <= t.center[0] <= PANEL_X[1] and t.center[1] < 700]
+    money = [t for t in texts if MONEY.match(t.text.strip())]
+    names = [t for t in texts if not MONEY.match(t.text.strip()) and len(t.text.strip()) >= 3
+             and "REQUEST" not in t.text.upper() and not re.fullmatch(r"[\d/,\. ]+", t.text.strip())
+             and t.text.strip().upper() not in ("ROUND", "UPGRADES")]
+    out = []
+    for n in sorted(names, key=lambda t: t.center[1]):
+        below = sorted([m for m in money if 0 < m.center[1] - n.center[1] < 130], key=lambda m: m.center[1])
+        if len(below) < 2:
+            continue
+        cash, button = below[0], below[1]
+        out.append(Partner(n.text.strip(), perceive._num(cash.text.strip()[1:]), perceive._num(button.text.strip()[1:]), button.center))
+    return out
+
+
+def open_panel(eng: Engine) -> Frame:
+    f = eng.look()
+    _ingame(f)
+    if panel_open(f):
+        return f
+    eng.click(*COOP_BUTTON, planned=f.game)
+    time.sleep(0.6)
+    g = eng.look()
+    if not panel_open(g):
+        raise Blocked("The co-op cash panel did not open (not a co-op game, or the button moved). Open it once by hand.", "coop")
+    return g
+
+
+def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int = 0) -> Result:
+    """Press a partner's send button up to `times` times, each verified by both wallets.
+    Stops early if own cash would fall below `keep`."""
+    f = open_panel(eng)
+    rows = partners(f)
+    if not rows:
+        return Result("failed", "The co-op panel is open but no partner row was readable.")
+    row = next((r for r in rows if partner and partner.lower() in r.name.lower()), rows[0])
+    sent, log = 0, []
+    for _ in range(times):
+        f = eng.look()
+        rows = partners(f)
+        row = next((r for r in rows if r.name == row.name), None)
+        mine = _cash(f)
+        if row is None or row.send_at is None or not row.send_amount:
+            break
+        if mine is not None and mine - row.send_amount < keep:
+            log.append(f"stopped: sending ${row.send_amount} would leave less than ${keep}")
+            break
+        before_partner = row.cash
+        eng.click(*row.send_at, planned=f.game)
+        time.sleep(0.8)  # co-op actions sync with a short delay
+        g = eng.look()
+        after_rows = partners(g)
+        after_partner = next((r.cash for r in after_rows if r.name == row.name), None)
+        after_mine = _cash(g)
+        dropped = mine is not None and after_mine is not None and after_mine < mine
+        rose = before_partner is not None and after_partner is not None and after_partner > before_partner
+        if dropped or rose:
+            sent += row.send_amount
+            log.append(f"sent ${row.send_amount} (mine {mine} -> {after_mine}, {row.name} {before_partner} -> {after_partner})")
+        else:
+            log.append(f"press did not move either wallet (mine {mine} -> {after_mine})")
+            break
+    ev = {"partner": row.name if row else None, "presses": log}
+    if sent:
+        return Result("verified", f"Sent ${sent} to {row.name} in {len([l for l in log if l.startswith('sent')])} press(es).", ev)
+    return Result("failed", "No cash was sent.", ev)

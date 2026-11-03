@@ -13,3 +13,6 @@ memory/episodic/*/shots/
 
 .playwright-cli/
 .playwright-mcp/
+
+# control engine frames and logs
+.btd6-engine/

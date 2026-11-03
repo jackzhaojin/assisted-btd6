@@ -1,0 +1,205 @@
+"""What is on screen, read locally (OCR plus a few pixel checks), no model call.
+
+The model still looks at the frame and decides; this module answers the questions that must
+not depend on a model's reading: which screen this is, how much cash there is, whether a
+purchase or competitive screen is up (input is then refused), and whether an action worked.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import ocr
+from .capture import Frame
+from .ocr import Text
+
+# Words that mean a screen can spend account currency or enter a competitive or public mode.
+# Clicking by label is refused on these screens, and these labels are never clicked.
+DANGER_WORDS = (
+    "UNLOCK", "PURCHASE", "BUY ", "BUY", "GET MORE", "SPECIAL OFFER", "CONTESTED TERRITORY", "RACE",
+    "BOSS EVENT", "BOSS BLOON", "QUICK MATCH", "LEADERBOARD", "CHALLENGE BROWSER", "TROPHY STORE",
+    "MONKEY MONEY", "INSTA MONKEY", "USE POWER", "DOUBLE CASH", "STORE",
+)
+NEVER_CLICK = {"BUY", "UNLOCK", "PURCHASE", "GET MORE", "QUICK MATCH", "CONTINUE FOR", "CONTINUE?", "WATCH",
+               "UNLOCK LEVEL", "SEND TRAIN", "INSTA", "USE POWER", "ACTIVATE POWER"}
+# In a game, these words are normal (hero level-up costs game cash, Monkey Money shows on no
+# in-game screen), so they do not stop game actions; the labels are still never clicked.
+INGAME_OK = {"UNLOCK", "BUY", "STORE"}
+
+
+@dataclass
+class Hud:
+    lives: int | None = None
+    cash: int | None = None
+    round: int | None = None
+    rounds: int | None = None
+
+
+def texts(frame: Frame) -> list[Text]:
+    cached = getattr(frame, "_texts", None)
+    if cached is None:
+        cached = ocr.read(frame.image)
+        frame._texts = cached  # type: ignore[attr-defined]
+    return cached
+
+
+def words(frame: Frame) -> str:
+    return " | ".join(t.text for t in texts(frame))
+
+
+def _num(s: str) -> int | None:
+    s = s.replace(",", "").replace(".", "").replace(" ", "")
+    s = s.replace("O", "0").replace("o", "0").replace("l", "1").replace("I", "1").replace("S", "5")
+    return int(s) if s.isdigit() else None
+
+
+def hud(frame: Frame) -> Hud:
+    """Lives, cash and round from the top strip of an in-game frame. Read from a fresh OCR of
+    the strip at 2x so small digits are reliable; positions shift when a side panel is open."""
+    strip = frame.crop(0, 0, frame.image.width, 105, hires=True)
+    k = strip.width / frame.image.width
+    found = ocr.read(strip, scale=k)
+    out = Hud()
+    for t in found:
+        s = t.text.strip()
+        m = re.fullmatch(r"\$\s*([\d,\.]+)", s)
+        if m and out.cash is None:
+            out.cash = _num(m.group(1))
+            continue
+        m = re.search(r"(\d+)\s*/\s*(\d+)", s)
+        if m and t.center[0] > frame.image.width * 0.45:
+            out.round, out.rounds = int(m.group(1)), int(m.group(2))
+            continue
+    # Lives: the number just right of the heart, left of the cash.
+    cash_x = next((t.x0 for t in found if t.text.strip().startswith("$")), frame.image.width / 2)
+    for t in sorted(found, key=lambda t: t.x0):
+        n = _num(t.text.strip())
+        if n is not None and t.x1 <= cash_x and not t.text.strip().startswith("+"):
+            out.lives = n
+            break
+    return out
+
+
+def find(frame: Frame, label: str, exact: bool = True) -> list[Text]:
+    want = label.strip().upper()
+    hits = []
+    for t in texts(frame):
+        got = t.text.strip().upper()
+        if (got == want) if exact else (want in got):
+            hits.append(t)
+    return hits
+
+
+def danger(frame: Frame) -> str | None:
+    """A word on screen that marks a purchase, currency or competitive screen, else None."""
+    up = " ".join(t.text.upper() for t in texts(frame))
+    ingame = screen(frame) == "ingame"
+    for w in DANGER_WORDS:
+        if ingame and w.strip() in INGAME_OK:
+            continue
+        if re.search(rf"\b{re.escape(w.strip())}\b", up):
+            return w.strip()
+    return None
+
+
+def screen(frame: Frame) -> str:
+    """A coarse name for the current screen from its text."""
+    up = [t.text.strip().upper() for t in texts(frame)]
+    joined = " ".join(up)
+    if "START" in up and "VERSION" in joined:
+        return "title"
+    if "ARE YOU SURE" in joined:
+        return "confirm"
+    if "VICTORY" in joined or ("POP COUNT" in joined and "TOWERS PLACED" in joined) or "CONGRATULATIONS" in joined or (
+        "REVIEW MAP" in joined and "FREEPLAY" in joined.replace(" ", "")
+    ):
+        return "victory"
+    if "DEFEAT" in joined or "BLOONS LEAKED" in joined:
+        return "defeat"
+    if "PAUSE" in up or ("HOME" in up and "CONTINUE" in up and "RESTART" in up):
+        return "paused"
+    if upgrades_button(frame) or (re.search(r"\b\d+\s*/\s*\d+\b", joined) and ("UPGRADES" in up or "ROUND" in joined)):
+        return "ingame"
+    if "PLAY" in up and "MONKEYS" in up and "HEROES" in up:
+        return "home"
+    if "EASY" in up and "MEDIUM" in up and "HARD" in up:
+        return "difficulty"
+    if "STANDARD" in up and ("PRIMARY ONLY" in joined or "DEFLATION" in joined):
+        return "mode"
+    if "BEGINNER" in up or "INTERMEDIATE" in up or "ADVANCED" in up or "EXPERT" in up:
+        return "maps"
+    if "LEVEL UP" in joined or "LEVEL-UP" in joined:
+        return "levelup"
+    return "other"
+
+
+def upgrades_button(frame: Frame) -> bool:
+    """The bright green UPGRADES button above the shop: present (undimmed) only in a live game.
+    44% of its box is that green in game frames; overlays (pause, victory, defeat) dim it."""
+    box = frame.rgb[50:92, 1262:1410].astype(int)
+    green = (box[:, :, 1] > 170) & (box[:, :, 0] < 160) & (box[:, :, 2] < 120)
+    return float(green.mean()) > 0.3
+
+
+def red_x(frame: Frame) -> bool:
+    """The red cancel X that shows while a tower is held for placement (top right of the map,
+    where the settings gear usually is)."""
+    a = frame.rgb[110:160, 1168:1222].astype(int)  # measured at (1194, 134) on 1440x900
+    red = (a[:, :, 0] > 180) & (a[:, :, 1] < 90) & (a[:, :, 2] < 90)
+    return int(red.sum()) > 400
+
+
+def changed(a: Frame, b: Frame, box: tuple[int, int, int, int]) -> float:
+    x0, y0, x1, y1 = box
+    pa = a.rgb[y0:y1, x0:x1].astype(int)
+    pb = b.rgb[y0:y1, x0:x1].astype(int)
+    return float(np.abs(pa - pb).mean())
+
+
+def speed(frame: Frame) -> str:
+    """'fast' or 'normal' from the fast-forward button's glow (bottom right). Measured on the
+    1440x900 layout: the green around the arrows has mean red 126 at normal speed, 156 fast."""
+    k = frame.hires.width / frame.image.width
+    a = np.asarray(frame.hires).astype(int)
+    c = a[int(791 * k):int(833 * k), int(1358 * k):int(1420 * k)]
+    g = c[(c[:, :, 1] > 150) & (c[:, :, 0] < 235)]
+    if len(g) < 50:
+        return "unknown"
+    return "fast" if g[:, 0].mean() > 141 else "normal"
+
+
+def forbidden_at(frame: Frame, gx: float, gy: float) -> str | None:
+    """A never-click label at or just below/around (gx, gy), else None. Buttons often sit under
+    their label (the hero's 'UNLOCK LEVEL 4' text sits about 50 pt above its price button), so
+    each label's box is grown 40 pt sideways and 90 up and down (the defeat screen's paid
+    'Continue?' has its Monkey Money price above it)."""
+    scr = screen(frame)
+    for t in texts(frame):
+        up = t.text.upper()
+        if any(w in up for w in NEVER_CLICK) or (scr == "defeat" and "CONTINUE" in up):
+            if t.x0 - 40 <= gx <= t.x1 + 40 and t.y0 - 90 <= gy <= t.y1 + 90:
+                return t.text
+    return None
+
+
+def play_state(frame: Frame) -> str:
+    """'idle' (between rounds: one play triangle), 'normal' or 'fast' (a round is running:
+    two arrows, glowing when fast), or 'unknown'."""
+    k = frame.hires.width / frame.image.width
+    a = np.asarray(frame.hires).astype(int)
+    c = a[int(795 * k):int(830 * k), int(1360 * k):int(1418 * k)]
+    white = (c[:, :, 0] > 225) & (c[:, :, 1] > 225) & (c[:, :, 2] > 225)
+    cols = white.sum(0) > 3 * k
+    runs, prev = 0, False
+    for v in cols:
+        if v and not prev:
+            runs += 1
+        prev = bool(v)
+    if runs == 1:
+        return "idle"
+    if runs == 2:
+        return speed(frame)
+    return "unknown"

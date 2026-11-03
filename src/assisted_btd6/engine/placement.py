@@ -1,0 +1,265 @@
+"""Deterministic placement: hold a tower, move its ghost point by point, and read the game's own
+answer (the range circle turns red on a spot it will not take) before committing.
+
+The agent says which tower and roughly where (next to this bend, by this entrance). This module
+finds the exact pixel: the valid spot nearest to what the agent asked for, or the valid spot near
+it whose range covers the most track. It never picks the tower or the area itself.
+"""
+
+from __future__ import annotations
+
+import math
+import time
+from dataclasses import dataclass
+
+import numpy as np
+
+from . import perceive
+from .actions import HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header
+from .capture import Frame
+from .core import Engine
+
+PLAY = (10, 42, 1222, 860)
+HERO_CARD = (1288, 212)  # first shop card when the list is scrolled to the top  # the map area on the 1440x900 layout (shop column and borders excluded)
+VALID_MAX = 0.06  # ring shift at or below this: the game shows a normal circle
+INVALID_MIN = 0.10  # at or above this: the circle is red
+
+
+def _gr_br(frame: Frame, gx: float, gy: float, r0: float, r1: float) -> tuple[float, float]:
+    x0, x1 = int(max(0, gx - r1)), int(min(frame.image.width, gx + r1 + 1))
+    y0, y1 = int(max(0, gy - r1)), int(min(frame.image.height, gy + r1 + 1))
+    a = frame.rgb[y0:y1, x0:x1].astype(float)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    d = np.hypot(xx - gx, yy - gy)
+    px = a[(d > r0) & (d < r1)]
+    r = max(1.0, px[:, 0].mean())
+    return px[:, 1].mean() / r, px[:, 2].mean() / r
+
+
+def redness(base: Frame, now: Frame, gx: float, gy: float, r0: float = 40, r1: float = 95) -> float:
+    """How much redder the ground around (gx, gy) is now than in `base` (no ghost). Positive and
+    large means the game is showing a red, invalid circle there."""
+    g0, b0 = _gr_br(base, gx, gy, r0, r1)
+    g1, b1 = _gr_br(now, gx, gy, r0, r1)
+    return max(g0 - g1, b0 - b1)
+
+
+def outline(base: Frame, now: Frame, gx: float, gy: float, again: Frame | None = None) -> tuple[int, int]:
+    """Red and white pixels the held ghost added around (gx, gy). The game outlines a ghost in
+    white on a spot it accepts and in red on one it refuses. Measured 2026-11-03 on two maps
+    (autumn In The Loop, stone and water Spa Pits): valid ghosts add 0 red and about 800 white
+    pixels; refused ones add 870-1180 red and under 260 white. More reliable than the circle's
+    colour, which a grey valid circle over teal water also shifts.
+
+    Mid-round, red and white bloons pass through the box. With `again` (a second frame a moment
+    later) only pixels that are red or white in both frames count: the outline stays put while
+    bloons move."""
+    y0, x0 = max(0, int(gy) - 60), max(0, int(gx) - 50)
+    y1, x1 = int(gy) + 45, int(gx) + 50
+
+    def masks(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        box = arr[y0:y1, x0:x1].astype(int)
+        red = (box[:, :, 0] > 190) & (box[:, :, 1] < 80) & (box[:, :, 2] < 80)
+        white = (box[:, :, 0] > 238) & (box[:, :, 1] > 238) & (box[:, :, 2] > 238)
+        return red, white
+
+    r0, w0 = masks(base.rgb)
+    r1, w1 = masks(now.rgb)
+    if again is not None:
+        r2, w2 = masks(again.rgb)
+        r1, w1 = r1 & r2, w1 & w2
+    return int((r1 & ~r0).sum()), int((w1 & ~w0).sum())
+
+
+@dataclass
+class Probe:
+    x: float
+    y: float
+    shift: float
+    red: int = 0
+    white: int = 0
+
+    @property
+    def verdict(self) -> str:
+        if self.red > 300:
+            return "invalid"
+        if self.red < 100 and self.white > 300:
+            return "valid"
+        # Outline unclear (ghost hidden by an effect, odd lighting): fall back to the circle.
+        return "valid" if self.shift <= VALID_MAX else "invalid"
+
+    @property
+    def valid(self) -> bool:
+        return self.verdict == "valid"
+
+
+class Holder:
+    """A tower held in hand, with a baseline frame to compare the ground against."""
+
+    def __init__(self, eng: Engine, tower: str):
+        self.eng, self.tower = eng, tower.lower()
+        if self.tower not in TOWERS and self.tower != "hero":
+            raise ValueError(f"Unknown tower '{tower}'. Known: hero, {', '.join(sorted(TOWERS))}.")
+        f = eng.look()
+        _ingame(f)
+        if perceive.red_x(f):
+            _cancel_hold(eng)
+            f = eng.look()
+        self.base = f
+        self.cash = _cash(f)
+        self.armed = False
+        self.probes: list[Probe] = []
+
+    def _arm_hero(self) -> str | None:
+        """Pick the hero up from its card (the hero hotkey only selects a placed hero). The shop
+        header names a card only after it is clicked, so click, read, and drop it if wrong."""
+        self.eng.click(*HERO_CARD, planned=self.base.game)
+        time.sleep(0.2)
+        head = header(self.eng.look())
+        name = next((h for h in HEROES if h in head), None)
+        if name is None:
+            _cancel_hold(self.eng)
+        return name
+
+    def arm(self, gx: float, gy: float) -> Result | None:
+        if self.tower == "hero":
+            word = self._arm_hero()
+            if word is None:
+                return Result("failed", "The first shop card is not a hero (list scrolled, or the hero is already placed).")
+        else:
+            key, word = TOWERS[self.tower]
+            self.eng.key(key, planned=self.base.game)
+        self.eng.hover(gx + 14, gy + 10)
+        time.sleep(0.04)
+        self.eng.hover(gx, gy)
+        time.sleep(0.12)
+        f = self.eng.look()
+        head = header(f)
+        if not perceive.red_x(f) or word not in head:
+            _cancel_hold(self.eng)
+            return Result("failed", f"The {self.tower} did not arm (shop shows '{head}'): not enough cash, or locked.", {"cash": self.cash})
+        self.armed = True
+        return None
+
+    def probe(self, gx: float, gy: float, settle: float = 0.05) -> Probe:
+        self.eng.nudge(gx, gy)
+        time.sleep(settle)
+        now = self.eng.look(fast=True)
+        time.sleep(0.06)
+        again = self.eng.look(fast=True)
+        red, white = outline(self.base, now, gx, gy, again)
+        p = Probe(gx, gy, redness(self.base, now, gx, gy), red, white)
+        self.probes.append(p)
+        return p
+
+    def drop(self) -> None:
+        _cancel_hold(self.eng)
+        self.armed = False
+
+    def commit(self, gx: float, gy: float) -> Result:
+        f0 = self.base
+        self.eng.click(gx, gy)
+        time.sleep(0.3)
+        f2 = self.eng.look()
+        if perceive.red_x(f2):
+            _cancel_hold(self.eng)
+            return Result("refused", f"The game kept the {self.tower} in hand after the click at ({gx:.0f}, {gy:.0f}). Dropped it.")
+        cash2 = _cash(f2)
+        spent = (self.cash - cash2) if self.cash is not None and cash2 is not None else None
+        box = (int(gx - 18), int(gy - 22), int(gx + 18), int(gy + 14))
+        sprite = perceive.changed(f0, f2, box)
+        ev = {"cash_before": self.cash, "cash_after": cash2, "sprite_change": round(sprite, 1)}
+        if (spent is not None and spent > 0) or sprite > 12:
+            # Mid-round, pop income lands during the action, so the cash change is not the price.
+            cash = f"cash {self.cash} -> {cash2}" if spent is not None else "cash unread"
+            return Result("verified", f"Placed {self.tower} at ({gx:.0f}, {gy:.0f}); {cash}.", ev)
+        return Result("unknown", f"The {self.tower} left the cursor but neither cash nor the spot confirm it.", ev)
+
+
+def ring(cx: float, cy: float, r: float, step: float) -> list[tuple[float, float]]:
+    if r == 0:
+        return [(cx, cy)]
+    n = max(6, int(2 * math.pi * r / step))
+    return [(cx + r * math.cos(2 * math.pi * i / n), cy + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+def in_play(x: float, y: float, margin: float = 12) -> bool:
+    x0, y0, x1, y1 = PLAY
+    return x0 + margin <= x <= x1 - margin and y0 + margin <= y <= y1 - margin
+
+
+def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96, dirs: int = 12) -> Result:
+    """Place `tower` at the valid spot nearest to (gx, gy). Probes the asked point, then rings of
+    `dirs` directions at growing radius until some direction is valid, then bisects each valid
+    direction back toward the asked point to land as close to it (and to the track) as the game
+    allows. Reports how far it moved from the requested point."""
+    h = Holder(eng, tower)
+    clamp = lambda x, y: (min(max(x, PLAY[0] + 12), PLAY[2] - 12), min(max(y, PLAY[1] + 12), PLAY[3] - 12))
+    fail = h.arm(*clamp(gx, gy))
+    if fail:
+        return fail
+    units = [(math.cos(2 * math.pi * i / dirs), math.sin(2 * math.pi * i / dirs)) for i in range(dirs)]
+    best: Probe | None = None
+    if in_play(gx, gy) and h.probe(gx, gy).valid:
+        best = h.probes[-1]
+    prev = 0.0
+    for r in (16, 32, 56, max_r):
+        if best is not None or r > max_r:
+            break
+        good = []
+        for ux, uy in units:
+            x, y = gx + ux * r, gy + uy * r
+            if in_play(x, y) and h.probe(x, y).valid:
+                good.append((ux, uy))
+        if good:
+            cands = []
+            for ux, uy in good:
+                lo, hi = prev, r  # lo invalid (or the asked point), hi valid
+                for _ in range(3):
+                    mid = (lo + hi) / 2
+                    x, y = gx + ux * mid, gy + uy * mid
+                    if in_play(x, y) and h.probe(x, y).valid:
+                        hi = mid
+                    else:
+                        lo = mid
+                cands.append((hi, gx + ux * hi, gy + uy * hi))
+            _, bx, by = min(cands)
+            best = Probe(bx, by, 0.0)
+        prev = r
+    if best is not None:
+        # Confirm with a slower look before committing; step 4 px further out if it wavers.
+        q = h.probe(best.x, best.y, settle=0.15)
+        if not q.valid:
+            dx, dy = best.x - gx, best.y - gy
+            n = math.hypot(dx, dy) or 1.0
+            q = h.probe(best.x + 4 * dx / n, best.y + 4 * dy / n, settle=0.15)
+        best = q if q.valid else None
+    if best is None:
+        h.drop()
+        return Result("refused", f"No valid spot for {tower} within {max_r:.0f} px of ({gx:.0f}, {gy:.0f}) ({len(h.probes)} probes). Dropped it. Try a larger max_r, another point, or `validity` to see where it fits.", {"probes": len(h.probes)})
+    res = h.commit(best.x, best.y)
+    res.evidence.update({
+        "asked": [round(gx), round(gy)], "placed": [round(best.x), round(best.y)],
+        "moved_px": round(math.hypot(best.x - gx, best.y - gy), 1), "probes": len(h.probes),
+    })
+    return res
+
+
+def validity_map(eng: Engine, tower: str, box: tuple[float, float, float, float], step: float = 20) -> list[Probe]:
+    """Probe a grid inside `box` with a held tower and return every probe (valid or not). About
+    0.2 s per point; use it to see where a tower fits on a restricted map, ideally between rounds."""
+    h = Holder(eng, tower)
+    x0, y0, x1, y1 = box
+    xs = list(np.arange(x0, x1 + 1, step))
+    ys = list(np.arange(y0, y1 + 1, step))
+    fail = h.arm(float(xs[0]), float(ys[0]))
+    if fail:
+        raise RuntimeError(fail.note)
+    try:
+        for j, y in enumerate(ys):
+            for x in (xs if j % 2 == 0 else xs[::-1]):
+                if in_play(x, y):
+                    h.probe(float(x), float(y))
+    finally:
+        h.drop()
+    return h.probes

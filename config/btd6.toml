@@ -56,7 +56,7 @@ spike = "j"
 village = "k"
 engineer = "l"
 beast = "i"
-hero = "u"
+hero = "u"  # U only selects a placed hero; on the Mac the engine places the hero from its card
 # Desperado, Mermonkey and Skywarden have no default hotkey. Bind one in BTD6 and add
 # it here (desperado, mermonkey, skywarden) to let the agent place them.
 

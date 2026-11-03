@@ -13,10 +13,15 @@ dependencies = [
   "rich>=14",
   "pyobjc-framework-Quartz>=11; sys_platform == 'darwin'",
   "pyobjc-framework-Cocoa>=11; sys_platform == 'darwin'",
+  "pyobjc-framework-Vision>=11; sys_platform == 'darwin'",
+  "pyobjc-framework-ApplicationServices>=11; sys_platform == 'darwin'",
+  "pyobjc-framework-ScreenCaptureKit>=11; sys_platform == 'darwin'",
 ]
 
 [project.scripts]
 btd6 = "assisted_btd6.cli:main"
+btd6e = "assisted_btd6.engine.cli:main"
+btd6-mcp = "assisted_btd6.engine.mcp_server:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-asyncio>=0.24"]

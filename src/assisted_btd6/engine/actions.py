@@ -1,0 +1,283 @@
+"""Verified game actions. Each one looks first, acts through the gate, looks again, and says
+plainly whether it worked, with the evidence. None of them retries on its own or chooses a
+different spot: when something fails the agent hears why and decides what to do next.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from . import perceive
+from .capture import Frame
+from .core import Engine
+from .gate import Blocked
+
+# Default BTD6 hotkeys. The hero key (U) only selects a hero that is already placed, so an
+# unplaced hero is placed from its card instead.
+TOWERS = {
+    "dart": ("q", "DART"), "boomerang": ("w", "BOOMERANG"), "bomb": ("e", "BOMB"), "tack": ("r", "TACK"),
+    "ice": ("t", "ICE"), "glue": ("y", "GLUE"), "sniper": ("z", "SNIPER"), "sub": ("x", "SUB"),
+    "buccaneer": ("c", "BUCCANEER"), "ace": ("v", "ACE"), "heli": ("b", "HELI"), "mortar": ("n", "MORTAR"),
+    "dartling": ("m", "DARTLING"), "wizard": ("a", "WIZARD"), "super": ("s", "SUPER"), "ninja": ("d", "NINJA"),
+    "alchemist": ("f", "ALCHEMIST"), "druid": ("g", "DRUID"), "farm": ("h", "BANANA"), "spike": ("j", "SPIKE"),
+    "village": ("k", "VILLAGE"), "engineer": ("l", "ENGINEER"), "beast": ("i", "BEAST"),
+}
+HEROES = ("BENJAMIN", "QUINCY", "GWENDOLIN", "STRIKER", "OBYN", "CHURCHILL", "EZILI", "PAT", "ADORA",
+          "BRICKELL", "ETIENNE", "SAUDA", "PSI", "GERALDO", "CORVUS", "ROSALIA", "SILAS")
+UPGRADE_KEYS = {1: ",", 2: ".", 3: "/"}
+HEADER = (1240, 110, 1432, 152)  # shop header: names the card under the cursor or the tower being held
+
+
+@dataclass
+class Result:
+    status: str  # verified | refused | failed | unknown
+    note: str
+    evidence: dict = field(default_factory=dict)
+
+    @property
+    def ok(self) -> bool:
+        return self.status == "verified"
+
+    def as_dict(self) -> dict:
+        return {"status": self.status, "note": self.note, **({"evidence": self.evidence} if self.evidence else {})}
+
+
+# -- perception helpers used by the actions -------------------------------------------------
+
+
+def header(frame: Frame) -> str:
+    from . import ocr
+
+    x0, y0, x1, y1 = HEADER
+    img = frame.crop(x0, y0, x1, y1, hires=True)
+    return " ".join(t.text for t in ocr.read(img)).upper()
+
+
+def ring_shift(before: Frame, after: Frame, gx: float, gy: float, r0: float = 45, r1: float = 100) -> float:
+    """How much redder the ground around (gx, gy) became: green/red ratio before minus after.
+    A valid ghost darkens its range circle (shift near 0 or negative); an invalid one tints it
+    red (shift about +0.2 measured on Monkey Meadow's orange ground)."""
+    def gr(fr: Frame) -> float:
+        a = fr.rgb.astype(float)
+        H, W, _ = a.shape
+        yy, xx = np.mgrid[0:H, 0:W]
+        d = np.hypot(xx - gx, yy - gy)
+        px = a[(d > r0) & (d < r1)]
+        return float(px[:, 1].mean() / max(1.0, px[:, 0].mean()))
+    return gr(before) - gr(after)
+
+
+def panel(frame: Frame) -> dict | None:
+    """The upgrade panel if one is open: its side, tower name and sell value. A left panel
+    covers x 0-470; a right panel sits between the map and the shop column (x 880-1232)."""
+    sell = [t for t in perceive.find(frame, "SELL") if t.center[0] < 1232]
+    if not sell:
+        return None
+    s = sell[0]
+    side = "left" if s.center[0] < frame.image.width / 2 else "right"
+    x0, x1 = (0, 470) if side == "left" else (880, 1232)
+    texts = [t for t in perceive.texts(frame) if x0 <= t.center[0] <= x1]
+    name = next((t.text.upper() for t in sorted(texts, key=lambda t: t.y0) if len(t.text) > 3 and t.y0 < 130 and not t.text[0].isdigit()), "")
+    value = None
+    for t in texts:
+        v = t.text.strip()
+        if v.startswith("$") and abs(t.center[1] - s.center[1]) < 40:
+            value = perceive._num(v[1:])
+    hero = any(h in name for h in HEROES) or any("UNLOCK LEVEL" in t.text.upper() for t in texts)
+    return {"side": side, "name": name, "sell_value": value, "hero": hero}
+
+
+PATH_TOP = (372, 497, 622)  # top of each path's band in a tower panel (1440x900 layout)
+PIP_X = (14, 36)  # pip column of a left-side panel; a right-side panel is 900 pt further right
+
+
+def tiers(frame: Frame, side: str) -> list[int]:
+    """Owned tiers per path, counted from the green pips in the panel."""
+    dx = 0 if side == "left" else 900
+    a = frame.rgb.astype(int)
+    out = []
+    for top in PATH_TOP:
+        col = a[top:top + 104, PIP_X[0] + dx:PIP_X[1] + dx]
+        green = (col[:, :, 1] > 170) & (col[:, :, 0] < 190) & (col[:, :, 2] < 120) & (col[:, :, 1] - col[:, :, 0] > 40)
+        rows = green.sum(1) > 6
+        runs, inside, length = 0, False, 0
+        for r in rows:
+            if r:
+                length += 1
+                inside = True
+            else:
+                if inside and length >= 8:
+                    runs += 1
+                inside, length = False, 0
+        if inside and length >= 8:
+            runs += 1
+        out.append(min(runs, 5))
+    return out
+
+
+def path_price(frame: Frame, side: str, path: int) -> int | None:
+    """The price printed on a path's next-upgrade button."""
+    dx = 0 if side == "left" else 900
+    top = PATH_TOP[path - 1]
+    for t in perceive.texts(frame):
+        x, y = t.center
+        if 180 + dx <= x <= 330 + dx and top - 10 <= y <= top + 110 and t.text.strip().startswith("$"):
+            return perceive._num(t.text.strip()[1:])
+    return None
+
+
+def _cash(frame: Frame) -> int | None:
+    return perceive.hud(frame).cash
+
+
+def _ingame(frame: Frame) -> None:
+    d = perceive.danger(frame)
+    if d:
+        raise Blocked(f"This screen shows '{d}'. No game actions here.", "danger")
+    if perceive.screen(frame) != "ingame":
+        raise Blocked(f"Not in a game (screen: {perceive.screen(frame)}).", "screen")
+
+
+def _cancel_hold(eng: Engine) -> bool:
+    """Drop a held tower. Escape is pressed only while the red cancel X is visible, because
+    Escape with nothing held opens the pause menu."""
+    f = eng.look()
+    if not perceive.red_x(f):
+        return True
+    eng.key("esc", planned=f.game)
+    time.sleep(0.25)
+    return not perceive.red_x(eng.look())
+
+
+def _close_panel(eng: Engine) -> None:
+    f = eng.look()
+    if panel(f) is not None and not perceive.red_x(f):
+        eng.key("esc", planned=f.game)
+        time.sleep(0.25)
+        g = eng.look()
+        if perceive.screen(g) == "paused":
+            raise Blocked("Escape opened the pause menu. Close it with Continue.", "paused")
+
+
+# -- actions ----------------------------------------------------------------------------------
+
+
+def place(eng: Engine, tower: str, gx: float, gy: float) -> Result:
+    t = tower.lower()
+    f0 = eng.look()
+    _ingame(f0)
+    if perceive.red_x(f0) and not _cancel_hold(eng):
+        return Result("failed", "A tower was already held and could not be dropped.")
+    f0 = eng.look()
+    cash0 = _cash(f0)
+    if t in TOWERS:
+        key, word = TOWERS[t]
+        eng.key(key, planned=f0.game)
+    else:
+        return Result("failed", f"Unknown tower '{tower}'. Known: {', '.join(sorted(TOWERS))}. Heroes: place_hero.")
+    # The ghost appears only once the cursor moves over the map: approach, then settle.
+    eng.hover(gx + 14, gy + 10)
+    time.sleep(0.04)
+    eng.hover(gx, gy)
+    time.sleep(0.15)
+    f1 = eng.look()
+    head = header(f1)
+    if not perceive.red_x(f1) or word not in head:
+        _cancel_hold(eng)
+        why = "not enough cash, or the tower is locked" if perceive.red_x(f1) or word not in head else ""
+        return Result("failed", f"The {tower} did not arm (shop shows '{head}'). {why}".strip(), {"cash": cash0})
+    from .placement import Probe, outline
+
+    red, white = outline(f0, f1, gx, gy)
+    shift = ring_shift(f0, f1, gx, gy)
+    if not Probe(gx, gy, shift, red, white).valid:
+        _cancel_hold(eng)
+        return Result("refused", f"The ghost turned red at ({gx:.0f}, {gy:.0f}): the game will not take a {tower} there (track, water, too close to another tower, or out of your area). Dropped it.", {"ring_shift": round(shift, 3), "outline_red": red, "outline_white": white})
+    eng.click(gx, gy)
+    time.sleep(0.3)
+    f2 = eng.look()
+    if perceive.red_x(f2):
+        _cancel_hold(eng)
+        return Result("refused", f"The game kept the {tower} in hand after the click at ({gx:.0f}, {gy:.0f}), so it refused the spot. Dropped it.", {"ring_shift": round(shift, 3)})
+    cash2 = _cash(f2)
+    spent = (cash0 - cash2) if cash0 is not None and cash2 is not None else None
+    ev = {"cash_before": cash0, "cash_after": cash2, "ring_shift": round(shift, 3)}
+    if spent is not None and spent > 0:
+        return Result("verified", f"Placed {tower} at ({gx:.0f}, {gy:.0f}); cash {cash0} -> {cash2}.", ev)
+    if spent == 0:
+        # A free tower: confirm something now stands at the spot that was not there before.
+        box = (int(gx - 18), int(gy - 22), int(gx + 18), int(gy + 14))
+        moved = perceive.changed(f0, f2, box)
+        ev["sprite_change"] = round(moved, 1)
+        if moved > 12:
+            return Result("verified", f"Placed {tower} at ({gx:.0f}, {gy:.0f}) for free (new sprite at the spot).", ev)
+        return Result("unknown", f"The {tower} left the cursor, cash did not change and nothing new is visible at the spot.", ev)
+    return Result("unknown", f"The {tower} left the cursor but cash could not be read to confirm it.", ev)
+
+
+def select(eng: Engine, gx: float, gy: float) -> tuple[Frame, dict | None]:
+    f0 = eng.look()
+    _ingame(f0)
+    if perceive.red_x(f0):
+        _cancel_hold(eng)
+        f0 = eng.look()
+    if panel(f0) is not None:  # clicking a selected tower again would close its panel
+        _close_panel(eng)
+        f0 = eng.look()
+    eng.click(gx, gy, planned=f0.game)
+    time.sleep(0.3)
+    f1 = eng.look()
+    return f1, panel(f1)
+
+
+def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1) -> Result:
+    if path not in UPGRADE_KEYS:
+        return Result("failed", "Path must be 1 (top), 2 (middle) or 3 (bottom).")
+    f1, p = select(eng, gx, gy)
+    if p is None:
+        return Result("failed", f"No upgrade panel opened at ({gx:.0f}, {gy:.0f}): no tower there.")
+    if p["hero"]:
+        _close_panel(eng)
+        return Result("refused", f"That is the hero ({p['name']}). The upgrade keys level heroes up, which Jack does not want.")
+    bought: list[int | None] = []
+    f = f1
+    before = tiers(f, p["side"])
+    for i in range(times):
+        price = path_price(f, p["side"], path)
+        eng.key(UPGRADE_KEYS[path], planned=f.game)
+        time.sleep(0.35)
+        g = eng.look()
+        now = tiers(g, p["side"])
+        if now[path - 1] == before[path - 1] + 1:
+            bought.append(price)
+            before, f = now, g
+        else:
+            break
+    _close_panel(eng)
+    ev = {"tower": p["name"], "side": p["side"], "prices": bought, "tiers": "-".join(map(str, before))}
+    if len(bought) == times:
+        return Result("verified", f"Bought {times} path {path} upgrade(s) on {p['name']}; it is now {ev['tiers']}.", ev)
+    if bought:
+        return Result("failed", f"Bought {len(bought)} of {times} path {path} upgrades on {p['name']} (now {ev['tiers']}); the next did not go through (cash, or path closed).", ev)
+    return Result("failed", f"The path {path} upgrade on {p['name']} did not go through: not enough cash, or the path is closed. It is {ev['tiers']}.", ev)
+
+
+def sell(eng: Engine, gx: float, gy: float, expect: str | None = None) -> Result:
+    f1, p = select(eng, gx, gy)
+    if p is None:
+        return Result("failed", f"No tower selected at ({gx:.0f}, {gy:.0f}).")
+    if expect and expect.upper() not in p["name"]:
+        _close_panel(eng)
+        return Result("refused", f"The tower there is {p['name']}, not {expect}. Not selling.")
+    cash0 = _cash(f1)
+    eng.key("backspace", planned=f1.game)
+    time.sleep(0.35)
+    f2 = eng.look()
+    cash2 = _cash(f2)
+    ev = {"tower": p["name"], "sell_value": p["sell_value"], "cash_before": cash0, "cash_after": cash2}
+    if panel(f2) is None and cash0 is not None and cash2 is not None and cash2 > cash0:
+        return Result("verified", f"Sold {p['name']} for ${cash2 - cash0}.", ev)
+    return Result("unknown", "Pressed sell, but the cash change did not confirm it.", ev)

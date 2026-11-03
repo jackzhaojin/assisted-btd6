@@ -42,6 +42,11 @@ Botting BTD6 is easy without AI; that is not the point.
 
 - Runs on Jack's gaming laptop (Windows) against the real game; this Mac is for research
   and test mode (`btd6 play --test`, a fake window, memory under `data/test-memory/`).
+- On the Mac, interactive sessions control the game through the engine (`btd6e`, in
+  `src/assisted_btd6/engine/`), not raw computer-use clicks: read
+  `memory/procedural/skills/engine-control.md` before the first click. The engine re-reads the
+  window and monitors before every input, gates every event, and verifies every action. If it
+  blocks, stop and read the reason; never work around the gate.
 - `uv run pytest` before committing. The session test drives the real loop with a fake
   window and a scripted brain, so keep `Brain` and `HudReader` injectable.
 - Research and decisions go in [knowledge/](knowledge/README.md), dated, with sources, in

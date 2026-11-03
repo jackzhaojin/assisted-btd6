@@ -25,6 +25,12 @@ def build_game(s: Settings, test: bool):
         game.idle_template = world.idle_template(s.game.play_button)
         return game, world
 
+    if sys.platform == "darwin":
+        # On the Mac the engine is the body: gated, verified input, live geometry.
+        from .engine.harness import EngineGame
+
+        return EngineGame(s), None
+
     from .controls import PyAutoGuiControls
     from .screen import Rect, Screen, find_window, focus, init_dpi
 
@@ -65,11 +71,22 @@ def cmd_doctor(s: Settings, args) -> None:
     cap = can_capture()
     if cap is not None:
         line(cap, "Screen Recording permission for this terminal" + ("" if cap else ": grant it in System Settings > Privacy & Security"))
-    init_dpi()
-    w = find_window(s.game.window_titles)
-    line(bool(w), f"BTD6 window: {w.owner} at {w.rect.as_tuple()}" if w else "BTD6 window: not found (start the game)")
-    tpl = s.game.idle_template and (s.root / s.game.idle_template).exists()
-    line(bool(tpl), "Play-button template: " + (s.game.idle_template if tpl else "missing, run `btd6 calibrate` between rounds"))
+    if sys.platform == "darwin":
+        from .engine import geometry
+
+        try:
+            g = geometry.find_game()
+            line(g.size == (1440, 900), f"BTD6 window (engine): content {g.size} at {g.content.x:.0f},{g.content.y:.0f}"
+                 + ("" if g.size == (1440, 900) else "; set the game's resolution to 1440 so the engine's layout holds"))
+        except geometry.GameNotFound as e:
+            line(False, f"BTD6 window (engine): {e}")
+        line(True, "Round state: read from the Play button by the engine (no template needed)")
+    else:
+        init_dpi()
+        w = find_window(s.game.window_titles)
+        line(bool(w), f"BTD6 window: {w.owner} at {w.rect.as_tuple()}" if w else "BTD6 window: not found (start the game)")
+        tpl = s.game.idle_template and (s.root / s.game.idle_template).exists()
+        line(bool(tpl), "Play-button template: " + (s.game.idle_template if tpl else "missing, run `btd6 calibrate` between rounds"))
     m = Memory.open(s.memory_dir)
     topics = m.semantic.topics()
     line(bool(topics), f"Semantic memory: {len(topics)} topics, {len(m.semantic.lessons.items)} lessons")
@@ -111,17 +128,26 @@ def cmd_look(s: Settings, args) -> None:
     print(f"Saved {path} ({game.grid.cols}x{game.grid.rows} grid). Idle: {game.is_idle()}")
 
 
-def cmd_hud(s: Settings, args) -> None:
+def hud_reader(s: Settings, game):
+    """On the Mac the engine reads the HUD locally; elsewhere a small model does."""
     from .hud import ClaudeHudReader
 
+    if sys.platform == "darwin":
+        from .engine.harness import EngineGame, EngineHudReader
+
+        if isinstance(game, EngineGame):
+            return EngineHudReader(game)
+    return ClaudeHudReader(s)
+
+
+def cmd_hud(s: Settings, args) -> None:
     game, _ = build_game(s, args.test)
-    print(asyncio.run(ClaudeHudReader(s).read(game.frame())).line())
+    print(asyncio.run(hud_reader(s, game).read(game.frame())).line())
 
 
 def cmd_play(s: Settings, args) -> None:
     from .agent.brain import ClaudeBrain
     from .console import Console
-    from .hud import ClaudeHudReader
     from .memory import Memory
     from .session import Session
 
@@ -143,12 +169,14 @@ def cmd_play(s: Settings, args) -> None:
     memory = Memory.open(memory_root)
     brain = ClaudeBrain(s, on_text=console.text, on_tool=console.tool)
     session = Session(
-        s, game, brain, ClaudeHudReader(s), memory, console,
+        s, game, brain, hud_reader(s, game), memory, console,
         map_name=args.map, difficulty=args.difficulty, mode=args.mode,
         games=args.games, max_rounds=args.rounds, coop=coop, player=args.player,
     )
     if not args.test:
-        console.say(f"Starting in {args.countdown}s. The agent brings BTD6 to the front. Fling the mouse into a screen corner to stop it.")
+        stop = ("Touch the mouse or keyboard to pause it; create .btd6-engine/STOP to stop it." if sys.platform == "darwin"
+                else "Fling the mouse into a screen corner to stop it.")
+        console.say(f"Starting in {args.countdown}s. The agent brings BTD6 to the front. {stop}")
         time.sleep(args.countdown)
     from .agent.sdk import AgentError
     from .screen import FocusError
