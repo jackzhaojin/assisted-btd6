@@ -57,4 +57,4 @@ Botting BTD6 is easy without AI; that is not the point.
   `knowledge/2026-11-02-tower-guides-research.md`). When BTD6 patches, re-check the guides
   against the patch notes, then update `towers-core.md`, `towers.json` and `[game] version`.
 - No em or en dashes in anything written (docs, prompts, memory). Plain hyphens.
-- Conventional Commits. Commit or push only when Jack asks.
+- Conventional Commits. Commit and push finished work without asking; never force-push.
