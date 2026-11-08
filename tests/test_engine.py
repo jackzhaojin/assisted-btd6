@@ -239,3 +239,22 @@ def test_fullscreen_fill_has_no_title_bar_and_scales_game_points(monkeypatch):
     assert g.size == (1440, 900) and g.real_size == (1800, 1130)
     assert g.to_global(720, 450) == (900, 1479 + 565)
     assert g.to_game(*g.to_global(1194, 134)) == pytest.approx((1194, 134))
+
+
+@pytest.mark.parametrize("raw, want", [("850", 850), ("2,622", 2622), ("26,147", 26147), ("2.622", 2622),
+                                       ("26147", None), ("2,6147", None), ("1,04", None)])
+def test_hud_cash_rejects_misread_commas(raw, want):
+    # Infernal 2026-11-08: about $2,620 on screen came back from OCR as 26147.
+    assert perceive.cash_text(raw) == want
+
+
+def test_track_noise_is_removed_from_round_motion():
+    from assisted_btd6.engine import track
+
+    idle = np.zeros((900, 1440), np.uint16)
+    idle[300:310, 300:310] = 3  # lava flicker that moves with no bloons on the map
+    rnd = np.zeros((900, 1440), np.uint16)
+    rnd[300:310, 300:310] = 9
+    rnd[500:520, 200:600] = 9  # a lane the bloons ran along
+    mask = track.to_mask(rnd, quiet=track.noise(idle))
+    assert mask[510, 400] and not mask[305, 305]

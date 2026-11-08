@@ -93,6 +93,9 @@ def parser() -> argparse.ArgumentParser:
     p = sub.add_parser("validity", help="probe a region with a held tower and draw where it fits")
     p.add_argument("tower"); [p.add_argument(a, type=float) for a in ("x0", "y0", "x1", "y1")]
     p.add_argument("--step", type=float, default=20)
+    p = sub.add_parser("track", help="learn a map's track from moving bloons and draw it on track.png")
+    p.add_argument("map", help="map slug, e.g. infernal"); p.add_argument("--seconds", type=float, default=20)
+    p.add_argument("--show", action="store_true", help="only draw the saved track")
     p = sub.add_parser("until", help="wait for an event: round end, cash, round, a leak, or game over")
     p.add_argument("--idle", action="store_true", help="the round has ended (play button idle)")
     p.add_argument("--cash", type=int, help="cash at or above this")
@@ -140,6 +143,34 @@ def run(eng, args) -> dict:
             good = [[round(pr.x), round(pr.y)] for pr in probes if pr.valid]
             result.update(ok=True, frame=str(OUT / "validity.png"), probes=len(probes), valid=good,
                           note=f"{len(good)} of {len(probes)} probed points accept a {args.tower} (green dots on the frame)")
+            return result
+        if args.cmd == "track":
+            from . import track
+
+            # Between rounds it records what moves anyway (lava, water) as noise; during a round
+            # it records bloon motion minus that noise and adds it to the map's saved track.
+            mask = track.load(args.map)
+            note = "saved track"
+            if not args.show:
+                f = eng.look()
+                if perceive.screen(f) != "ingame":
+                    raise Blocked("Not in a game.", "screen")
+                counts = track.record_motion(eng, args.seconds)
+                if perceive.play_state(f) == "idle":
+                    track.save(args.map, track.noise(counts), ".noise")
+                    note = "recorded background motion between rounds; run it again during a round"
+                    if mask is None:
+                        result.update(ok=True, note=note)
+                        return result
+                else:
+                    mask = track.merge(mask, track.to_mask(counts, quiet=track.load(args.map, ".noise")))
+                    track.save(args.map, mask)
+                    note = "added this round's bloon motion to the saved track"
+            if mask is None:
+                raise Blocked(f"No track saved for '{args.map}' yet; run it during a round.", "not_found")
+            OUT.mkdir(exist_ok=True)
+            track.overlay(eng.look().image, mask).save(OUT / "track.png")
+            result.update(ok=True, frame=str(OUT / "track.png"), track_points=int(mask.sum()), note=note)
             return result
         if args.cmd == "until":
             start = time.monotonic()

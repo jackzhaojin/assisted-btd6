@@ -40,6 +40,12 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 - `btd6e send --times N [--partner NAME] [--keep CASH]` (co-op): presses the partner's green send button,
   each press verified by your cash falling and theirs rising. Panel reading is tested on a real co-op frame;
   the first live press is still to come, so check both wallets after it. If the panel will not open, ask Jack to open the coin tab once.
+- `btd6e track <map> [--seconds 20]`: between rounds it records what moves anyway (lava, water) as noise; run
+  it again during a round and it adds the bloons' motion, minus that noise, to data/engine/track-masks/<map>.png and
+  draws it in magenta on .btd6-engine/track.png (`--show` redraws the saved one). On calm maps it draws the lanes; on
+  Infernal the lava sparkles swamped it, and three looks a few seconds apart in round 2 found the route faster.
+- Range circles: one range unit is about 4 game points (Sub 42 is a circle of about 170 points), so a spot is in
+  reach of a lane when the distance is under 4 x the tower's range.
 - `btd6e status`: presence tap, how long since a person touched input, and the key guard's state.
 - `btd6e sell x y [--expect NAME]`, `btd6e start [--fast]`, `btd6e speed fast`, `btd6e key 1` (abilities), `btd6e tap LABEL`, `btd6e click x y`.
 - Towers: dart boomerang bomb tack ice glue sniper sub buccaneer ace heli mortar dartling wizard super ninja alchemist druid farm spike village engineer beast hero.

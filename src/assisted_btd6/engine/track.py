@@ -38,8 +38,17 @@ def record_motion(eng: Engine, seconds: float = 20.0, fps: float = 6.0) -> np.nd
     return counts if counts is not None else np.zeros((900, 1440), np.uint16)
 
 
-def to_mask(counts: np.ndarray, min_hits: int = 2, width: int = 9) -> np.ndarray:
+def noise(counts: np.ndarray, grow: int = 9) -> np.ndarray:
+    """Pixels that move with no bloons on the map (lava, water, idle animations), grown a little.
+    Record it between rounds and subtract it from the round's motion."""
+    img = Image.fromarray(((counts >= 1) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(grow))
+    return np.asarray(img) > 127
+
+
+def to_mask(counts: np.ndarray, min_hits: int = 2, width: int = 9, quiet: np.ndarray | None = None) -> np.ndarray:
     m = counts >= min_hits
+    if quiet is not None:
+        m &= ~quiet
     x0, y0, x1, y1 = PLAY
     keep = np.zeros_like(m)
     keep[y0:y1, x0:x1] = True
@@ -54,16 +63,24 @@ def merge(old: np.ndarray | None, new: np.ndarray) -> np.ndarray:
     return new if old is None else (old | new)
 
 
-def save(map_slug: str, mask: np.ndarray) -> Path:
+def save(map_slug: str, mask: np.ndarray, kind: str = "") -> Path:
     MASKS.mkdir(parents=True, exist_ok=True)
-    p = MASKS / f"{map_slug}.png"
+    p = MASKS / f"{map_slug}{kind}.png"
     Image.fromarray((mask * 255).astype(np.uint8)).save(p, optimize=True)
     return p
 
 
-def load(map_slug: str) -> np.ndarray | None:
-    p = MASKS / f"{map_slug}.png"
+def load(map_slug: str, kind: str = "") -> np.ndarray | None:
+    p = MASKS / f"{map_slug}{kind}.png"
     return (np.asarray(Image.open(p).convert("L")) > 127) if p.exists() else None
+
+
+def overlay(img: Image.Image, mask: np.ndarray) -> Image.Image:
+    """The frame with the learned track tinted magenta, for reading spots off by eye."""
+    base = np.asarray(img.convert("RGB")).astype(np.float32)
+    tint = np.array([255, 0, 255], np.float32)
+    base[mask] = base[mask] * 0.45 + tint * 0.55
+    return Image.fromarray(base.astype(np.uint8))
 
 
 def coverage(mask: np.ndarray, gx: float, gy: float, radius: float) -> int:

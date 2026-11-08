@@ -56,6 +56,16 @@ def _num(s: str) -> int | None:
     return int(s) if s.isdigit() else None
 
 
+def cash_text(raw: str) -> int | None:
+    """Cash as the HUD prints it: a comma every three digits from $1,000 up. OCR sometimes reads
+    the comma as a digit (about $2,620 came back as 26147), so a reading with the wrong grouping is
+    treated as unread rather than trusted."""
+    raw = raw.replace(".", ",").replace(" ", "")
+    if not re.fullmatch(r"\d{1,3}(,\d{3})*", raw):
+        return None
+    return _num(raw)
+
+
 def hud(frame: Frame) -> Hud:
     """Lives, cash and round from the top strip of an in-game frame. Read from a fresh OCR of
     the strip at 2x so small digits are reliable; positions shift when a side panel is open."""
@@ -67,7 +77,7 @@ def hud(frame: Frame) -> Hud:
         s = t.text.strip()
         m = re.fullmatch(r"\$\s*([\d,\.]+)", s)
         if m and out.cash is None:
-            out.cash = _num(m.group(1))
+            out.cash = cash_text(m.group(1))
             continue
         m = re.search(r"(\d+)\s*/\s*(\d+)", s)
         if m and t.center[0] > frame.image.width * 0.45:

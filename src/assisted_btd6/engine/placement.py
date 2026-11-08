@@ -135,6 +135,14 @@ class Holder:
         time.sleep(0.12)
         f = self.eng.look()
         head = header(f)
+        # Under load (fast forward, busy rounds) the ghost and its red X can take a few frames to
+        # show; deciding too early led to an Escape just as the ghost arrived, which paused the game.
+        for _ in range(5):
+            if perceive.red_x(f) and word in head:
+                break
+            time.sleep(0.12)
+            f = self.eng.look()
+            head = header(f)
         if not perceive.red_x(f) or word not in head:
             _cancel_hold(self.eng)
             return Result("failed", f"The {self.tower} did not arm (shop shows '{head}'): not enough cash, or locked.", {"cash": self.cash})
