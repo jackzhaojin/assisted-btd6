@@ -24,6 +24,7 @@ Per-map placement knowledge from my games and Jack's demos. Positions are descri
 
 ## Workshop (expert)
 - Single exit. Spike Factory at the exit (Jack). The machines block line of sight; place attackers right beside the belt.
+- Spots that worked twice (game points): Ben (450,415) and the free Dart (376,421) above the belt, Druids (700,410) above and (534,520), (817,565) below the belt, Spike Factory (1168,359) at the exit, Bomb (900,359). 2026-11-08: 200/200 with no life lost, round by round. Episode 2026-11-08-5030.
 
 ## #Ouch (expert)
 - Monkey Sub in the middle of the central pond reaches all four roads. Spike Factory where two exit roads meet (bottom-right block).

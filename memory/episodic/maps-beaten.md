@@ -4,6 +4,7 @@ Read this before picking a map. Each line links the episode with the full build.
 
 | Date | Map | Category | Difficulty / mode | Hero | Lives left | Core build | Help | Episode |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-08 | Workshop (3rd time) | Expert | Easy Standard | Benjamin | 200/200 (no life lost all game) | Four Druids 2-3-0, Spike Factory 3-0-2 at the exit by r9, Bomb 2-4-0, Dart 2-0-4 | none | 2026-11-08-5030-workshop-easy-ben-druids-round-by-round |
 | 2026-11-08 | Bloody Puddles | Expert | Easy Standard | Benjamin | 200/200 (1st try, new map, dipped to 115 at r9) | Three Druids 2-3-0, Sniper 4-2-0, Sniper 3-2-0, Sub 2-2-0 centre-left puddle, two Darts | none | 2026-11-08-5020-bloody-puddles-easy-ben-druids |
 | 2026-11-08 | Sanctuary (2nd win) | Expert | Easy Standard | Benjamin | 124/200 (1st try, dipped to 64 at r28) | Four Druids 2-3-0 on the moving pillars, Sniper 4-2-0, Sniper 2-2-0, Dart 2-0-3 | none | 2026-11-08-5010-sanctuary-easy-ben-druids-moving-pillars |
 | 2026-11-08 | Infernal (2nd map win) | Expert | Easy Standard | Benjamin | 200/200 (1st try, engine, x3) | Two Druid 2-3-0 on the left cliff, Bomb 2-4-0 on the central rock, Spike Factory 3-0-2 by the exit, Sub 2-0-3, two Darts | none | 2026-11-08-5000-infernal-easy-ben-druids |
