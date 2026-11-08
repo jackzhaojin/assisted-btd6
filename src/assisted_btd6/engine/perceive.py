@@ -103,8 +103,18 @@ def find(frame: Frame, label: str, exact: bool = True) -> list[Text]:
     return hits
 
 
+def insta_reveal(frame: Frame) -> bool:
+    """The reward card shown when a chest opens: an 'INSTA MONKEY!' banner, the tower's name and its
+    tiers (and 'New' for a first copy), nothing else. A click there only moves on to the next reward; nothing is used or spent."""
+    ts = [t.text.strip().upper() for t in texts(frame)]
+    rest = [t for t in ts if not t.startswith("INSTA MONKEY") and t != "NEW"]
+    return len(rest) < len(ts) and len(rest) <= 2 and any(re.fullmatch(r"\d-\d-\d", t) for t in rest)
+
+
 def danger(frame: Frame) -> str | None:
     """A word on screen that marks a purchase, currency or competitive screen, else None."""
+    if insta_reveal(frame):
+        return None
     up = " ".join(t.text.upper() for t in texts(frame))
     ingame = screen(frame) == "ingame"
     for w in DANGER_WORDS:

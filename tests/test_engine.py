@@ -258,3 +258,24 @@ def test_track_noise_is_removed_from_round_motion():
     rnd[500:520, 200:600] = 9  # a lane the bloons ran along
     mask = track.to_mask(rnd, quiet=track.noise(idle))
     assert mask[510, 400] and not mask[305, 305]
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_insta_reward_card_is_not_a_danger_screen():
+    # The chest's reward card ("INSTA MONKEY!", Dart Monkey 0-2-3) only moves on when clicked;
+    # every other screen naming Insta Monkeys stays blocked.
+    f = frame_with([("insta_reveal.jpg", (0, 0))])
+    assert perceive.insta_reveal(f)
+    assert perceive.danger(f) is None
+    new = frame_with([("insta_reveal_new.jpg", (0, 0))])  # Monkey Village 1-0-2 with a "New" tag
+    assert perceive.insta_reveal(new) and perceive.danger(new) is None
+    shop = frame_with([("coop_panel.jpg", (900, 120))])
+    assert not perceive.insta_reveal(shop)
+
+
+def test_white_outline_beats_red_sprite_parts():
+    from assisted_btd6.engine.placement import Probe
+
+    assert Probe(0, 0, 0.0, red=339, white=1006).valid  # Boomerang on a valid spot, red headband
+    assert not Probe(0, 0, 0.0, red=1000, white=200).valid  # a refused ghost's red outline
+    assert not Probe(0, 0, 0.0, red=671, white=193).valid

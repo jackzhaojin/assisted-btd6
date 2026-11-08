@@ -81,6 +81,10 @@ class Probe:
 
     @property
     def verdict(self) -> str:
+        # A strong white outline wins: some ghosts carry red of their own (the Boomerang's headband
+        # gave red 339 with white 1006 on a valid spot), while refused ghosts measured white < 260.
+        if self.white > 600 and self.red < self.white / 2:
+            return "valid"
         if self.red > 300:
             return "invalid"
         if self.red < 100 and self.white > 300:
@@ -271,3 +275,75 @@ def validity_map(eng: Engine, tower: str, box: tuple[float, float, float, float]
     finally:
         h.drop()
     return h.probes
+
+
+def platforms(frame: Frame, min_area: int = 6000) -> list[tuple[float, float, int]]:
+    """Stone platforms (Sanctuary's moving pillars): khaki stone, where red at least matches green
+    and blue is low, unlike the green vines and the dark floor. Returns (x, y, area) per platform,
+    largest first, from a flood fill on an 8x downsampled mask."""
+    a = frame.rgb.astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    m = (r >= g - 5) & (r > 90) & (b < r - 35) & (g > 70)
+    x0, y0, x1, y1 = PLAY
+    keep = np.zeros_like(m)
+    keep[y0:y1, x0:x1] = True
+    small = (m & keep)[::8, ::8]
+    seen = np.zeros_like(small)
+    out = []
+    for sy, sx in zip(*np.nonzero(small)):
+        if seen[sy, sx]:
+            continue
+        stack, cells = [(sy, sx)], []
+        seen[sy, sx] = True
+        while stack:
+            y, x = stack.pop()
+            cells.append((y, x))
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < small.shape[0] and 0 <= nx < small.shape[1] and small[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    stack.append((ny, nx))
+        area = len(cells) * 64
+        if area >= min_area:
+            ys, xs = zip(*cells)
+            out.append((float(np.mean(xs)) * 8 + 4, float(np.mean(ys)) * 8 + 4, area))
+    return sorted(out, key=lambda p: -p[2])
+
+
+def _nearest(plats: list[tuple[float, float, int]], gx: float, gy: float) -> tuple[float, float, int] | None:
+    return min(plats, key=lambda p: math.hypot(p[0] - gx, p[1] - gy), default=None)
+
+
+def place_on_platform(eng: Engine, tower: str, gx: float, gy: float, dx: float = 0.0, dy: float = -20.0,
+                      reach: float = 220, tries: int = 3) -> Result:
+    """Place `tower` on the moving platform nearest (gx, gy), at (dx, dy) from its centre (the
+    default sits on the top surface, above the centre of top plus side). Measures the platform's
+    speed from two frames, holds the tower, and clicks where the platform will be. The game's
+    answer decides: if the tower stays in hand it is dropped and the whole step is retried."""
+    for attempt in range(1, tries + 1):
+        f1 = eng.look(fast=True)
+        p1 = _nearest(platforms(f1), gx, gy)
+        if p1 is None or math.hypot(p1[0] - gx, p1[1] - gy) > reach:
+            return Result("failed", f"No stone platform within {reach:.0f} px of ({gx:.0f}, {gy:.0f}).")
+        time.sleep(0.25)
+        f2 = eng.look(fast=True)
+        p2 = _nearest(platforms(f2), p1[0], p1[1])
+        if p2 is None:
+            continue
+        dt = max(0.05, f2.t - f1.t)
+        vx, vy = (p2[0] - p1[0]) / dt, (p2[1] - p1[1]) / dt
+        h = Holder(eng, tower)
+        fail = h.arm(p2[0] + dx, p2[1] + dy)
+        if fail:
+            return fail
+        lead = time.monotonic() - f2.t + 0.12  # time from the second frame to the click
+        tx, ty = p2[0] + vx * lead + dx, p2[1] + vy * lead + dy
+        if not in_play(tx, ty):
+            h.drop()
+            continue
+        res = h.commit(tx, ty)
+        res.evidence.update({"attempt": attempt, "platform": [round(p2[0]), round(p2[1])],
+                             "speed_px_s": [round(vx), round(vy)], "placed": [round(tx), round(ty)]})
+        if res.status != "refused":
+            return res
+        gx, gy = p2[0] + vx * lead, p2[1] + vy * lead
+    return Result("refused", f"The {tower} would not go onto the platform near ({gx:.0f}, {gy:.0f}) after {tries} tries.")

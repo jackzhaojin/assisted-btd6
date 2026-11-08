@@ -80,8 +80,12 @@ def parser() -> argparse.ArgumentParser:
     p = sub.add_parser("click"); p.add_argument("x", type=float); p.add_argument("y", type=float)
     p = sub.add_parser("hover"); p.add_argument("x", type=float); p.add_argument("y", type=float)
     p = sub.add_parser("key"); p.add_argument("name")
+    p.add_argument("--pause", action="store_true", help="allow Escape with nothing held or selected (opens the pause menu)")
     p = sub.add_parser("place"); p.add_argument("tower"); p.add_argument("x", type=float); p.add_argument("y", type=float)
     p = sub.add_parser("near"); p.add_argument("tower"); p.add_argument("x", type=float); p.add_argument("y", type=float); p.add_argument("--max-r", type=float, default=96)
+    p = sub.add_parser("plat", help="place on the moving platform (Sanctuary pillar) nearest x y")
+    p.add_argument("tower"); p.add_argument("x", type=float); p.add_argument("y", type=float)
+    p.add_argument("--dx", type=float, default=0.0); p.add_argument("--dy", type=float, default=-20.0)
     p = sub.add_parser("speed"); p.add_argument("want", choices=["fast", "normal"])
     p = sub.add_parser("start"); p.add_argument("--fast", action="store_true", help="also switch to fast forward")
     p = sub.add_parser("upgrade"); p.add_argument("x", type=float); p.add_argument("y", type=float); p.add_argument("path", type=int); p.add_argument("--times", type=int, default=1)
@@ -224,6 +228,8 @@ def run(eng, args) -> dict:
             result["result"] = placement.place_near(eng, args.tower, args.x, args.y, max_r=args.max_r).as_dict()
         elif args.cmd == "place":
             result["result"] = actions.place(eng, args.tower, args.x, args.y).as_dict()
+        elif args.cmd == "plat":
+            result["result"] = placement.place_on_platform(eng, args.tower, args.x, args.y, args.dx, args.dy).as_dict()
         elif args.cmd == "upgrade":
             result["result"] = actions.upgrade(eng, args.x, args.y, args.path, times=args.times).as_dict()
         elif args.cmd == "sell":
@@ -309,6 +315,9 @@ def run(eng, args) -> dict:
             elif args.cmd == "hover":
                 eng.hover(args.x, args.y, planned=before.game)
             elif args.cmd == "key":
+                if (args.name == "esc" and not args.pause and perceive.screen(before) == "ingame"
+                        and not perceive.red_x(before) and actions.panel(before) is None):
+                    raise Blocked("Escape with nothing held or selected opens the pause menu; add --pause to mean it.", "denied")
                 eng.key(args.name, planned=before.game)
         time.sleep(args.settle)
         result["after"] = describe(eng.look(), text=not args.quiet)

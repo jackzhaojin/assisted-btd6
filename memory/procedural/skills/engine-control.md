@@ -40,6 +40,12 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 - `btd6e send --times N [--partner NAME] [--keep CASH]` (co-op): presses the partner's green send button,
   each press verified by your cash falling and theirs rising. Panel reading is tested on a real co-op frame;
   the first live press is still to come, so check both wallets after it. If the panel will not open, ask Jack to open the coin tab once.
+- `btd6e plat <tower> x y [--dx 0 --dy -20]`: for platforms that move (Sanctuary's pillars). Finds the stone platform
+  nearest (x, y) by colour, measures its speed from two frames, holds the tower and clicks where the platform will be,
+  at (dx, dy) from its centre. `near` and `validity` fail there: their 10 s of probing compares against a frame from
+  before the pillar moved. Upgrade a tower on a pillar only right after a fresh look (between rounds is easiest).
+- `btd6e key esc` is refused in game when nothing is held or selected (it would open the pause menu); add `--pause` to mean it.
+- Chest reward cards ("INSTA MONKEY!", the tower, its tiers) are clickable; every other screen naming Insta Monkeys stays blocked.
 - `btd6e track <map> [--seconds 20]`: between rounds it records what moves anyway (lava, water) as noise; run
   it again during a round and it adds the bloons' motion, minus that noise, to data/engine/track-masks/<map>.png and
   draws it in magenta on .btd6-engine/track.png (`--show` redraws the saved one). On calm maps it draws the lanes; on
