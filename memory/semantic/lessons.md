@@ -10,7 +10,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## general
 
-- [L011] (do, general, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Spend cash at the start of the final round, not near its end: the game ends the instant the final round's last bloon pops, and unspent cash is wasted ($19,884 on Monkey Meadow Medium, $3,181 on In The Loop Easy).
+- [L011] (do, general, +3/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Spend cash at the start of the final round, not near its end: the game ends the instant the final round's last bloon pops, and unspent cash is wasted ($19,884 on Monkey Meadow Medium, $3,181 on In The Loop Easy).
 - [L004] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Supply Drop crates and farm bananas are collected by hovering the mouse over them, and they vanish after a few seconds. Hover them right after they land.
 - [L005] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Activated abilities fire with number keys 1-9 or the bottom-bar icons, but only while the game window is frontmost.
 - [L006] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Read the name label of the tower you picked up before placing it. The tower panel shifts (discounts, free towers, scrolling) and the wrong icon places the wrong monkey.
@@ -115,6 +115,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L147] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Turn Auto Start off whenever I am struggling (Jack): placements failing, lives dropping. There is no fixed cash threshold. Pausing to place calmly beats leaking.
 - [L151] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Play at x3 speed almost always (Jack, 2026-11-02). The speed button cycles 1x, 2x, 3x; check the icon after clicking (my single fast-forward click left games at 2x). Pause with Auto Start off when I need time instead of slowing the whole game.
 - [L161] (do, general, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Watch where the first bloons actually run before placing by memory: take two or three looks a few seconds apart in rounds 1-2 and compare positions. On Infernal I put the free Dart on the top-left pad from an old note, the early route ran along the bottom, and 9 bonus lives plus 13 real lives leaked before the defense moved.
+- [L162] (avoid, general, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Never stop to think long or build a tool while a game runs at x3 with Auto Start on: pause, or turn Auto Start off first. On Sanctuary I coded through rounds 13-25 and lives fell 189 to 64 by round 28 with up to $7,800 unspent.
 
 ## map:in-the-loop
 
@@ -139,6 +140,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:resort
 
 - [L054] (do, map:resort, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Open-interior maps (Resort: a long lane wraps around a big sand area with a pool): the hero goes in the middle of the open area right beside the nearest lane stretch, not in a far corner. A prop (lounge chairs, table, pool) shows a red ghost, so test two or three nearby grey spots and take the one nearest the lane and the centre. Jack's coaching: try the middle first.
+
+## map:sanctuary
+
+- [L163] (fact, map:sanctuary, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Sanctuary's pillars move during rounds (about 8 px/s at x3) and stand still between rounds when Auto Start is off; towers ride them. Place with `btd6e plat` (finds the pillar by colour and leads its motion), and take a fresh look before every upgrade, because a click at an old position finds no tower.
 
 ## map:spa-pits
 
@@ -182,10 +187,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:druid
 
-- [L144] (do, tower:druid, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early.
-- [L149] (avoid, tower:druid, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives.
-- [L150] (do, tower:druid, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary.
-- [L142] (do, tower:druid, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Druid of the Jungle (middle path tier 3) is super strong (Jack, 2026-11-02): its vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps like Midnight Mansion. Jack said '132': a crosspath can only use two paths, so he means 1-3-0 (Hard Thorns, which lets vines grab lead) or 0-3-2; I am not sure which. Build several of them, and put the Druid on the path the MOABs travel.
+- [L144] (do, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early.
+- [L149] (avoid, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives.
+- [L150] (do, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary.
+- [L142] (do, tower:druid, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druid of the Jungle 1-3-0 is super strong (Jack, confirmed 2026-11-08: '1-3-0 druid is good; the 1 gives it lead popping'): Hard Thorns (top tier 1) lets the thorns and vines pop lead, and the middle tier 3 vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps. Build several, and put one where the MOABs travel.
 
 ## tower:farm
 
@@ -232,6 +237,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L154] (fact, ui:defeat, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) The defeat screen's 'Continue?' costs Monkey Money (shows a $ price above it). Restart is free and asks 'Are you sure you wish to restart?' first.
 
+## ui:events
+
+- [L164] (fact, ui:events, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Collection event candies per bonus-map win (2026-11-08): Easy Standard 12 on expert maps (Infernal, Sanctuary) and 8 on Encrypted; Medium Standard showed 9 and Hard Standard 16 on Infernal although the difficulty card said 18 and 33. Easy Standard on an expert bonus map is the best rate. The bonus-map list rotates during the event (Infernal was replaced by Sanctuary).
+
 ## ui:hotkeys
 
 - [L153] (fact, ui:hotkeys, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) Tower hotkeys arm a placement ghost only once the cursor moves over the map after the key. The hero key U selects a hero that is already placed; an unplaced hero is placed from its shop card. Y is Glue Gunner.
@@ -239,6 +248,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## ui:menus
 
 - [L155] (fact, ui:menus, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) Many BTD6 buttons are an icon with its label underneath; clicking the label does nothing, click the icon about 70 points above it (Restart, Home, Sandbox).
+- [L165] (avoid, ui:menus, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) The back arrow on a map's difficulty screen goes to the general map browser, not the event's bonus list, where the same spot opens another map (I started Three Mines 'Round Primary Only by mistake). To change maps, go Home and reopen the event, one checked click per screen.
 
 ## ui:placement
 
