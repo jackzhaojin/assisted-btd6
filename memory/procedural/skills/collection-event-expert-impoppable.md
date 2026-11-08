@@ -8,8 +8,9 @@ build below; results and builds are in memory/episodic/maps-beaten.md.
 ## Before each game
 - Run preflight: `uv run python scripts/preflight.py collection druid sniper` (prints towers-core, maps.md and this skill).
 - Read the map's section in memory/semantic/maps.md: track route, valid spots, and what failed. If the map is new, read its bloonswiki page (map layout, lanes, line of sight, recommended towers) in the in-app browser. WebFetch gets 403.
-- Pick the map with the BONUS REWARDS badge. Easy is the best candy rate for me: 12 candies on Easy expert (40 rounds, about 10 minutes) vs 15 on Medium advanced (60 rounds, about 25 minutes, and I lost Cargo Medium at round 59). Overwriting a saved game on the bonus map is allowed (Jack).
-- Window check: the default game window starts at x=92, y=70 in the 1372x891 frame. If it has moved, drag the title bar back before clicking map coordinates.
+- Watch the route before trusting a note: in rounds 1-2 take two or three looks a few seconds apart and see where the bloons actually run. Some maps change route mid-game (Infernal switched to the top-left ramp at about round 33).
+- Pick the map with the BONUS REWARDS badge. Easy is the best candy rate for me: 12 candies on Easy expert (40 rounds, about 10 minutes) vs 15 on Medium advanced (60 rounds, about 25 minutes, and I lost Cargo Medium at round 59). Expert maps 2026-11-08: Easy 12, Medium 18, Hard 33. Overwriting a saved game on the bonus map is allowed (Jack).
+- Control: use the engine (engine-control.md). Coordinates are game points on the 1440x900 frame; window position and monitors do not matter.
 
 ## Settings while playing (Jack)
 - Speed x3 almost always. The button cycles speeds; check the icon after starting.

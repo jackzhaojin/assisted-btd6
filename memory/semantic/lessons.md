@@ -10,7 +10,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## general
 
-- [L011] (do, general, +1/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Spend cash at the start of the final round, not near its end: the game ends the instant the final round's last bloon pops, and unspent cash is wasted ($19,884 on Monkey Meadow Medium, $3,181 on In The Loop Easy).
+- [L011] (do, general, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Spend cash at the start of the final round, not near its end: the game ends the instant the final round's last bloon pops, and unspent cash is wasted ($19,884 on Monkey Meadow Medium, $3,181 on In The Loop Easy).
 - [L004] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Supply Drop crates and farm bananas are collected by hovering the mouse over them, and they vanish after a few seconds. Hover them right after they land.
 - [L005] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Activated abilities fire with number keys 1-9 or the bottom-bar icons, but only while the game window is frontmost.
 - [L006] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Read the name label of the tower you picked up before placing it. The tower panel shifts (discounts, free towers, scrolling) and the wrong icon places the wrong monkey.
@@ -114,10 +114,16 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L146] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Auto Start rule (Jack, 2026-11-02): play fast with Auto Start ON by default. Turn it OFF when struggling: when you hold about $1,000+ unspent and need to place things, or when lives drop under about 100, or when placements keep failing. Place and upgrade, then turn it back on. Sanctuary Easy fell to 33 lives by round 8 because I kept placing while it ran.
 - [L147] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Turn Auto Start off whenever I am struggling (Jack): placements failing, lives dropping. There is no fixed cash threshold. Pausing to place calmly beats leaking.
 - [L151] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Play at x3 speed almost always (Jack, 2026-11-02). The speed button cycles 1x, 2x, 3x; check the icon after clicking (my single fast-forward click left games at 2x). Pause with Auto Start off when I need time instead of slowing the whole game.
+- [L161] (do, general, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Watch where the first bloons actually run before placing by memory: take two or three looks a few seconds apart in rounds 1-2 and compare positions. On Infernal I put the free Dart on the top-left pad from an old note, the early route ran along the bottom, and 9 bonus lives plus 13 real lives leaked before the defense moved.
 
 ## map:in-the-loop
 
 - [L013] (fact, map:in-the-loop, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) In The Loop's pond fits Admiral Brickell plus one Sub, no more; its west edge refuses placement. Plan the rest of the defense on land.
+
+## map:infernal
+
+- [L158] (fact, map:infernal, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Infernal's bloon route changes during the game. On Easy rounds 1 to about 30 enter up the bottom-left ramp, run the left lava stream to the centre, loop a U around the lower rock (down its left side, across the bottom, up its right side), then leave along the right stream and down the bottom-right ramp. From about round 33 bloons also come down the top-left ramp past the left cliff. Cover each route before its first round; the 2026-11-02 note (in at the top-left, out at the bottom-left) described only the late rounds.
+- [L159] (do, map:infernal, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Infernal spots found with validity probes: the lower central rock (about 620,600 in game points) is the only land inside the U loop, and a Bomb 2-4-0 there covers most of the loop. The left cliff fits Ben plus two Druids (40,410 and 70,530); the right cliff by the exit fits a Spike Factory (1180,545). Pads: top-left land (Dart), bottom-left water (Sub), bottom-right land (Dart), top-right water. Two Druids 2-3-0, Bomb 2-4-0, Spike 3-0-2, Sub 2-0-3 and two Darts held 200/200 on Easy.
 
 ## map:luminous-cove
 
@@ -176,10 +182,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:druid
 
+- [L144] (do, tower:druid, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early.
+- [L149] (avoid, tower:druid, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives.
+- [L150] (do, tower:druid, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary.
 - [L142] (do, tower:druid, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Druid of the Jungle (middle path tier 3) is super strong (Jack, 2026-11-02): its vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps like Midnight Mansion. Jack said '132': a crosspath can only use two paths, so he means 1-3-0 (Hard Thorns, which lets vines grab lead) or 0-3-2; I am not sure which. Build several of them, and put the Druid on the path the MOABs travel.
-- [L144] (do, tower:druid, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early.
-- [L149] (avoid, tower:druid, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives.
-- [L150] (do, tower:druid, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary.
 
 ## tower:farm
 
@@ -237,3 +243,4 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## ui:placement
 
 - [L152] (fact, ui:placement, +0/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) A held tower's ghost is outlined in white on a spot the game accepts and in red on a spot it refuses. Check the outline before clicking; the range circle's colour alone misleads over water (a valid grey circle looks less green).
+- [L160] (fact, ui:placement, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Range circles at the 1440x900 game frame: one range unit is about 4 points (a Sub's range 42 drew a circle of about 170 points radius). So Druid 35 is about 140 points, Dart 32 about 128, Spike Factory 34 about 136, Bomb 40 about 160. Use it to check that a spot's circle reaches the lane before buying.

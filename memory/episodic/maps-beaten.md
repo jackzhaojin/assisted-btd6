@@ -4,6 +4,7 @@ Read this before picking a map. Each line links the episode with the full build.
 
 | Date | Map | Category | Difficulty / mode | Hero | Lives left | Core build | Help | Episode |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-08 | Infernal (2nd map win) | Expert | Easy Standard | Benjamin | 200/200 (1st try, engine, x3) | Two Druid 2-3-0 on the left cliff, Bomb 2-4-0 on the central rock, Spike Factory 3-0-2 by the exit, Sub 2-0-3, two Darts | none | 2026-11-08-5000-infernal-easy-ben-druids |
 | 2026-11-03 | Tree Stump | Beginner | Easy Standard | Benjamin | 200/200 (engine, fullscreen) | Two Druid 2-3-0 in the ring gaps, Dart 0-0-2, Spike Factory 3-0-2 at the exit, Bomb 2-4-0 | none (Jack asleep) | 2026-11-03-4130-tree-stump-easy-engine-fullscreen |
 | 2026-11-03 | Workshop (2nd time) | Expert | Easy Standard | Benjamin | 200/200 (engine, fullscreen, 1st try) | Two Druid 2-3-0 by the belt, Spike Factory 2-0-0 at the exit by r13, Dart 0-0-2 | none (Jack asleep) | 2026-11-03-4120-workshop-easy-engine-fullscreen |
 | 2026-11-03 | Spa Pits (engine test) | Beginner | Easy Standard | none | about 20/200 (rounds 33-39 leaked) | Sub 2-0-4 in the left pool, two Druids 2-3-0 on stone, Dart, Bomb 0-3-0 late | none (Jack asleep) | 2026-11-03-4110-spa-pits-easy-engine-test |

@@ -29,7 +29,10 @@ Per-map placement knowledge from my games and Jack's demos. Positions are descri
 - Monkey Sub in the middle of the central pond reaches all four roads. Spike Factory where two exit roads meet (bottom-right block).
 
 ## Infernal (expert)
-- Bloons enter at the top-left ramp and exit down the bottom-left ramp. Ben on the left cliff, Sub on the bottom-left water pad, Spike Factory on the left cliff by the exit from round 10 with White Hot. Round 37 (lead plus camo) kills a build with no lead popping on the lane.
+- 2026-11-02 note: "Bloons enter at the top-left ramp and exit down the bottom-left ramp. Ben on the left cliff, Sub on the bottom-left water pad, Spike Factory on the left cliff by the exit from round 10 with White Hot. Round 37 (lead plus camo) kills a build with no lead popping on the lane."
+- Correction 2026-11-08 (watched in play): the route changes during the game. Rounds 1 to about 30 enter up the BOTTOM-LEFT ramp, run the left lava stream to the centre, loop a U around the lower rock and leave down the BOTTOM-RIGHT ramp. From about round 33 bloons also come down the top-left ramp past the left cliff (camo among them). So the 2026-11-02 route was the late one.
+- Spots (validity probes): the lower central rock is the only land inside the U (Bomb 2-4-0 there); left cliff fits Ben and two Druids; right cliff by the exit ramp fits a Spike Factory; top-left and bottom-right pads are land (Darts), bottom-left and top-right pads are water (Sub).
+- Won 200/200 on Easy 2026-11-08 with two Druid 2-3-0 on the left cliff, the Bomb on the rock, Spike 3-0-2 by the exit, Sub 2-0-3 and two Darts. Next time: first Druid by round 5 and camo on the top-left Dart by round 30. Episode 2026-11-08-5000.
 
 ## Dark Dungeons (expert)
 - Better plan (2nd win, 126 lives, first try): two Druids of the Jungle by rounds 7 and 14 (below the Dart, upper-right room) held 196-200 lives to round 35. Add the Sharp Shooter and Bomb by round 33.
