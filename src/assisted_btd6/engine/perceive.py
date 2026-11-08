@@ -120,6 +120,8 @@ def danger(frame: Frame) -> str | None:
     for w in DANGER_WORDS:
         if ingame and w.strip() in INGAME_OK:
             continue
+        if w.strip() == "MONKEY MONEY" and "GOLDEN BLOON" in up:
+            continue  # the Golden Bloon popup names Monkey Money as a reward for popping it, not a cost
         if re.search(rf"\b{re.escape(w.strip())}\b", up):
             return w.strip()
     return None

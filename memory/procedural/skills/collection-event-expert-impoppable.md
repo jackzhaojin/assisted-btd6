@@ -18,8 +18,11 @@ build below; results and builds are in memory/episodic/maps-beaten.md.
 - Fire abilities on cooldown (hotkeys 1-3).
 - Close tower panels with Escape, not the X (the X spot is the pause gear when no panel is open). Click on the game first so key presses reach it.
 
+## Round-by-round play (2026-11-08, worked on Sanctuary and Bloody Puddles)
+- Auto Start off; each round: start at x3, fire abilities, wait for the round to end, look, spend, repeat. One round per step: batching rounds is how lives and the Maim MOAB timing slipped.
+
 ## The build that worked (Easy, Benjamin)
-1. Ben first (Cheap Starter -25%), then the free Dart RIGHT NEXT TO the track (Jack: Darts must be close; check the range circle covers lane).
+1. Ben FIRST (the first paid tower is discounted: $665 vs $920), then the free Dart RIGHT NEXT TO the track (Jack: Darts must be close; check the range circle covers lane).
 2. Water map: Sub in the water early (2-0-2 by r8, 2-0-4 by r24-33; Advanced Intel gives camo coverage).
 3. Druid of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 on Easy) by round 7-13, and a SECOND one by round 14-20 (Jack: "build more 1-3 druids"; global vine range, lead with Hard Thorns). Then Heart of Thunder (2-3-0, $725) on each. This carried Dark Castle, Muddy Puddles, Sanctuary and Dark Dungeons.
 4. Camo by round 24 on EVERY lane: Druids cannot hit camo. Use Dart 0-0-2 / 2-0-4 Sharp Shooter, Sniper 0-1-0 / 4-2-0, or Sub Advanced Intel.

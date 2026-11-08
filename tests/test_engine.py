@@ -279,3 +279,11 @@ def test_white_outline_beats_red_sprite_parts():
     assert Probe(0, 0, 0.0, red=339, white=1006).valid  # Boomerang on a valid spot, red headband
     assert not Probe(0, 0, 0.0, red=1000, white=200).valid  # a refused ghost's red outline
     assert not Probe(0, 0, 0.0, red=671, white=193).valid
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_golden_bloon_popup_ok_is_clickable():
+    # Bloody Puddles 2026-11-08: the Golden Bloons tutorial says popping one earns Monkey Money.
+    f = frame_with([("golden_bloon_popup.jpg", (0, 0))])
+    assert perceive.danger(f) is None
+    assert perceive.find(f, "OK")

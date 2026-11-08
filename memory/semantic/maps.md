@@ -64,3 +64,7 @@ Per-map placement knowledge from my games and Jack's demos. Positions are descri
 - Win (3rd attempt, 193/200): two Druids of the Jungle on the bottom pillars plus a Sniper 4-2-0 for camo. Drop towers onto a pillar's CURRENT spot and confirm at once, or place between rounds with Auto Start off.
 - First try (Easy): lost 167 lives by round 8 while placing with Auto Start on; restarted. Second try: Jack stopped me at round 1 ("Dart has to be closer to the track"). Turn Auto Start off before placing here, and keep short-range towers right next to the lanes.
 - 2026-11-08 (2nd win, 124/200): pillars move during rounds and stop between rounds with Auto Start off; place with `btd6e plat` and look again before each upgrade. The top basin refused a Sub even with water showing. Four Druids 2-3-0 plus a Sniper 4-2-0 held rounds 29-40 with no leaks; the early rounds leaked because I built tools with the game running. Episode 2026-11-08-5010.
+
+## Bloody Puddles (expert)
+- Five wavy vertical mud lanes with ground and puddles between them; entrances change round by round, and between rounds green chevrons preview where the next round enters. Plan for every lane, not the first one you see.
+- Won 200/200 on Easy 2026-11-08 (first try): Ben in the centre (700,300), Sub in the centre-left puddle (420,560), Druids of the Jungle at (560,300), (940,426), (274,316), Snipers at (1170,640) and (60,480), Darts by the top-left and right lanes. Lives dipped to 115 by r9 before the Druids; build the first Druid of the Jungle by r7. Episode 2026-11-08-5020.
