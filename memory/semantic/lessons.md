@@ -255,7 +255,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## ui:hud
 
-- [L169] (fact, ui:hud, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) The HUD lives reading can drop a thin leading 1 (196 read as 96). Before reacting to a big sudden loss, zoom the counter or read it again.
+- [L169] (fact, ui:hud, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) The HUD lives OCR can drop a thin leading 1 next to the heart (196 read as 96). Since 2026-11-09 the engine counts the white digits drawn and re-reads them alone when the counts differ; if that still disagrees it reports lives as null (unread), never a wrong number. On a null, look again before reacting.
 
 ## ui:menus
 

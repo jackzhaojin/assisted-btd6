@@ -152,6 +152,26 @@ def _cancel_hold(eng: Engine) -> bool:
     return not perceive.red_x(eng.look())
 
 
+def released(eng: Engine, cash0: int | None, wait: float = 0.3, polls: int = 6, gap: float = 0.12) -> tuple[Frame, bool]:
+    """The frame after a placement click, and whether the game let go of the tower. The cancel X
+    can outlive a good click: on Infernal (2026-11-08) Benjamin was placed and $665 spent, yet the
+    X still showed 0.3 s after the click, so a single look called him kept in hand. Keep looking
+    for about a second; the tower is placed once the X is gone or the cash has fallen (cash only
+    falls when something is bought). Only an X that stays with cash unchanged means refused."""
+    time.sleep(wait)
+    f = eng.look()
+    for i in range(polls + 1):
+        if not perceive.red_x(f):
+            return f, True
+        cash = _cash(f)
+        if cash0 is not None and cash is not None and cash < cash0:
+            return f, True
+        if i < polls:
+            time.sleep(gap)
+            f = eng.look()
+    return f, False
+
+
 def _close_panel(eng: Engine) -> None:
     f = eng.look()
     if panel(f) is not None and not perceive.red_x(f):
@@ -197,9 +217,8 @@ def place(eng: Engine, tower: str, gx: float, gy: float) -> Result:
         _cancel_hold(eng)
         return Result("refused", f"The ghost turned red at ({gx:.0f}, {gy:.0f}): the game will not take a {tower} there (track, water, too close to another tower, or out of your area). Dropped it.", {"ring_shift": round(shift, 3), "outline_red": red, "outline_white": white})
     eng.click(gx, gy)
-    time.sleep(0.3)
-    f2 = eng.look()
-    if perceive.red_x(f2):
+    f2, let_go = released(eng, cash0)
+    if not let_go:
         _cancel_hold(eng)
         return Result("refused", f"The game kept the {tower} in hand after the click at ({gx:.0f}, {gy:.0f}), so it refused the spot. Dropped it.", {"ring_shift": round(shift, 3)})
     cash2 = _cash(f2)

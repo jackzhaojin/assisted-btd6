@@ -248,6 +248,96 @@ def test_hud_cash_rejects_misread_commas(raw, want):
     assert perceive.cash_text(raw) == want
 
 
+def hud_frame(name: str) -> Frame:
+    """A HUD strip cut from a real frame, on a plain 1440x900 frame with a 2x hires copy (the HUD
+    reader works on hires, as on the Retina laptop)."""
+    img = Image.new("RGB", (1440, 900), (120, 90, 40))
+    img.paste(Image.open(FIX / name).convert("RGB"), (0, 0))
+    return Frame(game_at(195, 1479), img, img.resize((2880, 1800), Image.LANCZOS))
+
+
+def test_glyphs_count_the_drawn_digits_not_the_heart():
+    # Bands from the OCR boxes; the window starts left of the heart's glow on purpose.
+    assert len(perceive.glyphs(hud_frame("hud_119.png"), 60, 160, 55, 86)) == 3
+    assert len(perceive.glyphs(hud_frame("hud_99.png"), 60, 160, 55, 84)) == 2
+    assert len(perceive.glyphs(hud_frame("hud_panel_125.png"), 390, 490, 54, 82)) == 3
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+@pytest.mark.parametrize("name, lives", [("hud_119.png", 119), ("hud_194.png", 194), ("hud_99.png", 99),
+                                         ("hud_panel_125.png", 125)])
+def test_hud_reads_lives(name, lives):
+    assert perceive.hud(hud_frame(name)).lives == lives
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+@pytest.mark.parametrize("shift", [14, 0])
+def test_lives_recover_a_dropped_leading_one(monkeypatch, shift):
+    # Bloody Puddles 2026-11-08: 196 on screen read as 96. Replay that on a real 119: OCR drops the
+    # 1, its box either starting at the next digit (shift) or still covering all three (0).
+    from dataclasses import replace
+
+    from assisted_btd6.engine import ocr
+
+    real = ocr.read
+
+    def dropped(img, offset=(0, 0), scale=1.0):
+        out = real(img, offset, scale)
+        if img.width < 2000:  # the digits-only re-read
+            return out
+        return [replace(t, text="19", x0=t.x0 + shift) if t.text.strip() == "119" else t for t in out]
+
+    monkeypatch.setattr(ocr, "read", dropped)
+    assert perceive.hud(hud_frame("hud_119.png")).lives == 119
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_lives_unread_when_the_digits_do_not_match(monkeypatch):
+    from dataclasses import replace
+
+    from assisted_btd6.engine import ocr
+
+    real = ocr.read
+    monkeypatch.setattr(ocr, "read", lambda img, offset=(0, 0), scale=1.0: [
+        replace(t, text="19") if t.text.strip() == "119" else t for t in real(img, offset, scale)])
+    assert perceive.hud(hud_frame("hud_119.png")).lives is None
+
+
+class Scripted:
+    """An engine whose looks return scripted frames in turn (the last one repeats)."""
+
+    def __init__(self, frames):
+        self.frames, self.looks = list(frames), 0
+
+    def look(self, fast=False):
+        f = self.frames[min(self.looks, len(self.frames) - 1)]
+        self.looks += 1
+        return f
+
+
+def after_click(held: bool, cash: int | None) -> Frame:
+    f = frame_with([("held_x.png", (1150, 95))]) if held else frame_with([])
+    f.test_cash = cash  # type: ignore[attr-defined]
+    return f
+
+
+@pytest.mark.parametrize("frames, let_go, looks", [
+    # Infernal 2026-11-08: Benjamin placed ($850 -> $185) while the X still showed at 0.3 s.
+    ([after_click(True, 185)], True, 1),
+    ([after_click(True, 850), after_click(True, 850), after_click(False, 185)], True, 3),
+    ([after_click(True, 850)], False, 7),  # the game kept it: the X stays, cash unchanged
+    ([after_click(True, None)], False, 7),  # cash unread is not proof of a placement
+])
+def test_released_waits_out_a_lingering_cancel_x(monkeypatch, frames, let_go, looks):
+    from assisted_btd6.engine import actions
+
+    monkeypatch.setattr(actions, "_cash", lambda f: f.test_cash)
+    monkeypatch.setattr(actions.time, "sleep", lambda s: None)
+    eng = Scripted(frames)
+    _, ok = actions.released(eng, 850)
+    assert ok is let_go and eng.looks == looks
+
+
 def test_track_noise_is_removed_from_round_motion():
     from assisted_btd6.engine import track
 

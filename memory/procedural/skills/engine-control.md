@@ -58,6 +58,10 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 
 ## Reading results
 - `verified` means the engine saw it happen (ghost gone and cash dropped or a new sprite, pips went up, cash rose on sell).
+  After a placement click it watches for about a second: the red cancel X can stay up a few frames after a good click
+  (a hero on Infernal, 2026-11-08), so the tower counts as placed once the X is gone or the cash has fallen.
+- HUD `lives` is checked against the white digits actually drawn; when OCR drops one (196 read as 96) the digits are
+  read again on their own. `lives: null` means the two still disagreed: look again before reacting to a leak.
 - `refused` means the game would not take it (red circle) or a safety rule said no; the tower was dropped.
 - `failed` usually means not enough cash or a closed path. Decide what to do next; the engine never retries on its own.
 - `blocked` comes with a reason: a person is using the mouse (wait), the window moved (look again), something covers the game,

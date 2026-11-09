@@ -11,6 +11,7 @@ import re
 from dataclasses import dataclass
 
 import numpy as np
+from PIL import Image
 
 from . import ocr
 from .capture import Frame
@@ -88,9 +89,63 @@ def hud(frame: Frame) -> Hud:
     for t in sorted(found, key=lambda t: t.x0):
         n = _num(t.text.strip())
         if n is not None and t.x1 <= cash_x and not t.text.strip().startswith("+"):
-            out.lives = n
+            out.lives = _lives(frame, t, n, cash_x)
             break
     return out
+
+
+def glyphs(frame: Frame, x0: float, x1: float, y0: float, y1: float) -> list[tuple[float, float]]:
+    """The HUD's white digits between x0 and x1 (game points) in the band y0..y1, one (start, end)
+    per glyph. The digits are pure white with a black outline, so each is a run of columns holding
+    white ink. A run counts only if some column is at least 40% of the band tall and it is digit
+    wide, which leaves out the heart's glow and the specks around it (calibrated on 60 frames,
+    2026-11-09: the glyph count matched the digit count on every in-game frame)."""
+    k = frame.hires.width / frame.image.width
+    x0, x1 = max(0.0, x0), min(float(frame.image.width), x1)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return []
+    a = np.asarray(frame.crop(x0, y0, x1, y1, hires=True)).astype(int)
+    col = (a.min(axis=2) > 225).sum(axis=0)
+    h = a.shape[0]
+    out, start = [], None
+    for i, v in enumerate([*col, 0]):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            if col[start:i].max() >= 0.4 * h and 0.12 * h <= i - start <= 0.9 * h:
+                out.append((x0 + start / k, x0 + i / k))
+            start = None
+    return out
+
+
+def _lives(frame: Frame, t: Text, n: int, cash_x: float) -> int | None:
+    """Check the lives reading against the digits actually drawn. OCR once read 196 as 96: the
+    leading 1 sits against the heart and was dropped. When more glyphs are drawn than digits were
+    read, read the digits again on their own (black on white, nothing else in the crop: a looser
+    crop let the heart's edge read as an extra 1) and keep that only if its length matches the
+    glyphs; otherwise the lives are unread rather than wrong."""
+    h = t.y1 - t.y0
+    runs = glyphs(frame, t.x0 - 0.8 * h, min(t.x1 + 1.6 * h, cash_x - 4), t.y0, t.y1)
+    touching = [i for i, (a, b) in enumerate(runs) if b > t.x0 and a < t.x1]
+    if not touching:
+        return n
+    lo, hi = touching[0], touching[-1]
+    while lo > 0 and runs[lo][0] - runs[lo - 1][1] <= 0.35 * h:
+        lo -= 1
+    while hi + 1 < len(runs) and runs[hi + 1][0] - runs[hi][1] <= 0.35 * h:
+        hi += 1
+    drawn = runs[lo:hi + 1]
+    if len(drawn) <= len(str(n)):
+        return n
+    crop = np.asarray(frame.crop(drawn[0][0] - 1, t.y0 - 0.1 * h, drawn[-1][1] + 1, t.y1 + 0.1 * h, hires=True)).astype(int)
+    ink = np.where(crop.min(axis=2) > 225, 0, 255).astype(np.uint8)
+    pad = int(0.4 * ink.shape[0])
+    img = Image.fromarray(np.pad(ink, pad, constant_values=255)).convert("RGB")
+    for again in ocr.read(img):
+        m = _num(again.text.strip())
+        if m is not None and len(str(m)) == len(drawn):
+            return m
+    return None
 
 
 def find(frame: Frame, label: str, exact: bool = True) -> list[Text]:

@@ -15,7 +15,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import perceive
-from .actions import HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header
+from .actions import HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header, released
 from .capture import Frame
 from .core import Engine
 
@@ -171,9 +171,8 @@ class Holder:
     def commit(self, gx: float, gy: float) -> Result:
         f0 = self.base
         self.eng.click(gx, gy)
-        time.sleep(0.3)
-        f2 = self.eng.look()
-        if perceive.red_x(f2):
+        f2, let_go = released(self.eng, self.cash)
+        if not let_go:
             _cancel_hold(self.eng)
             return Result("refused", f"The game kept the {self.tower} in hand after the click at ({gx:.0f}, {gy:.0f}). Dropped it.")
         cash2 = _cash(f2)
