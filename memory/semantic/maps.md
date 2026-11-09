@@ -70,3 +70,4 @@ Per-map placement knowledge from my games and Jack's demos. Positions are descri
 ## Bloody Puddles (expert)
 - Five wavy vertical mud lanes with ground and puddles between them; entrances change round by round, and between rounds green chevrons preview where the next round enters. Plan for every lane, not the first one you see.
 - Won 200/200 on Easy 2026-11-08 (first try): Ben in the centre (700,300), Sub in the centre-left puddle (420,560), Druids of the Jungle at (560,300), (940,426), (274,316), Snipers at (1170,640) and (60,480), Darts by the top-left and right lanes. Lives dipped to 115 by r9 before the Druids; build the first Druid of the Jungle by r7. Episode 2026-11-08-5020.
+- 2nd win 2026-11-08 evening, 200/200 (lowest 169): Ben first, Darts on the two lanes the round-1 chevrons previewed, Druid of the Jungle by r6 and r12, camo Sniper by r14. The leak left is rounds 4-6; add the Sub or a second Druid by round 4. Episode 2026-11-08-5050.

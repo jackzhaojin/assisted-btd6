@@ -12,8 +12,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L011] (do, general, +3/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Spend cash at the start of the final round, not near its end: the game ends the instant the final round's last bloon pops, and unspent cash is wasted ($19,884 on Monkey Meadow Medium, $3,181 on In The Loop Easy).
 - [L161] (do, general, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Watch where the first bloons actually run before placing by memory: take two or three looks a few seconds apart in rounds 1-2 and compare positions. On Infernal I put the free Dart on the top-left pad from an old note, the early route ran along the bottom, and 9 bonus lives plus 13 real lives leaked before the defense moved.
-- [L168] (avoid, general, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) With Auto Start off, play exactly one round, then spend and check, then the next. Batching three rounds without looking cost 65 lives on Bloody Puddles (rounds 6-8) and delayed Maim MOAB a round although the cash was there.
-- [L170] (do, general, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) The Easy expert routine that gave a no-leak game (Workshop 2026-11-08, 200/200, no life lost): Ben placed first, Auto Start off and one round per step at x3 with abilities fired and all cash spent after every round, Druid of the Jungle 1-3-0 by round 7 and a second by round 14, camo by round 15, an exit Spike Factory with White Hot by round 18, MOAB Assassin by round 34, then more 2-3-0 Druids with the rest.
+- [L168] (avoid, general, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) With Auto Start off, play exactly one round, then spend and check, then the next. Batching three rounds without looking cost 65 lives on Bloody Puddles (rounds 6-8) and delayed Maim MOAB a round although the cash was there.
+- [L170] (do, general, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) The Easy expert routine that gave a no-leak game (Workshop 2026-11-08, 200/200, no life lost): Ben placed first, Auto Start off and one round per step at x3 with abilities fired and all cash spent after every round, Druid of the Jungle 1-3-0 by round 7 and a second by round 14, camo by round 15, an exit Spike Factory with White Hot by round 18, MOAB Assassin by round 34, then more 2-3-0 Druids with the rest.
 - [L004] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Supply Drop crates and farm bananas are collected by hovering the mouse over them, and they vanish after a few seconds. Hover them right after they land.
 - [L005] (fact, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Activated abilities fire with number keys 1-9 or the bottom-bar icons, but only while the game window is frontmost.
 - [L006] (do, general, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Read the name label of the tower you picked up before placing it. The tower panel shifts (discounts, free towers, scrolling) and the wrong icon places the wrong monkey.
@@ -122,7 +122,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## map:bloody-puddles
 
-- [L167] (fact, map:bloody-puddles, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) On Bloody Puddles the five lanes take turns: entrances and exits change round by round, and between rounds the game previews the next round's entrances with green chevrons. Three Druids of the Jungle (global vines) plus a camo Sniper by round 16 covered every lane and held 200/200 from round 26 to 40.
+- [L167] (fact, map:bloody-puddles, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) On Bloody Puddles the five lanes take turns: entrances and exits change round by round, and between rounds the game previews the next round's entrances with green chevrons. Three Druids of the Jungle (global vines) plus a camo Sniper by round 16 covered every lane and held 200/200 from round 26 to 40.
 
 ## map:in-the-loop
 
@@ -194,7 +194,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:druid
 
-- [L142] (do, tower:druid, +3/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druid of the Jungle 1-3-0 is super strong (Jack, confirmed 2026-11-08: '1-3-0 druid is good; the 1 gives it lead popping'): Hard Thorns (top tier 1) lets the thorns and vines pop lead, and the middle tier 3 vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps. Build several, and put one where the MOABs travel.
+- [L142] (do, tower:druid, +4/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druid of the Jungle 1-3-0 is super strong (Jack, confirmed 2026-11-08: '1-3-0 druid is good; the 1 gives it lead popping'): Hard Thorns (top tier 1) lets the thorns and vines pop lead, and the middle tier 3 vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps. Build several, and put one where the MOABs travel.
 - [L144] (do, tower:druid, +3/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early.
 - [L149] (avoid, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives.
 - [L150] (do, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary.
@@ -206,7 +206,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:hero
 
-- [L166] (do, tower:hero, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Place Benjamin first in every game: the first paid tower placed gets a discount (Ben cost $665 as the first tower on Infernal and Sanctuary, but $920 on Bloody Puddles after I placed a $115 Sub first). The free Dart does not use up the discount.
+- [L166] (do, tower:hero, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Place Benjamin first in every game: the first paid tower placed gets a discount (Ben cost $665 as the first tower on Infernal and Sanctuary, but $920 on Bloody Puddles after I placed a $115 Sub first). The free Dart does not use up the discount.
 - [L010] (fact, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Silas, the ice hero, alone at the map center held round 1 on Medium, and his freeze briefly stopped even a MOAB.
 - [L019] (fact, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Heroes can be levelled with in-game cash from the hero panel (Admiral Brickell L10 cost 16,346, L11 21,008). Useful for a level-10 hero goal when natural XP is slow.
 - [L023] (fact, tower:hero, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Benjamin L4 Cyber Security restores lives each round (71 to 150 over about 25 rounds on Medium). Deliberate early leaks are safe with him, and it fills the 'generate lives' team goal.

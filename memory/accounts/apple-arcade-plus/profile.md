@@ -179,3 +179,6 @@ Generate Cash tier 2 48,099/50,000 (+9,408 from two farms). Camo tier 5 88,588/1
 
 ## Goal check 2026-11-02 end of session
 - Stars 2,980. Camo tier 5: 107,157/150,000 (about 5,000 per Medium win, roughly 9 more wins). Generate Cash tier 3: 82,423/500,000. Golden Bloons 1/2. Survive damage tier 4: 46/250 (needs 250 in one game, not reachable). Dartling-only, Mixed Bag, Monkey Teams untouched. Event ends in 1 day.
+
+## Collection event 2026-11-08
+- Six Easy expert bonus-map wins (Infernal x2, Sanctuary, Bloody Puddles x2, Workshop), 12 candies each; two chests opened: Dart Monkey 0-2-3, Monkey Village 1-0-2 (new), Tack Shooter 2-0-3 (new), Engineer 2-3-0 (new). Monkey Money went from $31,205 to about $32,200 from map rewards; nothing was spent.
