@@ -8,6 +8,15 @@ Per-map placement knowledge from my games and Jack's demos. Positions are descri
 - Spike Factory goes near the EXIT (Jack): it is strongest there, best on single-exit maps, and weaker on 2-lane tracks. A high spot with sight lines is for Snipers, not spikes.
 - Water with track on both sides: boats.
 
+## Tree Stump (beginner)
+
+The spiral brings stretches of road close together. Check the range circle over the grass
+between rings. The [2026-11-03 Easy game](../episodic/2026-11-03-4130-tree-stump-easy-engine-fullscreen/summary.md)
+used these gaps for Druids. In [one Easy Standard win on 2026-12-15](../episodic/2026-12-15-tree-stump-easy-skydive/journal.md)
+(Bloons TD 6+ v57.4.12224), the free Dart occupied the left strip between rings.
+Right of the stump, a Ninja sat inside the adjacent Alchemist's displayed radius.
+The Ninja earned Monkey Star. The result does not measure buff uptime or establish a best spot.
+
 ## Midnight Mansion (advanced) - Jack's demo, specific to this map
 - Track: 2 entrance portals (top-left, top-right). Both lanes run along the top strip (they overlap there), down the side staircases, along the bottom, then up the centre into the exit portal under the skull. Flames and walls block line of sight. Most floor is invalid. Big towers fit only on the two $250 drawers (top corners). No Heli, no Banana Farm.
 - What works (Jack, Easy, 200 lives at round 24): put towers at the TOP by the entrance portals, where every bloon passes.

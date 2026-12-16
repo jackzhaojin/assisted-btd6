@@ -1,0 +1,20 @@
+{
+ "id": "2026-12-15-tree-stump-easy-skydive",
+ "date": "2026-12-15",
+ "map": "Tree Stump",
+ "difficulty": "easy",
+ "mode": "Skydive (screen pictures, pointer and keyboard)",
+ "rule": "Standard",
+ "account": "apple-arcade-plus",
+ "version": "Bloons TD 6+ 57.4.12224",
+ "offline": true,
+ "hero": "Benjamin",
+ "harness": false,
+ "auto_start": true,
+ "fast_forward": true,
+ "starting_lives": 200,
+ "starting_cash": 850,
+ "result": "victory",
+ "last_round": 40,
+ "source": "Jack's report of Skydive's run. Selected checkpoints only."
+}

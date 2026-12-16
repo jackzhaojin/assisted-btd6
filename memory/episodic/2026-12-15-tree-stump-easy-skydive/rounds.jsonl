@@ -1,0 +1,15 @@
+{"round": 3, "by_round": {"dart": "1-1-0"}}
+{"round": 8, "by_round": {"alchemist": "2-0-0"}}
+{"round": 10, "by_round": {"alchemist": "2-2-0"}}
+{"round": 13, "observed": {"alchemist": "3-2-0"}}
+{"round": 14, "observed": {"ninja": "2-0-0"}}
+{"round": 16, "observed": {"ninja": "3-0-1"}, "earlier_this_round": {"ninja": "3-0-0"}}
+{"round": 18, "observed": {"ninja": "3-0-2"}}
+{"round": 23, "observed": {"ninja": "4-0-2"}}
+{"round": 24, "threat": "camo", "lives": 200}
+{"round": 25, "threat": "regrow yellows and purples", "lives": 200}
+{"round": 29, "by_round": {"alchemist": "4-2-0"}}
+{"round": 34, "observed": {"bomb": "2-3-0"}}
+{"round": 37, "by_round": {"bomb": "2-4-0"}}
+{"round": 38, "threat": "ceramics", "lives": 200}
+{"round": 40, "before_round": {"dart": "4-2-0"}, "note": "MOAB Assassin used after entry. MOAB disappeared soon after. No children observed. Bloon Trojan possible, cause uncertain.", "outcome": "victory", "lives": 200, "pops": 11494, "total_damage": 11611, "cash_generated": 6543, "moabs_popped": 1, "powers_used": 0, "instas_used": 0, "abilities_used": 1, "cash_spent": 18515, "towers_placed": 5, "unspent_cash": 5335, "monkey_star": {"tower": "ninja", "tiers": "4-0-2", "score": 9256}}

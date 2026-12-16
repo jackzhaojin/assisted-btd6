@@ -1,7 +1,13 @@
 # Skill: placing towers and heroes
 
-Steps: press the tower's hotkey (or click its card; heroes need a second click on the card), move the mouse in two small steps over a candidate spot, read the ghost, then click, then confirm cash dropped.
-- Ghost grey/green circle: valid. Red circle or red tower: refused (on the track, another tower, a prop, wrong terrain, too close to the edge, or naval tower on land). Nothing can be placed on the track itself.
+Select the tower by hotkey or card (use the card for a new hero). Move the preview in small steps.
+
+- Check the preview outline for validity and the range circle for useful track coverage.
+  White meant valid and red meant invalid in the [2026-12-15 Tree Stump run](../../episodic/2026-12-15-tree-stump-easy-skydive/journal.md)
+  on Bloons TD 6+ v57.4.12224. The earlier grey/green circle cue can mislead over water
+  ([outline measurements](../../../knowledge/2026-11-03-control-engine-redesign.md)).
+  Stay off the track, other towers and props. Check terrain and edge clearance.
+  After placing, verify the tower and cash against the displayed price. A free Dart need not reduce cash.
 - A frozen ghost that never changes colour is a UI bug, not a verdict; see ui-safety.md.
 - Pick the spot by track coverage: the range circle should cover as much lane as possible. Crossings and inside corners with lane on several sides beat open grass.
 - Straight shooters (Dart Monkey, Bomb Shooter, Striker Jones, Sniper line of fire) want the shot to travel down a lane, so place them so a long straight stretch lies in front of them. Radial towers (Tack Shooter) fit anywhere with lane on many sides.

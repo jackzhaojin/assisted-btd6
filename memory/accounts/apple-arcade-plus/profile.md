@@ -182,3 +182,16 @@ Generate Cash tier 2 48,099/50,000 (+9,408 from two farms). Camo tier 5 88,588/1
 
 ## Collection event 2026-11-08
 - Six Easy expert bonus-map wins (Infernal x2, Sanctuary, Bloody Puddles x2, Workshop), 12 candies each; two chests opened: Dart Monkey 0-2-3, Monkey Village 1-0-2 (new), Tack Shooter 2-0-3 (new), Engineer 2-3-0 (new). Monkey Money went from $31,205 to about $32,200 from map rewards; nothing was spent.
+
+## Mermonkey unlock 2026-12-15
+
+Jack's report after [Tree Stump Easy Standard](../../episodic/2026-12-15-tree-stump-easy-skydive/journal.md)
+on this account. The local build reported Bloons TD 6+ v57.4.12224 and Play Offline
+was chosen over Update. The run started with 200 lives and $850 including account
+bonuses. A separate blue +25 remained visible.
+
+The Home gift identified Mermonkey. With Mermonkey selected, the unlock screen
+showed **2,087,331 / 3,000,000 pops** (912,669 remaining) and recommended Medium
+and Hard games for the most pops. This was a cumulative snapshot. The gain from
+the Easy game is unknown. Recheck the target and count before planning another run.
+Unlocking was paused. No further game was started and the app was closed on Home.
