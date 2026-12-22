@@ -14,6 +14,7 @@ ALIASES = {"ben": "hero", "benjamin": "hero", "spactory": "spike", "boat": "bucc
 
 GRAMMAR = """\
 place TOWER X Y        put a tower near X Y; the engine finds the legal spot and tucks it against its neighbours
+peek TOWER X Y         hold a tower there without buying it: your next picture shows its reach, and in red what a wall hides
 up NAME PATH           buy the next upgrade on a tower: up druid1 3   (add x2 to buy two: up druid1 2 x2)
 sell NAME
 ability N              fire ability N now (1 is the leftmost icon)
@@ -62,10 +63,10 @@ def parse(line: str) -> Order | None:
         return Order("plan", raw, text=text[:400])
     if v in ("wait", "start") and not low:
         return Order(v, raw)
-    if v == "place":
+    if v in ("place", "peek"):
         m = re.fullmatch(r"([a-z]+(?: [a-z]+)?)[\s,(]+(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)\)?", " ".join(p.lower() for p in w[1:]))
         if not m:
-            raise Unclear(f"'{raw}' should be: place TOWER X Y")
+            raise Unclear(f"'{raw}' should be: {v} TOWER X Y")
         name = m[1].replace(" monkey", "").replace(" shooter", "").replace(" factory", "").replace(" gunner", "").replace(" pilot", "").replace(" ", "")
         name = ALIASES.get(name, name)
         if name not in PLACEABLE:
@@ -73,7 +74,7 @@ def parse(line: str) -> Order | None:
         x, y = float(m[2]), float(m[3])
         if not (0 <= x <= 1240 and 30 <= y <= 870):
             raise Unclear(f"({x:.0f}, {y:.0f}) is off the map; the map is x 10 to 1220, y 42 to 860")
-        return Order("place", raw, tower=name, x=x, y=y)
+        return Order(v, raw, tower=name, x=x, y=y)
     if v in ("up", "upgrade"):
         m = re.fullmatch(r"([a-z]+\d*)\s+(?:path\s*)?([123])(?:\s*x\s*([1-5]))?", " ".join(low))
         if not m:

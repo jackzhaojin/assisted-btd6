@@ -81,7 +81,7 @@ Payback by difficulty (rounds): base 13.3 Easy / 15.6 Medium / 16.9 Hard; 2-0-0 
 
 **Paths at a glance**
 - Path 1 Pierce: 1-0-0 Bigger Stacks $800 (pierce 5 -> 10), 2-0-0 White Hot Spikes $600 (Normal damage: lead and frozen), 3-0-0 Spiked Balls $2,300, 4-0-0 Spiked Mines $9,500 (mines explode, burn), 5-0-0 Super Mines $125,000 [wiki] [trust: high].
-- Path 2 Speed/blimp: 0-1-0 Faster Production $600 (1.75 s -> 1.4 s), 0-2-0 Even Faster Production $800 (1.05 s), 0-3-0 MOAB SHREDR $2,500 (+7 MOAB damage per spike), 0-4-0 Spike Storm $7,000 (ability: ~204 piles over the whole track, 50 s cooldown), 0-5-0 Carpet of Spikes $41,000 (free Spike Storm every 15 s, main attack 0.525 s, range 50) [wiki] [trust: high].
+- Path 2 Speed/blimp: 0-1-0 Faster Production $600 (1.75 s -> 1.4 s), 0-2-0 Even Faster Production $800 (1.05 s), 0-3-0 MOAB SHREDR $2,500 (+7 MOAB damage per spike), 0-4-0 Spike Storm $8,000 since v58.0 (ability: ~204 piles over the whole track, 50 s cooldown), 0-5-0 Carpet of Spikes $45,000 since v58.0 (free Spike Storm every 15 s, main attack 0.525 s, range 50) [wiki] [trust: high].
 - Path 3 Utility: 0-0-1 Long Reach $150 (range 34 -> 42, piles last 100 s), 0-0-2 Smart Spikes $400 (targeting modes, 4x speed for 3 s at round start), 0-0-3 Long Life Spikes $1,300 (piles last 140 s and carry over 1 round), 0-0-4 Deadly Spikes $3,600 (3 damage per spike, carry 2 rounds), 0-0-5 Perma-Spike $30,000 [wiki] [trust: high].
 - Note: "Spike-ocalypse" is a BTD5 upgrade name; it does not exist in BTD6 [wiki navbox] [trust: high].
 

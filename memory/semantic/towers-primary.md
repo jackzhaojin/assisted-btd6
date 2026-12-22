@@ -345,7 +345,7 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 
 **Paths at a glance**:
 - Path 1 (acid): 1-0-0 Glue Soak ($200), 2-0-0 Corrosive Glue ($300), 3-0-0 Bloon Dissolver ($2,000), 4-0-0 Bloon Liquefier ($5,000), 5-0-0 The Bloon Solver ($22,500).
-- Path 2 (pierce, ability): 0-1-0 Bigger Globs ($100), 0-2-0 Glue Splatter ($650 since v57.0), 0-3-0 Glue Hose ($1,950), 0-4-0 Glue Strike ($4,500 since v57.0), 0-5-0 Glue Storm ($16,000).
+- Path 2 (pierce, ability): 0-1-0 Bigger Globs ($100), 0-2-0 Glue Splatter ($650 since v57.0), 0-3-0 Glue Hose ($1,950), 0-4-0 Glue Strike ($6,000 since v58.0), 0-5-0 Glue Storm ($16,000).
 - Path 3 (stronger slow): 0-0-1 Stickier Glue ($280), 0-0-2 Stronger Glue ($400), 0-0-3 MOAB Glue ($3,600), 0-0-4 Relentless Glue ($4,000), 0-0-5 Super Glue ($24,000).
 
 **Crosspaths that matter**:

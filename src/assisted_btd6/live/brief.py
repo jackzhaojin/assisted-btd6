@@ -29,6 +29,10 @@ How it works
   Towers that must stay in a buffer's circle: point next to the buffer.
 - Ranges: 1 unit of range is about 4.2 px sideways and 3.6 px up or down (the camera is tilted), so a range of 40 reaches
   about 165 px left and right and 145 px up and down from the tower.
+- Sub and buccaneer stand only in water; ice stands on land or water; everything else is for land (a Mermonkey does both and
+  reaches further in water). Point inside the pond, pool or sea for a water tower.
+- A sniper needs line of sight: walls, buildings and rocks block it. Peek before you place one on a map with tall things on it.
+- When Jack says something in a look, he is watching: do it, unless it breaks a rule here or would lose the game.
 - Name towers as the list names them (druid1, hero). Never level up the hero with cash; heroes level by themselves.
 - A tower goes past tier 2 on one path only, takes a second path to tier 2, and leaves the third at 0.
 - Between rounds you have time: read the threats ahead, spend the cash well, then start. During a round answer at once;
@@ -83,11 +87,13 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, kinds: 
 
 
 def look_text(*, phase: str, round_no: int, cash: int | None, lives: int | None, board: str, results: list[str], news: list[str], ahead: dict[int, str], plan: str, auto: tuple[int, ...],
-              rounds: int | None, unclear: list[str] = ()) -> str:
+              rounds: int | None, unclear: list[str] = (), said: str = "") -> str:
     """One look, as text. Short, because it is sent dozens of times."""
     where = f"Next is round {round_no} of {rounds or '?'}" if phase == "between rounds" else f"Round {round_no} of {rounds or '?'}"
     head = f"{phase.upper()}. {where}, cash {'unread' if cash is None else f'${cash:,}'}, lives {'unread' if lives is None else lives}."
     out = [head]
+    if said:
+        out.append("Jack, watching, says: " + said)
     if news:
         out.append("New: " + " ".join(news))
     if results:

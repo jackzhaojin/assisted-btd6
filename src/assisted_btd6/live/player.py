@@ -49,11 +49,15 @@ class Player:
     def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
                  log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
                  watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
+                 coach: Callable[[], str | None] | None = None,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.hands, self.mind, self.board = hands, mind, board
         self.ahead, self.pace = ahead or {}, pace or Pace()
         self.log = log or (lambda kind, data: None)
         self.on_look = on_look or (lambda name, image: None)
+        self.coach = coach or (lambda: None)  # what a person watching has just said, if anything
+        self.said = ""
+        self.peeked: Any = None  # the picture of a held tower, for the next look
         self.watch_only, self.rounds, self.stop_after = watch_only, rounds, stop_after
         self.clock, self.sleep = clock, sleep
         self.plan, self.auto, self.wake = "", (), None
@@ -158,7 +162,7 @@ class Player:
             return None
         if self.urgent:
             return "leaking"
-        if self._new_phase and since >= 1.0:
+        if (self._new_phase or self.said or self.peeked is not None) and since >= 1.0:
             return "round running"
         if self.wake is not None and self.cash is not None and self.cash >= self.wake:
             self.wake = None
@@ -181,14 +185,17 @@ class Player:
                 self._renew("the conversation was getting long")
         picture = s.image is not None and (self._new_phase or self.urgent or any("placed" in r or "Refused" in r for r in self.results) or self.stats["looks"] % 3 == 0)
         text = brief.look_text(phase=why, round_no=self.next_round, cash=self.cash, lives=self.lives, board=self.board.text(), results=self.results, news=self.news, ahead=self._coming(),
-                               plan=self.plan, auto=self.auto, rounds=self.rounds, unclear=self.unclear)
-        self._ask_id = self.mind.ask(text, s.image if picture else None)
+                               plan=self.plan, auto=self.auto, rounds=self.rounds, unclear=self.unclear, said=self.said)
+        image = s.image
+        if self.peeked is not None:
+            image, self.peeked, picture = self.peeked, None, True
+        self._ask_id = self.mind.ask(text, image if picture else None)
         self.stats["looks"] += 1
         self.stats["pictures"] += bool(picture)
         self.log("look", {"ask": self._ask_id, "why": why, "picture": bool(picture), "text": text})
         if picture:
-            self.on_look(f"{self._ask_id:04d}-r{self.round or 0:03d}-{why.replace(' ', '-')}", s.image)
-        self.results, self.news, self.unclear = [], [], []
+            self.on_look(f"{self._ask_id:04d}-r{self.round or 0:03d}-{why.replace(' ', '-')}", image)
+        self.results, self.news, self.unclear, self.said = [], [], [], ""
         self.urgent = self._new_phase = self._spoke = self._said_start = False
         self._asked_at = self.clock()
 
@@ -276,6 +283,14 @@ class Player:
         self.auto = o.keys
         self._auto_at = -1e9
         return Result("verified", f"abilities on auto: {', '.join(map(str, o.keys)) or 'none'}")
+
+    def _peek(self, o: Order) -> Result:
+        r, image = self.hands.peek(o.tower, o.x, o.y)
+        if image is None:
+            return r
+        self.peeked = image
+        self._idle_asks = max(0, self._idle_asks - 1)  # looking around first is not stalling
+        return Result(r.status, f"{r.note}. The picture with this look shows it in hand: red marks what it cannot see", r.evidence)
 
     def _place(self, o: Order) -> Result:
         price = self.board.prices.base(o.tower) if self.board.prices else None
@@ -377,6 +392,10 @@ class Player:
         if self.stop_after and self.history and self.history[-1]["round"] >= self.stop_after and self._phase == "idle":
             return self._over("stopped")
         self._hear()
+        said = self.coach()
+        if said:
+            self.said = f"{self.said} {said}".strip()
+            self.log("coach", {"text": said})
         if self.todo:
             self._do(self.todo.popleft())
             return None

@@ -4,7 +4,7 @@
 [game]
 # Game build and version, stamped on every lesson so old lessons can be weighed after a
 # patch. Update it when the game updates (version shows in BTD6 Settings).
-version = ""
+version = "58.2"
 # Window title or process name substrings to look for (Steam on Windows: "BloonsTD6").
 window_titles = ["BloonsTD6", "Bloons TD 6", "BTD6"]
 # Rows in the agent's grid. Columns follow the window's aspect ratio (32 on 16:9).

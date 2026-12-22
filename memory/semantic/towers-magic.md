@@ -46,7 +46,7 @@ Researched 2026-11-02 for game v57.4 (Steam, 22 Oct 2026); the BTD6+ account may
 **Paths at a glance**:
 - Path 1 (Arcane): Guided Magic 1-0-0 $175 (homing, ignores walls, doubles projectile life); Arcane Blast $450 (2 damage); Arcane Mastery 3-0-0 $1,450 (range 60, 2x speed, 7 pierce, 3 damage); Arcane Spike 4-0-0 $10,000 (Plasma, 6 damage +10 MOAB, 2x speed); Archmage 5-0-0 $32,000 (adds Dragon's Breath and Shimmer).
 - Path 2 (Fire): Fireball 0-1-0 $300; Wall of Fire 0-2-0 $800; Dragon's Breath 0-3-0 $3,300 (flamethrower, triple fireballs, faster walls); Summon Phoenix 0-4-0 $6,000 (ability: 20 s global phoenix, 45 s cooldown); Wizard Lord Phoenix 0-5-0 $50,000.
-- Path 3 (Dark): Intense Magic 0-0-1 $300 (+5 pierce, 2x projectile speed); Monkey Sense 0-0-2 $300 (camo, +10 range); Shimmer 0-0-3 $1,500 (decamo aura); Necromancer 0-0-4 $2,800 (undead bloons walk backwards); Prince of Darkness 0-0-5 $26,500. Paragon Magus Perfectus $800,000 (ignore).
+- Path 3 (Dark): Intense Magic 0-0-1 $300 (+5 pierce, 2x projectile speed); Monkey Sense 0-0-2 $300 (camo, +10 range); Shimmer 0-0-3 $1,300 since v58.0 (decamo aura); Necromancer 0-0-4 $3,000 since v58.0 (undead bloons walk backwards); Prince of Darkness 0-0-5 $26,500. Paragon Magus Perfectus $800,000 (ignore).
 
 **Crosspaths that matter**:
 

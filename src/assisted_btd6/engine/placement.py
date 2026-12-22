@@ -331,6 +331,24 @@ def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96,
     return res
 
 
+def peek(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96) -> tuple[Result, Frame | None]:
+    """Hold `tower` at the legal spot nearest (gx, gy), take a picture and put it back: nothing is bought.
+    The picture shows its reach and, for towers that need sight, the red the game draws where a wall is
+    in the way (Jack, 2026-12-22: look before dropping a Sniper)."""
+    h = Holder(eng, tower)
+    fail = h.arm(*_clamp(gx, gy))
+    if fail:
+        return fail, None
+    best = _nearest_legal(h, gx, gy, max_r)
+    if best is None:
+        return _nowhere(h, gx, gy, max_r), None
+    eng.nudge(best.x, best.y)
+    time.sleep(0.25)
+    f = eng.look()
+    h.drop()
+    return Result("verified", f"held at ({best.x:.0f},{best.y:.0f}), not bought", {"at": [round(best.x), round(best.y)]}), f
+
+
 def place_snug(eng: Engine, tower: str, gx: float, gy: float, others: list[Disc] = (), unit: float = UNIT,
                reach: float = 40, max_r: float = 96, budget: int | None = None) -> Result:
     """Place `tower` near (gx, gy) touching two things if it can: towers already there (`others`), a

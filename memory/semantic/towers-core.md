@@ -4,7 +4,8 @@ Purpose: the short version of the tower research, loaded into your instructions 
 and every review, so you know why and when each monkey gets built without looking it up. Distilled on
 2026-11-02 from `towers-primary`, `towers-military`, `towers-magic`, `towers-support` and `towers-meta`
 (game v57.4; the Apple Arcade account shows v57.0 features, so treat it as v57.x). Prices are Medium totals
-(tower plus every upgrade). Community consensus and wiki strategy, not rules: your own confirmed lessons
+(tower plus every upgrade). The game was at v58.2 on 2026-12-22: v58.0's changes are in below, the notes for v58.1
+and v58.2 could not be found. Community consensus and wiki strategy, not rules: your own confirmed lessons
 outrank it, and the upgrade panel's live price beats any number here. For depth, `recall` a tower by name
 ("recall Sniper"), or `recall towers-meta`.
 
@@ -33,12 +34,12 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 | Boomerang (boomerang) | Second tower R10-30 for crowds; the classic R28 lead fix; MOAB Press knocks blimps back | 0-2-2 ($1,140); 4-0-2; 5-2-0 Glaive Lord; 2-0-4 / 0-2-4 Press | No camo detection (only Glaive Lord's orbiting glaives hit camo) |
 | Bomb (bomb) | Splash that pops lead from purchase; MOAB Mauler / Assassin is the beginner answer to the R40 MOAB and R60 BFB | 2-3-0 ($2,925); 0-4-0 / 2-4-0; 0-3-1 | Cannot pop black, zebra or DDT; no camo; Bomb Blitz fires once per round (v57.0) |
 | Tack (tack) | 360-degree shotgun for tight bends and crossings early | 2-0-3; 3-2-0 Hot Shots (lead); 4-2-0 | Range 23: useless on open maps; no camo |
-| Ice (ice) | Support: freezes and slows dense rounds; 2-0-0 camo and lead (Glacier); 3-0-0 strips camo and regrow; 4-2-0 makes bloons take +1 and lose lead immunity | 3-0-0 ($2,400); 4-2-0 ($5,200); 0-2-4 (its R63 role predates the v54.0 rework) | Base cannot hit white, zebra, lead or blimps; frozen bloons ignore sharp damage, so keep it away from plain darts and tacks |
+| Ice (ice) | Support, on land or in water: freezes and slows dense rounds; 2-0-0 camo and lead (Glacier); 3-0-0 strips camo and regrow; 4-2-0 makes bloons take +1 and lose lead immunity | 3-0-0 ($2,400); 4-2-0 ($5,200); 0-2-4 (its R63 role predates the v54.0 rework) | Base cannot hit white, zebra, lead or blimps; frozen bloons ignore sharp damage, so keep it away from plain darts and tacks |
 | Glue (glue) | Slows so every other tower's damage counts; the cheap blimp slow | 2-2-0 / 2-3-0; 0-2-3 MOAB Glue ($5,255); 1-4-0 Glue Strike | No damage at base; glue lasts shorter since v57.0 |
 | Desperado (none) | Cheapest camo, long-range hitscan opener; 3-0-0 Big Iron pops lead since v56.0 | 0-1-0 ($450); 3-0-0 ($1,900); 5-2-0 | Locked on the Apple Arcade account; no hotkey |
-| Sniper (sniper) | Global range, no placement worries; 1-0-0 normal damage (lead, black, purple), 0-1-0 camo, 3-0-x ceramics, 4-x-x Maim MOAB stuns blimps, 2-5-0 Supply Drop cash. This account's proven carry with Silas | 1-0-0 ($700); 0-1-0 ($600); 2-3-0; 4-0-2 / 4-2-0; 2-5-0 | One target per shot until 0-2-0 shrapnel. Since v57.1 0-4-x and 0-5-x bullets are sharp (no lead) without 1-x-x |
-| Sub (sub) | Water maps: homing early damage and spam; 3-0-x strips camo; 2-x-x Advanced Intel shoots what other towers can see | 2-0-3 ($3,505); 2-0-4; 0-2-0 lead; 3-0-1 | Water only; no lead or camo at base; falls off late |
-| Buccaneer (buccaneer) | Water maps: Grape Shot early where the track wraps the boat, Destroyer mid, Monkey Pirates hooks blimps, Merchantman income | 0-1-0; 3-2-0 Destroyer; 1-4-0 / 2-4-0 Pirates; 0-2-3 | Water only |
+| Sniper (sniper) | Global range but only with line of sight: while it is in hand the game draws red where walls or buildings block it (Jack), so look before dropping it; 1-0-0 normal damage (lead, black, purple), 0-1-0 camo, 3-0-x ceramics, 4-x-x Maim MOAB stuns blimps, 2-5-0 Supply Drop cash. This account's proven carry with Silas | 1-0-0 ($700); 0-1-0 ($600); 2-3-0; 4-0-2 / 4-2-0; 2-5-0 | One target per shot until 0-2-0 shrapnel. Since v57.1 0-4-x and 0-5-x bullets are sharp (no lead) without 1-x-x |
+| Sub (sub) | Water maps: homing early damage and spam; 3-0-x strips camo; 2-x-x Advanced Intel shoots what any other tower can see, in effect global range (Jack: 2-0-3 and 2-0-4 are very strong) | 2-0-3 ($3,505); 2-0-4; 0-2-0 lead; 3-0-1 | Water only; no lead or camo at base; falls off late |
+| Buccaneer (buccaneer) | Water maps: fires from both sides, so moor it with road on both; Grape Shot early where the track wraps the boat, Destroyer mid, Monkey Pirates hooks blimps, Merchantman income | 0-1-0; 3-2-0 Destroyer; 1-4-0 / 2-4-0 Pirates; 0-2-3 | Water only |
 | Ace (ace) | Flies over walls; Fighter Plane for MOABs; Spectre / Flying Fortress late | 3-0-0; 2-0-3 / 2-0-4; 4-0-2 | $800 base, big runway, misses early |
 | Heli (heli) | Mobile all-type damage on single-lane maps; lead at 3-0-0, camo at 0-2-0; MOAB Shove stalls blimps | 3-0-2 / 3-2-0 ($5,150); 4-0-2; 0-0-3 | Defaults to Follow Mouse and chases your cursor: set Lock in Place or Patrol Points, or buy 2-0-0 Pursuit. Shove no longer moves ZOMGs (v57.0) |
 | Mortar (mortar) | Global splash on a point you choose; pops lead; 0-0-1 camo (v56.0); 0-0-3 Signal Flare strips camo for the whole team | 0-0-1 ($800); 0-0-3 ($2,300); 0-3-2; 2-4-0 Artillery | Must be aimed and re-aimed; base explosive misses black (0-3-0 Heavy Shells turns it normal) |
@@ -56,13 +57,16 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 | Engineer (engineer) | Cheap start; Cleansing Foam strips camo, regrow and lead at a spot; Overclock supercharges one tower; Bloon Trap income | 1-0-0; 0-3-0 ($1,850); 0-4-0; 0-0-4 | Sentries land randomly; foam and traps need a target point |
 | Beast Handler (beast) | Strong cheap beasts that merge into more power; Horned Owl sees camo and stalls; Adasaurus pops lead; Condor grabs blimps | 0-0-2 ($1,300); 0-2-0 ($1,255); 0-0-4 | Heavy micro; birds need a drop-off point; low tower XP on this account |
 
-## Patch facts that change play (v56.0 to v57.4)
+## Patch facts that change play (v56.0 to v58.0)
 
+- v58.0 (about 2 Dec 2026): Spike Storm $7,000 to $8,000 and Carpet of Spikes $41,000 to $45,000; Glue Strike $4,500 to $6,000 and
+  base glue 11 s to 9 s; Shimmer $1,500 to $1,300, Wizard 0-0-4 $2,800 to $3,000; Supply Drop's ammo crate 6 to 24 shots; the Dart Fan Club no
+  longer doubles its rate; Mauler frags do 3 instead of 4 extra to blimps. Druid, Tack, Boomerang, Beast Handler and Benjamin unchanged.
 - Sniper: 0-4-x / 0-5-x bullets are sharp again (v57.1); a Supply Drop sniper needs 1-x-x to pop lead.
 - Supply Drop: an Ammo Swap toggle picks cash crate or ammo crate on one cooldown (v57.0). For income, make
   sure it is on the cash crate.
 - Mortar 0-0-1 sees camo (v56.0). Desperado 3-0-0 pops lead (v56.0). Druid 4-0-0 sees camo (v54.0).
-- Glue (v57.0): Glue Splatter $650, Glue Strike $4,500; glue lasts shorter (MOAB Glue holds blimps 6.75 s).
+- Glue (v57.0): Glue Splatter $650; glue lasts shorter (MOAB Glue holds blimps 6.75 s).
 - Heli MOAB Shove no longer moves ZOMGs (v57.0). Bomb Blitz fires once per round (v57.0).
 - Engineer Bloon Trap pays pop cash immediately; a full trap only adds the bonus (v57.0).
 - Skywarden reworked (v57.0): new prices, 0-2-0 is plasma (lead yes, purple no).
@@ -76,7 +80,8 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
   cursor unless Locked; Heli follows the mouse unless locked or on Pursuit; Ace flies a set pattern.
 - Abilities (Supply Drop, MOAB Assassin, Overclock, Sabotage, hero) fire with the number keys and do nothing
   until pressed.
-- Water: Sub and Buccaneer need water; Mermonkey works on both.
+- Water: Sub and Buccaneer stand only in water. Ice Monkey and Mermonkey stand on both; put a Mermonkey in water for its longer
+  range. Water makes a map easier, so many expert maps have none; where there is some, use it (Jack).
 - Locked upgrades: each tier needs tower XP; an upgrade can be greyed out even with the cash.
 - Desperado, Mermonkey and Skywarden are locked on this account. They also have no hotkey, so `place_tower`
   cannot pick them even once unlocked; dragging the card from the tower panel works (procedural skill

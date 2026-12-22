@@ -198,6 +198,13 @@ def cmd_live(s: Settings, args) -> None:
     print(json.dumps({"result": out.result, "round": out.round, "lives": out.lives, **out.stats}, default=str))
 
 
+def cmd_tell(s: Settings, args) -> None:
+    from .live.run import tell
+
+    tell(" ".join(args.text))
+    print("The live player hears this with its next look.")
+
+
 def cmd_memory(s: Settings, args) -> None:
     from .memory import Memory
 
@@ -256,6 +263,8 @@ def main(argv: list[str] | None = None) -> None:
     lv.add_argument("--watch", action="store_true", help="write orders but carry none of them out")
     lv.add_argument("--resume", action="store_true", help="pick up the game a stopped live player left")
     lv.add_argument("--rounds", type=int, help="stop once this round is over")
+    tl = sub.add_parser("tell", help="say something to the live player while it plays")
+    tl.add_argument("text", nargs="+")
     mm = sub.add_parser("memory", help="what the agent remembers")
     mm.add_argument("--map")
     mm.add_argument("--difficulty", default="medium")
@@ -272,6 +281,7 @@ def main(argv: list[str] | None = None) -> None:
         "hud": cmd_hud,
         "play": cmd_play,
         "live": cmd_live,
+        "tell": cmd_tell,
         "memory": cmd_memory,
         "coop-server": cmd_coop_server,
     }[args.cmd](s, args)

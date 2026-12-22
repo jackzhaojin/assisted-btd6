@@ -22,6 +22,23 @@ from .player import Outcome, Player
 ROOT = Path(__file__).resolve().parents[3]
 LIVE = ROOT / ".btd6-engine" / "live"
 STATE = LIVE / "state.json"
+SAY = LIVE / "say.txt"  # what `btd6 tell` leaves for the player
+
+
+def tell(text: str) -> None:
+    """Say something to the player while it plays; it hears it with its next look."""
+    LIVE.mkdir(parents=True, exist_ok=True)
+    with open(SAY, "a") as f:
+        f.write(text.strip() + "\n")
+
+
+def heard() -> str | None:
+    try:
+        text = SAY.read_text()
+        SAY.unlink()
+    except FileNotFoundError:
+        return None
+    return " ".join(text.split()) or None
 
 
 class Diary:
@@ -48,6 +65,7 @@ class Diary:
                     "look": lambda d: f"[{t:7.1f}] look {d['ask']} {d['why']}{' +picture' if d['picture'] else ''}", "cut": lambda d: f"    cut off after {d['waited']} s",
                     "over": lambda d: f"== {d['result']} at round {d['round']}, lives {d['lives']}", "unclear": lambda d: f"    not an order: {d['line'][:80]}",
                     "forced_start": lambda d: "    engine started the round", "renewed": lambda d: f"    fresh conversation: {d['why']}",
+                    "coach": lambda d: f"    Jack says: {d['text']}",
                     "blockade": lambda d: f"!! {d['why']}"}.get(kind)
             if line:
                 print(line(data), flush=True)
@@ -93,7 +111,9 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     first_sight = hands.sight()  # before any record is made: is there a game, and is the screen ours?
     if first_sight.screen != "ingame":
         raise SystemExit(f"No game is on screen (it shows '{first_sight.screen}'). Start one, then run this again.")
-    episode = None if watch_only else Episode.start(memory.episodic.dir, map_name, difficulty, "live")
+    saved = json.loads(STATE.read_text()) if resume and STATE.exists() else None
+    same = saved and saved.get("episode") and (memory.episodic.dir / saved["episode"] / "game.json").exists()
+    episode = None if watch_only else Episode(memory.episodic.dir / saved["episode"]) if same else Episode.start(memory.episodic.dir, map_name, difficulty, "live")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
     (diary.dir / "system.md").write_text(system)
@@ -102,14 +122,14 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
     board = Board(Prices(root / "semantic" / "towers.json", difficulty))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
-                    watch_only=watch_only, stop_after=stop_after)
-    if resume and STATE.exists():
-        player.restore(STATE.read_text())
+                    watch_only=watch_only, stop_after=stop_after, coach=heard)
+    if saved:
+        player.restore(json.dumps(saved))
 
     def keep() -> None:
         if not watch_only:
             STATE.parent.mkdir(parents=True, exist_ok=True)
-            STATE.write_text(player.state())
+            STATE.write_text(json.dumps(json.loads(player.state()) | {"episode": episode.id if episode else None}))
 
     diary.after = keep
     diary("start", {"map": map_name, "difficulty": difficulty, "model": model, "effort": effort, "watch": watch_only, "resume": resume})

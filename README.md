@@ -103,6 +103,7 @@ Open `http://<host-ip>:8765` in a browser to see the team and ask an agent for c
 | `btd6 calibrate [--rect l,t,w,h]` | Captures the idle play button and a grid preview (run between rounds) |
 | `btd6 look` / `btd6 hud` | Saves what the agent sees / reads the HUD once |
 | `btd6 play` | Plays (`--mode think\|auto`, `--games`, `--rounds`, `--coop`, `--test`) |
+| `btd6 live` | Plays the game on screen with one open Claude conversation, acting mid-round (Mac engine; `--map`, `--difficulty`, `--watch`, `--resume`, `--rounds`, `--model`, `--effort`) |
 | `btd6 memory [--map]` | Lessons, games and playbook history |
 | `btd6 coop-server` | Hosts the co-op coordinator |
 

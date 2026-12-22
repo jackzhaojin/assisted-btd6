@@ -121,6 +121,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L171] (avoid, general, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Never place the opening towers from a remembered route: watch round 1 first (Ben goes down first, then two looks a few seconds apart). On Infernal the remembered bottom route was wrong for the next game and the opening Sub and Dart did nothing while 134 lives leaked in rounds 3-7.
 - [L175] (fact, general, +0/-0, seen 2026-12-22, 58.2) When no lives are being lost, name the next tower before cash passes about $1,000. In this game cash drifted to $2,079 by round 26 and $2,430 by round 36 while the third and fourth Druids were still unbuilt.
 - [L176] (fact, general, +0/-0, seen 2026-12-22, 58.2) If the same tower is refused at several open spots, suspect the engine's placement reading as well as the map. After two refusals buy something else useful, and do not record the spots as illegal.
+- [L177] (fact, general, +0/-0, seen 2026-12-22, 58.2) Sub and Buccaneer can only stand in water. Ice Monkey is amphibious: it stands on land and in water (the game also accepted one on the Middle of the Road pond). Mermonkey does both and has longer range in water, so put it in water once it is unlocked.
+- [L180] (fact, general, +0/-0, seen 2026-12-22, 58.2) Water makes a map easier, so many expert maps have none. When a map has water, use it.
 
 ## map:bloody-puddles
 
@@ -188,6 +190,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L020] (fact, tower:buccaneer, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Merchantman (Buccaneer 0-2-3) income counts toward the Generate Cash social-season goal: about 6,600 cash generated across a Medium game with one Merchantman from R30.
 - [L120] (do, tower:buccaneer, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Boats are super strong when they can use both sides of the water. On The Cabin, Jack dropped a Monkey Buccaneer in the middle of the pond beside the bridge (about the lake centre), where its range reaches the path on both sides of the water. Buccaneer 3-2-0 (Destroyer + Hot Shot) can be good; a 4-2-0 Aircraft Carrier was dropped there as well. Look for water with track on both sides, and put a Buccaneer in the middle of it.
+- [L178] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) Boats are strong wherever there is water: the Buccaneer fires from both sides, so moor it with road on both sides.
 
 ## tower:dart
 
@@ -234,6 +237,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L056] (avoid, tower:sniper, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Do not buy a Sniper when the plan is a Golden Bloon pop: it is the one tower the guides and Jack say not to use against them. Read the research note for the quest before the first purchase.
 - [L126] (do, tower:sniper, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Sniper (Jack, 2026-11-02): Bouncing Bullet (0-3-0 path) triples the damage on groups; the top path to Maim MOAB (4-x-x) is good for stunning MOABs. On Logs Easy, Obyn plus two Snipers (2-3-0 and 3-2-0 with Maim) won at 200 lives with abilities fired on cooldown.
 - [L128] (avoid, tower:sniper, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) On expert maps line of sight matters even for Snipers (Jack): on Workshop the machines blocked most of the Sniper's view (red shading when selected). Check the shading before upgrading, and place attackers right beside the belt; my far placements leaked 58 lives early.
+- [L181] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) A Sniper needs line of sight. While it is still in hand the game draws red lines where walls or buildings block its shot: look at them (peek) before dropping it.
 
 ## tower:spike
 
@@ -242,6 +246,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:sub
 
 - [L012] (do, tower:sub, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Monkey Sub with Advanced Intel (2-0-x) shoots any bloon another tower can see, so next to an infinite-range Sniper even a Sub in a tiny pond covers the whole map. Sub 2-0-4 plus Sniper 4-2-0 and Brickell won In The Loop Easy with no leaks.
+- [L179] (fact, tower:sub, +0/-0, seen 2026-12-22, 58.2) The Sub's top path tier 2 (2-0-x Advanced Intel) lets it hit whatever any other tower can see, in effect global range. 2-0-3 and 2-0-4 are very strong.
 
 ## tower:village
 

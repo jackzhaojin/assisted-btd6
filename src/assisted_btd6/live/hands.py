@@ -60,6 +60,17 @@ class EngineHands:
     def place(self, tower: str, x: float, y: float, others: list[Disc], unit: float = UNIT) -> Result:
         return self._through(lambda: placement.place_snug(self.eng, tower, x, y, others, unit=unit))
 
+    def peek(self, tower: str, x: float, y: float) -> tuple[Result, Image.Image | None]:
+        shots: list[Image.Image] = []
+
+        def go() -> Result:
+            r, f = placement.peek(self.eng, tower, x, y)
+            if f is not None:
+                shots.append(f.image)
+            return r
+        r = self._through(go)
+        return r, shots[-1] if shots else None
+
     def upgrade(self, x: float, y: float, path: int, times: int) -> Result:
         return self._through(lambda: actions.upgrade(self.eng, x, y, path, times))
 

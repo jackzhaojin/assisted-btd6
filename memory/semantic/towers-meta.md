@@ -20,7 +20,9 @@ Account build: Bloons TD 6+ (Apple Arcade) "tends to receive updates later and s
 
 | Version | Date (Steam) | What it is |
 |---|---|---|
-| v57.4 | 22 Oct 2026 | Current. Bug fixes only (Another Brick Halloween crash, featured-challenge auto-complete, crate visual) [v57.4] [trust: high] |
+| v58.1, v58.2 | Dec 2026 | The game on this account shows 58.2.12456 (2026-12-22). No notes for either were found |
+| v58.0 | about 2 Dec 2026 | New tower Bloonscrapper, map Scrapyard Derby, Mod System, 11 new Monkey Knowledge points, level cap 155 to 170 [Steam news feed, post 'Update 58.0!', read 2026-12-22] [trust: high] |
+| v57.4 | 22 Oct 2026 | Bug fixes only (Another Brick Halloween crash, featured-challenge auto-complete, crate visual) [v57.4] [trust: high] |
 | v57.3 | 20 Oct 2026 | S.P.I.D.E.R. could one-shot bosses (fixed); Halloween crash introduced [trust: high] |
 | v57.2 | 15 Oct 2026 | Skywarden, Supply Drop, cash-counter and S.P.I.D.E.R. fixes; Sniper bullet and Desperado pistol pierce capped at 1 (no gameplay effect) [trust: high] |
 | v57.1 | 12 Oct 2026 | x-4-x Sniper bullets now Sharp by default (were Normal; 1-x-x restores Normal); Elite Defender passive restored to 4x; Rubber to Gold and Bloon Trap exploit fixes; Skywarden fixes [trust: high] |
@@ -30,7 +32,7 @@ Account build: Bloons TD 6+ (Apple Arcade) "tends to receive updates later and s
 | v55.0 | 3 Jun 2026 | Hero Dan D'Monke, map Skull Tweak; small tower list [trust: high] |
 | v54.0 | 8 Apr 2026 | Druid Paragon, Diamondback boss in main game, Lych rework; large tower list [trust: high] |
 
-**v58** (not out as of 2026-11-02; no preview or notes found):
+**v58** as it was expected on 2026-11-02 (v58.0 has since come out, see the table):
 - Expected end of 2026 (brief). [trust: medium]
 - Ninja Kiwi wrote in the v57.0 notes that converting x-4-x Sniper bonus shrapnel pierce into more Ammo Drop power and
   uptime "is already in consideration for v58". [v57.0] [trust: high that it is planned, low on the outcome]
@@ -39,10 +41,19 @@ Account build: Bloons TD 6+ (Apple Arcade) "tends to receive updates later and s
   [trust: medium]
 - Ninja Kiwi's stated direction (v57.0): "fewer but more impactful changes and Quality of Life improvements".
 
-### Tower balance changes v54.0 to v57.4 (commonly built paths)
+### Tower balance changes v54.0 to v58.0 (commonly built paths)
 
 | Ver | Tower | Change | Practical effect | Buff/nerf |
 |---|---|---|---|---|
+| 58.0 | Dart | Super Monkey Fan Club rate bonus x2 to x1 | Fan Club much weaker | Nerf |
+| 58.0 | Bomb | 0-3-2 Mauler frags bonus to blimps 4 to 3 | Small | Nerf |
+| 58.0 | Ice | 5-0-0 Super Brittle shard distance 40 to 30; 3-0-1 range also lengthens shards | Late game only | Mixed |
+| 58.0 | Glue | Base glue 11 s to 9 s; 0-4-0 Glue Strike $4,500 to $6,000; Bloon Solver puddle damage 15 to 10 | Every Glue Strike build costs $1,500 more | Nerf |
+| 58.0 | Sniper | Supply Drop ammo crate 6 to 24 shots; shrapnel pierce 5 to 3 | Ammo crate worth using | Mixed |
+| 58.0 | Ninja | Deadly Tranquility bonus shuriken on one Bloonjitsu only; 3-x-x upgrade discount $100 to $50 | Small | Nerf |
+| 58.0 | Wizard | 0-0-3 Shimmer $1,500 to $1,300; 0-0-4 $2,800 to $3,000 | Decamo a little cheaper | Mixed |
+| 58.0 | Spike Factory | 0-4-0 Spike Storm $7,000 to $8,000; 0-5-0 Carpet of Spikes $41,000 to $45,000 | Dearer panic button | Nerf |
+| 58.0 | Alchemist | 0-0-3 Lead to Gold gains from the 0-0-4 Village cash buff | Income only | Buff |
 | 57.0 | Dart | 0-0-3 Crossbow pierce 4 to 5 (+1 on 1-0-3/2-0-3); 0-0-4 crit 50 to 60; 0-0-5 Crossbow Master fires 2 parallel bolts at half speed | Crossbow line hits groups better; Crossbow Master scales better with pierce buffs | Buff |
 | 57.0 | Bomb | Frags on 0-x-2 (Mauler/Assassin/Elim included) and 1/2-0-2: pierce 1 to 2 but a new +1 pierce penalty per bloon; Assassin/Elim ability frags 16 to 8; 3/4/5-0-2 frag pierce +1; **Bomb Blitz passive triggers once per round**; missile spawn heights lowered | Frag blimp damage scales less with pierce buffs; Blitz is a one-leak-per-round safety net, not repeated insurance | Nerf (mid frag, Blitz) |
 | 57.0 | Ice | Freeze now applies after damage (all tiers) | Buffed Ice (perks, artifacts) no longer fails to freeze; neutral in normal play | Fix |
@@ -250,7 +261,7 @@ carry), Shattering Shells (R98). Keep money for R100: Spike Storm or First Strik
 | Village 0-3-0 MIB | $10,950 | Everything in radius deals Normal damage: lead, black, purple, frozen stop mattering; the "permanent, no timing" DDT answer, pricier than Embrittlement or Glue Strike [v57.3] [trust: medium] |
 | Alchemist 3-2-0 Brew / 4-2-0 Stim | $3,275 / $6,125 | Brew: +1 dmg, +2 pierce, +10% range, 0.9x cooldown for 25 shots or 5 s; Stim: +1, +3, +15%, 0.85x for 40 shots or 12 s. Flat buffs favour fast, multi-projectile towers (Bloonjitsu, Triple Guns, Destroyer, Tack Zone); very fast towers burn the shot limit. 2-0-0 Acidic Dip alone gives lead popping [v51.2] [trust: high for numbers] |
 | Glue 0-2-3 MOAB Glue | $5,255 | Cheap blimp slow (0.625x) that also works on DDTs once something gives it camo detection (Glue Gunner cannot target camo; e.g. Village Radar); 0-2-4 Relentless and 0-2-5 Super Glue chain-stun groups. Holds blimps 25% shorter since v57.0 [trust: medium] |
-| Glue 1-4-0 / 2-4-0 Glue Strike | $7,625 / $7,925 | Screen-wide glue that removes Lead immunity and makes bloons take more damage; 1-4-0 soaks all layers (dense rounds), 2-4-0 for midgame [trust: medium] |
+| Glue 1-4-0 / 2-4-0 Glue Strike | $9,125 / $9,425 since v58.0 | Screen-wide glue that removes Lead immunity and makes bloons take more damage; 1-4-0 soaks all layers (dense rounds), 2-4-0 for midgame [trust: medium] |
 | Ice 4-2-0 Embrittlement | $5,200 | Debuffed bloons take +1 from everything and lose lead and frozen immunity; removes camo and regrow; "a MIB skip" in a small area [trust: medium] |
 | Engineer 0-4-0 Overclock | $15,350 | Big temporary buff to one tower; full uptime on tier-4 towers (Orca); best on the single most expensive carry; heroes only 30 s since v54 [trust: medium] |
 | Engineer 0-3-0 Cleansing Foam | $1,850 | Cheap decamo, de-regrow and lead popping on a target spot; decamos DDTs if aimed slightly off the track [trust: medium] |

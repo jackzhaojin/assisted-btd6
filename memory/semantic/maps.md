@@ -17,6 +17,18 @@ used these gaps for Druids. In [one Easy Standard win on 2026-12-15](../episodic
 Right of the stump, a Ninja sat inside the adjacent Alchemist's displayed radius.
 The Ninja earned Monkey Star. The result does not measure buff uptime or establish a best spot.
 
+## Middle of the Road (beginner)
+
+Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
+- One road weaves up and down between six buildings, enters and leaves on the left at the double lane (y about 425 and 475), and
+  passes the pond on the right.
+- The sand between the two left buildings, around (400, 430), touches road on three sides: Benjamin (400,420), Darts
+  (446,395) and (459,490) and two Druids of the Jungle (410,470) and (355,452) packed there leaked nothing up to round 28.
+- **Pond** at (1035, 565): it holds a Sub (988,542) and a Buccaneer (1047,559) side by side (Jack's idea). The Sub's 2-0-x lets it hit
+  what the left cluster sees.
+- **Sniper: on top of the round water tower, (1014, 227)** (Jack's idea). Held there, the game paints no red anywhere. Held behind a building
+  at (800, 340), most of the map is red.
+
 ## Midnight Mansion (advanced) - Jack's demo, specific to this map
 - Track: 2 entrance portals (top-left, top-right). Both lanes run along the top strip (they overlap there), down the side staircases, along the bottom, then up the centre into the exit portal under the skull. Flames and walls block line of sight. Most floor is invalid. Big towers fit only on the two $250 drawers (top corners). No Heli, no Banana Farm.
 - What works (Jack, Easy, 200 lives at round 24): put towers at the TOP by the entrance portals, where every bloon passes.

@@ -122,6 +122,9 @@ class World:
     def place(self, tower, x, y, others, unit=4.0):
         return self._did(f"place {tower}", 300, {"placed": [x, y], "contacts": 2, "probes": 9})
 
+    def peek(self, tower, x, y):
+        return self._did(f"peek {tower}", 0, {"at": [x, y]}), f"{tower} in hand"
+
     def upgrade(self, x, y, path, times):
         return self._did(f"upgrade {path}", 200, {"tiers": "0-1-0"})
 
@@ -229,6 +232,25 @@ def test_a_level_up_card_in_front_of_the_victory_screen_is_clicked_away():
     w.sight, w.dismiss = sight, dismiss
     p, mind, out, _ = play(w, starts_when_idle)
     assert out.result == "victory" and w.cards == 0
+
+
+def test_peeking_shows_the_held_tower_and_buys_nothing():
+    w = World(rounds=1)
+    p, mind, out, _ = play(w, lambda t: ["peek sniper 500 300"] if "Your orders" not in t and "BETWEEN" in t else starts_when_idle(t))
+    assert mind.asked[1][2] == "sniper in hand" and "not placed" not in mind.asked[0][1] and p.board.towers == []
+    assert mind.asked[2][2] != "sniper in hand"  # shown once
+
+
+def test_what_a_person_says_reaches_claude_once_and_soon():
+    w = World(length=20, rounds=1)
+    words = {"at": 8.0, "text": "try a sub in the pond"}
+    def coach():
+        if w.t >= words["at"] and words["text"]:
+            said, words["text"] = words["text"], None
+            return said
+    p, mind, out, _ = play(w, lambda t: ["start"] if "BETWEEN" in t else ["wake cash 99999"], coach=coach)
+    looks = [t for t, text, _ in mind.asked if "Jack, watching, says: try a sub in the pond" in text]
+    assert len(looks) == 1 and looks[0] <= 10.5
 
 
 def test_the_player_adds_no_build_of_its_own():
