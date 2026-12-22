@@ -18,7 +18,7 @@ from . import perceive
 from .actions import HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header, released
 from .capture import Frame
 from .core import Engine
-from .snug import UNIT, UNITS, Disc, Spot, tuck
+from .snug import UNIT, UNITS, Disc, Spot, ground_distance, to_ground, to_screen, tuck
 
 PLAY = (10, 42, 1222, 860)
 HERO_CARD = (1288, 212)  # first shop card when the list is scrolled to the top  # the map area on the 1440x900 layout (shop column and borders excluded)
@@ -43,6 +43,40 @@ def redness(base: Frame, now: Frame, gx: float, gy: float, r0: float = 40, r1: f
     g0, b0 = _gr_br(base, gx, gy, r0, r1)
     g1, b1 = _gr_br(now, gx, gy, r0, r1)
     return max(g0 - g1, b0 - b1)
+
+
+def _white(rgb: np.ndarray) -> np.ndarray:
+    return (rgb > 238).all(axis=2)
+
+
+def ghost_mark(base: Frame, now: Frame, gx: float, gy: float) -> np.ndarray:
+    """The white outline of a ghost on a legal spot, as (dx, dy) pixels from the pointer."""
+    y0, x0 = max(0, int(gy) - 60), max(0, int(gx) - 50)
+    box = (slice(y0, int(gy) + 45), slice(x0, int(gx) + 50))
+    ys, xs = np.nonzero(_white(now.rgb[box]) & ~_white(base.rgb[box]))
+    return np.stack([xs + x0 - round(gx), ys + y0 - round(gy)], axis=1)
+
+
+def find_ghost(base: Frame, now: Frame, mark: np.ndarray, near: tuple[float, float], reach: int = 60) -> tuple[int, int, float] | None:
+    """Where the ghost with this outline stands within `reach` of `near`: (x, y, share of the outline
+    found there), or None. Used after the game itself moved the tower (Tower Placement Snapping)."""
+    if len(mark) < 100:
+        return None
+    h, w = now.rgb.shape[:2]
+    pad = 70
+    x0, y0 = round(near[0]) - reach - pad, round(near[1]) - reach - pad
+    size = 2 * (reach + pad) + 1
+    lit = np.zeros((size, size), bool)
+    cx0, cy0, cx1, cy1 = max(0, x0), max(0, y0), min(w, x0 + size), min(h, y0 + size)
+    lit[cy0 - y0:cy1 - y0, cx0 - x0:cx1 - x0] = _white(now.rgb[cy0:cy1, cx0:cx1]) & ~_white(base.rgb[cy0:cy1, cx0:cx1])
+    keep = mark[(np.abs(mark) < pad).all(axis=1)]
+    off = np.arange(-reach, reach + 1)
+    score = np.zeros((len(off), len(off)), int)
+    for dx, dy in keep:
+        score += lit[reach + pad + dy - reach:reach + pad + dy + reach + 1, reach + pad + dx - reach:reach + pad + dx + reach + 1]
+    j, i = np.unravel_index(int(score.argmax()), score.shape)
+    share = score[j, i] / len(keep)
+    return (round(near[0]) + int(off[i]), round(near[1]) + int(off[j]), float(share)) if share >= 0.6 else None
 
 
 def outline(base: Frame, now: Frame, gx: float, gy: float, again: Frame | None = None) -> tuple[int, int]:
@@ -114,6 +148,10 @@ class Holder:
         self.cash = _cash(f)
         self.armed = False
         self.probes: list[Probe] = []
+        # Between rounds nothing on the map moves, so one frame settles a probe: 24 of 24 agreed with the
+        # two-frame reading at 20, 35 and 50 ms (2026-12-22), at 60 to 90 ms a probe instead of 174.
+        self.calm = perceive.play_state(f) == "idle"
+        self.mark: np.ndarray | None = None  # the held ghost's own outline, from the last legal probe
 
     def _arm_hero(self) -> str | None:
         """Pick the hero up from its card (the hero hotkey only selects a placed hero). The shop
@@ -154,14 +192,18 @@ class Holder:
         self.armed = True
         return None
 
-    def probe(self, gx: float, gy: float, settle: float = 0.05) -> Probe:
+    def probe(self, gx: float, gy: float, settle: float | None = None) -> Probe:
         self.eng.nudge(gx, gy)
-        time.sleep(settle)
+        time.sleep(settle if settle is not None else 0.03 if self.calm else 0.05)
         now = self.eng.look(fast=True)
-        time.sleep(0.06)
-        again = self.eng.look(fast=True)
+        again = None
+        if not self.calm:
+            time.sleep(0.06)
+            again = self.eng.look(fast=True)
         red, white = outline(self.base, now, gx, gy, again)
         p = Probe(gx, gy, redness(self.base, now, gx, gy), red, white)
+        if p.valid and self.mark is None:
+            self.mark = ghost_mark(self.base, now, gx, gy)
         self.probes.append(p)
         return p
 
@@ -170,21 +212,31 @@ class Holder:
         self.armed = False
 
     def commit(self, gx: float, gy: float) -> Result:
+        """Click the tower down. With Tower Placement Snapping on, a click on a spot the game refuses
+        moves the held tower back to the last legal spot and keeps it in hand; a second click, without
+        moving, places it there (seen 2026-12-22, v58.2). So a pixel's miss is finished, not dropped."""
         f0 = self.base
         self.eng.click(gx, gy)
         f2, let_go = released(self.eng, self.cash)
+        at, snapped = (gx, gy), False
+        if not let_go:
+            found = find_ghost(f0, f2, self.mark, (gx, gy)) if self.mark is not None else None
+            if found is not None:
+                at, snapped = (float(found[0]), float(found[1])), True
+                self.eng.click(gx, gy)
+                f2, let_go = released(self.eng, self.cash)
         if not let_go:
             _cancel_hold(self.eng)
             return Result("refused", f"The game kept the {self.tower} in hand after the click at ({gx:.0f}, {gy:.0f}). Dropped it.")
         cash2 = _cash(f2)
         spent = (self.cash - cash2) if self.cash is not None and cash2 is not None else None
-        box = (int(gx - 18), int(gy - 22), int(gx + 18), int(gy + 14))
-        sprite = perceive.changed(f0, f2, box)
-        ev = {"cash_before": self.cash, "cash_after": cash2, "sprite_change": round(sprite, 1)}
+        x, y = at
+        sprite = perceive.changed(f0, f2, (int(x - 18), int(y - 22), int(x + 18), int(y + 14)))
+        ev = {"cash_before": self.cash, "cash_after": cash2, "sprite_change": round(sprite, 1), "at": [round(x), round(y)], "snapped": snapped}
         if (spent is not None and spent > 0) or sprite > 12:
             # Mid-round, pop income lands during the action, so the cash change is not the price.
             cash = f"cash {self.cash} -> {cash2}" if spent is not None else "cash unread"
-            return Result("verified", f"Placed {self.tower} at ({gx:.0f}, {gy:.0f}); {cash}.", ev)
+            return Result("verified", f"Placed {self.tower} at ({x:.0f}, {y:.0f}); {cash}.", ev)
         return Result("unknown", f"The {self.tower} left the cursor but neither cash nor the spot confirm it.", ev)
 
 
@@ -263,17 +315,18 @@ def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96,
         return _nowhere(h, gx, gy, max_r)
     res = h.commit(best.x, best.y)
     res.evidence.update({
-        "asked": [round(gx), round(gy)], "placed": [round(best.x), round(best.y)],
+        "asked": [round(gx), round(gy)], "placed": res.evidence.get("at") or [round(best.x), round(best.y)],
         "moved_px": round(math.hypot(best.x - gx, best.y - gy), 1), "probes": len(h.probes),
     })
     return res
 
 
 def place_snug(eng: Engine, tower: str, gx: float, gy: float, others: list[Disc] = (), unit: float = UNIT,
-               reach: float = 40, max_r: float = 96, budget: int = 60) -> Result:
+               reach: float = 40, max_r: float = 96, budget: int | None = None) -> Result:
     """Place `tower` near (gx, gy) touching two things if it can: towers already there (`others`), a
     wall, the track edge. Never further than about `reach` from the legal spot nearest the asked
-    point, because range matters more than packing. Rectangular towers go to the nearest spot."""
+    point, because range matters more than packing. Rectangular towers go to the nearest spot. The
+    search is shorter while a round runs, when each probe takes longer and time matters."""
     t = tower.lower()
     if t not in UNITS:
         return place_near(eng, tower, gx, gy, max_r=max_r)
@@ -284,22 +337,30 @@ def place_snug(eng: Engine, tower: str, gx: float, gy: float, others: list[Disc]
     start = _nearest_legal(h, gx, gy, max_r)
     if start is None:
         return _nowhere(h, gx, gy, max_r)
-    near = [d for d in others if math.hypot(d.x - start.x, d.y - start.y) < d.r + UNITS[t] * unit + 2 * reach]
+    # From here to the click, everything is in ground coordinates, where footprints are round.
+    r = UNITS[t] * unit
+    near = [Disc(*to_ground(d.x, d.y), d.r) for d in others if ground_distance(d.x, d.y, start.x, start.y) < d.r + r + 2 * reach]
+    begin = to_ground(start.x, start.y)
     # The asked point may itself be on the track; stay near where the tower can really stand.
-    target = (gx, gy) if math.hypot(start.x - gx, start.y - gy) <= reach / 2 else (start.x, start.y)
-    spot = tuck(lambda x, y: in_play(x, y) and h.probe(x, y).valid, (start.x, start.y), target, UNITS[t] * unit, near,
-                reach=reach, budget=budget)
-    q = h.probe(spot.x, spot.y, settle=0.15)
+    target = to_ground(gx, gy) if ground_distance(start.x, start.y, gx, gy) <= reach / 2 else begin
+
+    def legal(x: float, y: float) -> bool:
+        sx, sy = to_screen(x, y)
+        return in_play(sx, sy) and h.probe(sx, sy).valid
+
+    spot = tuck(legal, begin, target, r, near, reach=reach, budget=budget or (45 if h.calm else 24))
+    spot.x, spot.y = to_screen(spot.x, spot.y)
+    q = h.probe(spot.x, spot.y, settle=0.12)
     if not q.valid:  # one doubtful look near an edge: fall back to the plain legal spot
-        spot = Spot(start.x, start.y, 0, "the snug spot wavered; used the nearest legal one")
-        q = h.probe(spot.x, spot.y, settle=0.15)
+        spot = Spot(start.x, start.y, 0, "the snug spot wavered; used the nearest legal one", spot.probes)
+        q = h.probe(spot.x, spot.y, settle=0.12)
         if not q.valid:
             return _nowhere(h, gx, gy, max_r)
     res = h.commit(spot.x, spot.y)
     res.note += f" It sits {spot.how}." if spot.contacts else ""
     res.evidence.update({
-        "asked": [round(gx), round(gy)], "placed": [round(spot.x), round(spot.y)], "contacts": spot.contacts, "how": spot.how,
-        "touching": [[round(near[i].x), round(near[i].y)] for i in spot.touching],
+        "asked": [round(gx), round(gy)], "placed": res.evidence.get("at") or [round(spot.x), round(spot.y)], "contacts": spot.contacts, "how": spot.how,
+        "touching": [[round(v) for v in to_screen(near[i].x, near[i].y)] for i in spot.touching],
         "moved_px": round(math.hypot(spot.x - gx, spot.y - gy), 1), "probes": len(h.probes),
     })
     return res

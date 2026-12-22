@@ -25,6 +25,8 @@ How it works
 - You choose the tower and the place, for its reach over the track. The engine finds the legal spot nearest to it and tucks
   the tower against what is there, so point at the grass right beside the track or beside a tower you want it to touch.
   Towers that must stay in a buffer's circle: point next to the buffer.
+- Ranges: 1 unit of range is about 4.2 px sideways and 3.6 px up or down (the camera is tilted), so a range of 40 reaches
+  about 165 px left and right and 145 px up and down from the tower.
 - Name towers as the list names them (druid1, hero). Never level up the hero with cash; heroes level by themselves.
 - A tower goes past tier 2 on one path only, takes a second path to tier 2, and leaves the third at 0.
 - Between rounds you have time: read the threats ahead, spend the cash well, then start. During a round answer at once;

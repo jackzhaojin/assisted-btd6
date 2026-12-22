@@ -13,7 +13,26 @@ import math
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-UNIT = 4.0  # game points per footprint unit; a rough start, corrected by contacts seen in play
+# The camera looks down at a tilt, so a round footprint (and a range circle) is an ellipse on screen.
+# Measured on Tree Stump, 2026-12-22, v58.2: Dart, Glue and Druid pressed against each other gave
+# 4.17 px per unit across and 3.63 px up and down; the Dart's range circle has the same shape. All the
+# geometry here is done on the ground, where circles are circles: ground y = screen y / TILT.
+UNIT = 4.17  # screen pixels per unit across; corrected by contacts seen in play
+TILT = 0.87
+
+
+def to_ground(x: float, y: float) -> tuple[float, float]:
+    return x, y / TILT
+
+
+def to_screen(x: float, y: float) -> tuple[float, float]:
+    return x, y * TILT
+
+
+def ground_distance(x0: float, y0: float, x1: float, y1: float) -> float:
+    """How far apart two screen points are on the ground, in pixels across."""
+    return math.hypot(x1 - x0, (y1 - y0) / TILT)
+
 
 # Footprint radius in units (memory/semantic/towers.json). The Ace, Heli and Farm are rectangles and
 # are left out: they are placed at the nearest legal spot instead.
@@ -24,7 +43,7 @@ UNITS = {"dart": 6, "tack": 6, "ice": 6, "glue": 6, "sniper": 6, "ninja": 6, "al
 
 @dataclass(frozen=True)
 class Disc:
-    """A tower already on the board: where it stands and its footprint radius, in game points."""
+    """A tower already on the board: where it stands and its footprint radius (pixels across)."""
 
     x: float
     y: float

@@ -8,7 +8,7 @@ import random
 
 import pytest
 
-from assisted_btd6.engine.snug import Disc, pockets, tuck, unit_from_contact
+from assisted_btd6.engine.snug import UNIT, Disc, ground_distance, pockets, to_ground, tuck, unit_from_contact
 
 SMALL, MEDIUM, BIG = 24.0, 28.0, 44.0
 
@@ -147,3 +147,55 @@ def test_random_boards_never_illegal_and_finds_what_is_there():
 def test_unit_from_contact_rejects_nonsense():
     assert unit_from_contact(7, 7, 56) == pytest.approx(4.0)
     assert unit_from_contact(7, 7, 20) is None
+
+
+# -- the whole placement, with the game's tilted camera ------------------------------------------------
+
+
+class FakeHolder:
+    """Stands in for a held tower: answers probes from a board whose footprints are round on the
+    ground, so ellipses on the screen, and lands the tower where it is clicked."""
+
+    board: Board
+    radius = 0.0
+    last = None
+
+    def __init__(self, eng, tower):
+        self.tower, self.probes, self.calm = tower, [], True
+        FakeHolder.last = self
+
+    def arm(self, x, y):
+        return None
+
+    def probe(self, x, y, settle=None):
+        from assisted_btd6.engine.placement import Probe
+
+        ok = self.board.valid(self.radius)(*to_ground(x, y))
+        self.probes.append(Probe(x, y, 0.0, white=900 if ok else 0, red=0 if ok else 900))
+        return self.probes[-1]
+
+    def drop(self):
+        self.dropped = True
+
+    def commit(self, x, y):
+        from assisted_btd6.engine.actions import Result
+
+        return Result("verified", "Placed.", {"at": [round(x), round(y)]})
+
+
+def test_placement_allows_for_the_tilted_camera(monkeypatch):
+    """Two towers one above the other on the screen touch at a shorter distance than side by side."""
+    from assisted_btd6.engine import placement
+
+    monkeypatch.setattr(placement, "Holder", FakeHolder)
+    r6, r7 = 6 * UNIT, 7 * UNIT
+    screen = [Disc(937, 338, r6), Disc(983, 321, r6)]
+    FakeHolder.board, FakeHolder.radius = Board([Disc(*to_ground(d.x, d.y), d.r) for d in screen]), r7
+    res = placement.place_snug(None, "druid", 985, 375, screen)
+    x, y = res.evidence["placed"]
+    assert res.evidence["contacts"] == 2 and res.evidence["touching"] == [[937, 338], [983, 321]]
+    assert res.evidence["probes"] <= 20
+    for d in screen:
+        assert 0 <= ground_distance(x, y, d.x, d.y) - d.r - r7 + 0.8 <= 3.0
+    # What the real game answered for the same three towers on 2026-12-22 was (979, 368).
+    assert math.hypot(x - 979, y - 368) <= 3.0

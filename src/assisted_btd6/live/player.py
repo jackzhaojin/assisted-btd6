@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from ..engine.actions import Result
-from ..engine.snug import UNITS, unit_from_contact
+from ..engine.snug import UNITS, ground_distance, unit_from_contact
 from . import brief
 from .board import Board, allowed
 from .mind import Done, Line, Mind
@@ -302,7 +302,7 @@ class Player:
         for x, y in ev.get("touching") or []:
             other = next((o for o in self.board.towers if o is not t and round(o.x) == x and round(o.y) == y), None)
             if other and t.kind in UNITS and other.kind in UNITS:
-                d = ((t.x - other.x) ** 2 + (t.y - other.y) ** 2) ** 0.5
+                d = ground_distance(t.x, t.y, other.x, other.y)
                 u = unit_from_contact(UNITS[t.kind], UNITS[other.kind], d)
                 if u:
                     self.board.unit += 0.5 * (u - self.board.unit)
