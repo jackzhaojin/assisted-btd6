@@ -186,7 +186,7 @@ def test_never_click_guards_the_hero_level_up():
     ("spa_dart_invalid.jpg", (455, 420), "invalid"),  # Dart on the cobblestone track: red outline
 ])
 def test_ghost_outline_on_water_and_stone(name, at, want):
-    from assisted_btd6.engine.placement import Probe, outline, redness
+    from assisted_btd6.engine.placement import OWN_COLOURS, Probe, outline, redness
 
     base = frame_with([("spa_base.jpg", (380, 320))])
     now = frame_with([(name, (380, 320))])
@@ -364,10 +364,14 @@ def test_insta_reward_card_is_not_a_danger_screen():
 
 
 def test_white_outline_beats_red_sprite_parts():
-    from assisted_btd6.engine.placement import Probe
+    from assisted_btd6.engine.placement import OWN_COLOURS, Probe
 
     assert Probe(0, 0, 0.0, red=339, white=1006).valid  # Boomerang on a valid spot, red headband
-    assert Probe(0, 0, 0.0, red=560, white=820).valid  # a red-suited Ninja on a valid spot
+    # A tower's own colours: readings from the game, the last two over a reddish roof where the circle does not help.
+    ninja, ice, spike = OWN_COLOURS["ninja"], OWN_COLOURS["ice"], OWN_COLOURS["spike"]
+    assert Probe(0, 0, 0.0, red=833, white=959, own=ninja).valid and not Probe(0, 0, 0.23, red=1911, white=99, own=ninja).valid
+    assert Probe(0, 0, 0.0, red=0, white=2228, own=ice).valid and not Probe(0, 0, 0.026, red=833, white=1267, own=ice).valid
+    assert Probe(0, 0, 0.0, red=0, white=1582, own=spike).valid and not Probe(0, 0, 0.061, red=997, white=721, own=spike).valid
     assert not Probe(0, 0, 0.0, red=1000, white=200).valid  # a refused ghost's red outline
     assert not Probe(0, 0, 0.0, red=671, white=193).valid
 

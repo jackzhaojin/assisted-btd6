@@ -69,7 +69,8 @@ footprints are circles:
 4. clicks, and if snapping holds the tower at the last legal spot, clicks once more and records where it landed.
 Against brute force on 199 simulated boards it was legal every time and found a two-contact spot in 104 of the 108 cases where one
 existed. In the game: Druid against Dart and Glue in 22 probes (3.3 s), Sniper against Glue and Druid in 10 probes (2.4 s).
-Farm, Ace and Heli have square footprints and still go to the nearest legal spot. The hero is assumed to be a small (r6) footprint.
+Farm, Ace and Heli have square footprints and still go to the nearest legal spot. Benjamin measures as a medium (r7) footprint: he
+stands exactly as far from a road as a Druid does.
 
 ## Automation (my inference, C)
 

@@ -24,6 +24,9 @@ PLAY = (10, 42, 1222, 860)
 HERO_CARD = (1288, 212)  # first shop card when the list is scrolled to the top  # the map area on the 1440x900 layout (shop column and borders excluded)
 VALID_MAX = 0.06  # ring shift at or below this: the game shows a normal circle
 INVALID_MIN = 0.10  # at or above this: the circle is red
+# White and red pixels in a tower's own picture that pass for outline: white from a refused spot, red from a
+# legal one (Middle of the Road, 2026-12-22). Towers not listed show under 250 white and 10 red.
+OWN_COLOURS = {"ninja": (100, 833), "ice": (1260, 0), "spike": (660, 0), "boomerang": (217, 400)}
 
 
 def _gr_br(frame: Frame, gx: float, gy: float, r0: float, r1: float) -> tuple[float, float]:
@@ -113,15 +116,18 @@ class Probe:
     shift: float
     red: int = 0
     white: int = 0
+    own: tuple[int, int] = (0, 0)  # white and red pixels that belong to the tower itself
 
     @property
     def verdict(self) -> str:
-        # A legal ghost adds about 800 white outline pixels, a refused one about 900 red. The tower's own
-        # colours come on top: the Boomerang's headband adds red 339, and the Ninja's red suit had every legal
-        # spot read as refused in the first live game (2026-12-22). So compare the two instead of capping
-        # each: no tower's own colours outweigh its outline.
-        if self.white + self.red > 300:
-            return "valid" if self.white > self.red else "invalid"
+        # A legal ghost adds about 800 white outline pixels, a refused one about 900 red, on top of the
+        # tower's own colours. Take those off and compare. Capping each colour instead refused the
+        # red-suited Ninja everywhere in the first live game (2026-12-22).
+        white, red = max(0, self.white - self.own[0]), max(0, self.red - self.own[1])
+        if self.own == (0, 0) and min(white, red) > 500:  # a colourful tower nobody has measured
+            return "valid" if self.shift <= (VALID_MAX + INVALID_MIN) / 2 else "invalid"
+        if white + red > 300:
+            return "valid" if white > red else "invalid"
         # Outline unclear (ghost hidden by an effect, odd lighting): fall back to the circle.
         return "valid" if self.shift <= VALID_MAX else "invalid"
 
@@ -199,7 +205,12 @@ class Holder:
             time.sleep(0.06)
             again = self.eng.look(fast=True)
         red, white = outline(self.base, now, gx, gy, again)
-        p = Probe(gx, gy, redness(self.base, now, gx, gy), red, white)
+        own = OWN_COLOURS.get(self.tower, (0, 0))
+        if min(white - own[0], red - own[1]) > 500:
+            # Both outlines at once is a frame caught in mid-change (one reading in about 200): look again.
+            time.sleep(0.05)
+            red, white = outline(self.base, self.eng.look(fast=True), gx, gy)
+        p = Probe(gx, gy, redness(self.base, now, gx, gy), red, white, own)
         if p.valid and self.mark is None:
             self.mark = ghost_mark(self.base, now, gx, gy)
         self.probes.append(p)

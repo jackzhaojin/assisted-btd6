@@ -204,7 +204,7 @@ def screen(frame: Frame) -> str:
         return "home"
     if "EASY" in up and "MEDIUM" in up and "HARD" in up:
         return "difficulty"
-    if "STANDARD" in up and ("PRIMARY ONLY" in joined or "DEFLATION" in joined):
+    if "STANDARD" in up and any(m in joined for m in ("PRIMARY ONLY", "DEFLATION", "MILITARY ONLY", "APOPALYPSE", "MAGIC MONKEYS ONLY", "HALF CASH")):
         return "mode"
     if "BEGINNER" in up or "INTERMEDIATE" in up or "ADVANCED" in up or "EXPERT" in up:
         return "maps"

@@ -36,8 +36,9 @@ def ground_distance(x0: float, y0: float, x1: float, y1: float) -> float:
 
 # Footprint radius in units (memory/semantic/towers.json). The Ace, Heli and Farm are rectangles and
 # are left out: they are placed at the nearest legal spot instead.
-UNITS = {"dart": 6, "tack": 6, "ice": 6, "glue": 6, "sniper": 6, "ninja": 6, "alchemist": 6, "hero": 6,
+UNITS = {"dart": 6, "tack": 6, "ice": 6, "glue": 6, "sniper": 6, "ninja": 6, "alchemist": 6,
          "boomerang": 7, "bomb": 7, "sub": 7, "dartling": 7, "wizard": 7, "druid": 7, "engineer": 7, "beast": 7,
+         "hero": 7,  # Benjamin stands exactly as far from a road as a Druid (2026-12-22); others not measured
          "buccaneer": 8, "spike": 8, "mortar": 11, "super": 11, "village": 11}
 
 
