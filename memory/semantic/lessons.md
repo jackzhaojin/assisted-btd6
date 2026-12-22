@@ -119,6 +119,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L151] (do, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Play at x3 speed almost always (Jack, 2026-11-02). The speed button cycles 1x, 2x, 3x; check the icon after clicking (my single fast-forward click left games at 2x). Pause with Auto Start off when I need time instead of slowing the whole game.
 - [L162] (avoid, general, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Never stop to think long or build a tool while a game runs at x3 with Auto Start on: pause, or turn Auto Start off first. On Sanctuary I coded through rounds 13-25 and lives fell 189 to 64 by round 28 with up to $7,800 unspent.
 - [L171] (avoid, general, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Never place the opening towers from a remembered route: watch round 1 first (Ben goes down first, then two looks a few seconds apart). On Infernal the remembered bottom route was wrong for the next game and the opening Sub and Dart did nothing while 134 lives leaked in rounds 3-7.
+- [L175] (fact, general, +0/-0, seen 2026-12-22, 58.2) When no lives are being lost, name the next tower before cash passes about $1,000. In this game cash drifted to $2,079 by round 26 and $2,430 by round 36 while the third and fourth Druids were still unbuilt.
+- [L176] (fact, general, +0/-0, seen 2026-12-22, 58.2) If the same tower is refused at several open spots, suspect the engine's placement reading as well as the map. After two refusals buy something else useful, and do not record the spots as illegal.
 
 ## map:bloody-puddles
 
@@ -164,6 +166,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:tree-stump
 
 - [L172] (do, map:tree-stump, +0/-0, seen 2026-12-15, Bloons TD 6+ 57.4.12224) On Tree Stump, check how much of both rings the left grass strip covers. In one Easy Standard win a free Dart fit there and a Ninja right of the stump was within the Alchemist's displayed radius. Check the circles again for the current towers.
+- [L173] (fact, map:tree-stump, +0/-0, seen 2026-12-22, 58.2) Easy was won 200/200 with no leaks using Benjamin at (640,610), Darts at (294,480) and (927,640), Druids at (293,555), (871,685), (396,691) and (501,728), Sniper at (738,400) and Bombs at (643,731) and (732,714). These are legal spots on the 1440x900 picture.
 
 ## map:workshop
 
@@ -202,6 +205,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L144] (do, tower:druid, +3/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early.
 - [L149] (avoid, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives.
 - [L150] (do, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary.
+- [L174] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) On Tree Stump Easy, two Druids at 1-3-0 by round 14, later 2-3-0, were the core of a no-leak game, and a 2-3-0 Druid was top tower with 5,130 pops. Camo sight came from other towers.
 
 ## tower:farm
 

@@ -281,7 +281,7 @@ class Player:
         price = self.board.prices.base(o.tower) if self.board.prices else None
         # Dart Monkeys can be free (Monkey Knowledge) and first towers discounted, so only a price that
         # is clearly out of reach is refused here; the game has the last word.
-        if price and o.tower != "dart" and self.cash is not None and self.cash < 0.6 * price:
+        if price and o.tower != "dart" and self.cash is not None and self.cash < 0.4 * price:
             return Result("failed", f"not enough cash: about ${price:,}, you have ${self.cash:,}")
         if o.tower == "hero" and self.board.get("hero"):
             return Result("failed", "the hero is already placed")
@@ -403,6 +403,10 @@ class Player:
         if self._off_since is None:
             self._off_since = now
         gone = now - self._off_since
+        if s.screen == "levelup" and not self.watch_only:
+            self.log("level_up", {"note": self.hands.dismiss().note})
+            self.sleep(1.5)
+            return None
         if s.screen in ("victory", "defeat") and gone >= self.pace.lost:
             if self._phase == "running" and self._playing:
                 self._close_round(self._playing)

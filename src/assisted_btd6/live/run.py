@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import signal
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -84,14 +86,17 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
     system = brief.standing(memory, root, map_name, difficulty)
-    episode = None if watch_only else Episode.start(memory.episodic.dir, map_name, difficulty, "live")
-    stamp = time.strftime("%Y%m%d-%H%M%S")
-    diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
-    (diary.dir / "system.md").write_text(system)
     if hands is None:
         from .hands import EngineHands
 
         hands = EngineHands()
+    first_sight = hands.sight()  # before any record is made: is there a game, and is the screen ours?
+    if first_sight.screen != "ingame":
+        raise SystemExit(f"No game is on screen (it shows '{first_sight.screen}'). Start one, then run this again.")
+    episode = None if watch_only else Episode.start(memory.episodic.dir, map_name, difficulty, "live")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
+    (diary.dir / "system.md").write_text(system)
     empty = tempfile.mkdtemp(prefix="btd6-live-")
     cli = shutil.which("claude")
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
@@ -108,8 +113,15 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
 
     diary.after = keep
     diary("start", {"map": map_name, "difficulty": difficulty, "model": model, "effort": effort, "watch": watch_only, "resume": resume})
+    # A plain `kill` ends it as cleanly as Ctrl-C. (Ctrl-C itself never reaches a job started with `&`.)
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, lambda *_: signal.raise_signal(signal.SIGINT))
+        signal.signal(signal.SIGINT, signal.default_int_handler)
     try:
-        out = player.run()
+        try:
+            out = player.run()
+        except KeyboardInterrupt:
+            out = player._over("stopped")
         first = sorted(out.stats.get("first") or [0])
         out.stats["first"] = {"n": len(first), "median": first[len(first) // 2], "p90": first[int(0.9 * (len(first) - 1))], "max": first[-1]}
         out.stats["list_price_usd"] = round(getattr(mind, "cost", 0.0), 2)

@@ -367,6 +367,7 @@ def test_white_outline_beats_red_sprite_parts():
     from assisted_btd6.engine.placement import Probe
 
     assert Probe(0, 0, 0.0, red=339, white=1006).valid  # Boomerang on a valid spot, red headband
+    assert Probe(0, 0, 0.0, red=560, white=820).valid  # a red-suited Ninja on a valid spot
     assert not Probe(0, 0, 0.0, red=1000, white=200).valid  # a refused ghost's red outline
     assert not Probe(0, 0, 0.0, red=671, white=193).valid
 

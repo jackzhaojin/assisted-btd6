@@ -79,6 +79,9 @@ async def run_agent(
         output_format={"type": "json_schema", "schema": schema},
         # Isolation: no user or project settings, CLAUDE.md, hooks or plugins.
         setting_sources=[],
+        # And no claude.ai connectors: without this the account's mail, chat and file tools attach after the
+        # first turn, 108 tools and about 103,000 tokens a turn (measured 2026-12-21). Our own mcp_servers stay.
+        extra_args={"strict-mcp-config": None, "disable-slash-commands": None},
         max_turns=max_turns,
         cwd=str(cwd),
     )

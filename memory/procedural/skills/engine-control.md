@@ -13,6 +13,10 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 - The game must be at its 1440 resolution setting (1440x900 game area). `look` reports `game`; if it
   is not [1440, 900], ask Jack to set it (settings are his, AGENTS.md rule 3).
 
+- `btd6 live --map "Tree Stump" --difficulty easy` plays the game on screen with one open Claude conversation (built
+  2026-12-22, `src/assisted_btd6/live/`). Get into the map with `btd6e` first, turn Auto Start off, then `btd6e stop`: only one
+  process may capture. `--watch` writes orders without doing them, `--resume` picks up a stopped game, plain `kill` ends it cleanly.
+  It places with `place_snug`, which tucks each tower against two neighbours. Log and pictures: `.btd6-engine/live/<time>/`.
 - `btd6 play` (the autonomous harness) uses the same engine on the Mac (`engine/harness.py`).
 - In a Claude Code session in this repo the same verbs are MCP tools (server `btd6engine` in
   .mcp.json, `btd6-mcp`): look, zoom, validity, near, place, upgrade, sell, start, until, speed,
@@ -50,8 +54,10 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
   it again during a round and it adds the bloons' motion, minus that noise, to data/engine/track-masks/<map>.png and
   draws it in magenta on .btd6-engine/track.png (`--show` redraws the saved one). On calm maps it draws the lanes; on
   Infernal the lava sparkles swamped it, and three looks a few seconds apart in round 2 found the route faster.
-- Range circles: one range unit is about 4 game points (Sub 42 is a circle of about 170 points), so a spot is in
-  reach of a lane when the distance is under 4 x the tower's range.
+- Range circles are ellipses, because the camera is tilted: one range unit is about 4.15 px across and 3.6 px up and down
+  (Dart 32: about 132 px left and right, 115 px up and down). Footprints have the same shape (measured 2026-12-22).
+- Tower Placement Snapping is on: a click on a refused spot keeps the tower in hand, moved back to the last legal spot
+  (white outline); a second click in the same place puts it down there. `place`, `near` and the live player do this themselves.
 - `btd6e status`: presence tap, how long since a person touched input, and the key guard's state.
 - `btd6e sell x y [--expect NAME]`, `btd6e start [--fast]`, `btd6e speed fast`, `btd6e key 1` (abilities), `btd6e tap LABEL`, `btd6e click x y`.
 - Towers: dart boomerang bomb tack ice glue sniper sub buccaneer ace heli mortar dartling wizard super ninja alchemist druid farm spike village engineer beast hero.

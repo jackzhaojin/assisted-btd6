@@ -208,8 +208,8 @@ def screen(frame: Frame) -> str:
         return "mode"
     if "BEGINNER" in up or "INTERMEDIATE" in up or "ADVANCED" in up or "EXPERT" in up:
         return "maps"
-    if "LEVEL UP" in joined or "LEVEL-UP" in joined:
-        return "levelup"
+    if "LEVEL UP" in joined or "LEVEL-UP" in joined or re.fullmatch(r"\d+ MONKEY KNOWLEDGE POINTS?!?", joined):
+        return "levelup"  # the account's level-up card and the free point after it; a click moves on
     return "other"
 
 

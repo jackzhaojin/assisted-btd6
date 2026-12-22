@@ -216,6 +216,21 @@ def test_a_whole_game_is_played_and_every_round_recorded():
     assert [c for _, c in w.calls] == ["start 1", "start 2", "start 3", "start 4"]
 
 
+def test_a_level_up_card_in_front_of_the_victory_screen_is_clicked_away():
+    w = World(rounds=1)
+    w.cards = 2  # the level-up, then its free knowledge point
+    real = w.sight
+    def sight():
+        s = real()
+        return Sight("levelup", "unknown", Hud()) if w.over and w.cards else s
+    def dismiss():
+        w.cards -= 1
+        return Result("verified", "clicked past")
+    w.sight, w.dismiss = sight, dismiss
+    p, mind, out, _ = play(w, starts_when_idle)
+    assert out.result == "victory" and w.cards == 0
+
+
 def test_the_player_adds_no_build_of_its_own():
     w = World(rounds=3, cash=20000)
     play(w, starts_when_idle)

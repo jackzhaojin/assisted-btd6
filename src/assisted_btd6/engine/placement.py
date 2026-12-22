@@ -116,14 +116,12 @@ class Probe:
 
     @property
     def verdict(self) -> str:
-        # A strong white outline wins: some ghosts carry red of their own (the Boomerang's headband
-        # gave red 339 with white 1006 on a valid spot), while refused ghosts measured white < 260.
-        if self.white > 600 and self.red < self.white / 2:
-            return "valid"
-        if self.red > 300:
-            return "invalid"
-        if self.red < 100 and self.white > 300:
-            return "valid"
+        # A legal ghost adds about 800 white outline pixels, a refused one about 900 red. The tower's own
+        # colours come on top: the Boomerang's headband adds red 339, and the Ninja's red suit had every legal
+        # spot read as refused in the first live game (2026-12-22). So compare the two instead of capping
+        # each: no tower's own colours outweigh its outline.
+        if self.white + self.red > 300:
+            return "valid" if self.white > self.red else "invalid"
         # Outline unclear (ghost hidden by an effect, odd lighting): fall back to the circle.
         return "valid" if self.shift <= VALID_MAX else "invalid"
 
@@ -292,7 +290,8 @@ def _clamp(x: float, y: float) -> tuple[float, float]:
 
 def _nowhere(h: Holder, gx: float, gy: float, max_r: float) -> Result:
     h.drop()
-    return Result("refused", f"No valid spot for {h.tower} within {max_r:.0f} px of ({gx:.0f}, {gy:.0f}) ({len(h.probes)} probes). Dropped it. Try a larger max_r, another point, or `validity` to see where it fits.", {"probes": len(h.probes)})
+    return Result("refused", f"No valid spot for {h.tower} within {max_r:.0f} px of ({gx:.0f}, {gy:.0f}) ({len(h.probes)} probes). Dropped it. Try a larger max_r, another point, or `validity` to see where it fits.",
+                  {"probes": len(h.probes), "last_probes": [[round(p.x), round(p.y), p.red, p.white, round(p.shift, 3)] for p in h.probes[-6:]]})
 
 
 def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96, dirs: int = 12) -> Result:

@@ -29,29 +29,47 @@ Date: 2026-11-02. Web research only, no game control. Trust levels: B = fan/guid
 **The setting.** Tower Placement Snapping, under Settings > Accessibility > advanced options (Jack, 2026-12-22). Added in
 version 49.0, so v57.4 should have it. Fan wikis, read through search summaries because both refused to load, say it holds the
 tower at the last valid spot when the pointer moves onto an invalid one, and releasing places it there. The two wikis word
-it slightly differently. Not tested in our game: whether it works with hotkey and click, and whether it is on. It is
-separate from Nudge Mode, and the two can be combined [bloon.games]. Settings are Jack's to change.
+it slightly differently; our own test is below. It is separate from Nudge Mode, and the two can be combined [bloon.games].
+Settings are Jack's to change.
 
 **Jack's rule.** Put each tower against as many touching surfaces as possible (other towers, walls, track edge) by
 moving a pixel at a time. Equal circles pack best as hexagons, and touching two things each time gets there on its own.
 
-**What the engine does today.** Hotkey (the hero from its card), move the pointer, one left click, then check the cancel X, the cash
-and the spot. It never drags: `Engine.drag` exists and nothing calls it. `near` accepts the asked point as soon as it is legal,
-so it never closes a gap. In the November session's log 22 of 27 `near` placements landed exactly where asked; the other five
-moved 6 to 40 points and took 23 to 79 probes at about 0.2 s each. When it does search, it backs along one of 12 directions to
-within 2 to 5 points, so it ends up beside one surface, not two.
+**What the engine did until 2026-12-22.** `near` accepted the asked point as soon as it was legal, so it never closed a gap. In
+the November session's log 22 of 27 placements landed exactly where asked; the other five moved 6 to 40 points and took 23
+to 79 probes at about 0.2 s each, and ended beside one surface, not two.
 
 **Why a better model does not fix it.** Opus 5.6 and Sonnet 5.6 point at towers with a median error of 12 and 8 points
 ([measurements](2026-12-21-real-time-control-skydive-freefall-claude.md)). Touching needs about 1 or 2.
 
-**Proposed, not built: a "tuck" action.** The player picks the tower, the area and what to touch. The engine then:
-1. keeps exact positions of the towers it placed, with footprints from `towers.json`
-   (r6 small, r7 medium, r8 large, r11 XL; at about 4 points per unit two Druids touch at about 56 points between centres);
-2. works out the points where the new circle touches two neighbours, or one neighbour and a wall or track edge;
-3. tries those first, moves in 1 point steps until the outline turns red, and backs off one step;
-4. clicks, then checks as it does now.
-Coverage comes first: a tight spot that reaches less track is worse. The 4 points per unit scale is rough and needs
-measuring in game, and square footprints (Farm, Ace, Heli) need their own rule.
+### Tested in the game, 2026-12-22 (v58.2, Tree Stump Easy)
+
+- **Snapping is on in this account, and works with hotkey and click.** With the pointer on a refused spot the game draws two red
+  ghosts, one at the pointer and one parked at the last legal pointer position. Click 1 does not place: the held tower jumps to
+  the parked spot and turns white. Click 2, without moving, places it there. Jack confirmed the same by hand.
+- The parked spot is simply the last legal place the pointer was. Moved slowly (1 or 2 px per event) it parks on the edge itself; a
+  pointer that jumps from open ground into the track parks back on open ground. The game does not look for the nearest edge.
+- Reading the outline at the pointer stays correct with snapping on (24 of 24 probes, checked against a slower reading).
+- **The camera is tilted, so footprints and range circles are ellipses.** Dart, Glue and Druid pressed together solve to 4.17 px per
+  footprint unit across and 3.63 px up and down (ratio 0.87). A Sniper then predicted from those numbers touched the Glue and the
+  Druid at 4.21 and 4.19. The Dart's range circle measures 4.13 and 3.59 px per range unit, the same shape. Treating footprints
+  as circles on screen is wrong by up to 7 px, which is why computed gaps never closed.
+- Between rounds one frame settles a probe: 24 of 24 agreed at 20, 35 and 50 ms of settling, 60 to 90 ms per probe instead of 174.
+- A separate pointer does not work here: mouse moves posted to the game's process only, plain and with three kinds of window fields,
+  were ignored while the real pointer stayed still. The engine needs the real pointer. (Skydive shows its own pointer in other apps;
+  how, and whether it works in BTD6 without moving the real one, was not tested.)
+
+### Built: `place_snug` (`src/assisted_btd6/engine/snug.py`, `placement.py`)
+
+The player says which tower and roughly where. The engine then works in ground coordinates (screen y divided by 0.87), where
+footprints are circles:
+1. computes the points where the new circle touches two placed towers, nearest to the asked point first, and presses in to the pixel;
+2. otherwise feels for the nearest surface with six rays and rolls along it until a second thing blocks (track edge, log, tower);
+3. never goes more than about 40 px from the asked point: reach over the track matters more than packing;
+4. clicks, and if snapping holds the tower at the last legal spot, clicks once more and records where it landed.
+Against brute force on 199 simulated boards it was legal every time and found a two-contact spot in 104 of the 108 cases where one
+existed. In the game: Druid against Dart and Glue in 22 probes (3.3 s), Sniper against Glue and Druid in 10 probes (2.4 s).
+Farm, Ace and Heli have square footprints and still go to the nearest legal spot. The hero is assumed to be a small (r6) footprint.
 
 ## Automation (my inference, C)
 

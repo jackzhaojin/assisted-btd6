@@ -257,6 +257,8 @@ def tuck(valid: Callable[[float, float], bool], start: tuple[float, float], targ
             return min(d, default=1e9)
 
         for side in sorted((1, -1), key=promise):
+            if promise(side) >= 1e9:
+                break  # nothing was felt or is known on this side: rolling there is a blind search
             q = _roll(f, x, y, nx, ny, side, far=reach)
             if q is not None and near_enough(*q):
                 best = Spot(round(q[0]), round(q[1]), 2, "in a corner of two surfaces")

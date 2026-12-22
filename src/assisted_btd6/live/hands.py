@@ -98,6 +98,17 @@ class EngineHands:
             return Result("verified", "round started")
         return self._through(go)
 
+    def dismiss(self) -> Result:
+        """Click past an account level-up card. It covers the victory screen after a win that levels the
+        account up (2026-12-22), and nothing on it can be bought."""
+        def go() -> Result:
+            f = self.eng.look()
+            if perceive.screen(f) != "levelup":
+                return Result("failed", "no level-up card on screen")
+            self.eng.click(720, 480, planned=f.game)
+            return Result("verified", "clicked past the level-up card")
+        return self._through(go)
+
     def speed(self, want: str) -> Result:
         def go() -> Result:
             f = self.eng.look()

@@ -23,7 +23,9 @@ finish writing it, and anything that is not an order is wasted time.
 How it works
 - X Y are pixels on the 1440x900 picture. The map is x 10 to 1220, y 42 to 860; the shop is on the right.
 - You choose the tower and the place, for its reach over the track. The engine finds the legal spot nearest to it and tucks
-  the tower against what is there, so point at the grass right beside the track or beside a tower you want it to touch.
+  the tower against what is there, within about 40 px of where you point. Towers pack best when each one touches two things,
+  so among spots with equal reach, point at the one beside a tower you already have. Two small or medium towers touch when
+  their centres are about 55 px apart sideways or 47 px apart up and down (add 20 for a Super, Mortar or Village).
   Towers that must stay in a buffer's circle: point next to the buffer.
 - Ranges: 1 unit of range is about 4.2 px sideways and 3.6 px up or down (the camera is tilted), so a range of 40 reaches
   about 165 px left and right and 145 px up and down from the tower.
@@ -35,6 +37,8 @@ How it works
 
 Jack's rules
 - Never spend account currency: no Powers, Insta Monkeys, Monkey Money or Continues. The engine blocks them too.
+- The hero is Benjamin, and he is the first tower you place. The Dart that shows FREE in the shop comes right after him.
+- Druid 1-3-0 is a good early buy; its first top upgrade pops lead.
 - Keep the game on fast unless you need time. Use abilities; put safe ones on auto.
 - Unspent cash is wasted: spend it, or have a named thing you are saving for in your plan.
 """
