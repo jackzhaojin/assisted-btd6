@@ -9,7 +9,7 @@ plan play at that pace? Nothing was installed and no game was played for this no
 - Skydive's core (live video into the model) is an OpenAI service with no announced API. No wrapper gives Claude that.
 - The open source clones get close with four tricks that work with any model, listed below.
 - Claude on the Max plan answered a BTD6 picture with a first command in about 1 to 2 s when one session
-  stayed open, against about 3 to 4 s when a new process started for every look.
+  stayed open (about 1.6 s with the tower knowledge loaded), against about 3 to 4 s when a new process started for every look.
 - Recommended: keep our engine as hands and safety gate, and feed it from one open Claude session.
   Do not hand the mouse to a clone: its raw clicks would skip the gate. Not built; Jack decides.
 
@@ -30,7 +30,7 @@ plan play at that pace? Nothing was installed and no game was played for this no
 
 | Project | Claude plan? | Notes |
 |---|---|---|
-| walidboulanouar/freefall (MIT, v0.3.0) [4] | No. Claude by API key or OpenRouter; ChatGPT plan through the Codex CLI | Most popular (38,817 stars on 2026-12-21). A request that would cover Claude Code is open: issue 829. Issue 2294 reports 0 of 5 simple tasks finished with Haiku 5.5 in Background mode |
+| walidboulanouar/freefall (MIT, v0.3.0) [4] | Not as its own brain: that takes an API key, OpenRouter, or a ChatGPT plan through the Codex CLI. Claude Code can drive it over MCP (`claude mcp add freefall -- freefall mcp`) | Most popular (38,817 stars on 2026-12-21). A request that would cover Claude Code is open: issue 829. Issue 2294 reports 0 of 5 simple tasks finished with Haiku 5.5 in Background mode |
 | Anil-matcha/open-skydive (MIT) [5] | Yes, `claudecode:` runs the signed-in Claude Code | Built from Freefall: 91 of its 98 source files share a path, and its license credits Freefall. Starts a new `claude -p` for every turn |
 | Mars-CRM-Agent/OpenSkydive (MIT) [6] | As an MCP server for Claude Code | One `act` call carries a whole plan |
 
@@ -41,8 +41,9 @@ What makes them quick, all usable with any model:
 3. A small fast model answers yes/no questions (done? risky?) and the big model only plans.
 4. Simple commands skip the model.
 
-They work from pictures plus the accessibility tree. BTD6 is a Unity game and probably exposes no useful
-elements (not tested), so a clone would fall back to coordinates guessed by the model. `near` exists because that was our weak point.
+They work from pictures plus the accessibility tree. BTD6 is a Unity game whose canvas has no accessibility elements
+([failure analysis](2026-11-03-control-failure-analysis.md)), so a clone would fall back to coordinates guessed by the
+model. `near` exists because that was our weak point.
 All of these apps are about a week old. Freefall and open-skydive are not signed by Apple, and all need
 Screen Recording and Accessibility.
 
@@ -68,9 +69,11 @@ Seconds until the first complete command line, median (min-max):
 | One open session, text state only, low effort (n=5) | 1.08 (0.97-1.75) | 1.12 (0.81-2.09) | 1.53 (1.21-1.93) |
 | One open session, picture, thinking off (n=10) | 1.80 (0.73-3.60) | not run | 0.95 (0.78-3.97) |
 
-- Opus 5.6 at medium effort, picture, open session: 0.97 (0.83-3.68), n=5. Small samples: read these as
-  "about 1 to 2 s, sometimes 4", not as a ranking of models or effort levels.
-- The API reported `claude-opus-5-6` as the model that answered, although the CLI logged "unrecognized_model".
+- Opus 5.6 at medium effort, picture, open session: 0.97 (0.83-3.68), n=5.
+- The rows above used a three-sentence prompt. With `towers-core.md` loaded, as rule 7 requires, low effort, picture, open
+  session, n=8: Opus 5.6 1.57 (0.90-6.33), Sonnet 5.6 2.56 (1.50-4.17). This is the closest to real play.
+- Small samples: read them as "about 1 to 3 s, sometimes 4 to 6", not as a ranking of models or effort levels.
+- The API reported the requested model as the one that answered (checked for all three), although the CLI logged "unrecognized_model".
 - Haiku sometimes wrote the placeholder word TOWER instead of a tower. Whether any reply was a good move was not judged.
 - Each picture turn adds about 1,300 tokens to the session, so a long game needs a fresh session every few rounds.
   The share of the plan's limits this uses was not measured.
@@ -79,8 +82,10 @@ Seconds until the first complete command line, median (min-max):
 
 A session with the same options as `sdk.py` (`setting_sources=[]`, no MCP servers) carried 797 tokens on turn 1 and
 about 103,000 to 106,000 from turn 2, mostly cached. With `extra_args={"strict-mcp-config": None, ...}` it stayed under
-2,500. The likely cause is the account's claude.ai connectors attaching after the first turn. Tested with the
-installed CLI 2.1.353 and not yet with a real `btd6 play` run. `sdk.py` is unchanged.
+2,500. Cause: the account's claude.ai connectors attach after the first turn. The session went from 0 tools on turn 1 to 108 on
+turn 2, including Gmail, Slack, Google Drive and Calendar; locked down it stayed at 0. `sdk.py` runs with `dontAsk` and an
+allow list, which should refuse those tools, but the player still sees them (refusal not tested). Tested with the installed
+CLI 2.1.353 and not yet with a real `btd6 play` run. `sdk.py` is unchanged.
 
 ## What a Claude version would look like
 
@@ -89,7 +94,7 @@ installed CLI 2.1.353 and not yet with a real `btd6 play` run. `sdk.py` is uncha
 3. Act: run each command line as it streams, through the engine's gate and checks.
 4. Deeper thinking stays between rounds.
 
-Limits: a 1 to 2 s reaction at x3 is 3 to 6 s of game time. That suits buying, upgrading and abilities, not frame-exact timing.
+Limits: a 1 to 3 s reaction at x3 is 3 to 9 s of game time. That suits buying, upgrading and abilities, not frame-exact timing.
 `near` can take 10 s on a hard spot, so after this change the probing would be the slowest step, not Claude.
 
 The Skydive evidence is one Easy game on a beginner map with gaps between checks. The engine had already won the same map
