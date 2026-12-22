@@ -24,6 +24,35 @@ Date: 2026-11-02. Web research only, no game control. Trust levels: B = fan/guid
 - Place so the range circle covers the track bend; check the circle before the click.
 - Monkey Village buff shows as a buff icon on affected towers; camo needs detection (Lead-pop and camo-seeing upgrades, Village Radar Scanner, etc.).
 
+## Update 2026-12-22: Tower Placement Snapping, and why our towers had gaps
+
+**The setting.** Tower Placement Snapping, under Settings > Accessibility > advanced options (Jack, 2026-12-22). Added in
+version 49.0, so v57.4 should have it. Fan wikis, read through search summaries because both refused to load, say it holds the
+tower at the last valid spot when the pointer moves onto an invalid one, and releasing places it there. The two wikis word
+it slightly differently. Not tested in our game: whether it works with hotkey and click, and whether it is on. It is
+separate from Nudge Mode, and the two can be combined [bloon.games]. Settings are Jack's to change.
+
+**Jack's rule.** Put each tower against as many touching surfaces as possible (other towers, walls, track edge) by
+moving a pixel at a time. Equal circles pack best as hexagons, and touching two things each time gets there on its own.
+
+**What the engine does today.** Hotkey (the hero from its card), move the pointer, one left click, then check the cancel X, the cash
+and the spot. It never drags: `Engine.drag` exists and nothing calls it. `near` accepts the asked point as soon as it is legal,
+so it never closes a gap. In the November session's log 22 of 27 `near` placements landed exactly where asked; the other five
+moved 6 to 40 points and took 23 to 79 probes at about 0.2 s each. When it does search, it backs along one of 12 directions to
+within 2 to 5 points, so it ends up beside one surface, not two.
+
+**Why a better model does not fix it.** Opus 5.6 and Sonnet 5.6 point at towers with a median error of 12 and 8 points
+([measurements](2026-12-21-real-time-control-skydive-freefall-claude.md)). Touching needs about 1 or 2.
+
+**Proposed, not built: a "tuck" action.** The player picks the tower, the area and what to touch. The engine then:
+1. keeps exact positions of the towers it placed, with footprints from `towers.json`
+   (r6 small, r7 medium, r8 large, r11 XL; at about 4 points per unit two Druids touch at about 56 points between centres);
+2. works out the points where the new circle touches two neighbours, or one neighbour and a wall or track edge;
+3. tries those first, moves in 1 point steps until the outline turns red, and backs off one step;
+4. clicks, then checks as it does now.
+Coverage comes first: a tight spot that reaches less track is worse. The 4 points per unit scale is rough and needs
+measuring in game, and square footprints (Farm, Ace, Heli) need their own rule.
+
 ## Automation (my inference, C)
 
 A bot should not teleport the mouse. Procedure:
