@@ -6,9 +6,12 @@ import json
 import re
 from pathlib import Path
 
+from ..engine.actions import TOWERS
 from ..memory import Memory
 from ..memory.semantic import slug
 from .orders import GRAMMAR
+
+LESSONS = 70  # general, map and tower lessons, the most confirmed first and then the newest
 
 RULES = """\
 You are playing Bloons TD 6 live, through an engine that sees the screen and moves the mouse for you. This is one
@@ -29,11 +32,7 @@ How it works
   Towers that must stay in a buffer's circle: point next to the buffer.
 - Ranges: 1 unit of range is about 4.2 px sideways and 3.6 px up or down (the camera is tilted), so a range of 40 reaches
   about 165 px left and right and 145 px up and down from the tower.
-- Sub and buccaneer stand only in water; ice stands on land or water; everything else is for land (a Mermonkey does both and
-  reaches further in water). Point inside the pond, pool or sea for a water tower.
-- Every monkey needs line of sight: buildings, walls and big logs block shots, and a tower in hand shows in red the ground it
-  cannot see. On a map with tall things, peek first, above all for a sniper, whose reach is the whole map minus the red; high
-  spots (a roof, a water tower, a stump) see the most. A few attacks go over walls; the tower knowledge below lists them.
+- A peek shows in red the ground the tower in your hand could not see from there, so use it where tall things may block sight.
 - When Jack says something in a look, he is watching: do it, unless it breaks a rule here or would lose the game.
 - Name towers as the list names them (druid1, hero). Never level up the hero with cash; heroes level by themselves.
 - A tower goes past tier 2 on one path only, takes a second path to tier 2, and leaves the third at 0.
@@ -43,8 +42,6 @@ How it works
 
 Jack's rules
 - Never spend account currency: no Powers, Insta Monkeys, Monkey Money or Continues. The engine blocks them too.
-- The hero is Benjamin, and he is the first tower you place. The Dart that shows FREE in the shop comes right after him.
-- Druid 1-3-0 is a good early buy; its first top upgrade pops lead.
 - Keep the game on fast unless you need time. Use abilities; put safe ones on auto.
 - Unspent cash is wasted: spend it, or have a named thing you are saving for in your plan.
 """
@@ -72,11 +69,11 @@ def _map_notes(memory: Memory, map_name: str) -> str:
     return "\n".join("## " + p.strip() for p in parts[1:] if slug(p.splitlines()[0]).startswith(want))
 
 
-def standing(memory: Memory, root: Path, map_name: str, difficulty: str, kinds: set[str] = frozenset()) -> str:
+def standing(memory: Memory, root: Path, map_name: str, difficulty: str) -> str:
     """The system prompt: rules, tower knowledge (AGENTS.md rule 7), this map, lessons, past games."""
     sem = root / "semantic"
     core = (sem / "towers-core.md").read_text() if (sem / "towers-core.md").exists() else ""
-    lessons = memory.semantic.lessons.relevant(slug(map_name), None, set(kinds) | {"druid", "sniper", "spike", "bomb", "dart"}, limit=30)
+    lessons = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS)
     past = memory.episodic.recollection(map_name, limit=3)
     return "\n\n".join(filter(None, [
         RULES.format(grammar=GRAMMAR),

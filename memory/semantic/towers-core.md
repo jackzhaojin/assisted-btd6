@@ -38,8 +38,8 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 | Glue (glue) | Slows so every other tower's damage counts; the cheap blimp slow | 2-2-0 / 2-3-0; 0-2-3 MOAB Glue ($5,255); 1-4-0 Glue Strike | No damage at base; glue lasts shorter since v57.0 |
 | Desperado (none) | Cheapest camo, long-range hitscan opener; 3-0-0 Big Iron pops lead since v56.0 | 0-1-0 ($450); 3-0-0 ($1,900); 5-2-0 | Locked on the Apple Arcade account; no hotkey |
 | Sniper (sniper) | Global range but only with line of sight: while it is in hand the game draws red where walls or buildings block it (Jack), so look before dropping it; 1-0-0 normal damage (lead, black, purple), 0-1-0 camo, 3-0-x ceramics, 4-x-x Maim MOAB stuns blimps, 2-5-0 Supply Drop cash. This account's proven carry with Silas | 1-0-0 ($700); 0-1-0 ($600); 2-3-0; 4-0-2 / 4-2-0; 2-5-0 | One target per shot until 0-2-0 shrapnel. Since v57.1 0-4-x and 0-5-x bullets are sharp (no lead) without 1-x-x |
-| Sub (sub) | Water maps: homing early damage and spam; 3-0-x strips camo; 2-x-x Advanced Intel shoots what any other tower can see, in effect global range (Jack: 2-0-3 and 2-0-4 are very strong) | 2-0-3 ($3,505); 2-0-4; 0-2-0 lead; 3-0-1 | Water only; no lead or camo at base; falls off late |
-| Buccaneer (buccaneer) | Water maps: fires from both sides, so moor it with road on both; Grape Shot early where the track wraps the boat, Destroyer mid, Monkey Pirates hooks blimps, Merchantman income | 0-1-0; 3-2-0 Destroyer; 1-4-0 / 2-4-0 Pirates; 0-2-3 | Water only |
+| Sub (sub) | Water maps: homing early damage and spam; 3-0-x strips camo; 2-x-x Advanced Intel also hits anything inside your other towers' range circles, so it covers wherever they stand (Jack: 2-0-3 and 2-0-4 are very strong); whether a Sniper lends it the whole map is untested | 2-0-3 ($3,505); 2-0-4; 0-2-0 lead; 3-0-1 | Water only; no lead or camo at base; falls off late |
+| Buccaneer (buccaneer) | Water maps: fires from both sides, so moor it with road on both; from 4-0-0 Aircraft Carrier its planes chase bloons over the whole map and over walls (Jack; stat sheet: infinite range), with 4-2-0 they also pop lead; Grape Shot early where the track wraps the boat, Destroyer mid, Monkey Pirates hooks blimps, Merchantman income | 0-1-0; 3-2-0 Destroyer; 1-4-0 / 2-4-0 Pirates; 0-2-3 | Water only |
 | Ace (ace) | Flies over walls; Fighter Plane for MOABs; Spectre / Flying Fortress late | 3-0-0; 2-0-3 / 2-0-4; 4-0-2 | $800 base, big runway, misses early |
 | Heli (heli) | Mobile all-type damage on single-lane maps; lead at 3-0-0, camo at 0-2-0; MOAB Shove stalls blimps | 3-0-2 / 3-2-0 ($5,150); 4-0-2; 0-0-3 | Defaults to Follow Mouse and chases your cursor: set Lock in Place or Patrol Points, or buy 2-0-0 Pursuit. Shove no longer moves ZOMGs (v57.0) |
 | Mortar (mortar) | Global splash on a point you choose; pops lead; 0-0-1 camo (v56.0); 0-0-3 Signal Flare strips camo for the whole team | 0-0-1 ($800); 0-0-3 ($2,300); 0-3-2; 2-4-0 Artillery | Must be aimed and re-aimed; base explosive misses black (0-3-0 Heavy Shells turns it normal) |
@@ -84,7 +84,11 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
   tower is in hand, or selected, the game paints red the ground it cannot see. A Sniper's reach is the whole map minus the red, so
   put it on something high: on top of the water tower on Middle of the Road there was no red, behind a building most of the map
   was. These go over walls: Wizard from 1-0-0 (Guided Magic), Etienne's drones, Alchemist potions, Druid lightning and the 1-3-0 vines,
-  Boomerang glaive ricochet, Spike Factory, Ace, Mortar; Super Monkey 0-0-2 only with the X-ray Ultra knowledge.
+  Boomerang 3-0-0 ricochet, Spike Factory, Ace, Mortar, Aircraft Carrier planes, Sub 0-3-0 missiles; Super Monkey 0-0-2 only with the
+  X-ray Ultra knowledge.
+- **Whole map**, by themselves: Sniper (walls block it), Druid x-3-0 vines and Carrier planes (walls do not). Mortar and Dartling reach
+  anywhere but must be aimed. Etienne's drones stay in his circle. Full table with costs and sources:
+  knowledge/2026-12-22-global-range-and-line-of-sight.md.
 - Water: Sub and Buccaneer stand only in water. Ice Monkey and Mermonkey stand on both; put a Mermonkey in water for its longer
   range. Water makes a map easier, so many expert maps have none; where there is some, use it (Jack).
 - Locked upgrades: each tier needs tower XP; an upgrade can be greyed out even with the cash.

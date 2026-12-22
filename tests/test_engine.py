@@ -382,3 +382,25 @@ def test_golden_bloon_popup_ok_is_clickable():
     f = frame_with([("golden_bloon_popup.jpg", (0, 0))])
     assert perceive.danger(f) is None
     assert perceive.find(f, "OK")
+
+
+def test_a_tower_the_game_moved_back_is_found_by_its_outline():
+    """Tower Placement Snapping parks the held tower at the last legal spot; its place is read from the picture."""
+    from types import SimpleNamespace
+
+    from assisted_btd6.engine.placement import find_ghost, ghost_mark
+
+    def frame(at=None):
+        rgb = np.full((900, 1440, 3), (120, 190, 40), np.uint8)
+        rgb[330:340, 900:960] = 255  # something white that belongs to the map
+        if at:
+            yy, xx = np.mgrid[0:900, 0:1440]
+            d = np.hypot((xx - at[0]) / 26, (yy - at[1] + 14) / 32)
+            rgb[(d > 0.92) & (d < 1.05)] = 255
+        return SimpleNamespace(rgb=rgb)
+
+    base = frame()
+    mark = ghost_mark(base, frame((980, 300)), 980, 300)
+    x, y, share = find_ghost(base, frame((937, 338)), mark, (898, 373))
+    assert abs(x - 937) <= 1 and abs(y - 338) <= 1 and share > 0.8
+    assert find_ghost(base, base, mark, (898, 373)) is None  # nothing there: do not guess

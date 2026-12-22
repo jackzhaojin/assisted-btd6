@@ -198,7 +198,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L120] (do, tower:buccaneer, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Boats are super strong when they can use both sides of the water. On The Cabin, Jack dropped a Monkey Buccaneer in the middle of the pond beside the bridge (about the lake centre), where its range reaches the path on both sides of the water. Buccaneer 3-2-0 (Destroyer + Hot Shot) can be good; a 4-2-0 Aircraft Carrier was dropped there as well. Look for water with track on both sides, and put a Buccaneer in the middle of it.
 - [L178] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) Boats are strong wherever there is water: the Buccaneer fires from both sides, so moor it with road on both sides.
 - [L184] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) After buying 4-2-0 Aircraft Carrier, a plane was seen over the left cluster about 470 px from the boat, so its planes reach far beyond the pond. That fits Jack's idea of global range but does not prove it.
-- [L189] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) A 4-2-0 Aircraft Carrier's planes leave its range circle, and the 0-2-0 Hot Shot crosspath gives them burning grapes that pop lead.
+- [L189] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) A 4-x-x Aircraft Carrier's planes chase bloons over the whole map and over walls (infinite range in the stat sheet); the boat's own guns keep their normal circle. With 0-2-0 Hot Shot the planes also fire burning grapes that pop lead.
 
 ## tower:dart
 
@@ -257,7 +257,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:sub
 
 - [L012] (do, tower:sub, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Monkey Sub with Advanced Intel (2-0-x) shoots any bloon another tower can see, so next to an infinite-range Sniper even a Sub in a tiny pond covers the whole map. Sub 2-0-4 plus Sniper 4-2-0 and Brickell won In The Loop Easy with no leaks.
-- [L179] (fact, tower:sub, +0/-0, seen 2026-12-22, 58.2) The Sub's top path tier 2 (2-0-x Advanced Intel) lets it hit whatever any other tower can see, in effect global range. 2-0-3 and 2-0-4 are very strong.
+- [L179] (fact, tower:sub, +0/-0, seen 2026-12-22, 58.2) The Sub's top path tier 2 (2-0-x Advanced Intel) lets every attack hit bloons inside the range circles of your other towers, so it covers wherever they stand. 2-0-3 and 2-0-4 are very strong (Jack). Whether a Sniper lends it the whole map is not settled: test with one Sniper and nothing else near a far lane.
 
 ## tower:village
 

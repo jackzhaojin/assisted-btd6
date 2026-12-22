@@ -125,6 +125,8 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     stamp = time.strftime("%Y%m%d-%H%M%S")
     diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
     (diary.dir / "system.md").write_text(system)
+    if not resume:
+        heard()  # words left over from an earlier game are not meant for this one
     empty = tempfile.mkdtemp(prefix="btd6-live-")
     cli = shutil.which("claude")
     mind = mind or ClaudeMind(system, model, effort, empty, cli)

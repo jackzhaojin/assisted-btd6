@@ -376,6 +376,10 @@ def test_standing_instructions_carry_the_knowledge_and_the_rules():
     assert "place TOWER X Y" in text and "Never spend account currency" in text
     assert (ROOT / "memory/semantic/towers-core.md").read_text()[:200] in text
     assert "Tree Stump" in text and "LESSONS FROM EARLIER GAMES" in text and len(text) < 60_000
+    # Play knowledge comes from memory, not from the code (rule 1): the hero lessons must arrive that way.
+    lessons = Memory.open(ROOT / "memory").semantic.lessons
+    assert all(lessons.get(i).text in text for i in ("L166", "L142", "L186", "L188"))
+    assert "Benjamin" not in brief.RULES and "Druid" not in brief.RULES
 
 
 def test_round_threats_are_flagged():
