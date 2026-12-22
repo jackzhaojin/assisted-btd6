@@ -124,6 +124,40 @@ The Skydive evidence is one Easy game on a beginner map with gaps between checks
 on Easy ([2026-11-03](../memory/episodic/2026-11-03-4130-tree-stump-easy-engine-fullscreen/summary.md)), so what Skydive showed is pace and
 simplicity, not stronger play.
 
+## Update 2026-12-22: the live player design, checked
+
+Visual explainer for Jack (private): https://claude.ai/artifact/4wxJJgHtZFG9f8WrKuAuan. Nothing is built.
+
+**What the November engine player did** (Claude Code session on Opus 5.5, six games on 2026-11-08, from the session log): 10.0 to
+13.5 minutes a game, 21 to 81 steps, median gap of about 5 s between steps. In the two quickest games a step averaged 24 s, because
+rounds ran inside it, and 8.5 of 10 minutes was the game itself. So the gain to expect is acting mid-round, not shorter games.
+
+**New measurements, Opus 5.6, low effort, `towers-core.md` loaded, plan login, saved frames:**
+- One open session on its own, 36 looks: 0.79, 0.73 and 0.76 s median to the first command for each third, slowest 1.07 s. It did not slow
+  down as the session grew to 75,000 tokens. The 13 frames repeated.
+- 160 looks, a game's worth, in 8 sessions of 20 with other tests running (about ten sessions at once): 1.55 s median, 2.12 s 90th percentile, 5.90 s slowest.
+- Those 160 looks cost $3.30 at list prices (294,476 new, 4,380,694 cached and 3,165 written tokens, 1 hour cache writes). The weekly
+  plan meter read 34% before and after. It moves in whole percents, so this is a coarse check.
+- Plain command lines beat tool calls: about 1 s to the first order against 2.0 and 2.6 s in two runs of 8, whole turn 5 to 6 s.
+- `interrupt()` works mid-answer: three tests stopped at once (`error_during_execution`) and began the next answer in 0.64 to 0.86 s.
+
+**Design that follows:** one open Opus 5.6 session; text state on every look, a picture on change; one to three command lines per
+reply, run through the engine's gate as they stream; interrupt for urgent events; deeper thinking between rounds in the same session.
+Tower snapping is a separate module in the engine and works with any player.
+
+**Supporting research:**
+- Anthropic's Project EVE [13]: a scaffold handled actions too fast for the model, the model kept planning. Teams on a scaffold written by
+  Fable 5 never lost a ship in the tutorial, and scaffolds were reliable only in situations seen while they were built. No latency figures.
+- RealtimeBench [14]: on a live clock a 0.52 s model averaged 13.51 points and an 18.97 s model 1.51; with games paused the
+  slower one won in five of six game types.
+- No source showed live video going into Claude. Gemini Live takes at most 1 frame a second [15].
+- The app shows the plan as Ultra. Ultra includes $200 of API credits a month if claimed [16], usable only with an API key, which project
+  rule 5 rules out. Those credits would open the API's computer toolset (several actions per reply) and message threads.
+- One blog quotes 0.18 and 0.28 s per response for Skydive, third-party and unconfirmed [17].
+
+**Open:** whether fast orders are good orders, behaviour in a live game, and how much the engine may repeat on its own. Suggested limit:
+safety checks and repeating an order Claude already gave, never choosing what to build (rule 1).
+
 ## Sources
 
 Read 2026-12-21. Web pages were read through a fetch agent; repositories through the GitHub API.
@@ -140,3 +174,8 @@ Read 2026-12-21. Web pages were read through a fetch agent; repositories through
 10. https://code.claude.com/docs/en/computer-use
 11. https://platform.claude.com/docs/en/models/overview
 12. Anthropic's Sonnet 5.6 migration guidance, read from the `claude-api` skill bundled with Claude Code
+13. https://www.anthropic.com/research/project-eve-claude-plays-mmorpgs (read 2026-12-22, as are the rest)
+14. https://arxiv.org/abs/2610.20665
+15. https://aistudio.google.com/docs/live-api/capabilities
+16. https://support.claude.com/en/articles/17154008
+17. https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/
