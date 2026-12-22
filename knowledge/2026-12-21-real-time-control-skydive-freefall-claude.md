@@ -67,12 +67,35 @@ Seconds until the first complete command line, median (min-max):
 | New process per look, picture, low effort (n=5) | 3.93 (2.50-4.89) | 3.06 (2.72-3.56) | 3.24 (1.03-3.97) |
 | One open session, picture, low effort (n=5) | 1.99 (1.33-2.87) | 2.27 (1.73-3.81) | 2.32 (0.83-2.40) |
 | One open session, text state only, low effort (n=5) | 1.08 (0.97-1.75) | 1.12 (0.81-2.09) | 1.53 (1.21-1.93) |
-| One open session, picture, thinking off (n=10) | 1.80 (0.73-3.60) | not run | 0.95 (0.78-3.97) |
+| One open session, picture, thinking off requested (n=10) | 1.80 (0.73-3.60) | not run | 0.95 (0.78-3.97), see below |
 
 - Opus 5.6 at medium effort, picture, open session: 0.97 (0.83-3.68), n=5.
 - The rows above used a three-sentence prompt. With `towers-core.md` loaded, as rule 7 requires, low effort, picture, open
   session, n=8: Opus 5.6 1.57 (0.90-6.33), Sonnet 5.6 2.56 (1.50-4.17). This is the closest to real play.
-- Small samples: read them as "about 1 to 3 s, sometimes 4 to 6", not as a ranking of models or effort levels.
+- Opus 5.6 and Sonnet 5.6 cannot turn thinking off [11]. The Opus run above still answered, so Claude Code must not have
+  passed the setting on. Treat that cell as an ordinary run. Effort is the control.
+- Small samples: read this table as "about 1 to 3 s, sometimes 4 to 6". The next section is the fair comparison.
+
+### Sonnet 5.6 or Opus 5.6 (2026-12-21, late evening)
+
+Both models at the same time, low effort, `towers-core.md` loaded, 12 different saved frames at 1440x900 (Bloody Puddles, Infernal,
+Sanctuary), two open sessions each. Run through the Claude Agent SDK on the Max login, no API key.
+
+| | Opus 5.6 | Sonnet 5.6 |
+|---|---|---|
+| First command, median of 24 | 1.02 s | 2.01 s |
+| 90th percentile / slowest | 1.33 / 1.93 s | 2.51 / 3.09 s |
+| Tokens written per reply, median | 19 | 160 |
+| Same, with Anthropic's "Use zero thinking" line [12] | 0.90 s, slowest 1.14 | 1.35 s, slowest 2.25 |
+| Replies in the right format and within cash (of 48) | 48 | 46 (two overspent) |
+| Placed towers found on two boards, three tries each | 33 of 33, median 12 px off | 33 of 33, median 8 px off |
+
+- Anthropic rates Sonnet "Fast" and Opus "Moderate" [11]. Here Opus is quicker because at low effort it mostly answers straight
+  away, while Sonnet thinks first. Anthropic's own note says latency depends on thinking effort.
+- On four frames checked by eye, two Sonnet picks were clearly illegal (on the jeep, over lava) and no Opus pick was. Whether the
+  buys were good strategy was not judged.
+- Sonnet costs half as much per token ($2/$10 against $4/$20 per million). How fast each uses up the Max plan was not measured.
+- Pick: Opus 5.6 at low effort for live play. Keep the model a setting and retest, since both came out that day.
 - The API reported the requested model as the one that answered (checked for all three), although the CLI logged "unrecognized_model".
 - Haiku sometimes wrote the placeholder word TOWER instead of a tower. Whether any reply was a good move was not judged.
 - Each picture turn adds about 1,300 tokens to the session, so a long game needs a fresh session every few rounds.
@@ -115,3 +138,5 @@ Read 2026-12-21. Web pages were read through a fetch agent; repositories through
 8. https://code.claude.com/docs/en/legal-and-compliance
 9. https://code.claude.com/docs/en/fast-mode
 10. https://code.claude.com/docs/en/computer-use
+11. https://platform.claude.com/docs/en/models/overview
+12. Anthropic's Sonnet 5.6 migration guidance, read from the `claude-api` skill bundled with Claude Code
