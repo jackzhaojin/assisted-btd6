@@ -212,7 +212,7 @@ Matches the v45.3 sheet in `heroes.md` (Heartstopper L3, Totem L7, MOAB Hex L10)
 
 ## Etienne, Drone Operator
 
-Remote-controlled drone that chases bloons anywhere.
+Remote-controlled drones that chase bloons over walls, but inside his range circle of about 55 to 60, not anywhere (stat sheet and wiki summaries, checked 2026-12-22, trust medium).
 
 - L1: a drone flies around shooting bloons.
 - L2: more range; **monkeys in his radius get 10% more range**.

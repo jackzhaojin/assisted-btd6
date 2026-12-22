@@ -6,7 +6,7 @@ everywhere. The game on this account was v58.2 on this date.
 
 ## Short answer
 
-- **Aircraft Carrier: right about the planes, not about the boat.** From 4-0-0 the three planes have infinite
+- **Aircraft Carrier: partly right. True for the planes, not for the boat's own guns.** From 4-0-0 the three planes have infinite
   range in the stat sheet and chase bloons anywhere, over walls. They do not stay in a circle around the boat.
   The boat's own guns still reach only 60 (71 with 4-0-1 or 4-0-2). Destroyer (3-0-0) has no planes.
 - **Limits of the planes:** no camo without x-x-2, no lead except with 4-2-0 fire grapes, and they miss a lot when
@@ -16,7 +16,7 @@ everywhere. The game on this account was v58.2 on this date.
 - **Whole map but blocked by walls:** Sniper and Dartling.
 - **Ignores walls but normal range:** Wizard 1-x-x, Boomerang 3-x-x, Druid 2-x-x lightning, Alchemist, Spike Factory,
   Sub 0-3-x missiles, Obyn.
-- **Correction to our own notes:** a Sub with Advanced Intel next to a Sniper is probably NOT global. Intel uses the
+- **Doubt about our own notes:** a Sub with Advanced Intel next to a Sniper is probably NOT global. Intel uses the
   small circle drawn around the other tower, and the Sniper's drawn circle is tiny. See "Conflicts" below.
 
 ## The Carrier in detail
@@ -50,7 +50,7 @@ How to read it:
 
 | Tower and upgrade | Reach | Needs line of sight? | What it cannot hit | Cost on Medium | Source and trust |
 |---|---|---|---|---|---|
-| Sniper 0-0-0 | whole map, by itself | yes | lead until 1-0-0, camo until 0-1-0 | $350; $700; $600 | [S v53.1] [G] high |
+| Sniper 0-0-0 | whole map, by itself | yes | lead until 1-0-0, camo until 0-1-0 | $350; 1-0-0 $700; 0-1-0 $600 | [S v53.1] [G] high |
 | Mortar 0-0-0 | whole map, aimed at a spot you pick | no | camo until 0-0-1, black until 0-3-0 | $600; 0-0-1 $800; 0-0-3 $2,300 | [S v53.2] [N v14] high |
 | Dartling 0-0-0 | whole map along the aim line | yes | lead (0-3-0 fixes it), camo until 0-1-0 | $850; 0-1-0 $1,100; 0-3-0 $6,550 | range [S v52.1] high; walls [N v30] medium |
 | Dartling 0-0-4 BADS | huge: 130, not whole map | partly: taller, sees over some obstacles | camo without x-1-x, lead | $17,200 | [S v52.1] high; height [W] low |
@@ -112,7 +112,7 @@ How to read it:
 | Ace 0-4-0 Ground Zero | whole screen, 700 damage, 35 s | no | nothing named; hits camo | $18,250 | [S v52.0] [R] high |
 | Village 0-4-0 / 0-5-0 Call to Arms | buffs every tower on screen | does not apply | - | $30,950; $70,950 | [S v52.2] [R] high |
 | Mortar 0-5-0 Pop and Awe | whole screen, 60 s | no | nothing named; hits camo | $46,900 | [S v53.2] high |
-| Bomb 0-0-5 Bomb Blitz | whole screen, fires by itself when a life is lost | no | nothing named; hits camo | $34,075 | [S v53.1] high |
+| Bomb 0-0-5 Bomb Blitz | passive, not pressed: whole screen when a life is lost, once per round since v57 | no | nothing named; hits camo | $34,075 | [S v53.1] high, once per round [R] |
 | Super 0-0-4 Darkshift | moves the tower anywhere; its attack stays 57 | does not apply | - | $67,855 | [S v52.2] high |
 | Mermonkey 0-4-0 Ice Jet (locked) | whole map for 3 s, 45 s | bounces off walls, so they do stop it | white | $10,725 | [S v55.2] high |
 | Desperado 0-4-0 Marked to Pop (locked) | whole map, 45 s | not confirmed | - | $9,800 | [S v49.3] high |
@@ -137,13 +137,14 @@ How to read it:
 | Ezili L10 MOAB Hex | whole map, one blimp | not confirmed | non-blimps; BAD until L20 | $550 | [S v45.3] [G] high |
 | Churchill L10 MOAB Barrage | the 10 strongest blimps on screen | not confirmed | non-blimps | $2,000 | [S v44.1] high |
 | Brickell L10 / L19 | Mega Mine goes on any water you pick; L19 Naval Tactics reaches every water tower | Mega Mine blast no since v33 | Mega Mine triggers on blimps | $900 | [G] [N v33] high |
-| Geraldo L1 | normal: 40, but his items can be placed anywhere; Hot Sauce goes through walls | Hot Sauce no | - | $750 | [S v44.1] high |
+| Geraldo L1 / L8 | normal: 40 to 45, but turrets, idols and nails can be placed anywhere; L8 Hot Sauce goes through walls | Hot Sauce no | - | $750 | [S v44.1] high |
 | Quincy | normal: 50, arrows jump 50; L10 storm 100, not whole map | yes by default | lead; camo until L5 | $540 | [S v52.2] high |
 | Pat Fusty | short: 24 to 30; L3 roar matches his circle | yes by default | - | $800 | [S v45.3] [N v54, v55] high |
 
 ### Easy to mistake for global or wall-ignoring
 
 - Super 0-4-0 Tech Terror: its ability is a 70 circle, not the screen (0-5-0 is 120) [S v52.2] high.
+- Village 0-0-4 Monkey City: its income boost works in its range only [R] high.
 - Quincy's Storm of Arrows (100), MOAB Press (57), BADS (130), Apache rockets (84), Etienne's drones (his circle).
 - Dart 3-0-0 Spike-o-pult and up: the balls bounce off walls, they do not pass through [S v53.1] high.
 - Dartling 0-4-0 Rocket Storm: fired through walls until v30, not since [N v30] high.
@@ -163,12 +164,14 @@ it comes from the 3,500,000-pop Gift Box.
 
 ## Conflicts found
 
-- **Advanced Intel plus Sniper.** `towers-core.md`, `towers-military.md`, L012 and L179 say this pair covers the whole
-  map. Search summaries of both wikis say Intel only uses the drawn circle of the other tower, so Sniper, Mortar,
-  Dartling and Ace add almost nothing. The stat sheets do list a small "dummy" circle for each of them: 20 for Sniper and
-  Dartling, 30 for Mortar, 22 for Ace. The In The Loop win does not prove the pairing: the Sub's own 52 circle already
-  covered several lanes there. Trust in the correction: medium until tested. What still holds: Intel is strong when
-  many normal-range towers are spread along the track.
+- **Advanced Intel plus Sniper.** `towers-military.md` (the Advanced Intel bullet and the agent note about pairing with a
+  Sniper) and lesson L012 say this pair covers the whole map. Search summaries of both wikis say Intel only uses the
+  drawn circle of the other tower, so Sniper, Mortar, Dartling and Ace add almost nothing. The stat sheets do list a
+  small "dummy" circle for each of them: 20 for Sniper and Dartling, 30 for Mortar, 22 for Ace. The In The Loop win does
+  not settle it, because nobody checked which bloons the Sub reached through the Sniper alone. Trust in the correction:
+  medium until tested.
+- **Advanced Intel in general still holds.** It covers the track wherever the circles of your other towers do, as
+  `towers-core.md` and L179 now say (both were reworded on 2026-12-22 and call the Sniper case untested).
 - **Etienne.** `heroes-in-game.md` says his drone chases bloons anywhere. The sheet and the wiki say inside his circle.
 - **Rosalia.** Her old sheet says she shoots over walls from L7. The v58.0 rework lists only both weapons, faster
   pursuit and whole-map pursuit for that ability.

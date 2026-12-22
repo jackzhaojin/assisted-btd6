@@ -107,7 +107,7 @@ Military is the long-range and specialist category: global or near-global attack
 
 **Why and when people build it**:
 - **Early game on water maps**: "Dart + Sub starts work on many maps" (#Ouch, Bloody Puddles), a solo Sub start works on Flooded Valley and Erosion; early Subs build toward 2-0-2 [v57 wiki tower page] [trust: medium]. Homing darts mean placement matters less than for darts, but homing is "hard to predict" on harder maps.
-- **Advanced Intel (2-x-x)** lets the Sub shoot anything inside another tower's range; with a Sniper (infinite range) that is effectively global, which is why 2-0-4 "can grant infinite range" [v52.2] [trust: medium]. Camo only if the vision-sharing tower sees camo. This is how the account covered every lane of In The Loop from a small pond [episodic 2026-11-01] [trust: high for this account].
+- **Advanced Intel (2-x-x)** lets the Sub shoot anything inside another tower's range; with a Sniper (infinite range) that is effectively global, which is why 2-0-4 "can grant infinite range" [v52.2] [trust: medium]. Camo only if the vision-sharing tower sees camo. This is how the account covered every lane of In The Loop from a small pond [episodic 2026-11-01] [trust: high for this account]. **Doubt, 2026-12-22:** wiki summaries say it borrows only the small circle drawn around the Sniper, so the pairing may not be global; untested, see knowledge/2026-12-22-global-range-and-line-of-sight.md.
 - **Decamo**: 3-0-0 Submerge and Support is "a cheap and solid de-camo tower, working best around bends"; on maps without bends a global decamo like Signal Flare is better; unsubmerge it on rounds without camo [v54.3] [trust: medium]. 4-0-1 Bloontonium Reactor is a multi-purpose early-mid tower with near-instant DDT decamo and -15% ability cooldowns for water towers [v53.2] [trust: medium].
 - **Mid-game damage**: 2-0-3 Triple Guns is cost-ineffective alone but space-saving and strong with Berserker Brew; 2-0-4 Armor Piercing Darts carries mid-game with brew but falls off after R62 [v49.3-v52.2] [trust: medium]. 2-3-0 / 0-3-1 Ballistic Missile is good on clumps (40 pierce, ignores walls) but cannot hurt black/zebra [v54.3] [trust: medium].
 - **BAD and boss burst**: 0-4-0 First Strike does 10,000 + 350 splash on the strongest bloon; bought during R99 in CHIMPS to one-shot a damaged R100 BAD; instakills Bloonarius/Vortex tiers [v57.2] [trust: medium]. 5-0-1 Energizer is a hero-XP/ability-cooldown support (Brickell, Psi, Churchill, Sauda) mostly for freeplay and bosses [v51.0] [trust: medium].
@@ -154,7 +154,7 @@ Military is the long-range and specialist category: global or near-global attack
 **Agent notes**:
 - Water only: the placement circle shows red on land. Small footprint, fits tiny ponds.
 - 3-0-0 auto-switches to Submerge when bought; it stops shooting while submerged. Toggle it off on rounds with no camo, on for camo rounds (needs remembering).
-- Advanced Intel needs other towers' ranges over the lanes; pair with a Sniper for global reach, and with a camo-seeing tower for camo.
+- Advanced Intel needs other towers' ranges over the lanes; pairing with a Sniper for global reach is in doubt (see above), so count on normal-range towers along the track, and pair with a camo-seeing tower for camo.
 - First Strike: ability key; aims itself at the strongest bloon. Will not fire with no bloon on screen.
 - XP: Intel 750, Submerge 2,250, Heat-tipped 600, Airburst 1,000, Triple Guns 2,750, AP Darts 10,000, Reactor 11,000, First Strike 20,000 (account Sub XP reported very high).
 
