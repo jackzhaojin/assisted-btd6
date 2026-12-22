@@ -236,12 +236,17 @@ def changed(a: Frame, b: Frame, box: tuple[int, int, int, int]) -> float:
     return float(np.abs(pa - pb).mean())
 
 
+def _hires_box(frame: Frame, k: float, x0: int, y0: int, x1: int, y1: int) -> np.ndarray:
+    """A box of the sharp frame as integers. Cropped before converting: turning the whole Retina frame
+    into 64-bit integers to look at one button took longer than reading the HUD."""
+    return np.asarray(frame.hires.crop((int(x0 * k), int(y0 * k), int(x1 * k), int(y1 * k)))).astype(int)
+
+
 def speed(frame: Frame) -> str:
     """'fast' or 'normal' from the fast-forward button's glow (bottom right). Measured on the
     1440x900 layout: the green around the arrows has mean red 126 at normal speed, 156 fast."""
     k = frame.hires.width / frame.image.width
-    a = np.asarray(frame.hires).astype(int)
-    c = a[int(791 * k):int(833 * k), int(1358 * k):int(1420 * k)]
+    c = _hires_box(frame, k, 1358, 791, 1420, 833)
     g = c[(c[:, :, 1] > 150) & (c[:, :, 0] < 235)]
     if len(g) < 50:
         return "unknown"
@@ -266,8 +271,7 @@ def play_state(frame: Frame) -> str:
     """'idle' (between rounds: one play triangle), 'normal' or 'fast' (a round is running:
     two arrows, glowing when fast), or 'unknown'."""
     k = frame.hires.width / frame.image.width
-    a = np.asarray(frame.hires).astype(int)
-    c = a[int(795 * k):int(830 * k), int(1360 * k):int(1418 * k)]
+    c = _hires_box(frame, k, 1360, 795, 1418, 830)
     white = (c[:, :, 0] > 225) & (c[:, :, 1] > 225) & (c[:, :, 2] > 225)
     cols = white.sum(0) > 3 * k
     runs, prev = 0, False

@@ -1,0 +1,343 @@
+"""The live player against a simulated game and a scripted mind: orders run as they arrive, bad news cuts
+a slow answer off, nothing illegal or unaffordable is sent, and the player never picks a build itself."""
+
+from __future__ import annotations
+
+from collections import deque
+from pathlib import Path
+
+import pytest
+
+from assisted_btd6.engine.actions import Result
+from assisted_btd6.engine.perceive import Hud
+from assisted_btd6.live import brief
+from assisted_btd6.live.board import Board, Prices, Tower, allowed
+from assisted_btd6.live.hands import Sight
+from assisted_btd6.live.mind import Done, Line
+from assisted_btd6.live.orders import Unclear, parse
+from assisted_btd6.live.player import Pace, Player
+from assisted_btd6.memory import Memory
+
+ROOT = Path(__file__).resolve().parents[1]
+TOWERS = ROOT / "memory" / "semantic" / "towers.json"
+
+
+# -- orders ---------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("line, verb, checks", [
+    ("place druid 560 300", "place", {"tower": "druid", "x": 560.0, "y": 300.0}),
+    ("1. place Dart Monkey (300, 420)", "place", {"tower": "dart", "x": 300.0}),
+    ("- place ben 700 300", "place", {"tower": "hero"}),
+    ("place spike factory 1168 359", "place", {"tower": "spike"}),
+    ("up druid1 3", "up", {"tower": "druid1", "path": 3, "n": 1}),
+    ("upgrade sniper2 path 1 x2", "up", {"tower": "sniper2", "path": 1, "n": 2}),
+    ("`start`", "start", {}),
+    ("auto 1 2 2 3", "auto", {"keys": (1, 2, 3)}),
+    ("auto off", "auto", {"keys": ()}),
+    ("wake cash $1,100", "wake", {"n": 1100}),
+    ("plan: save for Maim MOAB by R36", "plan", {"text": "save for Maim MOAB by R36"}),
+])
+def test_orders_are_read(line, verb, checks):
+    o = parse(line)
+    assert o.verb == verb and all(getattr(o, k) == v for k, v in checks.items())
+
+
+@pytest.mark.parametrize("line", ["place dragon 100 200", "place druid 1300 300", "place druid", "up druid1 4", "I think we should start",
+                                  "start now please", "ability 0", "ability 12", "buy powers", "sell everything now", "speed 3"])
+def test_anything_else_is_not_an_order(line):
+    with pytest.raises(Unclear):
+        parse(line)
+
+
+def test_blank_and_decoration_are_ignored():
+    assert parse("") is None and parse("```") is None and parse("# round 5") is None
+
+
+# -- board ----------------------------------------------------------------------------------------
+
+
+def test_crosspath_rule():
+    assert allowed([2, 5, 0]) and allowed([0, 2, 3]) and not allowed([3, 3, 0]) and not allowed([1, 1, 1]) and not allowed([0, 6, 0])
+
+
+def test_board_names_towers_and_prices_the_next_upgrades():
+    b = Board(Prices(TOWERS, "easy"))
+    d = b.add("druid", 560, 300)
+    b.add("druid", 940, 426)
+    b.add("hero", 700, 300)
+    assert [t.name for t in b.towers] == ["druid1", "druid2", "hero"]
+    assert b.get("druid") is None and b.get("druid2").x == 940 and b.get("hero").kind == "hero"
+    d.tiers = [1, 2, 0]
+    nxt = b.prices.next(d)
+    assert set(nxt) == {1, 2} and all(p % 5 == 0 for _, p in nxt.values())
+    assert "druid1 (560,300) 1-2-0" in b.text() and "hero (700,300)" in b.text()
+    b.remove("druid1")
+    assert b.add("druid", 1, 1).name == "druid3"  # names are never reused
+
+
+# -- the loop, on a simulated game ------------------------------------------------------------------
+
+
+class World:
+    """A pretend game: time only moves when the player sleeps or looks, rounds last `length` seconds,
+    and `leaks` maps a round to (seconds into it, lives lost)."""
+
+    def __init__(self, length=12.0, leaks=None, rounds=3, cash=850, order_takes=1.0):
+        self.t, self.length, self.leaks, self.rounds, self.cash = 0.0, length, dict(leaks or {}), rounds, cash
+        self.lives, self.round, self.play, self.began, self.over = 200, 1, "idle", 0.0, None
+        self.order_takes, self.calls, self.misread = order_takes, [], {}
+
+    def clock(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+        if self.play != "idle":
+            into = self.t - self.began
+            if self.round in self.leaks and into >= self.leaks[self.round][0]:
+                self.lives -= self.leaks.pop(self.round)[1]
+            if self.lives <= 0:
+                self.over = "defeat"
+            elif into >= self.length:
+                self.cash += 150
+                if self.round >= self.rounds:
+                    self.over = "victory"
+                else:
+                    self.play, self.finished = "idle", self.round
+
+    def sight(self):
+        self.sleep(0.1)
+        if self.over:
+            return Sight(self.over, "unknown", Hud())
+        lives = self.misread.pop(round(self.t, 1), self.lives) if self.misread else self.lives
+        return Sight("ingame", self.play, Hud(lives, self.cash, self.round, self.rounds), image="picture")
+
+    def _did(self, what, cost=0, ev=None):
+        self.calls.append((round(self.t, 1), what))
+        self.sleep(self.order_takes)
+        self.cash -= cost
+        return Result("verified", what, ev or {})
+
+    def place(self, tower, x, y, others, unit=4.0):
+        return self._did(f"place {tower}", 300, {"placed": [x, y], "contacts": 2, "probes": 9})
+
+    def upgrade(self, x, y, path, times):
+        return self._did(f"upgrade {path}", 200, {"tiers": "0-1-0"})
+
+    def sell(self, x, y):
+        return self._did("sell")
+
+    def tower_at(self, x, y):
+        return "DRUID"
+
+    def ability(self, n):
+        self.calls.append((round(self.t, 1), f"ability {n}"))
+        return Result("verified", "fired")
+
+    def speed(self, want):
+        return self._did(f"speed {want}")
+
+    def start(self):
+        if self.play == "idle":
+            if hasattr(self, "finished"):
+                self.round = self.finished + 1
+            self.play, self.began = "fast", self.t
+        self.calls.append((round(self.t, 1), f"start {self.round}"))
+        return Result("verified", "started")
+
+
+class Script:
+    """A mind whose answers are written in advance. `reply(text)` returns lines; each arrives `delay`
+    seconds after the question, one every 0.2 s."""
+
+    def __init__(self, world, reply, delay=0.8):
+        self.w, self.reply, self.delay = world, reply, delay
+        self.asked, self.queue, self.n, self.busy, self.turns, self.context = [], deque(), 0, False, 0, 0
+        self.interrupts, self.renewals, self.at = 0, [], 0.0
+
+    def ask(self, text, image=None):
+        assert not self.busy
+        self.n += 1
+        self.asked.append((round(self.w.t, 1), text, image))
+        lines = self.reply(text)
+        d = self.delay(text) if callable(self.delay) else self.delay
+        self.at, self.busy = self.w.t, True
+        for i, l in enumerate(lines):
+            self.queue.append((self.w.t + d + 0.2 * i, Line(self.n, l, d + 0.2 * i)))
+        self.queue.append((self.w.t + d + 0.2 * len(lines), Done(self.n, d, d)))
+        return self.n
+
+    def poll(self):
+        out = []
+        while self.queue and self.queue[0][0] <= self.w.t:
+            e = self.queue.popleft()[1]
+            if isinstance(e, Done):
+                self.busy = False
+                self.turns += 1
+            out.append(e)
+        return out
+
+    @property
+    def waited(self):
+        return self.w.t - self.at if self.busy else 0.0
+
+    def interrupt(self):
+        self.interrupts += 1
+        self.queue.clear()
+        self.queue.append((self.w.t, Done(self.n, 0.0, None, interrupted=True)))
+
+    def renew(self, handover):
+        self.renewals.append(handover)
+        self.queue.clear()
+        self.busy, self.context, self.turns = False, 0, 0
+
+
+def play(world, reply, delay=0.8, **kw):
+    mind = Script(world, reply, delay)
+    log = []
+    p = Player(world, mind, Board(Prices(TOWERS, "easy")), ahead={n: f"{n} reds" for n in range(1, 41)}, clock=world.clock, sleep=world.sleep,
+               log=lambda k, d: log.append((round(world.t, 1), k, d)), **kw)
+    for _ in range(20000):
+        out = p.step()
+        if out:
+            return p, mind, out, log
+    raise AssertionError("the game never ended")
+
+
+def starts_when_idle(text):
+    return ["start"] if "BETWEEN ROUNDS" in text else ["wait"]
+
+
+def test_a_whole_game_is_played_and_every_round_recorded():
+    w = World(rounds=4)
+    p, mind, out, _ = play(w, starts_when_idle)
+    assert out.result == "victory" and [h["round"] for h in p.history] == [1, 2, 3, 4] and all(h["lost"] == 0 for h in p.history)
+    assert [c for _, c in w.calls] == ["start 1", "start 2", "start 3", "start 4"]
+
+
+def test_the_player_adds_no_build_of_its_own():
+    w = World(rounds=3, cash=20000)
+    play(w, starts_when_idle)
+    assert not [c for _, c in w.calls if not c.startswith("start")]
+
+
+def test_orders_run_in_the_order_written_and_names_come_back():
+    w = World(rounds=1)
+    first = ["place druid 560 300", "up druid1 2", "start"]
+    p, mind, out, _ = play(w, lambda t: first if "no towers yet" in t else ["wait"])
+    assert [c for _, c in w.calls][:3] == ["place druid", "upgrade 2", "start 1"]
+    assert "druid1 (560,300) 0-1-0" in mind.asked[1][1] and "placed as druid1" in mind.asked[1][1] and "touching two things" in mind.asked[1][1]
+
+
+def test_it_acts_inside_a_round():
+    w = World(length=15, rounds=1, leaks={1: (5.0, 12)})
+    p, mind, out, log = play(w, lambda t: ["start"] if "BETWEEN" in t else ["place dart 300 400"] if "LEAKING" in t else ["wait"])
+    placed = next(t for t, c in w.calls if c == "place dart")
+    began = next(t for t, c in w.calls if c == "start 1")
+    assert 5.0 <= placed - began <= 7.5  # the leak, two sights that agree, one answer
+    assert p.history[0]["lost"] == 12
+
+
+def test_bad_news_cuts_a_slow_answer_off():
+    w = World(length=20, rounds=1, leaks={1: (6.0, 30)})
+    slow = lambda t: 10.0 if "ROUND RUNNING" in t else 0.8
+    p, mind, out, _ = play(w, lambda t: ["start"] if "BETWEEN" in t else ["ability 1"] if "LEAKING" in t else ["wait"], delay=slow)
+    assert mind.interrupts >= 1 and p.stats["cut"] >= 1
+    fired = next(t for t, c in w.calls if c == "ability 1")
+    began = next(t for t, c in w.calls if c == "start 1")
+    assert fired - began < 10
+
+
+def test_one_misread_life_count_is_not_a_leak():
+    w = World(length=12, rounds=1)
+    w.misread = {round(x / 10, 1): 20 for x in (55,)}
+    p, mind, out, _ = play(w, starts_when_idle)
+    assert p.history[0]["lost"] == 0 and not any("LEAKING" in t for _, t, _ in mind.asked)
+
+
+def test_no_start_is_asked_for_and_finally_given():
+    w = World(rounds=1)
+    p, mind, out, _ = play(w, lambda t: ["wait"])
+    assert out.result == "victory" and p.stats["forced_starts"] == 1
+    assert sum("write start when you are ready" in t for _, t, _ in mind.asked) == Pace().idle_asks - 1
+
+
+def test_hopeless_orders_never_reach_the_game():
+    w = World(rounds=1, cash=100)
+    p, mind, out, _ = play(w, lambda t: ["place super 500 500", "up druid9 1", "hello there", "start"] if "no towers yet" in t and "Your orders" not in t else starts_when_idle(t))
+    assert [c for _, c in w.calls] == ["start 1"]
+    later = " ".join(t for _, t, _ in mind.asked[1:])
+    assert "not enough cash" in later and "no tower called druid9" in later and "is not an order" in later
+
+
+def test_abilities_on_auto_fire_only_in_rounds():
+    w = World(length=13, rounds=2)
+    play(w, lambda t: ["auto 1", "start"] if "BETWEEN" in t else ["wait"])
+    fired = [t for t, c in w.calls if c == "ability 1"]
+    starts = [t for t, c in w.calls if c.startswith("start")]
+    assert len(fired) >= 4 and all(any(s <= t <= s + 13.5 for s in starts) for t in fired)
+
+
+def test_watch_only_touches_nothing():
+    w = World(rounds=1)
+    p = Player(w, Script(w, lambda t: ["place druid 560 300", "start"]), Board(), clock=w.clock, sleep=w.sleep, watch_only=True)
+    for _ in range(200):
+        p.step()
+    assert w.calls == [] and p.stats["orders"] >= 2
+
+
+def test_a_long_conversation_is_renewed_between_rounds_with_the_plan():
+    w = World(rounds=3)
+    mind_box = {}
+    def reply(t):
+        mind_box["m"].context = 200_000
+        return ["plan save for Maim", "start"] if "BETWEEN" in t else ["wait"]
+    mind = mind_box["m"] = Script(w, reply)
+    p = Player(w, mind, Board(), clock=w.clock, sleep=w.sleep)
+    while p.step() is None:
+        pass
+    assert len(mind.renewals) == 2 and "save for Maim" in mind.renewals[0]
+
+
+def test_failures_start_a_fresh_conversation_then_give_up():
+    w = World(rounds=1)
+    m = Script(w, starts_when_idle)
+    real = m.ask
+    def broken(text, image=None):
+        n = real(text, image)
+        m.queue.clear()
+        m.queue.append((w.t + 0.5, Done(n, 0.5, None, error="overloaded")))
+        return n
+    m.ask = broken
+    p = Player(w, m, Board(), clock=w.clock, sleep=w.sleep)
+    with pytest.raises(RuntimeError, match="overloaded"):
+        while p.step() is None:
+            pass
+    assert len(m.renewals) == 3
+
+
+def test_a_game_can_be_picked_up_again():
+    w = World(rounds=1)
+    p = Player(w, Script(w, starts_when_idle), Board())
+    p.board.add("druid", 10, 20).tiers = [1, 3, 0]
+    p.plan, p.auto, p.lives, p.round, p.history = "hold", (1, 2), 180, 9, [{"round": 8, "lost": 4}]
+    q = Player(w, Script(w, starts_when_idle), Board())
+    q.restore(p.state())
+    assert q.board.get("druid1").code == "1-3-0" and q.plan == "hold" and q.next_round == 9 and "R8 lost 4" in q.news[0]
+    assert q.board.add("druid", 1, 1).name == "druid2"
+
+
+# -- what Claude is told ----------------------------------------------------------------------------
+
+
+def test_standing_instructions_carry_the_knowledge_and_the_rules():
+    text = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Tree Stump", "easy")
+    assert "place TOWER X Y" in text and "Never spend account currency" in text
+    assert (ROOT / "memory/semantic/towers-core.md").read_text()[:200] in text
+    assert "Tree Stump" in text and "LESSONS FROM EARLIER GAMES" in text and len(text) < 60_000
+
+
+def test_round_threats_are_flagged():
+    t = brief.threats(ROOT / "memory/semantic/rounds.json")
+    assert "Camo" in t[24] and "[" in t[24] and "MOAB" in t[40] and "[" not in t[5]

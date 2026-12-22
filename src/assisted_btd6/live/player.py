@@ -1,0 +1,449 @@
+"""The live loop: look, notice what changed, ask Claude, carry out each order the moment it arrives.
+
+It never waits for an answer. While Claude thinks, it keeps looking; while an order is being carried
+out, the next lines queue up. If something goes wrong during a slow answer, the answer is cut off and
+the question asked again with the news in it.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from collections import deque
+from collections.abc import Callable
+from dataclasses import dataclass, field
+from typing import Any
+
+from ..engine.actions import Result
+from ..engine.snug import UNITS, unit_from_contact
+from . import brief
+from .board import Board, allowed
+from .mind import Done, Line, Mind
+from .orders import Order, Unclear, parse
+
+RUNNING = ("normal", "fast")
+
+
+@dataclass
+class Pace:
+    busy: float = 4.0  # seconds between looks in a round when there is cash to use
+    calm: float = 9.0  # and when there is not
+    spare_cash: int = 200  # less than this buys nothing worth a question
+    auto: float = 6.0  # seconds between presses of the abilities on auto
+    cut_after: float = 1.2  # an answer slower than this is cut off by bad news
+    stall: float = 25.0  # an answer slower than this is cut off anyway
+    renew_context: int = 150_000  # tokens after which a fresh conversation is started, between rounds
+    idle_asks: int = 4  # questions between two rounds before the round is started regardless
+    lost: float = 0.6  # seconds between two sights that must agree before the game counts as over
+
+
+@dataclass
+class Outcome:
+    result: str  # victory, defeat, stopped, stuck
+    round: int | None
+    lives: int | None
+    stats: dict[str, Any] = field(default_factory=dict)
+
+
+class Player:
+    def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
+                 log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
+                 watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
+                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+        self.hands, self.mind, self.board = hands, mind, board
+        self.ahead, self.pace = ahead or {}, pace or Pace()
+        self.log = log or (lambda kind, data: None)
+        self.on_look = on_look or (lambda name, image: None)
+        self.watch_only, self.rounds, self.stop_after = watch_only, rounds, stop_after
+        self.clock, self.sleep = clock, sleep
+        self.plan, self.auto, self.wake = "", (), None
+        self.todo: deque[str] = deque()
+        self.results: list[str] = []
+        self.news: list[str] = []
+        self.unclear: list[str] = []
+        self.urgent = False
+        self.round: int | None = None
+        self.lives: int | None = None
+        self.cash: int | None = None
+        self.history: list[dict] = []  # one entry per finished round
+        self._phase = ""  # idle or running, as last seen
+        self._maybe_lives: int | None = None
+        self._round_start_lives: int | None = None
+        self._playing: int | None = None  # the round number seen while it ran
+        self._ask_id = 0
+        self._spoke = False
+        self._said_start = False
+        self._asked_at = -1e9
+        self._auto_at = -1e9
+        self._idle_asks = 0
+        self._new_phase = True  # the next look opens a phase: send a picture
+        self._errors = 0
+        self._off_since: float | None = None
+        self.stats = {"looks": 0, "pictures": 0, "orders": 0, "failed": 0, "cut": 0, "forced_starts": 0, "renewed": 0, "first": [], "placed": []}
+
+    # -- noticing -------------------------------------------------------------
+
+    def _notice(self, s) -> None:
+        h = s.hud
+        phase = "idle" if s.play == "idle" else "running" if s.play in RUNNING else self._phase
+        # A number is believed only a little ahead of the last one; OCR can turn 6 into 60.
+        if h.round is not None and (self.round is None or self.round <= h.round <= self.round + 3):
+            self.round = h.round
+        if h.rounds:
+            self.rounds = h.rounds
+        if h.cash is not None:
+            self.cash = h.cash
+        if h.lives is not None:
+            self._lives(h.lives)
+        if phase != self._phase:
+            if self._phase == "running" and self._playing is not None:
+                self._close_round(self._playing)
+            self._phase, self._new_phase, self._idle_asks = phase, True, 0
+            if phase == "running":
+                self._round_start_lives = self.lives
+        if phase == "running" and self.round != self._playing:
+            if self._playing is not None and (self.round or 0) > self._playing:
+                self._close_round(self._playing)  # Auto Start rolled into the next round without a pause
+            self._playing = self.round
+            self._round_start_lives = self.lives
+
+    @property
+    def next_round(self) -> int:
+        """The round that `start` would start, or the one running now."""
+        if self._phase == "running":
+            return self.round or 1
+        return self.history[-1]["round"] + 1 if self.history else (self.round or 1)
+
+    def _lives(self, now: int) -> None:
+        """A drop counts once two sights agree, so one misread digit is not a disaster."""
+        if self.lives is None or now >= self.lives:
+            self.lives, self._maybe_lives = now, None
+            return
+        if self._maybe_lives is None or now > self._maybe_lives:
+            self._maybe_lives = now
+            return
+        lost = self.lives - now
+        self.lives, self._maybe_lives = now, None
+        self.news.append(f"Lost {lost} lives.")
+        if self._phase == "running" and lost >= max(3, 0.03 * (now + lost)):
+            self.urgent = True
+
+    def _close_round(self, n: int) -> None:
+        if self.history and self.history[-1]["round"] >= n:
+            return
+        start = self._round_start_lives if self._round_start_lives is not None else self.lives
+        rec = {"round": n, "lives": self.lives, "cash": self.cash, "lost": max(0, (start or 0) - (self.lives or 0)), "towers": len(self.board.towers)}
+        self.history.append(rec)
+        self._round_start_lives = self.lives
+        self.news.append(f"Round {n} is over" + (f", {rec['lost']} lives lost in it." if rec["lost"] else ", nothing leaked."))
+        self.log("round", rec)
+
+    # -- asking ---------------------------------------------------------------
+
+    def _coming(self) -> dict[int, str]:
+        first = self.next_round if self._phase == "idle" else self.next_round + 1
+        span = 3 if self._phase == "idle" else 1
+        near = {n: self.ahead[n] for n in range(first, first + span) if n in self.ahead}
+        if self._phase == "idle":
+            last = self.rounds or 100
+            near.update({n: t for n, t in self.ahead.items() if first + span <= n <= min(first + 12, last) and "[" in t})
+        return near
+
+    def _why(self) -> str | None:
+        """The reason to ask now, or None."""
+        since = self.clock() - self._asked_at
+        if self._phase == "idle":
+            return "between rounds"
+        if self._phase != "running":
+            return None
+        if self.urgent:
+            return "leaking"
+        if self._new_phase and since >= 1.0:
+            return "round running"
+        if self.wake is not None and self.cash is not None and self.cash >= self.wake:
+            self.wake = None
+            self.news.append("Your cash target is reached.")
+            return "round running"
+        if self.wake is not None:
+            return "round running" if since >= self.pace.calm else None
+        rich = (self.cash or 0) >= self.pace.spare_cash
+        return "round running" if since >= (self.pace.busy if rich or self.results else self.pace.calm) else None
+
+    def _ask(self, s, why: str) -> None:
+        if why == "between rounds":
+            if self._idle_asks >= self.pace.idle_asks:
+                self._force_start()
+                return
+            self._idle_asks += 1
+            if self._idle_asks > 1:
+                self.news.append("The round has not started; write start when you are ready.")
+            if self._idle_asks == 1 and self.mind.turns and self.mind.context > self.pace.renew_context:
+                self._renew("the conversation was getting long")
+        picture = s.image is not None and (self._new_phase or self.urgent or any("placed" in r or "Refused" in r for r in self.results) or self.stats["looks"] % 3 == 0)
+        text = brief.look_text(phase=why, round_no=self.next_round, cash=self.cash, lives=self.lives, board=self.board.text(), results=self.results, news=self.news, ahead=self._coming(),
+                               plan=self.plan, auto=self.auto, rounds=self.rounds, unclear=self.unclear)
+        self._ask_id = self.mind.ask(text, s.image if picture else None)
+        self.stats["looks"] += 1
+        self.stats["pictures"] += bool(picture)
+        self.log("look", {"ask": self._ask_id, "why": why, "picture": bool(picture), "text": text})
+        if picture:
+            self.on_look(f"{self._ask_id:04d}-r{self.round or 0:03d}-{why.replace(' ', '-')}", s.image)
+        self.results, self.news, self.unclear = [], [], []
+        self.urgent = self._new_phase = self._spoke = self._said_start = False
+        self._asked_at = self.clock()
+
+    def _force_start(self) -> None:
+        """Claude has been asked several times and has not started the round. Waiting longer wins nothing."""
+        r = self.hands.start() if not self.watch_only else Result("verified", "watch only")
+        self.stats["forced_starts"] += 1
+        self.log("forced_start", {"note": r.note})
+        self.news.append("The engine started the round because no start came.")
+        self._idle_asks = 0
+        self.sleep(0.5)
+
+    def _handover(self, why: str) -> str:
+        lost = [f"R{h['round']} lost {h['lost']}" for h in self.history if h["lost"]]
+        return (f"This is a fresh conversation in the middle of the game ({why}). You are the same player. So far: {len(self.history)} rounds played, "
+                f"lives {self.lives}. {'Leaks: ' + ', '.join(lost) + '.' if lost else 'Nothing has leaked.'} "
+                f"{'Your plan was: ' + self.plan if self.plan else 'You had no written plan.'}")
+
+    def _renew(self, why: str) -> None:
+        self.mind.renew(self._handover(why))
+        self.todo.clear()
+        self.stats["renewed"] += 1
+        self.log("renewed", {"why": why})
+
+    # -- hearing --------------------------------------------------------------
+
+    def _hear(self) -> None:
+        for e in self.mind.poll():
+            if isinstance(e, Line):
+                if e.ask == self._ask_id:
+                    self._spoke = True
+                    self.todo.append(e.text)
+                    self.log("line", {"ask": e.ask, "text": e.text, "after": round(e.after, 2)})
+            elif isinstance(e, Done):
+                if e.first is not None:
+                    self.stats["first"].append(round(e.first, 2))
+                self.log("done", {"ask": e.ask, "seconds": round(e.seconds, 2), "first": e.first and round(e.first, 2), "cut": e.interrupted, "error": e.error, "tokens": e.tokens, "cost": round(e.cost, 4)})
+                if e.error:
+                    self._errors += 1
+                    if self._errors >= 4:
+                        raise RuntimeError(f"Claude could not answer {self._errors} times in a row: {e.error}")
+                    self.sleep(1.5 * self._errors)
+                    self._renew("the last one failed")
+                    self._asked_at = -1e9
+                elif not e.interrupted:
+                    self._errors = 0
+
+    # -- doing ----------------------------------------------------------------
+
+    def _do(self, line: str) -> None:
+        try:
+            o = parse(line)
+        except Unclear as u:
+            self.unclear.append(str(u))
+            self.stats["failed"] += 1
+            self.log("unclear", {"line": line, "why": str(u)})
+            return
+        if o is None:
+            return
+        self.stats["orders"] += 1
+        t0 = self.clock()
+        if self.watch_only and o.verb not in ("plan", "wait", "wake", "auto"):
+            r = Result("verified", "watch only, not carried out")
+        else:
+            r = getattr(self, f"_{o.verb}")(o)
+        if r is None:
+            return
+        self.stats["failed"] += not r.ok
+        self.log("order", {"line": o.raw, "status": r.status, "note": r.note, "took": round(self.clock() - t0, 2), "evidence": r.evidence})
+        if o.verb not in ("start", "auto") or not r.ok:
+            self.results.append(f"{o.raw}: {r.note}")
+        if r.status == "blocked" and r.evidence.get("code") in ("covered", "stopped", "moved", "no_game"):
+            raise Blockade(r.note)
+
+    def _plan(self, o: Order) -> None:
+        self.plan = o.text
+
+    def _wait(self, o: Order) -> None:
+        return None
+
+    def _wake(self, o: Order) -> None:
+        self.wake = o.n
+
+    def _auto(self, o: Order) -> Result:
+        self.auto = o.keys
+        self._auto_at = -1e9
+        return Result("verified", f"abilities on auto: {', '.join(map(str, o.keys)) or 'none'}")
+
+    def _place(self, o: Order) -> Result:
+        price = self.board.prices.base(o.tower) if self.board.prices else None
+        # Dart Monkeys can be free (Monkey Knowledge) and first towers discounted, so only a price that
+        # is clearly out of reach is refused here; the game has the last word.
+        if price and o.tower != "dart" and self.cash is not None and self.cash < 0.6 * price:
+            return Result("failed", f"not enough cash: about ${price:,}, you have ${self.cash:,}")
+        if o.tower == "hero" and self.board.get("hero"):
+            return Result("failed", "the hero is already placed")
+        r = self.hands.place(o.tower, o.x, o.y, self.board.discs(), self.board.unit)
+        at = r.evidence.get("placed") or [o.x, o.y]
+        if r.status == "unknown" and self.hands.tower_at(*at):
+            r = Result("verified", f"Placed {o.tower}.", r.evidence)
+        if not r.ok:
+            return Result(r.status, ("Refused. " if r.status == "refused" else "") + r.note, r.evidence)
+        t = self.board.add(o.tower, at[0], at[1], self.round)
+        self._learn_size(t, r.evidence)
+        self.stats["placed"].append({"name": t.name, "asked": [o.x, o.y], "at": at, "contacts": r.evidence.get("contacts"), "probes": r.evidence.get("probes")})
+        snug = {2: ", touching two things", 1: ", touching one thing"}.get(r.evidence.get("contacts") or 0, "")
+        return Result("verified", f"placed as {t.name} at ({at[0]:.0f},{at[1]:.0f}){snug}", r.evidence)
+
+    def _learn_size(self, t, ev: dict) -> None:
+        """Two towers seen touching give the real size of a footprint unit in pixels."""
+        for x, y in ev.get("touching") or []:
+            other = next((o for o in self.board.towers if o is not t and round(o.x) == x and round(o.y) == y), None)
+            if other and t.kind in UNITS and other.kind in UNITS:
+                d = ((t.x - other.x) ** 2 + (t.y - other.y) ** 2) ** 0.5
+                u = unit_from_contact(UNITS[t.kind], UNITS[other.kind], d)
+                if u:
+                    self.board.unit += 0.5 * (u - self.board.unit)
+                    self.log("size", {"unit": round(self.board.unit, 3), "seen": round(u, 3), "pair": [t.name, other.name]})
+
+    def _up(self, o: Order) -> Result:
+        t = self.board.get(o.tower)
+        if t is None:
+            return Result("failed", f"no tower called {o.tower}; the list has {', '.join(x.name for x in self.board.towers) or 'none'}")
+        if t.kind == "hero":
+            return Result("refused", "Refused. The hero levels by itself")
+        want = list(t.tiers)
+        want[o.path - 1] += 1
+        if not allowed(want):
+            return Result("failed", f"path {o.path} is closed on {t.name} at {t.code}")
+        nxt = (self.board.prices.next(t) if self.board.prices else {}).get(o.path)
+        if nxt and self.cash is not None and self.cash < 0.7 * nxt[1]:
+            return Result("failed", f"not enough cash: {nxt[0]} is about ${nxt[1]:,}, you have ${self.cash:,}")
+        r = self.hands.upgrade(t.x, t.y, o.path, o.n)
+        if r.evidence.get("tiers"):
+            t.tiers = [int(v) for v in r.evidence["tiers"].split("-")]
+        return Result(r.status, f"{t.name} is now {t.code}" if r.ok else r.note, r.evidence)
+
+    def _sell(self, o: Order) -> Result:
+        t = self.board.get(o.tower)
+        if t is None:
+            return Result("failed", f"no tower called {o.tower}")
+        r = self.hands.sell(t.x, t.y)
+        gone = r.ok or (r.status == "unknown" and self.hands.tower_at(t.x, t.y) is None)
+        if gone:
+            self.board.remove(t.name)
+            return Result("verified", f"sold {t.name}", r.evidence)
+        return r
+
+    def _ability(self, o: Order) -> Result:
+        return self.hands.ability(o.keys[0])
+
+    def _speed(self, o: Order) -> Result:
+        return self.hands.speed(o.text)
+
+    def _start(self, o: Order) -> Result:
+        self._said_start = True
+        if self._phase == "running":
+            return Result("verified", "already running")
+        r = self.hands.start()
+        if r.ok:
+            self._phase, self._new_phase, self._idle_asks = "running", True, 0
+            self._playing = self.round = self.next_round_after_start()
+            self._round_start_lives = self.lives
+            self._asked_at = self.clock()  # give the round a moment before the first look into it
+        return r
+
+    def next_round_after_start(self) -> int:
+        return self.history[-1]["round"] + 1 if self.history else (self.round or 1)
+
+    def _fire_auto(self) -> None:
+        if self.auto and self._phase == "running" and not self.watch_only and self.clock() - self._auto_at >= self.pace.auto:
+            for n in self.auto:
+                r = self.hands.ability(n)
+                if not r.ok:
+                    self.results.append(f"ability {n}: {r.note}")
+            self._auto_at = self.clock()
+
+    # -- the loop -------------------------------------------------------------
+
+    def step(self) -> Outcome | None:
+        s = self.hands.sight()
+        if s.screen != "ingame":
+            return self._away(s)
+        self._off_since = None
+        self._notice(s)
+        if self.stop_after and self.history and self.history[-1]["round"] >= self.stop_after and self._phase == "idle":
+            return self._over("stopped")
+        self._hear()
+        if self.todo:
+            self._do(self.todo.popleft())
+            return None
+        if self.mind.busy:
+            slow = self.mind.waited
+            if (self.urgent and slow > self.pace.cut_after and not self._spoke) or slow > self.pace.stall:
+                self.stats["cut"] += 1
+                self.log("cut", {"waited": round(slow, 2), "urgent": self.urgent})
+                self.mind.interrupt()
+                self._asked_at = -1e9
+                if slow > self.pace.stall + 10:
+                    self._renew("the last one stopped answering")
+        else:
+            why = self._why()
+            if why:
+                self._ask(s, why)
+        self._fire_auto()
+        self.sleep(0.05)
+        return None
+
+    def _away(self, s) -> Outcome | None:
+        """Not the live game. The end screens finish; anything else is given time, then reported."""
+        now = self.clock()
+        if self._off_since is None:
+            self._off_since = now
+        gone = now - self._off_since
+        if s.screen in ("victory", "defeat") and gone >= self.pace.lost:
+            if self._phase == "running" and self._playing:
+                self._close_round(self._playing)
+            return self._over(s.screen)
+        if gone > 45:
+            self.on_look("stuck", s.image)
+            return self._over("stuck")
+        self.sleep(0.3)
+        return None
+
+    def _over(self, result: str) -> Outcome:
+        self.log("over", {"result": result, "round": self.round, "lives": self.lives})
+        return Outcome(result, self.round, self.lives, dict(self.stats))
+
+    def run(self) -> Outcome:
+        while True:
+            try:
+                out = self.step()
+            except Blockade as b:
+                self.log("blockade", {"why": str(b)})
+                self.stats["blocked"] = str(b)
+                return self._over("stopped")
+            if out is not None:
+                return out
+
+    # -- keeping and picking up a game -----------------------------------------
+
+    def state(self) -> str:
+        return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
+                           "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history})
+
+    def restore(self, text: str) -> None:
+        from .board import Tower
+
+        d = json.loads(text)
+        self.board.towers = [Tower(**t) for t in d["towers"]]
+        self.board._count, self.board.unit = d["count"], d["unit"]
+        self.plan, self.auto, self.history = d["plan"], tuple(d["auto"]), d["history"]
+        self.round, self.lives = d["round"], d["lives"]
+        self.news.append(self._handover("the player was restarted"))
+
+
+class Blockade(RuntimeError):
+    """The engine withheld input for a reason that will not pass by itself."""

@@ -1,0 +1,125 @@
+"""Set a live game up: memory, instructions, engine, conversation, records; and tidy up afterwards."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import tempfile
+import time
+from pathlib import Path
+
+from ..config import Settings
+from ..memory import Episode, Memory
+from ..memory.semantic import slug
+from . import brief
+from .board import Board, Prices
+from .mind import ClaudeMind, Done, Line
+from .player import Outcome, Player
+
+ROOT = Path(__file__).resolve().parents[3]
+LIVE = ROOT / ".btd6-engine" / "live"
+STATE = LIVE / "state.json"
+
+
+class Diary:
+    """Everything that happened, one JSON line each, plus the pictures Claude was sent. Kept out of git;
+    the episode gets the rounds and the story."""
+
+    def __init__(self, folder: Path, episode: Episode | None, show: bool = True):
+        folder.mkdir(parents=True, exist_ok=True)
+        self.dir, self.episode, self.show = folder, episode, show
+        self.t0 = time.time()
+        self.file = open(folder / "log.jsonl", "a", buffering=1)
+        self.after = lambda: None  # called after every order and round; saves the state
+
+    def __call__(self, kind: str, data: dict) -> None:
+        t = round(time.time() - self.t0, 2)
+        self.file.write(json.dumps({"t": t, "kind": kind, **data}, default=str) + "\n")
+        if self.episode is not None and kind == "round":
+            self.episode.log_round(data)
+        if kind in ("order", "round"):
+            self.after()
+        if self.show:
+            line = {"line": lambda d: f"  > {d['text']}  ({d['after']} s)", "order": lambda d: f"    {d['status']}: {d['note']} [{d['took']} s]",
+                    "round": lambda d: f"== round {d['round']} over, lives {d['lives']}, lost {d['lost']}, cash {d['cash']}",
+                    "look": lambda d: f"[{t:7.1f}] look {d['ask']} {d['why']}{' +picture' if d['picture'] else ''}", "cut": lambda d: f"    cut off after {d['waited']} s",
+                    "over": lambda d: f"== {d['result']} at round {d['round']}, lives {d['lives']}", "unclear": lambda d: f"    not an order: {d['line'][:80]}",
+                    "forced_start": lambda d: "    engine started the round", "renewed": lambda d: f"    fresh conversation: {d['why']}",
+                    "blockade": lambda d: f"!! {d['why']}"}.get(kind)
+            if line:
+                print(line(data), flush=True)
+
+    def picture(self, name: str, image) -> None:
+        if image is not None:
+            image.convert("RGB").save(self.dir / f"{name}.jpg", quality=80)
+
+
+def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode, map_name: str, version: str | None) -> str:
+    """Ask the player what it learned, in its own words, and keep the lessons."""
+    leaks = ", ".join(f"R{h['round']} -{h['lost']}" for h in player.history if h["lost"]) or "none"
+    mind.ask(brief.REVIEW.format(result=out.result, round=out.round, lives=out.lives, slug=slug(map_name),
+                                 facts=f"Leaks: {leaks}. Towers at the end:\n{player.board.text()}\nOrders {player.stats['orders']}, failed {player.stats['failed']}."))
+    lines, end = [], time.monotonic() + 60
+    while time.monotonic() < end:
+        for e in mind.poll():
+            if isinstance(e, Line):
+                lines.append(e.text)
+            elif isinstance(e, Done):
+                end = 0
+        time.sleep(0.05)
+    story = []
+    for l in lines:
+        m = re.match(r"lesson\s+([\w:-]+)\s*\|\s*(.+)", l, re.I)
+        if m:
+            text = m[2].replace("\u2014", "-").replace("\u2013", "-").strip()
+            memory.semantic.lessons.add(text, m[1].lower(), "fact", evidence=f"live player, episode {episode.id}", game=episode.id, version=version)
+        else:
+            story.append(l.replace("\u2014", "-").replace("\u2013", "-"))
+    return "\n".join(story)
+
+
+def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
+             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True) -> Outcome:
+    root = memory_root or ROOT / "memory"
+    memory = Memory.open(root)
+    system = brief.standing(memory, root, map_name, difficulty)
+    episode = None if watch_only else Episode.start(memory.episodic.dir, map_name, difficulty, "live")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
+    (diary.dir / "system.md").write_text(system)
+    if hands is None:
+        from .hands import EngineHands
+
+        hands = EngineHands()
+    empty = tempfile.mkdtemp(prefix="btd6-live-")
+    cli = shutil.which("claude")
+    mind = mind or ClaudeMind(system, model, effort, empty, cli)
+    board = Board(Prices(root / "semantic" / "towers.json", difficulty))
+    player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
+                    watch_only=watch_only, stop_after=stop_after)
+    if resume and STATE.exists():
+        player.restore(STATE.read_text())
+
+    def keep() -> None:
+        if not watch_only:
+            STATE.parent.mkdir(parents=True, exist_ok=True)
+            STATE.write_text(player.state())
+
+    diary.after = keep
+    diary("start", {"map": map_name, "difficulty": difficulty, "model": model, "effort": effort, "watch": watch_only, "resume": resume})
+    try:
+        out = player.run()
+        first = sorted(out.stats.get("first") or [0])
+        out.stats["first"] = {"n": len(first), "median": first[len(first) // 2], "p90": first[int(0.9 * (len(first) - 1))], "max": first[-1]}
+        out.stats["list_price_usd"] = round(getattr(mind, "cost", 0.0), 2)
+        if episode is not None:
+            story = _review(mind, out, player, memory, episode, map_name, None) if out.result in ("victory", "defeat") else ""
+            episode.finish(out.result, out.round, story or None)
+            episode.journal(f"{out.result} at round {out.round}, lives {out.lives}. Model {model}, effort {effort}.\n\nTowers at the end:\n{board.text()}\n\nStats: {json.dumps(out.stats, default=str)}")
+            out.stats["episode"] = episode.id
+        diary("finished", {"result": out.result, "stats": out.stats})
+        return out
+    finally:
+        mind.close()
+        shutil.rmtree(empty, ignore_errors=True)

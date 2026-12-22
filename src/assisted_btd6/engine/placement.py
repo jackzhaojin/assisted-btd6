@@ -18,6 +18,7 @@ from . import perceive
 from .actions import HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header, released
 from .capture import Frame
 from .core import Engine
+from .snug import UNIT, UNITS, Disc, Spot, tuck
 
 PLAY = (10, 42, 1222, 860)
 HERO_CARD = (1288, 212)  # first shop card when the list is scrolled to the top  # the map area on the 1440x900 layout (shop column and borders excluded)
@@ -199,23 +200,16 @@ def in_play(x: float, y: float, margin: float = 12) -> bool:
     return x0 + margin <= x <= x1 - margin and y0 + margin <= y <= y1 - margin
 
 
-def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96, dirs: int = 12) -> Result:
-    """Place `tower` at the valid spot nearest to (gx, gy). Probes the asked point, then rings of
-    `dirs` directions at growing radius until some direction is valid, then bisects each valid
-    direction back toward the asked point to land as close to it (and to the track) as the game
-    allows. Reports how far it moved from the requested point."""
-    h = Holder(eng, tower)
-    clamp = lambda x, y: (min(max(x, PLAY[0] + 12), PLAY[2] - 12), min(max(y, PLAY[1] + 12), PLAY[3] - 12))
-    fail = h.arm(*clamp(gx, gy))
-    if fail:
-        return fail
+def _nearest_legal(h: Holder, gx: float, gy: float, max_r: float, dirs: int = 12) -> Probe | None:
+    """The legal spot nearest to (gx, gy) for the held tower: the point itself, then rings of `dirs`
+    directions at growing radius until some direction is legal, then bisecting each legal direction
+    back toward the asked point."""
     units = [(math.cos(2 * math.pi * i / dirs), math.sin(2 * math.pi * i / dirs)) for i in range(dirs)]
-    best: Probe | None = None
     if in_play(gx, gy) and h.probe(gx, gy).valid:
-        best = h.probes[-1]
+        return h.probes[-1]
     prev = 0.0
     for r in (16, 32, 56, max_r):
-        if best is not None or r > max_r:
+        if r > max_r:
             break
         good = []
         for ux, uy in units:
@@ -225,7 +219,7 @@ def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96,
         if good:
             cands = []
             for ux, uy in good:
-                lo, hi = prev, r  # lo invalid (or the asked point), hi valid
+                lo, hi = prev, r  # lo refused (or the asked point), hi legal
                 for _ in range(3):
                     mid = (lo + hi) / 2
                     x, y = gx + ux * mid, gy + uy * mid
@@ -235,8 +229,28 @@ def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96,
                         lo = mid
                 cands.append((hi, gx + ux * hi, gy + uy * hi))
             _, bx, by = min(cands)
-            best = Probe(bx, by, 0.0)
+            return Probe(bx, by, 0.0)
         prev = r
+    return None
+
+
+def _clamp(x: float, y: float) -> tuple[float, float]:
+    return min(max(x, PLAY[0] + 12), PLAY[2] - 12), min(max(y, PLAY[1] + 12), PLAY[3] - 12)
+
+
+def _nowhere(h: Holder, gx: float, gy: float, max_r: float) -> Result:
+    h.drop()
+    return Result("refused", f"No valid spot for {h.tower} within {max_r:.0f} px of ({gx:.0f}, {gy:.0f}) ({len(h.probes)} probes). Dropped it. Try a larger max_r, another point, or `validity` to see where it fits.", {"probes": len(h.probes)})
+
+
+def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96, dirs: int = 12) -> Result:
+    """Place `tower` at the valid spot nearest to (gx, gy), as close to it (and to the track) as the
+    game allows. Reports how far it moved from the requested point."""
+    h = Holder(eng, tower)
+    fail = h.arm(*_clamp(gx, gy))
+    if fail:
+        return fail
+    best = _nearest_legal(h, gx, gy, max_r, dirs)
     if best is not None:
         # Confirm with a slower look before committing; step 4 px further out if it wavers.
         q = h.probe(best.x, best.y, settle=0.15)
@@ -246,12 +260,47 @@ def place_near(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96,
             q = h.probe(best.x + 4 * dx / n, best.y + 4 * dy / n, settle=0.15)
         best = q if q.valid else None
     if best is None:
-        h.drop()
-        return Result("refused", f"No valid spot for {tower} within {max_r:.0f} px of ({gx:.0f}, {gy:.0f}) ({len(h.probes)} probes). Dropped it. Try a larger max_r, another point, or `validity` to see where it fits.", {"probes": len(h.probes)})
+        return _nowhere(h, gx, gy, max_r)
     res = h.commit(best.x, best.y)
     res.evidence.update({
         "asked": [round(gx), round(gy)], "placed": [round(best.x), round(best.y)],
         "moved_px": round(math.hypot(best.x - gx, best.y - gy), 1), "probes": len(h.probes),
+    })
+    return res
+
+
+def place_snug(eng: Engine, tower: str, gx: float, gy: float, others: list[Disc] = (), unit: float = UNIT,
+               reach: float = 40, max_r: float = 96, budget: int = 60) -> Result:
+    """Place `tower` near (gx, gy) touching two things if it can: towers already there (`others`), a
+    wall, the track edge. Never further than about `reach` from the legal spot nearest the asked
+    point, because range matters more than packing. Rectangular towers go to the nearest spot."""
+    t = tower.lower()
+    if t not in UNITS:
+        return place_near(eng, tower, gx, gy, max_r=max_r)
+    h = Holder(eng, tower)
+    fail = h.arm(*_clamp(gx, gy))
+    if fail:
+        return fail
+    start = _nearest_legal(h, gx, gy, max_r)
+    if start is None:
+        return _nowhere(h, gx, gy, max_r)
+    near = [d for d in others if math.hypot(d.x - start.x, d.y - start.y) < d.r + UNITS[t] * unit + 2 * reach]
+    # The asked point may itself be on the track; stay near where the tower can really stand.
+    target = (gx, gy) if math.hypot(start.x - gx, start.y - gy) <= reach / 2 else (start.x, start.y)
+    spot = tuck(lambda x, y: in_play(x, y) and h.probe(x, y).valid, (start.x, start.y), target, UNITS[t] * unit, near,
+                reach=reach, budget=budget)
+    q = h.probe(spot.x, spot.y, settle=0.15)
+    if not q.valid:  # one doubtful look near an edge: fall back to the plain legal spot
+        spot = Spot(start.x, start.y, 0, "the snug spot wavered; used the nearest legal one")
+        q = h.probe(spot.x, spot.y, settle=0.15)
+        if not q.valid:
+            return _nowhere(h, gx, gy, max_r)
+    res = h.commit(spot.x, spot.y)
+    res.note += f" It sits {spot.how}." if spot.contacts else ""
+    res.evidence.update({
+        "asked": [round(gx), round(gy)], "placed": [round(spot.x), round(spot.y)], "contacts": spot.contacts, "how": spot.how,
+        "touching": [[round(near[i].x), round(near[i].y)] for i in spot.touching],
+        "moved_px": round(math.hypot(spot.x - gx, spot.y - gy), 1), "probes": len(h.probes),
     })
     return res
 

@@ -1,0 +1,110 @@
+"""The engine as the live player uses it: a quick sight of the game, and orders carried out one at a
+time through the gate. Everything here runs on the main thread."""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass
+
+from PIL import Image
+
+from ..engine import actions, perceive, placement
+from ..engine.actions import Result
+from ..engine.core import Engine
+from ..engine.gate import Blocked
+from ..engine.perceive import Hud
+from ..engine.snug import UNIT, Disc
+
+YIELD = {"person", "focus", "modifier"}  # blocks that pass once the person is done
+
+
+@dataclass
+class Sight:
+    screen: str
+    play: str  # idle, normal, fast, unknown
+    hud: Hud
+    image: Image.Image | None = None
+    t: float = 0.0
+
+
+class EngineHands:
+    def __init__(self, engine: Engine | None = None, patience: float = 90.0):
+        self.eng = engine or Engine()
+        self.patience = patience  # seconds to wait for a person to finish before giving an order up
+
+    def sight(self) -> Sight:
+        f = self.eng.look()
+        # The green UPGRADES button only shows undimmed in a live game; reading the whole screen's
+        # text is needed only when it is gone.
+        scr = "ingame" if perceive.upgrades_button(f) else perceive.screen(f)
+        if scr != "ingame":
+            return Sight(scr, "unknown", Hud(), f.image, f.t)
+        return Sight(scr, perceive.play_state(f), perceive.hud(f), f.image, f.t)
+
+    def _through(self, act) -> Result:
+        """Carry an action out. When a person is using the computer, wait for them to finish, bring the
+        game back to the front and try once more. Any other block is reported, never worked around."""
+        end = time.monotonic() + self.patience
+        while True:
+            try:
+                return act()
+            except Blocked as b:
+                if b.code not in YIELD or time.monotonic() > end:
+                    return Result("blocked", b.reason, {"code": b.code})
+                time.sleep(1.0)
+                try:
+                    self.eng.front()
+                except Blocked:
+                    pass  # still in use; ask again in a second
+
+    def place(self, tower: str, x: float, y: float, others: list[Disc], unit: float = UNIT) -> Result:
+        return self._through(lambda: placement.place_snug(self.eng, tower, x, y, others, unit=unit))
+
+    def upgrade(self, x: float, y: float, path: int, times: int) -> Result:
+        return self._through(lambda: actions.upgrade(self.eng, x, y, path, times))
+
+    def sell(self, x: float, y: float) -> Result:
+        return self._through(lambda: actions.sell(self.eng, x, y))
+
+    def tower_at(self, x: float, y: float) -> str | None:
+        """The name on the panel that opens at a spot, or None. Settles a placement nobody could confirm."""
+        def look() -> Result:
+            _, p = actions.select(self.eng, x, y)
+            if p is not None:
+                actions._close_panel(self.eng)
+            return Result("verified" if p else "failed", p["name"] if p else "")
+        r = self._through(look)
+        return r.note if r.ok else None
+
+    def ability(self, n: int) -> Result:
+        def press() -> Result:
+            self.eng.key(str(n))
+            return Result("verified", f"fired ability {n}")
+        return self._through(press)
+
+    def start(self) -> Result:
+        def go() -> Result:
+            f = self.eng.look()
+            if perceive.play_state(f) == "idle":
+                self.eng.space(planned=f.game)
+                time.sleep(0.5)
+                f = self.eng.look()
+            state = perceive.play_state(f)
+            if state == "idle":
+                return Result("failed", "pressed Space but the round did not start")
+            if state == "normal":
+                self.eng.space(planned=f.game)
+                time.sleep(0.3)
+            return Result("verified", "round started")
+        return self._through(go)
+
+    def speed(self, want: str) -> Result:
+        def go() -> Result:
+            f = self.eng.look()
+            now = perceive.play_state(f)
+            if now == "idle":
+                return Result("failed", "no round is running")
+            if now != want:
+                self.eng.space(planned=f.game)
+            return Result("verified", f"speed {want}")
+        return self._through(go)

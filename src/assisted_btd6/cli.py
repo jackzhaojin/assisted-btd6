@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import asyncio
 import shutil
 import subprocess
@@ -188,6 +189,15 @@ def cmd_play(s: Settings, args) -> None:
     console.say(f"Done: {', '.join(results)}")
 
 
+def cmd_live(s: Settings, args) -> None:
+    """Play the game that is on screen now, live: one Claude conversation for the whole game."""
+    from .live.run import run_live
+
+    out = run_live(s, map_name=args.map, difficulty=args.difficulty, model=args.model, effort=args.effort,
+                   watch_only=args.watch, resume=args.resume, stop_after=args.rounds)
+    print(json.dumps({"result": out.result, "round": out.round, "lives": out.lives, **out.stats}, default=str))
+
+
 def cmd_memory(s: Settings, args) -> None:
     from .memory import Memory
 
@@ -238,6 +248,14 @@ def main(argv: list[str] | None = None) -> None:
     pl.add_argument("--countdown", type=int, default=5)
     pl.add_argument("--quiet", action="store_true", help="hide the agent's running commentary")
     pl.add_argument("--test", action="store_true", help="fake game window, separate memory, real Claude")
+    lv = sub.add_parser("live", help="play the game on screen live, with one open Claude conversation (Mac engine)")
+    lv.add_argument("--map", required=True)
+    lv.add_argument("--difficulty", default="easy")
+    lv.add_argument("--model", default="claude-opus-5-6")
+    lv.add_argument("--effort", default="low", choices=["low", "medium", "high"])
+    lv.add_argument("--watch", action="store_true", help="write orders but carry none of them out")
+    lv.add_argument("--resume", action="store_true", help="pick up the game a stopped live player left")
+    lv.add_argument("--rounds", type=int, help="stop once this round is over")
     mm = sub.add_parser("memory", help="what the agent remembers")
     mm.add_argument("--map")
     mm.add_argument("--difficulty", default="medium")
@@ -253,6 +271,7 @@ def main(argv: list[str] | None = None) -> None:
         "look": cmd_look,
         "hud": cmd_hud,
         "play": cmd_play,
+        "live": cmd_live,
         "memory": cmd_memory,
         "coop-server": cmd_coop_server,
     }[args.cmd](s, args)
