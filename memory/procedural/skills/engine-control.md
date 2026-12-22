@@ -16,6 +16,7 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 - `btd6 live --map "Tree Stump" --difficulty easy` plays the game on screen with one open Claude conversation (built
   2026-12-22, `src/assisted_btd6/live/`). Get into the map with `btd6e` first, turn Auto Start off, then `btd6e stop`: only one
   process may capture. `--watch` writes orders without doing them, `--resume` picks up a stopped game, plain `kill` ends it cleanly.
+  Talk to it while it plays with `btd6 tell "try a Sub in the pond"`; it hears that with its next look.
   It places with `place_snug`, which tucks each tower against two neighbours. Log and pictures: `.btd6-engine/live/<time>/`.
 - `btd6 play` (the autonomous harness) uses the same engine on the Mac (`engine/harness.py`).
 - In a Claude Code session in this repo the same verbs are MCP tools (server `btd6engine` in

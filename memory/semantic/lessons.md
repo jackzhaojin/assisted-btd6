@@ -123,6 +123,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L176] (fact, general, +0/-0, seen 2026-12-22, 58.2) If the same tower is refused at several open spots, suspect the engine's placement reading as well as the map. After two refusals buy something else useful, and do not record the spots as illegal.
 - [L177] (fact, general, +0/-0, seen 2026-12-22, 58.2) Sub and Buccaneer can only stand in water. Ice Monkey is amphibious: it stands on land and in water (the game also accepted one on the Middle of the Road pond). Mermonkey does both and has longer range in water, so put it in water once it is unlocked.
 - [L180] (fact, general, +0/-0, seen 2026-12-22, 58.2) Water makes a map easier, so many expert maps have none. When a map has water, use it.
+- [L185] (fact, general, +0/-0, seen 2026-12-22, 58.2) When rounds 40 to 55 pass with no leaks and cash goes over about 3,000, buy the support towers (Village to 2-2-0, Alchemist) then, instead of waiting until after round 50.
+- [L186] (fact, general, +0/-0, seen 2026-12-22, 58.2) Line of sight holds for every monkey, not only Snipers: a Dart Monkey cannot throw over a building. Hold a tower (peek) and read the red area before dropping it. Wizard 1-0-0 Guided Magic and Etienne's drones do go over buildings.
 
 ## map:bloody-puddles
 
@@ -141,6 +143,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L017] (fact, map:luminous-cove, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Side pools on Luminous Cove are valid water: Buccaneers placed there sit beside the bloon lanes and work. The lagoon's inner ledge refuses placement; the lagoon holds Brickell plus one Buccaneer.
 - [L018] (do, map:luminous-cove, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Buccaneer build that won Luminous Cove Medium with no leaks: Grape Shot then Hot Shot (lead), Crow's Nest (camo) on some, Cannon Ship, Monkey Pirates (MOAB harpoon) on the rest, one with Merchantman for income, plus Admiral Brickell.
+
+## map:middle-of-the-road
+
+- [L182] (fact, map:middle-of-the-road, +0/-0, seen 2026-12-22, 58.2) The full build that won Medium with no leaks: Benjamin (400,420), Darts (446,395) and (459,490) to 0-2-4, Druids (410,470) and (355,452) to 2-4-0, Bomb (365,502) 0-4-2, Alchemist (419,516) 4-2-0, Village (392,355) 3-2-0, Sub (988,542) 2-0-4, Buccaneer (1047,559) 4-2-0, Sniper (1014,227) 3-2-0.
 
 ## map:monkey-meadow
 
@@ -191,6 +197,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L020] (fact, tower:buccaneer, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Merchantman (Buccaneer 0-2-3) income counts toward the Generate Cash social-season goal: about 6,600 cash generated across a Medium game with one Merchantman from R30.
 - [L120] (do, tower:buccaneer, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Boats are super strong when they can use both sides of the water. On The Cabin, Jack dropped a Monkey Buccaneer in the middle of the pond beside the bridge (about the lake centre), where its range reaches the path on both sides of the water. Buccaneer 3-2-0 (Destroyer + Hot Shot) can be good; a 4-2-0 Aircraft Carrier was dropped there as well. Look for water with track on both sides, and put a Buccaneer in the middle of it.
 - [L178] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) Boats are strong wherever there is water: the Buccaneer fires from both sides, so moor it with road on both sides.
+- [L184] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) After buying 4-2-0 Aircraft Carrier, a plane was seen over the left cluster about 470 px from the boat, so its planes reach far beyond the pond. That fits Jack's idea of global range but does not prove it.
+- [L189] (fact, tower:buccaneer, +0/-0, seen 2026-12-22, 58.2) A 4-2-0 Aircraft Carrier's planes leave its range circle, and the 0-2-0 Hot Shot crosspath gives them burning grapes that pop lead.
 
 ## tower:dart
 
@@ -204,11 +212,13 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:druid
 
-- [L142] (do, tower:druid, +4/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druid of the Jungle 1-3-0 is super strong (Jack, confirmed 2026-11-08: '1-3-0 druid is good; the 1 gives it lead popping'): Hard Thorns (top tier 1) lets the thorns and vines pop lead, and the middle tier 3 vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps. Build several, and put one where the MOABs travel.
+- [L142] (do, tower:druid, +4/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druid of the Jungle 1-3-0 is super strong (Jack, confirmed 2026-11-08: '1-3-0 druid is good; the 1 gives it lead popping'): Hard Thorns (top tier 1) lets the thorns and vines pop lead, and the middle tier 3 vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps. Build several; they can stand anywhere, no line of sight needed. The vines never touch MOAB-class blimps or camo (Jack, 2026-12-22), so other towers must handle those.
 - [L144] (do, tower:druid, +3/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early.
 - [L149] (avoid, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives.
 - [L150] (do, tower:druid, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary.
 - [L174] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) On Tree Stump Easy, two Druids at 1-3-0 by round 14, later 2-3-0, were the core of a no-leak game, and a 2-3-0 Druid was top tower with 5,130 pops. Camo sight came from other towers.
+- [L183] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) Taking the Druid on to 2-4-0 paid off: one was top tower with 27,464 of 56,656 pops. Lives also rose by 1 per round after the first 2-4-0 and by 2 per round after the second, so the tier 4 seems to give a life each round.
+- [L187] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) The Druid of the Jungle vine (x-3-0) reaches the whole map without line of sight, but it never touches MOAB-class blimps, so every Druid build still needs a MOAB answer.
 
 ## tower:farm
 
@@ -238,6 +248,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L126] (do, tower:sniper, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Sniper (Jack, 2026-11-02): Bouncing Bullet (0-3-0 path) triples the damage on groups; the top path to Maim MOAB (4-x-x) is good for stunning MOABs. On Logs Easy, Obyn plus two Snipers (2-3-0 and 3-2-0 with Maim) won at 200 lives with abilities fired on cooldown.
 - [L128] (avoid, tower:sniper, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) On expert maps line of sight matters even for Snipers (Jack): on Workshop the machines blocked most of the Sniper's view (red shading when selected). Check the shading before upgrading, and place attackers right beside the belt; my far placements leaked 58 lives early.
 - [L181] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) A Sniper needs line of sight. While it is still in hand the game draws red lines where walls or buildings block its shot: look at them (peek) before dropping it.
+- [L188] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) Put a Sniper on the highest spot there is. On Middle of the Road the top of the round water tower (1014,227) shows no red at all, while behind a building most of the map is red.
 
 ## tower:spike
 

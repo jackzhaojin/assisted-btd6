@@ -2,7 +2,7 @@
 
 2026-12-21. Research after Jack watched ChatGPT's Skydive win Tree Stump Easy on 2026-12-15
 ([episode](../memory/episodic/2026-12-15-tree-stump-easy-skydive/summary.md)). Question: can a Claude
-plan play at that pace? Nothing was installed and no game was played for this note.
+plan play at that pace? Nothing was installed; the games came the next day.
 
 ## Short answer
 
@@ -11,7 +11,7 @@ plan play at that pace? Nothing was installed and no game was played for this no
 - Claude on the Max plan answered a BTD6 picture with a first command in about 1 to 2 s when one session
   stayed open (about 1.6 s with the tower knowledge loaded), against about 3 to 4 s when a new process started for every look.
 - Recommended: keep our engine as hands and safety gate, and feed it from one open Claude session.
-  Do not hand the mouse to a clone: its raw clicks would skip the gate. Not built; Jack decides.
+  Do not hand the mouse to a clone: its raw clicks would skip the gate. **Built on 2026-12-22; it won its first two games** (see below).
 
 ## OpenAI Skydive
 
@@ -126,7 +126,7 @@ simplicity, not stronger play.
 
 ## Update 2026-12-22: the live player design, checked
 
-Visual explainer for Jack (private): https://claude.ai/artifact/4wxJJgHtZFG9f8WrKuAuan. Nothing is built.
+Visual explainer for Jack (private): https://claude.ai/artifact/4wxJJgHtZFG9f8WrKuAuan. Written before the build; results are in the next section.
 
 **What the November engine player did** (Claude Code session on Opus 5.5, six games on 2026-11-08, from the session log): 10.0 to
 13.5 minutes a game, 21 to 81 steps, median gap of about 5 s between steps. In the two quickest games a step averaged 24 s, because
@@ -155,8 +155,52 @@ Tower snapping is a separate module in the engine and works with any player.
   rule 5 rules out. Those credits would open the API's computer toolset (several actions per reply) and message threads.
 - One blog quotes 0.18 and 0.28 s per response for Skydive, third-party and unconfirmed [17].
 
-**Open:** whether fast orders are good orders, behaviour in a live game, and how much the engine may repeat on its own. Suggested limit:
+**Open at the time:** whether fast orders are good orders, behaviour in a live game, and how much the engine may repeat on its own. Limit kept:
 safety checks and repeating an order Claude already gave, never choosing what to build (rule 1).
+
+## Built and played, 2026-12-22
+
+`src/assisted_btd6/live/`, started with `btd6 live --map NAME --difficulty LEVEL` once the map is on screen.
+
+- `mind.py` keeps one Claude conversation open in its own thread and hands over each line as soon as it is written. `player.py` keeps
+  looking meanwhile, carries lines out one by one through the engine's gate, and cuts a slow answer off when lives are lost.
+- `orders.py` is the language: place, peek, up, sell, ability, auto, start, speed, wake cash, plan, wait. A line that is not an order is
+  never carried out; it is reported back.
+- `board.py` is the engine's own list of towers with exact places and tiers, sent as text with every look, so Claude never has to
+  guess a tower's place from a picture. This is the "good frame of the state of the game" Jack asked for.
+- The conversation is replaced by a fresh one between rounds once it passes 150,000 tokens, with the plan, leaks and tower list handed
+  over. It happened once in the first game (after 5 minutes) and play carried on without a visible change.
+- `btd6 tell "..."` passes a person's words to the running player with its next look. `--resume` picks a stopped game up in the same episode.
+- What it does unasked: safety, repeating abilities Claude put on auto, and starting a round after four questions without an answer (never
+  needed so far). A test plays a whole game to check that it adds no build of its own (rule 1).
+
+| | Tree Stump, Easy | Middle of the Road, Medium |
+|---|---|---|
+| Result | Won, 200 of 200 lives, round 40 | Won, nothing leaked, 172 lives (Druids add some), round 60 |
+| Playing time | 7.9 min | 11.6 min, plus a pause after round 17 to add coaching |
+| Looks at the game | 101 | 165 |
+| First order after a look: median, 90th percentile, slowest | 0.77, 1.09, 2.15 s | 0.65, 1.03, 2.27 s |
+| Orders carried out, failed | 98, 6 (three were the Ninja fault) | 141, 2 |
+| Towers placed: touching two things, one, none | 0, 9, 1 | 7, 4, 2 |
+| Time to place a tower | 3.7 to 7.2 s | 2.3 to 7.0 s |
+| Tokens at list prices (covered by the plan) | $3.23 | $5.48 |
+| Powers, Instas, Continues used | none | none |
+
+The November engine player took 10.0 to 13.5 minutes for 40-round Easy games. Two games on two beginner maps are a good start, not proof:
+harder maps, leaks under pressure and co-op are untested, and no slow answer has had to be cut off in a real game yet.
+
+**What broke, and the fix:**
+- The Ninja was refused three times on open ground: its red suit read as the game's red outline. Each tower's own colours are now taken off
+  first (Ninja, Ice, Spike Factory, Boomerang), measured on 16 towers. Claude noticed by itself ("may be broken") and bought a Sniper.
+- The second win came while Claude was still answering, and asking for its review crashed the program after the game. The result is now
+  saved first, and the review waits for the old answer to end.
+- A level-up card covered the first victory screen, so the player reported "stuck". It now clicks such cards away.
+- Towers landed snug against one thing, not two, until the instructions gave the distances at which two towers touch.
+- About one answer in thirty has a chatty line. It costs nothing: it is not an order, so nothing happens.
+
+**Jack's pointer.** Skydive shows its own pointer. Bloons ignored mouse moves sent only to its process (four variants), and an
+earlier test found it ignores background clicks from the computer-use tool too. So the engine moves the real pointer and stands
+back whenever a person touches the mouse or keyboard. Two always-on-top layers had to go before any click was allowed: Magnet's and Skydive's.
 
 ## Sources
 

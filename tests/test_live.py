@@ -171,6 +171,9 @@ class Script:
         self.queue.append((self.w.t + d + 0.2 * len(lines), Done(self.n, d, d)))
         return self.n
 
+    def close(self):
+        self.closed = True
+
     def poll(self):
         out = []
         while self.queue and self.queue[0][0] <= self.w.t:
@@ -378,3 +381,44 @@ def test_standing_instructions_carry_the_knowledge_and_the_rules():
 def test_round_threats_are_flagged():
     t = brief.threats(ROOT / "memory/semantic/rounds.json")
     assert "Camo" in t[24] and "[" in t[24] and "MOAB" in t[40] and "[" not in t[5]
+
+
+# -- a whole run, records included ------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("review_works", [True, False])
+def test_a_win_is_recorded_even_when_the_game_ends_mid_answer(tmp_path, monkeypatch, review_works):
+    """The second live game was won while Claude was still answering, and asking for the review crashed."""
+    import shutil
+
+    from assisted_btd6 import config
+    from assisted_btd6.live import run
+
+    for name, path in (("LIVE", tmp_path / "live"), ("STATE", tmp_path / "live/state.json"), ("SAY", tmp_path / "live/say.txt")):
+        monkeypatch.setattr(run, name, path)
+    monkeypatch.setattr(run.Diary, "picture", lambda self, name, image: None)  # the pretend game has no pictures
+    (tmp_path / "memory/semantic").mkdir(parents=True)
+    shutil.copy(TOWERS, tmp_path / "memory/semantic/towers.json")
+    w = World(length=2.0, rounds=2)
+
+    class Busy(Script):
+        def poll(self):
+            self.w.t += 0.1  # time also passes while only the mind is waited on
+            return super().poll()
+
+    def reply(text):
+        if "The game is over" in text:
+            if not review_works:
+                raise RuntimeError("no answer")
+            return ["Two rounds, no leaks.", "lesson general | Short games are easy."]
+        return ["place druid 560 300", "start"] if "no towers yet" in text else starts_when_idle(text)
+
+    slow_in_rounds = lambda text: 0.1 if "BETWEEN" in text or "over" in text else 30.0
+    out = run.run_live(config.load(), map_name="Test Map", difficulty="easy", model="m", effort="low", hands=w,
+                       mind=Busy(w, reply, slow_in_rounds), memory_root=tmp_path / "memory", show=False)
+    assert out.result == "victory"
+    mem = Memory.open(tmp_path / "memory")
+    game = mem.episodic.games("Test Map")[0]
+    assert game["result"] == "victory" and game["last_round"] == 2
+    lessons = [l.text for l in mem.semantic.lessons.items]
+    assert (lessons == ["Short games are easy."] and "no leaks" in game["summary"]) if review_works else (lessons == [] and game["summary"] is None)

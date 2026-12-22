@@ -77,12 +77,20 @@ class Diary:
 
 def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode, map_name: str, version: str | None) -> str:
     """Ask the player what it learned, in its own words, and keep the lessons."""
+    # The game can end while Claude is still answering the last look. Let that go first.
+    end = time.monotonic() + 15
+    mind.interrupt()
+    while mind.busy and time.monotonic() < end:
+        mind.poll()
+        time.sleep(0.05)
     leaks = ", ".join(f"R{h['round']} -{h['lost']}" for h in player.history if h["lost"]) or "none"
-    mind.ask(brief.REVIEW.format(result=out.result, round=out.round, lives=out.lives, slug=slug(map_name),
+    asked = mind.ask(brief.REVIEW.format(result=out.result, round=out.round, lives=out.lives, slug=slug(map_name),
                                  facts=f"Leaks: {leaks}. Towers at the end:\n{player.board.text()}\nOrders {player.stats['orders']}, failed {player.stats['failed']}."))
     lines, end = [], time.monotonic() + 60
     while time.monotonic() < end:
         for e in mind.poll():
+            if e.ask != asked:
+                continue  # the tail of the answer that was cut off
             if isinstance(e, Line):
                 lines.append(e.text)
             elif isinstance(e, Done):
@@ -146,8 +154,13 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         out.stats["first"] = {"n": len(first), "median": first[len(first) // 2], "p90": first[int(0.9 * (len(first) - 1))], "max": first[-1]}
         out.stats["list_price_usd"] = round(getattr(mind, "cost", 0.0), 2)
         if episode is not None:
-            story = _review(mind, out, player, memory, episode, map_name, None) if out.result in ("victory", "defeat") else ""
-            episode.finish(out.result, out.round, story or None)
+            episode.finish(out.result, out.round)  # the result is kept whatever happens to the review
+            if out.result in ("victory", "defeat"):
+                try:
+                    story = _review(mind, out, player, memory, episode, map_name, s.game.version or None)
+                    episode.finish(out.result, out.round, story or None)
+                except Exception as e:
+                    diary("review_failed", {"why": f"{type(e).__name__}: {e}"})
             episode.journal(f"{out.result} at round {out.round}, lives {out.lives}. Model {model}, effort {effort}.\n\nTowers at the end:\n{board.text()}\n\nStats: {json.dumps(out.stats, default=str)}")
             out.stats["episode"] = episode.id
         diary("finished", {"result": out.result, "stats": out.stats})
