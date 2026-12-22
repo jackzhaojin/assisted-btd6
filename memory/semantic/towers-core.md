@@ -48,7 +48,7 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 | Super (super) | Raw damage in one spot once cash allows | 2-0-0; 3-0-x Sun Avatar; 2-0-3 | $2,500 base; no camo until 0-0-2 |
 | Ninja (ninja) | Sees camo from purchase; the classic early-mid carry, best with an Alchemist 4-2-0 beside it; Sabotage halves bloon speed | 2-0-1 ($1,400); 4-0-1 ($5,050) / 4-0-2; 0-4-0 | Sharp: needs lead help (0-0-3 Flash Bomb, or a lead popper nearby) |
 | Alchemist (alchemist) | The best support in the game: brews the strongest fast attacker; 2-0-0 gives towers lead popping; its acid pops every type | 3-2-0 Brew ($3,275); 4-2-0 Stim ($6,125); 0-2-0 blimps | No camo; little damage alone; useless without a carry to buff |
-| Druid (druid) | Cheap crowd damage; Druid of the Jungle shines on single-lane maps; 0-2-0 removes regrow | 1-0-0 lead ($750); 2-0-0; 1-3-0 ($2,400) | Weak on multi-lane maps; camo only from 4-0-0 ($7,800) |
+| Druid (druid) | Cheap crowd damage; Druid of the Jungle (x-3-0) grabs one bloon at a time anywhere on the map, no line of sight needed (Jack), and with 1-x-x also lead; 0-2-0 removes regrow | 1-0-0 lead ($750); 2-0-0; 1-3-0 ($2,400) | **Vines never touch MOAB-class blimps or camo**: pair Druids with a MOAB answer by R40 and a camo tower by R24; camo only from 4-0-0 ($7,800) |
 | Mermonkey (none) | Very cost-effective early; +35% range in water | 0-0-1 camo ($500); 3-0-1; 4-0-2 | Locked on the account; base cannot pop lead; no hotkey |
 | Skywarden (none) | Second-cheapest base tower ($205, after the Dart), attack speed ramps while it keeps hitting; 2-0-0 camo, 0-2-0 plasma pops lead over walls; run several of the same tier 3 path for combos | 2-0-0 ($520); 0-2-0 ($655); 4-0-1 | Locked; reworked v57.0, consensus still thin |
 | Banana Farm (farm) | Income while the defense holds; core of long games | 2-0-0; 0-0-3 Marketplace (auto); 0-3-0 Bank | No defense; paths 1 and 2 drop bananas you must collect; useless near the end of a game |
@@ -80,6 +80,11 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
   cursor unless Locked; Heli follows the mouse unless locked or on Pursuit; Ace flies a set pattern.
 - Abilities (Supply Drop, MOAB Assassin, Overclock, Sabotage, hero) fire with the number keys and do nothing
   until pressed.
+- **Line of sight** holds for every monkey, not only Snipers: a Dart Monkey cannot throw over a building (Jack, 2026-12-22). While a
+  tower is in hand, or selected, the game paints red the ground it cannot see. A Sniper's reach is the whole map minus the red, so
+  put it on something high: on top of the water tower on Middle of the Road there was no red, behind a building most of the map
+  was. These go over walls: Wizard from 1-0-0 (Guided Magic), Etienne's drones, Alchemist potions, Druid lightning and the 1-3-0 vines,
+  Boomerang glaive ricochet, Spike Factory, Ace, Mortar; Super Monkey 0-0-2 only with the X-ray Ultra knowledge.
 - Water: Sub and Buccaneer stand only in water. Ice Monkey and Mermonkey stand on both; put a Mermonkey in water for its longer
   range. Water makes a map easier, so many expert maps have none; where there is some, use it (Jack).
 - Locked upgrades: each tier needs tower XP; an upgrade can be greyed out even with the cash.
@@ -173,4 +178,4 @@ Before buying any tier, name the job, then take the path that does it. Always re
 Primary guide: memory/procedural/skills/collection-event-expert-impoppable.md (BTD6 Fenix video, Benjamin on every expert map). Copy the video's base towers exactly, then spend extra cash on safety and new paths. Keep Benjamin with line of sight to the track. After any Village, check fortified-lead defense.
 
 ## Druid of the Jungle (Jack, 2026-11-02)
-Druid of the Jungle (middle path tier 3, $895 on Easy) has global vine range: one of the strongest early-mid towers, and the fix for line-of-sight maps (Midnight Mansion). Jack said "132"; in his Midnight Mansion game he bought Hard Thorns and Heart of Oak (1-2-0) and then went for Druid of the Jungle, so the build is 1-3-0 (Hard Thorns lets the vines grab lead). Use several, and put the Druid where the MOABs travel. This overrides the older research note that called Druid situational.
+Druid of the Jungle (middle path tier 3, $895 on Easy) has global vine range: one of the strongest early-mid towers, and the fix for line-of-sight maps (Midnight Mansion). Jack said "132"; in his Midnight Mansion game he bought Hard Thorns and Heart of Oak (1-2-0) and then went for Druid of the Jungle, so the build is 1-3-0 (Hard Thorns lets the vines grab lead). Use several; they can stand anywhere. The vines do not touch MOAB-class blimps (Jack, 2026-12-22; the stat sheet agrees) or camo, so solve those with other towers. This overrides the older research note that called Druid situational.

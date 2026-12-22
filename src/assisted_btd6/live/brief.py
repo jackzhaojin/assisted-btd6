@@ -31,7 +31,9 @@ How it works
   about 165 px left and right and 145 px up and down from the tower.
 - Sub and buccaneer stand only in water; ice stands on land or water; everything else is for land (a Mermonkey does both and
   reaches further in water). Point inside the pond, pool or sea for a water tower.
-- A sniper needs line of sight: walls, buildings and rocks block it. Peek before you place one on a map with tall things on it.
+- Every monkey needs line of sight: buildings, walls and big logs block shots, and a tower in hand shows in red the ground it
+  cannot see. On a map with tall things, peek first, above all for a sniper, whose reach is the whole map minus the red; high
+  spots (a roof, a water tower, a stump) see the most. A few attacks go over walls; the tower knowledge below lists them.
 - When Jack says something in a look, he is watching: do it, unless it breaks a rule here or would lose the game.
 - Name towers as the list names them (druid1, hero). Never level up the hero with cash; heroes level by themselves.
 - A tower goes past tier 2 on one path only, takes a second path to tier 2, and leaves the third at 0.
