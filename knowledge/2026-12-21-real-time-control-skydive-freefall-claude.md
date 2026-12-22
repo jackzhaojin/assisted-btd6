@@ -1,0 +1,112 @@
+# Real-time control: OpenAI Skydive, Freefall, and what Claude can do on a plan
+
+2026-12-21. Research after Jack watched ChatGPT's Skydive win Tree Stump Easy on 2026-12-15
+([episode](../memory/episodic/2026-12-15-tree-stump-easy-skydive/summary.md)). Question: can a Claude
+plan play at that pace? Nothing was installed and no game was played for this note.
+
+## Short answer
+
+- Skydive's core (live video into the model) is an OpenAI service with no announced API. No wrapper gives Claude that.
+- The open source clones get close with four tricks that work with any model, listed below.
+- Claude on the Max plan answered a BTD6 picture with a first command in about 1 to 2 s when one session
+  stayed open, against about 3 to 4 s when a new process started for every look.
+- Recommended: keep our engine as hands and safety gate, and feed it from one open Claude session.
+  Do not hand the mouse to a clone: its raw clicks would skip the gate. Not built; Jack decides.
+
+## OpenAI Skydive
+
+- Announced 2026-12-14 in the ChatGPT desktop app for Mac, Windows added 2026-12-18 [1].
+- The old loop was picture, act, picture. Skydive sends a live video feed of the desktop, so the model keeps
+  seeing while its actions run, and voice goes in as audio tokens [1].
+- OpenAI's numbers: response time 17x faster on Default and 26x on Fastest than ChatGPT's earlier computer use;
+  OSWorld 2.1 tasks about 2 minutes instead of 11 at "similar" accuracy [1]. No milliseconds, frame rate,
+  sample size or accuracy figure is published. No independent test was found.
+- It runs on GPT-6.1 Terra according to a summary of the system card appendix [2]; the announcement does not name the model.
+- If the whole allowance went to Skydive: Pro 100 5 h a week, Pro 200 10 h, Pro 500 25 h (2.7 h on Fastest),
+  Business Premium 5 h [1]. A forum post quotes a trial of up to 1 h a week for Plus and Business Standard until January 2 [3].
+- OpenAI says nothing about games on either page.
+
+## Open source versions
+
+| Project | Claude plan? | Notes |
+|---|---|---|
+| walidboulanouar/freefall (MIT, v0.3.0) [4] | No. Claude by API key or OpenRouter; ChatGPT plan through the Codex CLI | Most popular (38,817 stars on 2026-12-21). A request that would cover Claude Code is open: issue 829. Issue 2294 reports 0 of 5 simple tasks finished with Haiku 5.5 in Background mode |
+| Anil-matcha/open-skydive (MIT) [5] | Yes, `claudecode:` runs the signed-in Claude Code | Built from Freefall: 91 of its 98 source files share a path, and its license credits Freefall. Starts a new `claude -p` for every turn |
+| Mars-CRM-Agent/OpenSkydive (MIT) [6] | As an MCP server for Claude Code | One `act` call carries a whole plan |
+
+What makes them quick, all usable with any model:
+
+1. Send a picture only when the screen changed.
+2. The model writes one command per line and each line runs while the next is still being written.
+3. A small fast model answers yes/no questions (done? risky?) and the big model only plans.
+4. Simple commands skip the model.
+
+They work from pictures plus the accessibility tree. BTD6 is a Unity game and probably exposes no useful
+elements (not tested), so a clone would fall back to coordinates guessed by the model. `near` exists because that was our weak point.
+All of these apps are about a week old. Freefall and open-skydive are not signed by Apple, and all need
+Screen Recording and Accessibility.
+
+## Claude on a plan
+
+- Anthropic's support page says the Agent SDK and `claude -p` signed in with a plan draw from the plan's limits [7].
+  Its legal page does not let third-party developers offer Claude login or route plan credentials for users [8].
+  Neither page speaks to an app that starts your own Claude Code, so open-skydive's position is unclear.
+  Our own code on `src/assisted_btd6/agent/sdk.py` is the plainer case.
+- Fast mode does not help: it bills usage credits even with plan usage left and does not cover Opus 5.6 yet [9].
+- Claude Code's built-in computer use is described as "the broadest and slowest" option and does not run with `-p` [10].
+- Nothing was found from Anthropic that streams video into Claude.
+
+### Measured on this Mac, Max login
+
+Saved Bloody Puddles frames at 1152x720 plus one line of state; the reply is one to three engine commands.
+Seconds until the first complete command line, median (min-max):
+
+| Setup | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+|---|---|---|---|
+| New process per look, picture, low effort (n=5) | 3.93 (2.50-4.89) | 3.06 (2.72-3.56) | 3.24 (1.03-3.97) |
+| One open session, picture, low effort (n=5) | 1.99 (1.33-2.87) | 2.27 (1.73-3.81) | 2.32 (0.83-2.40) |
+| One open session, text state only, low effort (n=5) | 1.08 (0.97-1.75) | 1.12 (0.81-2.09) | 1.53 (1.21-1.93) |
+| One open session, picture, thinking off (n=10) | 1.80 (0.73-3.60) | not run | 0.95 (0.78-3.97) |
+
+- Opus 5.6 at medium effort, picture, open session: 0.97 (0.83-3.68), n=5. Small samples: read these as
+  "about 1 to 2 s, sometimes 4", not as a ranking of models or effort levels.
+- The API reported `claude-opus-5-6` as the model that answered, although the CLI logged "unrecognized_model".
+- Haiku sometimes wrote the placeholder word TOWER instead of a tower. Whether any reply was a good move was not judged.
+- Each picture turn adds about 1,300 tokens to the session, so a long game needs a fresh session every few rounds.
+  The share of the plan's limits this uses was not measured.
+
+### Found on the way: about 103,000 extra tokens per turn
+
+A session with the same options as `sdk.py` (`setting_sources=[]`, no MCP servers) carried 797 tokens on turn 1 and
+about 103,000 to 106,000 from turn 2, mostly cached. With `extra_args={"strict-mcp-config": None, ...}` it stayed under
+2,500. The likely cause is the account's claude.ai connectors attaching after the first turn. Tested with the
+installed CLI 2.1.353 and not yet with a real `btd6 play` run. `sdk.py` is unchanged.
+
+## What a Claude version would look like
+
+1. Look: the engine already captures in about 20 ms and reads cash, lives and round locally. Send text every time and a picture only on change.
+2. Think: one open Opus 5.6 session with a short prompt, started fresh every few rounds.
+3. Act: run each command line as it streams, through the engine's gate and checks.
+4. Deeper thinking stays between rounds.
+
+Limits: a 1 to 2 s reaction at x3 is 3 to 6 s of game time. That suits buying, upgrading and abilities, not frame-exact timing.
+`near` can take 10 s on a hard spot, so after this change the probing would be the slowest step, not Claude.
+
+The Skydive evidence is one Easy game on a beginner map with gaps between checks. The engine had already won the same map
+on Easy ([2026-11-03](../memory/episodic/2026-11-03-4130-tree-stump-easy-engine-fullscreen/summary.md)), so what Skydive showed is pace and
+simplicity, not stronger play.
+
+## Sources
+
+Read 2026-12-21. Web pages were read through a fetch agent; repositories through the GitHub API.
+
+1. https://openai.com/index/meet-skydive/
+2. https://deploymentsafety.openai.com/gpt-6-1-terra/skydive (the Skydive part reached us as a summary, not full text)
+3. https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315
+4. https://github.com/walidboulanouar/freefall (README, BENCHMARKS.md, issues 829 and 2294)
+5. https://github.com/Anil-matcha/open-skydive (README, LICENSE, `src/openskydive/providers/claude_code.py`)
+6. https://github.com/Mars-CRM-Agent/OpenSkydive
+7. https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan
+8. https://code.claude.com/docs/en/legal-and-compliance
+9. https://code.claude.com/docs/en/fast-mode
+10. https://code.claude.com/docs/en/computer-use
