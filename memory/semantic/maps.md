@@ -214,6 +214,8 @@ From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-1
 
 ## Quad (expert)
 
+**Won 200/200 on Easy at the first try on 2026-12-25, without a hero and without a scratch on the bonus shield**: a Dart in all four corners in round 1, then the Sub, then two Druids.
+
 Roads read off our own picture on 2026-12-25; the rest is from research ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)): an Easy win on video at 200 lives.
 - The road is a diamond round a pond, with an arch at each corner: top (615,100), left (170,455), right (1050,455), bottom (615,770). **All four arches are entrances and exits at once,
   every round, and everything runs clockwise, each lane along two sides.** Sides: top left (190,420) to (560,160), top right (680,160) to (1040,400),

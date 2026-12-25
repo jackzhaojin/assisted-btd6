@@ -174,6 +174,12 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L216] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) Won Easy 200/200 on 2026-12-25 with hero (846,620), Sub 2-0-4 (625,455), Darts 0-2-4 at (406,372) and (842,556), Druids 1-3-0 (845,390) and 2-3-0 (401,552), Sniper 2-3-0 (871,349), Spike Factory 3-0-1 (893,657). No leaks in rounds 30 to 40.
 - [L217] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) For the round 33 camo wave, a Dart 0-0-2 at the lower-right crossing (842,556), added to a camo Dart at the upper-left crossing and a camo Sniper at the upper right, held with no leak.
 
+## map:quad
+
+- [L220] (fact, map:quad, +0/-0, seen 2026-12-25, 58.2) Easy was won at 200 lives with no leaks and no hero: Darts at (615,275), (275,434), (961,455), (615,635), Sub 2-0-3 at (628,366), Druids at (669,640) and (562,284), and Bombs at (508,304), (909,469) and (727,294).
+- [L221] (fact, map:quad, +0/-0, seen 2026-12-25, 58.2) Camo sight (0-2-2) on all four corner Darts before round 33, then Crossbow (0-2-3) on all four by the end of round 35, went with no leaks in the camo rounds 33, 36 and 37.
+- [L222] (fact, map:quad, +0/-0, seen 2026-12-25, 58.2) The round 40 MOAB came from the left arch and died on the top left side against a Bomb 0-3-1 at (508,304), a Dart 0-2-4 at the top, a Dart 0-2-3 at the left and a Sub 2-0-3, without MOAB Assassin.
+
 ## map:ravine
 
 - [L199] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) Easy was won at 200/200 with no leaks by building only above the river: one cluster around (500,170) inside the top centre fork and one around (900,290) between the top right lanes. Nothing was needed below the bridges.
@@ -254,6 +260,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L174] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) On Tree Stump Easy, two Druids at 1-3-0 by round 14, later 2-3-0, were the core of a no-leak game, and a 2-3-0 Druid was top tower with 5,130 pops. Camo sight came from other towers.
 - [L183] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) Taking the Druid on to 2-4-0 paid off: one was top tower with 27,464 of 56,656 pops. Lives also rose by 1 per round after the first 2-4-0 and by 2 per round after the second, so the tier 4 seems to give a life each round.
 - [L187] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) The Druid of the Jungle vine (x-3-0) reaches the whole map without line of sight, but it never touches MOAB-class blimps, so every Druid build still needs a MOAB answer.
+- [L223] (fact, tower:druid, +0/-0, seen 2026-12-25, 58.2) Two Druids of the Jungle 1-3-0, the second finished in round 30 and both raised to 2-3-0 in rounds 36 and 37, were the main lead answer on four lanes, and rounds 28, 30, 37 and 38 leaked nothing; two Bomb Shooters helped in the last two.
 
 ## tower:farm
 
