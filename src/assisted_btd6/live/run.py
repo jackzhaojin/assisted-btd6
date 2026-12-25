@@ -131,7 +131,6 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
 
         hands = EngineHands()
     moving = slug(map_name) in MOVING
-    hands.moving = moving
     first_sight = hands.sight()  # before any record is made: is there a game, and is the screen ours?
     if first_sight.screen != "ingame":
         raise SystemExit(f"No game is on screen (it shows '{first_sight.screen}'). Start one, then run this again.")

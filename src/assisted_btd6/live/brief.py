@@ -90,7 +90,7 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str) -> str:
 
 
 def look_text(*, phase: str, round_no: int, cash: int | None, lives: int | None, board: str, results: list[str], news: list[str], ahead: dict[int, str], plan: str, auto: tuple[int, ...],
-              rounds: int | None, unclear: list[str] = (), said: str = "") -> str:
+              rounds: int | None, unclear: list[str] = (), said: str = "", ground: str = "") -> str:
     """One look, as text. Short, because it is sent dozens of times."""
     where = f"Next is round {round_no} of {rounds or '?'}" if phase == "between rounds" else f"Round {round_no} of {rounds or '?'}"
     head = f"{phase.upper()}. {where}, cash {'unread' if cash is None else f'${cash:,}'}, lives {'unread' if lives is None else lives}."
@@ -104,6 +104,8 @@ def look_text(*, phase: str, round_no: int, cash: int | None, lives: int | None,
     if unclear:
         out.append("Not understood: " + " | ".join(unclear))
     out.append("Towers:\n" + board)
+    if ground:
+        out.append(ground)
     if ahead:
         out.append("Coming: " + "; ".join(f"R{n} {t}" for n, t in ahead.items()))
     if auto:

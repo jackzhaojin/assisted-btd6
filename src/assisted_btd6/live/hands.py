@@ -31,7 +31,6 @@ class Sight:
 class EngineHands:
     def __init__(self, engine: Engine | None = None, patience: float = 90.0):
         self.eng = engine or Engine()
-        self.moving = False  # the ground moves while a round runs (Sanctuary); run.py sets it from the map
         self.patience = patience  # seconds to wait for a person to finish before giving an order up
 
     def sight(self) -> Sight:
@@ -60,15 +59,7 @@ class EngineHands:
                     pass  # still in use; ask again in a second
 
     def place(self, tower: str, x: float, y: float, others: list[Disc], unit: float = UNIT) -> Result:
-        def go() -> Result:
-            if self.moving:
-                f = self.eng.look()
-                if perceive.play_state(f) != "idle":  # aim where the pillar will be, not where it was
-                    near = placement._nearest(placement.platforms(f), x, y)
-                    if near:
-                        return placement.place_on_platform(self.eng, tower, x, y, dx=x - near[0], dy=y - near[1])
-            return placement.place_snug(self.eng, tower, x, y, others, unit=unit)
-        return self._through(go)
+        return self._through(lambda: placement.place_snug(self.eng, tower, x, y, others, unit=unit))
 
     def peek(self, tower: str, x: float, y: float) -> tuple[Result, Image.Image | None]:
         shots: list[Image.Image] = []

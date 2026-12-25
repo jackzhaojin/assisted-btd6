@@ -122,6 +122,11 @@ class Player:
             return self.round or 1
         return self.history[-1]["round"] + 1 if self.history else (self.round or 1)
 
+    @property
+    def started(self) -> int:
+        """The number of the last round that was started; 0 before round 1."""
+        return (self.round or 1) if self._phase == "running" else self.history[-1]["round"] if self.history else 0
+
     def _lives(self, now: int) -> None:
         """A drop counts once two sights agree, so one misread digit is not a disaster."""
         if self.lives is None or now >= self.lives:
@@ -145,6 +150,8 @@ class Player:
         self._round_start_lives = self.lives
         self.news.append(f"Round {n} is over" + (f", {rec['lost']} lives lost in it." if rec["lost"] else ", nothing leaked."))
         self.log("round", rec)
+        if self.ride is not None:
+            self.log("ride", {"step": self.ride.step, "on": {n: v[0] for n, v in self.ride.on.items()}})
 
     # -- asking ---------------------------------------------------------------
 
@@ -189,7 +196,8 @@ class Player:
                 self._renew("the conversation was getting long")
         picture = s.image is not None and (self._new_phase or self.urgent or any("placed" in r or "Refused" in r for r in self.results) or self.stats["looks"] % 3 == 0)
         text = brief.look_text(phase=why, round_no=self.next_round, cash=self.cash, lives=self.lives, board=self.board.text(), results=self.results, news=self.news, ahead=self._coming(),
-                               plan=self.plan, auto=self.auto, rounds=self.rounds, unclear=self.unclear, said=self.said)
+                               plan=self.plan, auto=self.auto, rounds=self.rounds, unclear=self.unclear, said=self.said,
+                               ground=self.ride.ahead(self.started) if self.ride is not None and self._phase == "idle" else "")
         image = s.image
         if self.peeked is not None:
             image, self.peeked, picture = self.peeked, None, True
@@ -398,7 +406,7 @@ class Player:
         self._off_since = None
         self._notice(s)
         if self.ride is not None and s.image is not None:
-            self.ride.see(s.image, self.board.towers)
+            self.ride.see(s.image, self.board.towers, self.started)
         if self._phase == "idle":
             self.board_view = s.image
         if self.stop_after and self.history and self.history[-1]["round"] >= self.stop_after and self._phase == "idle":

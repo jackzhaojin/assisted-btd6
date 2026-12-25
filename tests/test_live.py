@@ -475,35 +475,32 @@ def test_the_player_remembers_its_moves_across_a_restart():
 
 
 def test_towers_ride_the_pillars_they_stand_on():
-    """Sanctuary: the pillars walk about during rounds. The real board of 2026-11-08, shifted pillar by pillar."""
-    import numpy as np
+    """Sanctuary: the pillars take a step at the start of every round. Two real boards, seven weeks apart, on the same walk."""
     from PIL import Image
 
-    from assisted_btd6.live.ride import Riders, anchors
+    from assisted_btd6.live.ride import PILLARS, Riders
 
-    board = np.asarray(Image.open(ROOT / "memory/episodic/2026-11-08-5010-sanctuary-easy-ben-druids-moving-pillars/r38-board.png").convert("RGB"))
-    boxes = {"left": (150, 330, 380, 570), "right": (1010, 180, 1215, 415), "front": (470, 700, 640, 862)}
+    # Read off the game, round by round, on 2026-12-25: the x step of each pillar after rounds 0 to 5.
+    seen = {0: (0, 0, 0, 0, 0), 1: (-105, -144, 57, 123, 63), 2: (-141, 0, 0, 0, 159), 3: (-168, 108, -96, 123, 219), 4: (-141, 141, -159, 0, 159),
+            5: (-105, 168, -96, 123, 63)}
+    for n, xs in seen.items():
+        assert tuple(p.at(n)[0] for p in PILLARS) == xs, n
 
-    def scene(moves):
-        out = board.copy()
-        for n, (x0, y0, x1, y1) in boxes.items():
-            out[y0:y1, x0:x1] = (10, 15, 25)
-        for n, (x0, y0, x1, y1) in boxes.items():
-            dx, dy = moves.get(n, (0, 0))
-            h = min(y1, 862 - dy) - y0
-            out[y0 + dy:y0 + dy + h, x0 + dx:x1 + dx] = board[y0:y0 + h, x0:x1]
-        return Image.fromarray(out)
-
-    start = scene({})
-    assert len(anchors(start)) >= 5
-    towers = [Tower("druid1", "druid", 262, 415), Tower("dart1", "dart", 322, 370), Tower("hero", "hero", 1117, 260), Tower("druid2", "druid", 555, 750)]
     r = Riders()
-    r.see(start, towers)
-    assert (towers[0].x, towers[0].y) == (262, 415)
-    for k in (1, 2, 3):
-        r.see(scene({"left": (20 * k, 15 * k), "right": (-15 * k, 20 * k), "front": (10 * k, 0)}), towers)
-    want = {"druid1": (322, 460), "dart1": (382, 415), "hero": (1072, 320), "druid2": (585, 750)}
+    now = Image.open(ROOT / "tests/fixtures/engine/sanctuary_r5.jpg")
+    towers = [Tower("dart1", "dart", 328, 400), Tower("druid1", "druid", 607, 780), Tower("hero", "hero", 1029, 390)]
+    r.step = {p.name: p.at(0) for p in PILLARS}
     for t in towers:
-        assert abs(t.x - want[t.name][0]) <= 10 and abs(t.y - want[t.name][1]) <= 10, (t.name, t.x, t.y)
-    r.see(start, towers[:1])  # sold towers are forgotten
-    assert set(r.on) == {"druid1"}
+        r._board(t)
+    r.see(now, towers, started=5)
+    assert {t.name: (t.x, t.y) for t in towers} == {"dart1": (223, 340), "druid1": (730, 780), "hero": (1197, 123)}
+    assert tuple(r.step[p.name][0] for p in PILLARS) == seen[5]
+    fresh = Tower("sniper1", "sniper", 670, 750)  # placed now, on the lower middle pillar
+    r.see(now, [*towers, fresh], started=5)
+    assert (fresh.x, fresh.y) == (670, 750) and r.on["sniper1"][0] == "lower middle"
+    r.see(now, towers[:1], started=5)  # towers that were sold are forgotten
+    assert set(r.on) == {"dart1"} and "upper left (155,342) to (260,402)" in r.ahead(5)
+
+    old = Riders()  # round 38 of 2026-11-08, with Halloween candles on the pillars
+    old.see(Image.open(ROOT / "memory/episodic/2026-11-08-5010-sanctuary-easy-ben-druids-moving-pillars/r38-board.png"), [], started=0)
+    assert [old.step[p.name] for p in PILLARS] == [p.at(38) for p in PILLARS]

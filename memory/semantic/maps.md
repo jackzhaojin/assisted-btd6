@@ -101,13 +101,27 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 - Left and right ships alternate every 5 rounds (right 1-4, left 5-9, ...; both from 45). Keep both sides upgraded. The lanes merge down the middle of the deck.
 
 ## Sanctuary (expert)
-- Bloons enter top left and top right, merge at the centre (615,520), and leave by four exits: left, two at the bottom, right.
-- **Towers fit only on the five stone pillars, and the pillars walk about while a round runs, carrying their towers.** Between rounds they
-  stand still: place and upgrade then. Read the pillars off the picture you have; places from an older picture are worth nothing here.
-  The live player follows the pillars itself (since 2026-12-25), so the tower list shows where each tower is now.
-- Point at the flat top of a pillar, off its candles. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin
-  refused a Sub at all 49 points tried, even with water showing.
-- A Dart's reach is short and its pillar wanders: put it on the pillar nearest the vines the bloons run on (Jack: "Dart has to be closer to the track").
+- Bloons enter top left and top right along the vines, merge at the centre (615,350) to (615,550), and leave by four exits: left (0,690), bottom (400,860),
+  bottom (830,860), right (1220,690).
+- **Towers fit only on the five stone pillars. In the first half second of every round each pillar steps to its next place, carrying its towers, and then
+  stands still until the next round starts** (measured 2026-12-25; the November notes said they drift, which was wrong). Each walks back and forth over a few
+  fixed places, always the same walk. Middle of the flat top, by round:
+
+| While round N runs | upper left | upper right | lower left | lower middle | lower right |
+|---|---|---|---|---|---|
+| before 1, and 24 | (260,402) | (967,402) | (271,719) | (556,769) | (906,695) |
+| 1 | (155,342) | (823,432) | (328,695) | (679,769) | (969,719) |
+| 2 | (119,252) | (967,402) | (271,719) | (556,769) | (1065,755) |
+| 3 | (92,135) | (1075,345) | (175,761) | (679,769) | (1125,779) |
+| 4 | (119,252) | (1108,255) | (112,788) | (556,769) | (1065,755) |
+| 5 | (155,342) | (1135,135) | (175,761) | (679,769) | (969,719) |
+| 6 | (260,402) | (1108,255) | (271,719) | (556,769) | (906,695) |
+| 7 | (404,432) | (1075,345) | (328,695) | (679,769) | (969,719) |
+
+  The two upper pillars repeat every 8 rounds, the two outer lower ones every 6, the lower middle one every 2. The look before each round says where they step next.
+- **The lower middle pillar always stays beside the two middle exits**, so short-range towers earn most there. The upper pillars come next to the centre vines only in
+  some rounds (upper left in rounds 6, 7, 8 of every 8; upper right in 0, 1, 2) and are far out in the corners in others: put towers there that need no short reach.
+- Point at the flat top of a pillar. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin refused a Sub at all 49 points tried.
 - Wins on Easy: 193/200 on 2026-11-02 (two Druids on the bottom pillars, Sniper for camo; the camo of round 33 cost 42 lives because the Sniper came
   only then) and 124/200 on 2026-11-08 (four Druids 2-3-0, Sniper 4-2-0; lives went in rounds 13 to 28 with thousands unspent).
 - So: the first Druid at 1-3-0 by round 7, the second by round 13, a camo Sniper by round 20, and no unspent cash.
