@@ -19,8 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LIST = ["click 1365 265", "expect featured insta"], ["click 1341 790", "wait 2", "expect bonus"]
-CRATE = ["tap COLLECT", "wait 3", "click 594 445", "wait 2.5", "click 845 445", "wait 1.5", "click 845 445", "wait 2.5",
-         "click 720 750", "wait 1.5", "tap CONTINUE", "wait 2.5", "expect featured instas", *LIST[1]]
+CRATE = (["tap COLLECT", "wait 3", "click 594 445", "wait 2.5", "click 845 445", "wait 1.5", "click 845 445", "wait 2.5", "click 720 750", "wait 1.5"],
+         ["tap CONTINUE", "wait 2.5", "expect featured instas", *LIST[1]])
 
 
 class Stop(SystemExit):
@@ -82,7 +82,8 @@ def main(argv: list[str]) -> int:
         else:
             raise Stop(f"STOP: expected Home, saw: {words(look)[:300]}")
     elif what == "crate":
-        look = steps(CRATE)
+        print("got:", words(steps(CRATE[0])))
+        look = steps(CRATE[1])
     elif what == "do" and rest:
         look = steps(rest)
     else:

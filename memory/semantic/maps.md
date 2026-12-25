@@ -66,9 +66,12 @@ Pixels on the 1440x900 picture; from our wins and research on 2026-12-25 ([the g
 - **From round 40 blimps come another way: down the blue box chute at the top, x 775 to 875, onto the belt at (825,462), then right to the exit.** The MOAB never passes the left half and is on the road for
   only about six seconds. So the MOAB answer and the exit Spike Factory belong on the RIGHT side, about (900,359) and (1168,359).
 - The boxes over the chute slide away after round 38: that is the warning. A Sniper at (771,394) sees the whole belt and the chute (read off a picture, not tried).
+- **Jack, 2026-12-25: a Spike Factory at the far right, by the exit, is super strong here.** One lane and one exit, so it helps in every round; round 40 is the tough one because the MOAB's path is so short.
 - The machines block sight: a Sniper at the top left was blind over most of the map. Attackers go right beside the belt. No water, nothing to remove.
 - Spots that worked: Benjamin (450,415), Dart (376,421), Druids (700,410), (534,520), (817,565), (221,566), Bomb (900,359), Spike Factory (1168,359).
 - **2026-11-03: won with only 28 lives left.** No MOAB was popped and $15,936 was unspent: there was no finished Bomb on the right when the MOAB came down the chute.
+- **2026-12-25: 200/200, nothing leaked at all.** Spike Factory at (1144,359) from round 9, 3-0-2 before round 31; Bomb (888,359) with MOAB Assassin before round 35, a second Bomb (948,347) after round 39.
+  The Assassin was fired right after starting round 40 and the MOAB popped inside the chute.
 - 2026-11-08: 200/200 and no life lost: Druid 1-3-0 by round 7, Spike Factory at the exit by round 9, second Druid by round 14, camo Dart by round 15, Bomb 2-4-0 by round 34. Towers away
   from the belt cost 58 lives in rounds 6 to 10 on 2026-11-02.
 

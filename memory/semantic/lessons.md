@@ -227,6 +227,9 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:workshop
 
 - [L157] (do, map:workshop, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) On Workshop, a Spike Factory at the single exit by round 13 plus two Druids of the Jungle beside the main belt held 200/200 on Easy with no help (the day before it needed Jack's exit Spike Factory to win).
+- [L236] (fact, map:workshop, +0/-0, seen 2026-12-25, 58.2) Bombs at (888,359) 2-4-0 and (948,347) 2-3-0 cover the chute: MOAB Assassin fired right after starting round 40 and the MOAB popped in the chute, no lives lost.
+- [L237] (fact, map:workshop, +0/-0, seen 2026-12-25, 58.2) A Bomb aimed at (1005,359) was refused with no valid spot within 96 px once Bombs stood at (888,359) and (948,347); use the last cash elsewhere.
+- [L238] (fact, map:workshop, +0/-0, seen 2026-12-25, 58.2) This order held rounds 28 to 40 without a leak: Spike Factory 3-0-2 before round 31, MOAB Assassin before round 35, third Druid 2-3-0 before round 37, Dart 0-2-4 in round 38, second Bomb after round 39.
 
 ## tower:alchemist
 
@@ -244,6 +247,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L209] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed in round 32 reached MOAB Mauler ($850) in round 34 and MOAB Assassin ($2,935) in round 38, even with a $1,745 Sharp Shooter bought in between, and the round 40 MOAB did not leak.
 - [L213] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a new Bomb Shooter to 0-3-0 did not fit in $1,630. The listed steps are $320 to place, $340 for Missile Launcher and $850 for MOAB Mauler, plus the first middle tier, so have about $1,800 ready.
 - [L234] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed for $320 at the end of round 39 went from 0-0-0 to 0-3-0 MOAB Mauler before round 40 out of $1,503, so it can be the last purchase if about $1,750 is free by then.
+- [L239] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a second Bomb went from nothing to 0-3-0 at the end of round 39 with $1,822 in hand, and Bigger Bombs plus Heavy Bombs cost $770 more.
 
 ## tower:buccaneer
 
