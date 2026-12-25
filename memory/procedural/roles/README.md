@@ -5,6 +5,12 @@ There is one live player (`btd6 live`). A role tells it which job it has. Start 
 | Role | Job | Reads before the game |
 |---|---|---|
 | [solo](solo.md) | Plays the whole game alone | map notes, winning builds, past games, lessons, tower core |
+| [bank](bank.md) | Benjamin, nothing else; hands the money over | map notes, co-op cash rules, co-op lessons |
+| [farmer](farmer.md) | Turns cash into Marketplaces and sends the income back | the same, plus the full Banana Farm guide |
+| [defender](defender.md) | Builds the defense with the partner's cash | nearly everything solo reads, plus the co-op rules |
+| [teammate](teammate.md) | Plays normally on half the income | the same as defender, plus past co-op games |
+
+From easy to hard, in the order to try them (Jack, 2026-12-25). None has played a real game yet.
 
 A role file has a header and a text:
 

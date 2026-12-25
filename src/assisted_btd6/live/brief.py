@@ -75,7 +75,7 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: R
     """The system prompt: the rules and orders, then the memory this role reads (AGENTS.md rule 7: tower knowledge before play)."""
     def lessons() -> str:
         found = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS, scopes=role.lessons)
-        return "LESSONS FROM EARLIER GAMES\n" + "\n".join(f"- {l.text}" for l in found)
+        return "LESSONS FROM EARLIER GAMES (after the game you will be asked which of them held)\n" + "\n".join(f"- {l.id} {l.text}" for l in found)
 
     def builds(of: str | None) -> str:
         won = memory.builds.text(map_name, difficulty, role=of)
@@ -132,6 +132,11 @@ def look_text(*, phase: str, round_no: int, cash: int | None, lives: int | None,
 REVIEW = """\
 The game is over: {result} at round {round}, lives {lives}. {facts}
 Now, for your memory, answer in plain words instead of orders. First three to six short lines: what worked, what nearly went wrong
-and when, and what you would do differently here. Then up to four lessons worth keeping for other games, each on its own line as
+and when, and what you would do differently here.
+Then judge the lessons you were given, only those this game really put to the test, at most eight, each on its own line as
+held L012 | what in this game showed it
+wrong L044 | what in this game showed it
+Then new lessons, only if this game showed something that none of the lessons above says; at most three, each on its own line as
 lesson SCOPE | TEXT
-where SCOPE is general, map:{slug}, or tower:NAME. Only lessons this game showed. No dashes other than a plain hyphen."""
+where SCOPE is general, map:{slug}, or tower:NAME. After a game that went as expected there is usually nothing new: write none.
+Judge a decision by what you knew then, not by how it turned out. No dashes other than a plain hyphen."""

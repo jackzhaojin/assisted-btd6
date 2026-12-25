@@ -86,7 +86,11 @@ def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int
     rows = partners(f)
     if not rows:
         return Result("failed", "The co-op panel is open but no partner row was readable.")
-    row = next((r for r in rows if partner and partner.lower() in r.name.lower()), rows[0])
+    if partner is None and len(rows) > 1:
+        return Result("refused", f"Refused. There are several partners ({', '.join(r.name for r in rows)}); name one.")
+    row = next((r for r in rows if partner is None or partner.lower() in r.name.lower()), None)
+    if row is None:
+        return Result("failed", f"No partner called '{partner}' in the panel ({', '.join(r.name for r in rows)}).")
     sent, log = 0, []
     for _ in range(times):
         f = eng.look()

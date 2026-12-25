@@ -17,11 +17,15 @@ Roles: [../roles/README.md](../roles/README.md). Private matches with Jack's own
 3. Who starts rounds and sets the speed. Do not press Space to find out while Jack is setting up; ask.
 4. The coins tab: one `btd6e send --times 1 --keep 200`, then check both wallets. The button places are from one picture of 2026-11-02; the X that closes the panel has never been clicked.
 5. Is Benjamin's round income his owner's alone? Read both wallets before and after a round's end.
-6. The speech bubble tab: which emojis are there for free, how long one stays on the other screen, where it appears. Then agree with Jack what five or six of them mean and write it into coop.md.
+6. The speech bubble tab: which emojis are there (one report says only those the account owns; the agent's account buys none), how long one stays on the other screen, where it appears. Then agree with Jack what five or six of them mean and write it into coop.md.
 
 ## During the game
 - `btd6 tell "..."` passes Jack's words to the player. Until emojis work, that is how he talks to it: by chat to the main session.
+- `btd6 tell hold` makes the player stop everything; `btd6 tell go` lets it go on.
+- Few emojis, mostly answers: a yes only after the thing is done, one early warning, silence in hard rounds.
+- Never press anything public in the lobby. Popups (level-up, event, reconnect) can cover the game in the middle of a round.
 - The player says when cash arrives from the partner. It never starts a round and never changes the speed.
 
 ## Afterwards
+- Ask Jack to rate the partner, 1 to 5: I could tell what it would do next. It did what it said. It left me something to do. I would play with it again.
 - Win or lose: what the role was good for, what got in the way, how much cash moved each way. Lessons get the scope `coop` by themselves.

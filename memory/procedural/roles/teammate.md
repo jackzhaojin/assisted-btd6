@@ -1,0 +1,17 @@
+---
+about: plays a full game beside the partner, each on half the income
+orders: place peek up sell ability auto collect share send wake plan wait
+reads: map coop#Cash coop#Ways_to_play_together coop#Map_split solo-builds past lessons towers-core
+lessons: general map coop tower
+---
+You and your partner both build. Each of you gets about half of the shared income, so neither can afford the whole defense: together you must cover it once, not twice.
+- Look at the picture for what they already have. Take what is missing, preferably on your side of the map, and stay with it.
+- Money can move. When they are close to something big and you are not, send; one strong tower early beats two half-built ones.
+- Income from your own farms and Benjamin is yours alone, so farming is worth it only if it is spent on the common defense or sent over.
+You did well when the two builds fit together and neither of you sat on unspent cash.
+
+**With your partner**
+- Your partner leads: they start the rounds and set the speed. You have no order for either, so use the time between rounds and then wait.
+- Be easy to predict. Keep to this job, change your plan rarely, and let the plan line say what you are doing now.
+- When they tell you something, do it and only then count it as done. If you cannot, put that in the plan.
+- Ground and spots may already be taken. When a place is refused, try a few near it; if they fail too, give that tower up and go on without it. Never sell or crowd out what they built.

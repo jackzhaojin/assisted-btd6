@@ -64,6 +64,9 @@ class Player:
         self.farms: tuple[str, ...] = ()  # farms the mouse rests on, by name
         self._farm_at, self._farm_step = -1e9, 0
         self._idle_since = -1e9
+        self.share: int | None = None  # after every round, pass on what is above this
+        self._shared = 0  # the last round after which that was done
+        self.held = False  # the person asked for a pause
         self._still: int | None = None  # own cash between rounds, when nothing of ours is moving it
         self._more: int | None = None  # a higher reading, to be seen twice
         self.said = ""
@@ -390,6 +393,23 @@ class Player:
         self.stats["sent"] = self.stats.get("sent", 0) + int(r.evidence.get("sent") or 0)
         return r
 
+    def _share(self, o: Order) -> Result:
+        self.share = o.keep if o.n else None
+        return Result("verified", f"after every round what is above ${o.keep:,} goes to your partner" if o.n else "sharing is off")
+
+    def _pass_on(self) -> None:
+        """Carry out the standing order to share, once after each round, when its income has landed."""
+        done = self.history[-1]["round"] if self.history else 0
+        if (self.share is None or self._phase != "idle" or self._shared == done or self.watch_only or self.cash is None
+                or self.clock() - self._idle_since < 1.5):
+            return
+        self._shared = done
+        times, left = 0, float(self.cash)
+        while left * 0.8 >= self.share and times < 8 and left >= 100:
+            times, left = times + 1, left * 0.8
+        if times:
+            self._do(f"send {times} keep {self.share}")
+
     def _peek(self, o: Order) -> Result:
         r, image = self.hands.peek(o.tower, o.x, o.y)
         if image is None:
@@ -512,8 +532,18 @@ class Player:
         self._hear()
         said = self.coach()
         if said:
-            self.said = f"{self.said} {said}".strip()
             self.log("coach", {"text": said})
+            word = said.strip(" .!").lower()
+            if word in ("hold", "go"):
+                self.held = word == "hold"
+                self.news.append("Your partner asked you to hold; you may go on now." if word == "go" else "")
+                self.news = [n for n in self.news if n]
+            else:
+                self.said = f"{self.said} {said}".strip()
+        if self.held:  # hands off until the person says go: nothing is asked, bought, fired or moved
+            self.todo.clear()
+            self.sleep(0.2)
+            return None
         if self.todo:
             self._do(self.todo.popleft())
             return None
@@ -531,6 +561,7 @@ class Player:
             if why:
                 self._ask(s, why)
         self._fire_auto()
+        self._pass_on()
         self._tend()
         self.sleep(0.05)
         return None
@@ -575,7 +606,7 @@ class Player:
 
     def state(self) -> str:
         return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
-                           "farms": list(self.farms), "role": self.role.name, "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
+                           "farms": list(self.farms), "share": self.share, "role": self.role.name, "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
 
     def restore(self, text: str) -> None:
         from .board import Tower
@@ -585,7 +616,7 @@ class Player:
         self.board._count, self.board.unit = d["count"], d["unit"]
         self.plan, self.auto, self.history = d["plan"], tuple(d["auto"]), d["history"]
         self.round, self.lives, self.moves = d["round"], d["lives"], d.get("moves", [])
-        self.farms = tuple(d.get("farms", []))
+        self.farms, self.share = tuple(d.get("farms", [])), d.get("share")
         self.news.append(self._handover("the player was restarted"))
 
     def recount(self) -> list[str]:

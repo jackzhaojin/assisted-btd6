@@ -152,3 +152,54 @@ def test_solo_and_coop_records_stay_apart(tmp_path):
     m.semantic.lessons.add("zones differ here", "coop:dark-castle", "fact")
     assert not m.semantic.lessons.relevant("dark-castle", None, {"farm"})
     assert len(m.semantic.lessons.relevant("dark-castle", None, {"farm"}, scopes=("general", "coop"))) == 2
+
+
+# -- standing orders and the person's word -------------------------------------------------------------
+
+
+BANK = Role("bank", "earns", ("place", "share", "send", "plan", "wait", "wake"), ("map",), (), "Bank.")
+
+
+def test_sharing_happens_once_after_every_round_and_stops_when_told():
+    says = iter([["share above 300"]])
+    p, mind, _, log = play(w := Together(rounds=3, cash=1000), lambda t: next(says, ["wait"]), role=BANK)
+    sent = [c for _, c in w.calls if c.startswith("send")]
+    assert len(sent) == 2 and p.share == 300  # after rounds 1 and 2; the third ends the game
+    assert w.cash >= 300 and p.stats["sent"] > 500
+    says = iter([["share above 300"], ["share off"]])
+    p, _, _, _ = play(w := Together(rounds=2, cash=1000), lambda t: next(says, ["wait"]), role=BANK)
+    assert not [c for _, c in w.calls if c.startswith("send")] and p.share is None
+
+
+def test_hold_stops_everything_until_go():
+    w = Together(rounds=2, cash=2000)
+    words = iter([None] * 3 + ["hold"])
+    heard = {"go": False}
+
+    def coach():
+        if w.t > 60 and not heard["go"]:
+            heard["go"] = True
+            return "Go!"
+        return next(words, None)
+
+    # Round one would end at 32 s; the hold lasts until 60 s of the pretend clock.
+    p, mind, out, _ = play(w, lambda t: ["place dart 300 300"], role=HELPER, coach=coach)
+    assert not [t for t, _, _ in mind.asked if 5 < t < 59] and not [t for t, _ in w.calls if 5 < t < 59]
+    assert not p.held and any("you may go on now" in text for _, text, _ in mind.asked)
+
+
+def test_cash_never_goes_to_a_guessed_partner(monkeypatch):
+    from assisted_btd6.engine import coop
+
+    rows = [coop.Partner("Ann", 500, 100, (1, 1)), coop.Partner("Ben", 500, 100, (1, 2))]
+    monkeypatch.setattr(coop, "open_panel", lambda eng: None)
+    monkeypatch.setattr(coop, "partners", lambda f: rows)
+    r = coop.send_cash(None)
+    assert r.status == "refused" and "Ann, Ben" in r.note
+    assert coop.send_cash(None, partner="Cleo").status == "failed"
+
+
+@pytest.mark.parametrize("line, want", [("share above 500", (1, 500)), ("share over $1,000", (1, 1000)), ("share off", (0, 0))])
+def test_share_is_read(line, want):
+    o = parse(line)
+    assert (o.n, o.keep) == want

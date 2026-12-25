@@ -46,6 +46,7 @@ class Lesson:
 
     @property
     def strength(self) -> float:
+        """One contradiction puts an untested lesson last; a second takes it out of play. Nothing is deleted."""
         return 1.0 + self.confirmed - 1.5 * self.contradicted
 
     def line(self) -> str:
@@ -151,7 +152,7 @@ class LessonStore:
         """The lessons that fit this moment, strongest and newest first. `scopes` narrows them for a role: general, map, coop,
         or tower:NAME. Co-op lessons (coop, coop:MAP) only come when asked for."""
         def fits(l: Lesson) -> bool:
-            if l.retired or l.strength <= 0:
+            if l.retired or l.strength <= -1:
                 return False
             if l.scope == "coop" or l.scope.startswith("coop:"):
                 return "coop" in scopes and l.scope in ("coop", f"coop:{map_slug}")
@@ -169,7 +170,8 @@ class LessonStore:
             return False
 
         picked = [l for l in self.items if fits(l)]
-        picked.sort(key=lambda l: (l.strength, l.last_seen or l.created), reverse=True)
+        # This map's own lessons always come first; more than a hundred others compete for the room that is left.
+        picked.sort(key=lambda l: (l.scope in (f"map:{map_slug}", f"coop:{map_slug}"), l.strength, l.last_seen or l.created), reverse=True)
         return picked[:limit]
 
     def render(self) -> str:

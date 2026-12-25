@@ -51,6 +51,8 @@ Botting BTD6 is easy without AI; that is not the point.
 - `btd6 live` (`src/assisted_btd6/live/`) is the live player: one open Claude conversation for the whole game, short order
   lines carried out as they are written. It must never add a build of its own (rule 1; a test checks this). Keep `hands` and
   `mind` injectable: the tests play whole games on a simulated one.
+- One live player, several roles (`--role`, files in `memory/procedural/roles/`): solo, and bank, farmer, defender, teammate for co-op. A role decides the orders and the
+  reading; it holds no spots or build orders. Co-op records stay apart from solo ones. Try a change of instructions on saved moments first: `scripts/ask_again.py`.
 - Every win of the live player is kept as text and a picture in `memory/procedural/builds/`, and read back before that map is played
   again. That is memory, not a script: it reaches the player as a report of a past game. Do not turn it into code that buys.
 - Play the game in a window (Jack, 2026-12-25), not full screen: any 16:10 size, on whatever monitor there is.

@@ -69,6 +69,8 @@ Jack plays on the main account; the agent joins from its own. Four ways, from ea
 
 ## Ninja Kiwi rules: mods, bots, automation, multiple accounts
 
+The game's own Steam terms page (app 960090) is dated 4 March 2025, seen on 2026-12-25 through a tool that summarizes; it still forbids autoplaying and botting. The quotes below are from the page read in November.
+
 Terms of Service (5 April 2024 version):
 - **Prohibited without Ninja Kiwi's written consent**: modifying, hacking, cheating, **autoplaying, botting**, data sniffing/capture, scraping, cloning accounts or characters. Doing so ends the license and can bring automated or manual **segregation** (separate matchmaking) or **suspension**. Promoting these activities in videos/streams is also prohibited.
 - **Multiplayer, leaderboards and player-vs-player** must use legitimate, unmodified clients; modified activity there leads to segregation or suspension.

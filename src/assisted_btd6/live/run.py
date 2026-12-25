@@ -106,8 +106,12 @@ def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode
             elif isinstance(e, Done):
                 end = 0
         time.sleep(0.05)
-    story = []
+    story, told = [], set(re.findall(r"^- (L\d+) ", getattr(mind, "system", ""), re.M))
     for l in lines:
+        j = re.match(r"(held|wrong)\s+(L\d+)\s*\|\s*(.+)", l, re.I)
+        if j:
+            _judge(memory, j[2].upper(), j[1].lower() == "held", j[3], episode, player.role, told)
+            continue
         m = re.match(r"lesson\s+([\w:-]+)\s*\|\s*(.+)", l, re.I)
         if m:
             text = m[2].replace("\u2014", "-").replace("\u2013", "-").strip()
@@ -115,6 +119,15 @@ def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode
         else:
             story.append(l.replace("\u2014", "-").replace("\u2013", "-"))
     return "\n".join(story)
+
+
+def _judge(memory: Memory, lesson: str, held: bool, why: str, episode: Episode, role: roles.Role, told: set[str]) -> None:
+    """Note on a lesson whether this game bore it out. Only lessons the player was given count, and a co-op game says
+    nothing about solo ones. Until 2026-12-25 the live player wrote four lessons a game and never looked at one again."""
+    known = memory.semantic.lessons.get(lesson)
+    if known is None or (told and lesson not in told) or (role.coop and not known.scope.startswith("coop")):
+        return
+    memory.semantic.lessons.judge(lesson, held, f"{why.replace(chr(0x2014), '-').replace(chr(0x2013), '-').strip()} ({episode.id})")
 
 
 def _scope(scope: str, role: roles.Role) -> str:
