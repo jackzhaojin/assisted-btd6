@@ -47,6 +47,21 @@ Sources (retrieved 2026-11-01):
 - Achievement "Monkey Philanthropist": give $1,000,000 in total across co-op games.
 - Unverified community claim: Monkey Knowledge activated by any player applies to everyone; hero XP is split between the heroes on screen.
 
+## Ways to play together (Jack, 2026-12-25)
+
+Jack plays on the main account; the agent joins from its own. Four ways, from easy to hard:
+
+1. **Bank:** place Benjamin and nothing else. By the wiki notes above, Benjamin's income goes only to his owner, so this only helps Jack if the cash is sent on (not checked in play).
+2. **Farmer:** Jack sends cash, the agent turns it into Marketplaces and sends the income back.
+3. **Defender:** Jack sends cash, the agent builds the defense. Harder: it has to fit what a person is doing.
+4. **Teammate:** both play naturally. Each gets half of the shared income, which makes the game a lot harder without a common plan.
+
+- **Sending cash is one of the strongest tools in co-op**, because cash can multiply in farms. Not in CHIMPS (Jack).
+- Jack wants to talk with emojis in the game, both ways. Some emojis are bought with Trophies; Jack buys those, never the agent.
+- The co-op panel (picture of 2026-11-02): a coins tab (each partner's cash, a send button, Request $) and a speech bubble tab beside it, which should hold the emojis (not opened yet).
+- A round sign with a letter shows whose ground it is. On Tricky Tracks one four-coloured "A" stood in the middle: most likely everyone may build everywhere (read off a picture, not tried).
+- One press sends 20%: three presses hand over 49% of the cash, five 67%, ten 89%.
+
 ## What can and cannot move between accounts
 
 - **Only in-match cash** can be shared, and only during a co-op game.

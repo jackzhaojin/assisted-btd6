@@ -125,6 +125,8 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 ## Banana Farm (Jack, 2026-11-02, core)
 
 - The third level of the Banana Farm bottom path (Marketplace, 0-0-3) is the key for efficiency: it pays automatically with no collecting. Make it the farm default and buy it early; Increased Production and Long Life Bananas only matter if you will collect by hand. Farm income is what the Generate Cash team goal counts.
+- **Collecting by mouse (Jack, 2026-12-25; solo and co-op):** a farm that drops bananas needs the mouse over it. Rest the pointer on the farm and move it a little now and then, like a person would; bananas near the pointer
+  fly in (about 50 range units, 75 with EZ Collect), and they rot after about 15 seconds. So where the mouse rests between orders matters. A Marketplace (0-0-3) needs none of this. The live player has no order for it yet (2026-12-25).
 - Farm builds to aim for (Jack, 2026-11-02): 2-0-3 or 0-2-3 (Marketplace plus a tier 2 on one side path). Buy the 0-0-3 first, then the side path. The 2026-11-02 Medium farm run had one farm at 0-0-3 and earned Cash Generated 4,337 in 60 rounds: plan 3 or more farms by round 15 for the 50,000 goal.
 
 ## Every dollar has a purpose (Jack, 2026-11-02, core)
