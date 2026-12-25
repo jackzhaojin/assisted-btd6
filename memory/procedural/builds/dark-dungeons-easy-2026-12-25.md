@@ -2,6 +2,8 @@
 
 Lives lost by round: none. Taken by the bonus shield: R4 15. Game version 58.2. Episode 2026-12-25-134209-dark-dungeons-easy.
 
+**Swap the first two Druids:** middle lane (408,491) before round 4, left lane before round 5. In this game the left one came first and round 4 took 15 bonus lives; the next game swapped them and lost none.
+
 What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
 - R1: place hero at (481,394); place dart1 at (150,741); place dart2 at (1086,252)
 - R2: place sub1 at (1016,697); dart1 to 0-1-0

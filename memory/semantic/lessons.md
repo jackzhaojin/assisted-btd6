@@ -156,6 +156,9 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L228] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) A no-leak Easy win (200/200) had one Dart and one Druid per lane: left dart (150,741) and druid (162,663), middle dart (537,419) and druid (408,491), right dart (1086,252) and druid (1049,218), plus Benjamin (481,394) and a Sub 0-0-3 at (1016,697).
 - [L229] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) Timing that leaked nothing on Easy: three Darts 0-2-3 by round 27, third Druid 1-3-0 in round 30, all Druids 2-3-0 by round 34, Sharp Shooters in rounds 35, 36 and 38, MOAB Mauler in round 37.
 - [L230] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) The round 40 MOAB took the middle lane again and did not leak against Bombs at (661,480) and (719,480), both 0-3-1, a Bomb 0-2-0 and a Dart 0-2-4; MOAB Assassin was not needed.
+- [L252] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) The build of one Dart 0-2-4 and one Druid 2-3-0 per lane, a Sub 0-0-3 and two Bombs 0-3-1 has now won Easy twice at 200/200, so repeat it with the same spots.
+- [L253] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) Buying Heart of Thunder for all three Druids (rounds 31, 32 and before 34) ahead of Missile Launcher on the first Bomb leaked nothing; the Bomb was only 0-1-0 until round 34.
+- [L254] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) The round 40 MOAB came up the middle lane again and did not leak against Bombs 0-3-1 at (661,485) and (722,488), a Bomb 0-1-0 and a Dart 0-2-4, without MOAB Assassin.
 
 ## map:in-the-loop
 
@@ -258,6 +261,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L234] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed for $320 at the end of round 39 went from 0-0-0 to 0-3-0 MOAB Mauler before round 40 out of $1,503, so it can be the last purchase if about $1,750 is free by then.
 - [L239] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a second Bomb went from nothing to 0-3-0 at the end of round 39 with $1,822 in hand, and Bigger Bombs plus Heavy Bombs cost $770 more.
 - [L250] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy, MOAB Mauler in round 35 and then saving everything from round 36 bought MOAB Assassin ($2,935) late in round 37, with Heavy Bombs and a second Bomb at 2-3-0 still affordable before round 40.
+- [L255] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a second Bomb placed before round 39 with $656 in hand reached 0-3-0 during that same round, and $1,000 was in hand before round 40 for Extra Range on both Bombs and a third Bomb.
 
 ## tower:buccaneer
 

@@ -271,4 +271,23 @@ Jack asked for five more to make sure it was not luck. All five won on the first
   Since then corrections are written into the build file itself, and the prompt says that notes overrule a build. Not tested in a game yet.
 - **The player now sees the bonus shield.** Its first reader reported the Dark Dungeons leak a round late; the one that replaced it that afternoon read 949 of 950 saved pictures, and has not played a game yet.
 
-Not shown yet: a game in which it has to recover from large leaks, Medium or harder on an Expert map, the other Expert maps with this player, co-op. Eleven wins on Easy say little about those.
+### And five more: does it learn from its own games?
+
+Same day, same rules, all won on the first try with 200 of 200 lives; sixteen in a row.
+
+| | Workshop | Bloody Puddles | Sanctuary | Infernal | Dark Dungeons |
+|---|---|---|---|---|---|
+| Bonus lives lost (earlier that day) | 0 (not played) | 2 in round 7 (0) | 0 (3) | 0 seen (0) | 0 (15) |
+| Playing time, min | 7.5 | 7.7 | 7.7 | 8.2 | 7.9 |
+| First order after a look, median / 90th pct / slowest, s | 0.90 / 1.29 / 3.16 | 0.85 / 1.21 / 3.06 | 0.98 / 1.36 / 3.32 | 1.03 / 1.36 / 1.86 | 1.04 / 1.42 / 2.72 |
+| Orders carried out, failed | 88, 2 | 94, 0 | 86, 1 | 111, 4 | 97, 1 |
+| Tokens at list prices (covered by the plan) | $3.15 | $3.42 | $3.16 | $3.50 | $3.44 |
+
+- **Dark Dungeons is close to a controlled test.** Up to round 5 both games bought the same things in the same order, except that the second put the first Druid on the middle lane instead of the left. Round 4 then cost 0 bonus
+  lives instead of 15. The build file carried "Taken by the bonus shield: R4 15"; whether that line made it swap was not asked.
+- **A correction in the build file was obeyed.** On Bloody Puddles it left out the blocked Sub without being told. That also cost it something small: two bloons in round 7.
+- Jack's tip on Workshop (a Spike Factory by the exit) went into its plan within one look, by name.
+- The first shield reader of the afternoon read nothing on Workshop, whose blue barrels lie behind the number; fixed after that game.
+- A live player overwrote a lesson that had been corrected while it played; the lesson file is now read again before every change.
+
+Not shown yet: a game in which it has to recover from large leaks, Medium or harder on an Expert map, the other Expert maps with this player, co-op. Sixteen wins on Easy say little about those.

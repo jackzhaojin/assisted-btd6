@@ -127,6 +127,8 @@ Pixels on the 1440x900 picture; from our two wins and research on 2026-12-25 ([t
 - **Won 200/200 on 2026-12-25 with one shooter per lane from round 1, and one camo Dart plus one Druid per lane later** (left (150,741) and (162,663), middle (537,419) and (408,491), right (1086,252) and (1049,218)),
   a Sub 0-0-3 at (1016,697) and two Bombs 0-3-1 at (661,480) and (719,480). All three Darts had camo sight by round 24, the third Druid stood by round 30, all Druids were 2-3-0 by round 34. Only round 4 let
   bloons through: 15 bonus lives, no real one.
+- **The first Druid goes to the MIDDLE lane (408,491), before round 4; the left one (162,663) before round 5.** Two games on 2026-12-25 bought exactly the same things up to round 5 except for this order: left first
+  let 15 bonus lives through in round 4, middle first nothing. Benjamin alone does not hold the middle there.
 - Two earlier Easy wins ended at 87/200 and 126/200. Both times rounds 35 to 39 took 85 to 118 lives on lanes without camo or damage. **Camo on every lane by round 24, and the Sharp Shooter, third Druid and Bomb by round 33, not 37.**
 
 ## Tricky Tracks (expert)

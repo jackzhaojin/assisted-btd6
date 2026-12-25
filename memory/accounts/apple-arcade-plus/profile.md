@@ -217,3 +217,11 @@ Later the same day, five more (Jack: "let's run 5 more"): #Ouch, Quad (first tim
 - Unlocking: **Mermonkey is selected, 715,068 of 3,000,000 pops to go** (912,669 on 2026-12-15). So 197,601 pops counted in ten days, nearly all from Easy games: thirteen are on record since then, two on
   2026-12-22 (one of them Medium) and eleven on 2026-12-25. Easy does count; the screen says Medium and Hard give the most.
 - Also locked, all at 0 of 3,500,000: Skywarden, Desperado and one more with a blue wheeled gun (name not shown); a fifth card is half hidden below.
+
+### Five more in the afternoon, 2026-12-25
+
+Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard, all 200/200, all first try: sixteen Expert wins that day.
+- 60 presents: two chests opened, 22 of 30 toward the next. One gave Bomb Shooter 0-2-2 twice; the cards of the other (top left tile, the monkey with the green helmet) were not written down.
+  The bonus map after that was Tricky Tracks.
+- Monkey Money 29,474 to 29,969 from map rewards; nothing was spent.
+- **Mermonkey: 656,343 pops to go** (715,068 before). The five Easy games gave 58,725 pops, about 11,700 each, so about 56 more like them. Medium and Hard were not measured.

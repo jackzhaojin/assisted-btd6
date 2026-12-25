@@ -2,8 +2,8 @@
 
 ## The loop that works best: the live player (2026-12-25)
 
-Eleven games on 2026-12-25, all Easy Standard, all won on the first try at 200/200, about 8 minutes each and 12 presents per win: Infernal, Bloody Puddles twice, Ravine twice (never
-played before), Sanctuary, Dark Castle, #Ouch twice, Quad and Dark Dungeons. Results: `memory/episodic/maps-beaten.md`.
+Sixteen games on 2026-12-25, all Easy Standard, all won on the first try at 200/200, about 8 minutes each and 12 presents per win: Bloody Puddles three times, Infernal, Ravine (never
+played before), Sanctuary, #Ouch and Dark Dungeons twice each, Dark Castle, Quad and Workshop. Results: `memory/episodic/maps-beaten.md`.
 
 0. First thing in a session: `uv run btd6e startup` (starting-the-game.md). The menu clicks below are in `scripts/event.py`: `bonus`, `open X Y`, `next`, `crate`.
 1. Game in a window at Screen Size 1920 x 1200, not full screen; Auto Start off; Benjamin selected; `btd6e serve` running (engine-control.md).
