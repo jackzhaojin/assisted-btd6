@@ -223,6 +223,7 @@ https://www.youtube.com/watch?v=l2DyRl9ncf0 .
 round, spread them out, and never place a round-40 tower on a round ending in 0 or 1. Ice Monkeys and Silas never freeze.
 
 ### The freeze, exactly
+- **Corrected the same day after playing it:** N below is the tower's first full round. Placed between rounds that is the next round; placed while a round runs it is the round after, so everything comes one round later.
 - A tower placed while the counter shows round N is frozen in rounds **N+9 and N+10**, and again every 10 rounds. Placed on round 1: frozen on 10-11,
   20-21, 30-31, 40-41 [high: F text, and the Fenix frames fit it: Darts from round 6 are ice blocks at 16 and 45, a Wizard from 13 at 22].
 - Frozen means no attack, no ability, no tap, no upgrade. Immune: Ice Monkey, Silas, Dan D'Monke [medium, F]. Benjamin and Merchantmen still pay

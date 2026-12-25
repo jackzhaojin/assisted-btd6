@@ -246,8 +246,9 @@ Roads read off our own picture on 2026-12-25; the rest is from research ([the gu
 From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)); the road is read off our own picture of the same day.
 - **Towers freeze solid for two rounds in every ten, counted from the round they were placed in: its tenth and eleventh round, and again every ten rounds.** Measured on
   2026-12-25: placed between rounds, before round N, it sleeps in N+9 and N+10 (before 1: 10 and 11; before 9: 18 and 19); placed during round N, in N+10 and N+11 (during 3: 13 and 14).
-  Frozen means no attack, no ability, no upgrade. Ice Monkeys never freeze. Everything placed on round 1 sleeps on 10, 11, 20, 21, 30, 31 and 40. Each look lists who sleeps in the coming rounds.
-  So spread the placing rounds: rounds ending in 2 miss every danger round, and the round-40 MOAB answer must not be placed on a round ending in 0 or 1. Upgrade a tower before it freezes, not during.
+  Frozen means no attack, no ability, no upgrade. Ice Monkeys never freeze. Everything placed before round 1 sleeps in 10, 11, 20, 21, 30, 31 and 40. Each look lists who sleeps in the next four rounds.
+  What counts is a tower's **first full round**: placed between rounds, the next one; placed while round N runs, N+1. Spread them. First full round ending in 2: asleep in rounds ending in 1 and 2, so awake in every danger round.
+  Ending in 3 or 4: asleep in the camo rush of 33. **Ending in 0 or 1: asleep in 40**, so no MOAB answer then (that includes one placed while a round ending in 9 or 0 runs). Upgrade a tower before it freezes, not during.
 - One lane, same every round, the longest of the expert roads. In at the left (0,335), down to (150,405), a ring round icicles, centre (322,395), about 95 px wide and 60 px high to each side;
   leaves it at the top right (385,355), runs behind the glacier (x 390 to 690: nothing is seen there), out at (690,540), a second ring round icicles, centre (922,560), about 90 px to each side;
   leaves it at the top right (1000,510), out at the right (1210,545), the single exit.
