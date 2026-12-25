@@ -16,7 +16,7 @@ from typing import Any
 
 from ..engine.actions import Result
 from ..engine.snug import UNITS, ground_distance, unit_from_contact
-from . import brief
+from . import brief, frost
 from .board import Board, allowed
 from .mind import Done, Line, Mind
 from .orders import Order, Unclear, parse
@@ -52,7 +52,7 @@ class Player:
     def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
                  log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
                  watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
-                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO,
+                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO, freezing: bool = False,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.hands, self.mind, self.board = hands, mind, board
         self.ahead, self.pace = ahead or {}, pace or Pace()
@@ -61,6 +61,7 @@ class Player:
         self.coach = coach or (lambda: None)  # what a person watching has just said, if anything
         self.ride = ride  # keeps the board true on a map whose ground moves
         self.role = role
+        self.freezing = freezing  # the map puts towers to sleep on a schedule (Glacial Trail)
         self.farms: tuple[str, ...] = ()  # farms the mouse rests on, by name
         self._farm_at, self._farm_step = -1e9, 0
         self._idle_since = -1e9
@@ -260,7 +261,8 @@ class Player:
         picture = s.image is not None and (self._new_phase or self.urgent or any("placed" in r or "Refused" in r for r in self.results) or self.stats["looks"] % 3 == 0)
         text = brief.look_text(phase=why, round_no=self.next_round, cash=self.cash, lives=self.lives, board=self.board.text(), results=self.results, news=self.news, ahead=self._coming(),
                                plan=self.plan, auto=self.auto, rounds=self.rounds, unclear=self.unclear, said=self.said,
-                               ground=self.ride.ahead(self.started) if self.ride is not None and self._phase == "idle" else "")
+                               ground=self.ride.ahead(self.started) if self.ride is not None and self._phase == "idle"
+                               else frost.ahead(self.board.towers, self.next_round, last=self.rounds) if self.freezing and self.board.towers else "")
         image = s.image
         if self.peeked is not None:
             image, self.peeked, picture = self.peeked, None, True

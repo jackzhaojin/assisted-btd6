@@ -243,16 +243,19 @@ Roads read off our own picture on 2026-12-25; the rest is from research ([the gu
 - The arches block sight, and bloons under one cannot be hit. They can be removed for $1,500 each; nobody needed that on Easy. The rest is open grass.
 
 ## Glacial Trail (expert)
-
-From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played yet; places up to 100 px out.
-- **Towers freeze solid for two rounds in every ten, counted from the round they were placed in: a tower placed for round N sleeps in rounds N+9 and N+10, N+19 and N+20, and so on.**
-  Frozen means no attack, no ability, no upgrade. Ice Monkeys never freeze. Everything placed on round 1 sleeps on 10, 11, 20, 21, 30, 31 and 40.
-  So spread the placing rounds: rounds ending in 2 miss every danger round, and the round-40 MOAB answer must not be placed on a round ending in 0 or 1.
-- One lane, the longest of the expert roads: in at the left (0,333), loop round icicles at (320,392), behind the glacier (nothing reaches it well there),
-  loop round icicles at (922,550), out at the right (1230,516).
-- Spots: (1009,517), (1082,542) and (1021,591) by the second loop; (221,425) and (160,442) in the snow under the first loop; (984,250) high on the right for a hero that needs no view.
-- Icicles and the glacier block sight; Snipers are poor here, boats and Subs see nothing from the canal.
+From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)); the road is read off our own picture of the same day.
+- **Towers freeze solid for two rounds in every ten, counted from the round they were placed in: a tower placed while the counter shows N sleeps in rounds N+9 and N+10, N+19 and N+20, and so on.**
+  Frozen means no attack, no ability, no upgrade. Ice Monkeys never freeze. Everything placed on round 1 sleeps on 10, 11, 20, 21, 30, 31 and 40. Each look lists who sleeps in the coming rounds.
+  So spread the placing rounds: rounds ending in 2 miss every danger round, and the round-40 MOAB answer must not be placed on a round ending in 0 or 1. Upgrade a tower before it freezes, not during.
+- One lane, same every round, the longest of the expert roads. In at the left (0,335), down to (150,405), a ring round icicles, centre (322,395), about 95 px wide and 60 px high to each side;
+  leaves it at the top right (385,355), runs behind the glacier (x 390 to 690: nothing is seen there), out at (690,540), a second ring round icicles, centre (922,560), about 90 px to each side;
+  leaves it at the top right (1000,510), out at the right (1210,545), the single exit.
+- **Two killing places: the left ring and the right ring.** Open snow: below the left ring, between the icicles, (100..230, 440..500); round the right ring on the right and below, (1020..1100, 560..680) and (880..1000, 660..690);
+  the wide snow at the foot of the glacier (400..680, 620..740) reaches neither ring with a short range.
+- Spots from guides (up to 40 px out): (1009,517), (1082,542) and (1021,591) by the right ring; (221,425) and (160,442) under the left one; (984,250) high on the right, which may be sky on our picture.
+- The icicles in both rings and the glacier block sight, so peek; Snipers are poor here, boats and Subs see nothing from the canal.
 - Somebody never fell below 200 lives on Easy with a hero, one Dart and three Ice Monkeys. The usual loss: the whole opening asleep on rounds 10 and 11.
+- Golden Bloons can appear here (a notice opens the game: press OK at (718,632)). They cost no lives when they escape.
 
 ## Blons (expert)
 

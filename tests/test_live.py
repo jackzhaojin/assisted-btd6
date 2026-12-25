@@ -531,3 +531,16 @@ def test_towers_ride_the_pillars_they_stand_on():
     old = Riders()  # round 38 of 2026-11-08, with Halloween candles on the pillars
     old.see(Image.open(ROOT / "memory/episodic/2026-11-08-5010-sanctuary-easy-ben-druids-moving-pillars/r38-board.png"), [], started=0)
     assert [old.step[p.name] for p in PILLARS] == [p.at(38) for p in PILLARS]
+
+
+def test_the_player_is_told_who_freezes_when():
+    from assisted_btd6.live import frost
+
+    b = Board(None)
+    for kind, since in (("hero", 1), ("ice", 1), ("druid", 5)):
+        b.add(kind, 100, 100, since)
+    assert [frost.asleep(b.towers, n) for n in (9, 10, 11, 12, 14, 15, 20, 21, 40)] == [[], ["hero"], ["hero"], [], ["druid1"], ["druid1"], ["hero"], ["hero"], ["hero"]]
+    assert "R40 hero." in frost.ahead(b.towers, 40, last=40)
+    w = World(rounds=2)
+    p, mind, _, _ = play(w, lambda t: ["place dart 300 300", "start"] if "no towers yet" in t else starts_when_idle(t), freezing=True)
+    assert any("Frozen solid" in text and "R2 nobody" in text for _, text, _ in mind.asked)
