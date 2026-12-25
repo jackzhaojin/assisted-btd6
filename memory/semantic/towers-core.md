@@ -1,13 +1,44 @@
 # Tower core: what every monkey is for (always loaded)
 
-Purpose: the short version of the tower research, loaded into your instructions at the start of every game
-and every review, so you know why and when each monkey gets built without looking it up. Distilled on
-2026-11-02 from `towers-primary`, `towers-military`, `towers-magic`, `towers-support` and `towers-meta`
-(game v57.4; the Apple Arcade account shows v57.0 features, so treat it as v57.x). Prices are Medium totals
-(tower plus every upgrade). The game was at v58.2 on 2026-12-22: v58.0's changes are in below, the notes for v58.1
-and v58.2 could not be found. Community consensus and wiki strategy, not rules: your own confirmed lessons
-outrank it, and the upgrade panel's live price beats any number here. For depth, `recall` a tower by name
-("recall Sniper"), or `recall towers-meta`.
+Distilled on 2026-11-02 from `towers-primary`, `towers-military`, `towers-magic`, `towers-support` and `towers-meta` (game v57.4; the Apple Arcade
+account shows v57.0 features, so v57.x). The game was at v58.2 on 2026-12-22: v58.0's changes are in, notes for v58.1 and v58.2 could not be found.
+Prices are Medium totals (tower plus every upgrade). Jack's coaching outranks the research, your own confirmed lessons outrank the guides, and the
+upgrade panel's live price beats any number here. For depth `recall` a tower by name ("recall Sniper") or `recall towers-meta`.
+
+## Jack's rules (his coaching, 2026-11-02 unless another date is given)
+
+- **Every dollar has a purpose.** Farm early, or spend toward a named goal: the next tier of the carry, the next gap (camo, lead, ceramics, MOAB), a new
+  tower inside a buff circle. Never carry more than about 5,000 unspent into rounds 25+: idle cash was common to every early loss, and Medium wins ended with
+  $19k to $36k because every tower was at its crosspath cap. Decide by round 30 what late cash will buy (more towers in the hex, a second Village, a
+  Marketplace early). Hard and Impoppable punish cash without a goal.
+- **If you might lose and hold cash you can place**, turn Auto Start off right away (Escape, toggle, Continue), place, upgrade, check ghosts and circles,
+  then turn it back on. Pausing to place or upgrade mid-round is fine too.
+- **Abilities**, hero and tower: use each one as soon as it is ready, every round (keys 1-6), unless you know what you are saving it for: a named danger round,
+  or an ability that does harm. Hoarding one for ten rounds is a mistake; a 60-round Medium win used 0.
+- **Benjamin is the default hero** in every non-CHIMPS game. Ezili is the weakest; stop picking her. Almost never buy hero levels with cash.
+- **Crosspath:** only ONE path past tier 2 (5-2-0, 4-2-0, 3-2-0 and the like; never 3-3-x). Plan a main path plus one cheap side path to tier 2; Path Closed
+  with a padlock is closed for good. Buy tier 2 of a chosen path or nothing; skip lone first tiers.
+- **Buffs reach only what stands in the circle.** Look at the circle of a Village or Alchemist first, then pack carriers into it in a hex (skill
+  placing-towers); never put a buffer where it buffs nothing. Buffed towers show small icons beside them.
+- **A top-path Alchemist (Berserker Brew) is overpowered**, almost always worth buying beside the strongest carrier or hero: a default in every game.
+- **Village camo sight comes only at the SECOND middle tier** (Radar Scanner, 0-2-0; the first, Grow Blocker, is weak): look for the radar dish. Have it by
+  round 18, before camo at 24. The top path is very good for primaries (Dart, Boomerang, Bomb, Tack, Ice, Glue): Bigger Radius, Jungle Drums, Primary Training.
+  Order that worked: Jungle Drums, Radar Scanner, Primary Training. Monkey Intelligence Bureau only for CHIMPS and Impoppable.
+- **Druid of the Jungle, 1-3-0** (middle tier 3, $895 on Easy): one of the strongest early-mid towers. Its vines have global range, the fix for line-of-sight
+  maps (Midnight Mansion); Hard Thorns, the 1, lets them grab lead. Use several, anywhere. They never touch MOAB-class blimps (2026-12-22; the stat sheet
+  agrees) or camo: solve those with other towers. This overrides the research that called Druid situational.
+- **Boats:** water makes a map easier (2026-12-22; many expert maps have none), so where there is some, build boats early. A Buccaneer is very strong in the middle of a pond
+  with track on both sides (The Cabin: the pond beside the bridge). 3-2-0 and 4-2-0 are both good; read its section in towers-military.md first (also 1-4-0,
+  0-2-3), all three paths can be fun.
+- **Farms:** Marketplace (0-0-3) pays by itself and is the key; aim for 2-0-3 or 0-2-3 and buy farm and upgrades together: before that it earns nothing you keep
+  unless you collect. One 0-0-3 made 4,337 in 60 Medium rounds: 3 or more by round 15 for the 50,000 Generate Cash goal. On harder maps and modes farming is a
+  gamble: only when the defense already holds the early rounds.
+- **Collecting by mouse** (2026-12-25; solo and co-op): rest the pointer on a farm that drops bananas and move it a little now and then (live player: `collect
+  farm1`). They fly in within about 50 range units (75 with EZ Collect) and rot after about 15 seconds. A Marketplace needs none of this.
+- **Placing** is hard: go slowly, pixel by pixel, never click blind. Map obstacles offer a Remove for in-game cash; $50,000 for a crystal: never, press the red X.
+- **Collection event and expert Impoppable:** follow the skill collection-event-expert-impoppable (BTD6 Fenix video, Benjamin on every expert map):
+  copy its base towers exactly, then spend extra cash on safety and new paths. Keep Benjamin in sight of the track. After any Village, check
+  fortified-lead defense.
 
 ## How players think about towers
 
@@ -19,7 +50,7 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
   cheap side tiers buy what the main path lacks: camo, lead, range, speed or pierce.
 - Support multiplies. Once one tower carries, a Village 2-0-0 Jungle Drums (about 17.6% faster attacks in
   radius) or 2-2-0 with Radar camo, and an Alchemist Berserker Brew next to it, usually add more than another
-  damage tower. Every serious tier list rates Alchemist top path, Jungle Drums and MOAB Glue highly.
+  damage tower; every serious tier list agrees, and rates MOAB Glue highly too.
 - Place by range. Short-range towers (Tack, Ninja, Ice) go on the inside of bends and crossings; global towers
   (Sniper, Mortar, Dartling, Ace) take leftover spots. A Spike Factory near the exit catches leaks.
 - Selling refunds 70%, so a temporary fix bought for one danger round costs only 30%.
@@ -57,131 +88,48 @@ outrank it, and the upgrade panel's live price beats any number here. For depth,
 | Engineer (engineer) | Cheap start; Cleansing Foam strips camo, regrow and lead at a spot; Overclock supercharges one tower; Bloon Trap income | 1-0-0; 0-3-0 ($1,850); 0-4-0; 0-0-4 | Sentries land randomly; foam and traps need a target point |
 | Beast Handler (beast) | Strong cheap beasts that merge into more power; Horned Owl sees camo and stalls; Adasaurus pops lead; Condor grabs blimps | 0-0-2 ($1,300); 0-2-0 ($1,255); 0-0-4 | Heavy micro; birds need a drop-off point; low tower XP on this account |
 
+## Pick the path by the job (research 2026-11-02, medium trust; confirm in play)
+
+Name the job, take the path that does it, and `recall` the tower's section before the first upgrade of a new type. Notes in knowledge/:
+2026-11-02-magic-builds-research, 2026-11-02-primary-village-builds-research, 2026-11-02-placement-research. Beyond the table above:
+- **Camo:** Sniper 0-1-0, Ninja (native), Dart 0-0-2, Village radar, Wizard 0-0-2, Mermonkey 0-0-1. **Lead:** Sniper 1-0-0, Bomb, Druid 1-0-0, Boomerang 0-0-2 (Red Hot),
+  Alchemist 2-0-0, Wizard Wall of Fire. **Purple:** Sniper, Bomb, Dart, Ninja; never fire, energy or plasma alone (Laser Cannon, Wizard).
+- **BFB:** plan it by round 45: Ninja Sticky Bomb 1-0-4, Bomb 0-4-0, MOAB Glue as the slow.
+- **Opening:** free Dart, second Dart, a Boomerang or Bomb, Village around round 12-15, spare money into a second tier-3 carry rather than a solo tier 4.
+- **Builds:** 2-3 base Snipers early, later also 0-3-2 / 3-0-2 (ceramic one-shots, R40 MOAB); Boomerang 4-2-0; Glue 3-2-0; Wizard 0-2-2; Bomb 2-4-0 for ceramics, 0-4-0 for blimps;
+  Dartling's middle path (Hydra, Rocket Storm) over Laser.
+- **Best-supported pair:** Ninja 4-0-2 touching an Alchemist 3-2-0 (about $8.8k): the Brew goes to the nearest unbrewed tower, and 2-0-0+ lets the Ninja pop lead.
+- **Village:** Radar Scanner about $3,450 total, Primary Training 3-0-0 $3,900, 3-2-0 about $6,150. Primary Training and Mentoring buff only Primary towers (+1 pierce, +10% range,
+  +25% projectile speed): Tack, Glue and Sharp Shooter gain most, Glaives barely. Heroes, boats, Magic and Military get only range, Drums and radar.
+- **Heroes:** Obyn or Quincy are fine simple ones on easy maps; Obyn's pierce buff helps only Druids and Skywardens.
+- **Maps:** The Cabin's pond is split by the bridge; trees, car and cabin block placement and sight; land spots were on the left grass beside the track. The ponds of Park Path
+  and Cubism suit boats (track on all sides).
+
+## Line of sight and whole-map reach
+
+- **Line of sight holds for every monkey**, not only Snipers: a Dart Monkey cannot throw over a building (Jack, 2026-12-22). While a tower is in hand, or selected, the game paints red
+  the ground it cannot see. A Sniper reaches the whole map minus the red, so put it on something high (the water tower on Middle of the Road: no red; behind a building: most of the map).
+- These go over walls: Wizard from 1-0-0 (Guided Magic), Etienne's drones, Alchemist potions, Druid lightning and the 1-3-0 vines, Boomerang 3-0-0 ricochet, Spike Factory, Ace,
+  Mortar, Aircraft Carrier planes, Sub 0-3-0 missiles; Super Monkey 0-0-2 only with the X-ray Ultra knowledge.
+- Whole map by themselves: Sniper (walls block it), Druid vines and Carrier planes (walls do not); Mortar and Dartling must be aimed. Etienne's drones stay in his circle.
+  Costs and sources: knowledge/2026-12-22-global-range-and-line-of-sight.md.
+
 ## Patch facts that change play (v56.0 to v58.0)
 
 - v58.0 (about 2 Dec 2026): Spike Storm $7,000 to $8,000 and Carpet of Spikes $41,000 to $45,000; Glue Strike $4,500 to $6,000 and
   base glue 11 s to 9 s; Shimmer $1,500 to $1,300, Wizard 0-0-4 $2,800 to $3,000; Supply Drop's ammo crate 6 to 24 shots; the Dart Fan Club no
   longer doubles its rate; Mauler frags do 3 instead of 4 extra to blimps. Druid, Tack, Boomerang, Beast Handler and Benjamin unchanged.
-- Sniper: 0-4-x / 0-5-x bullets are sharp again (v57.1); a Supply Drop sniper needs 1-x-x to pop lead.
-- Supply Drop: an Ammo Swap toggle picks cash crate or ammo crate on one cooldown (v57.0). For income, make
-  sure it is on the cash crate.
-- Mortar 0-0-1 sees camo (v56.0). Desperado 3-0-0 pops lead (v56.0). Druid 4-0-0 sees camo (v54.0).
+- Supply Drop: an Ammo Swap toggle picks cash or ammo crate on one cooldown (v57.0): for income, the cash crate.
 - Glue (v57.0): Glue Splatter $650; glue lasts shorter (MOAB Glue holds blimps 6.75 s).
-- Heli MOAB Shove no longer moves ZOMGs (v57.0). Bomb Blitz fires once per round (v57.0).
 - Engineer Bloon Trap pays pop cash immediately; a full trap only adds the bonus (v57.0).
-- Skywarden reworked (v57.0): new prices, 0-2-0 is plasma (lead yes, purple no).
+- Skywarden 0-2-0 is plasma (v57.0): lead yes, purple no.
 - Tack (v56.0): 2-0-0 cheaper and Hot Shots hit harder.
 
 ## Gotchas when playing through screenshots and hotkeys
 
-- Placing: drag a card or use its hotkey, move in small steps, release only on a non-red ghost, then check
-  that the cash dropped (procedural skill placing-towers).
-- Aim-dependent towers: Mortar needs a target point (re-aim after the defense moves); Dartling follows the
-  cursor unless Locked; Heli follows the mouse unless locked or on Pursuit; Ace flies a set pattern.
-- Abilities (Supply Drop, MOAB Assassin, Overclock, Sabotage, hero) fire with the number keys and do nothing
-  until pressed.
-- **Line of sight** holds for every monkey, not only Snipers: a Dart Monkey cannot throw over a building (Jack, 2026-12-22). While a
-  tower is in hand, or selected, the game paints red the ground it cannot see. A Sniper's reach is the whole map minus the red, so
-  put it on something high: on top of the water tower on Middle of the Road there was no red, behind a building most of the map
-  was. These go over walls: Wizard from 1-0-0 (Guided Magic), Etienne's drones, Alchemist potions, Druid lightning and the 1-3-0 vines,
-  Boomerang 3-0-0 ricochet, Spike Factory, Ace, Mortar, Aircraft Carrier planes, Sub 0-3-0 missiles; Super Monkey 0-0-2 only with the
-  X-ray Ultra knowledge.
-- **Whole map**, by themselves: Sniper (walls block it), Druid x-3-0 vines and Carrier planes (walls do not). Mortar and Dartling reach
-  anywhere but must be aimed. Etienne's drones stay in his circle. Full table with costs and sources:
-  knowledge/2026-12-22-global-range-and-line-of-sight.md.
-- Water: Sub and Buccaneer stand only in water. Ice Monkey and Mermonkey stand on both; put a Mermonkey in water for its longer
-  range. Water makes a map easier, so many expert maps have none; where there is some, use it (Jack).
-- Locked upgrades: each tier needs tower XP; an upgrade can be greyed out even with the cash.
-- Desperado, Mermonkey and Skywarden are locked on this account. They also have no hotkey, so `place_tower`
-  cannot pick them even once unlocked; dragging the card from the tower panel works (procedural skill
-  placing-towers). Never bind keys or change settings yourself.
-
-## Cash safety rule (Jack's coaching, 2026-11-02, core)
-
-- If you think you might lose and you hold cash you can place, turn Auto Start off right away (Escape, toggle Auto Start, Continue), so the game waits between rounds while you place, upgrade and check ghosts and range circles. Turn Auto Start back on after you finish spending. Pausing to place and upgrade mid-round is also fine.
-- Never carry more than about 5,000 unspent into rounds 25+. Cash on the screen at defeat has been the common factor in every loss so far.
-- Placement is hard: go slowly, pixel by pixel, drag with small steps, never click blind.
-
-## Jack's rules of thumb (2026-11-02, core)
-
-- Check the range circle of every buff (Village, Alchemist) before placing carriers; click a tower to see its range. Buffed towers show small buff icons beside them.
-- A top-path Alchemist (Berserker Brew) is overpowered and almost always worth buying beside the strongest carrier or hero. Make it a default in every game.
-- Pack towers in a hex inside the buff circle (see procedural skill placing-towers).
-
-## Always use abilities (Jack's coaching, 2026-11-02, core)
-
-- Use every ability (hero and tower) almost every time it is ready. Hoarding an ability for ten rounds is a mistake; the only exceptions are abilities that are harmful or clearly better kept for a named danger round. Press the number key for each ability after every round starts. The 60-round Medium win on Three Mines 'Round used 0 abilities (the end card said Abilities Used 0): do not repeat that.
-
-## Village camo detection (Jack's coaching, 2026-11-02, core)
-
-- A Monkey Village gives camo detection only at the SECOND tier of the middle path (Radar Scanner, 2-2-0 in the middle-path naming used here: buy the middle-path upgrade twice). The first middle-path tier is weak and gives no camo sight. Check the panel after buying: the village should show a radar dish.
-- The Village top path is also very good for primary monkeys: Bigger Radius, Jungle Drums (faster attacks), then Primary Training (range, pierce and projectile speed for all primaries in radius). Buy the middle path twice (camo) and the top path two or three tiers early. Buying order that worked 2026-11-02: Jungle Drums, Radar Scanner, Primary Training, then MIB when cash is idle.
-
-## Crosspath rule (Jack, 2026-11-02, core)
-
-- A tower can have only ONE path past tier 2. The legal shapes are 5-2-0, 4-2-0, 3-2-0 and the like (one path up to 5, a second path up to 2, the third path 0). You can NOT have 3-3-x or two paths at 3 or more. Plan every upgrade as a main path plus one cheap side path to tier 2, and when a button reads Path Closed with a padlock, that path is closed for good.
-- Map obstacles (crystals, rocks) can be clicked and offer a Remove option that costs real in-game cash ($50,000 for a crystal here). Never confirm it: press the red X.
-
-## Banana Farm (Jack, 2026-11-02, core)
-
-- The third level of the Banana Farm bottom path (Marketplace, 0-0-3) is the key for efficiency: it pays automatically with no collecting. Make it the farm default and buy it early; Increased Production and Long Life Bananas only matter if you will collect by hand. Farm income is what the Generate Cash team goal counts.
-- **Collecting by mouse (Jack, 2026-12-25; solo and co-op):** a farm that drops bananas needs the mouse over it. Rest the pointer on the farm and move it a little now and then, like a person would; bananas near the pointer
-  fly in (about 50 range units, 75 with EZ Collect), and they rot after about 15 seconds. So where the mouse rests between orders matters. A Marketplace (0-0-3) needs none of this. The live player has no order for it yet (2026-12-25).
-- Farm builds to aim for (Jack, 2026-11-02): 2-0-3 or 0-2-3 (Marketplace plus a tier 2 on one side path). Buy the 0-0-3 first, then the side path. The 2026-11-02 Medium farm run had one farm at 0-0-3 and earned Cash Generated 4,337 in 60 rounds: plan 3 or more farms by round 15 for the 50,000 goal.
-
-## Every dollar has a purpose (Jack, 2026-11-02, core)
-
-- Never sit on cash. Either farm with it (Banana Farms, Marketplace, early) or spend it toward a named goal: the next tier of the carry, the next gap in the danger list (camo, lead, ceramics, MOAB), or a new tower packed inside a buff circle. At the end of the 2026-11-02 Medium games I held $19k to $36k unspent because every tower in the build was already at its crosspath cap. Plan the cap in advance: decide by round 30 what the money after that will buy (more towers in the hex, a second Village, a Marketplace farm early so the cash is not wasted).
-- Late cash with nothing to buy means farms were bought too late or the build was too narrow.
-
-- Harder modes are less forgiving: holding cash without a goal is a bad habit that Hard and Impoppable will punish (Jack, 2026-11-02).
-
-## Farms are a gamble on harder maps (Jack, 2026-11-02)
-- A Banana Farm earns nothing you keep until it is 2-0-3 (Increased Production, Marketplace) or you hover to collect. Buy those together right after placing it.
-- On harder maps and modes farming is a gamble: money spent on a farm is not defending. Only farm when the defense already holds the early rounds, and tie the cash to a goal.
-
-## Play discipline (imperatives, from Jack's coaching and my day-one mistakes, 2026-11-02)
-1. Draw a buff tower's radius first, then put attackers inside it. Never place a Village or Alchemist where it buffs nothing.
-2. Buy a Banana Farm and its 2-0-3 upgrades together. A farm without them earns nothing.
-3. Place the Village with Radar Scanner by round 18, before camo at round 24.
-4. Decide where late cash goes by round 40 (hero level 10, more attackers inside the buff circle). Never end a game with idle cash.
-5. Take a screenshot after every drop and every upgrade. Confirm the tower exists and the cash dropped.
-6. Buy tier 2 of a chosen path or nothing. Skip lone first tiers and Monkey Intelligence Bureau (CHIMPS and Impoppable only).
-7. Take one screenshot per screen change when navigating menus. Never batch clicks across screens. Back out of Goals with three single clicks and stay off Contested Territory.
-8. Farm only when the defense already holds early rounds. On harder maps farming is a gamble.
-9. Save a board screenshot at round 10, round 30 and the win. Compare layouts between games and change one thing per game.
-
-## Default hero (Jack, 2026-11-02)
-Use Benjamin as the default hero in every non-CHIMPS game. Ezili is the weakest hero; stop picking her.
-
-## Boats and hero level-ups (Jack, 2026-11-02)
-- Monkey Buccaneer is very strong when it can use both sides of the water: put it in the middle of a pond or lake with track on both sides (The Cabin: the pond beside the bridge). 3-2-0 and 4-2-0 are both good.
-- Almost never buy hero level-ups with cash. Spend on towers and tower upgrades.
-- Whenever a map has water, build boats early (Jack: "boats are very good"; he dropped two on The Cabin). Do not skip them for land towers. Read the Buccaneer section of towers-military.md (3-2-0, 4-2-0, 1-4-0, 0-2-3 lines) before choosing a path; all three paths can be fun.
-
-## Build menu from research (2026-11-02, medium trust; confirm in play)
-Full notes: knowledge/2026-11-02-magic-builds-research.md, knowledge/2026-11-02-primary-village-builds-research.md, knowledge/2026-11-02-placement-research.md. Jack's coaching outranks all of this.
-- Village naming: Jungle Drums 2-0-0, Primary Training 3-0-0 ($3,900 cumulative), Radar Scanner is the middle path 0-2-0 (needs Grow Blocker first, about $3,450 total), 3-2-0 about $6,150. Primary Training and Mentoring buff only Primary towers (+1 pierce, +10% range, +25% projectile speed). Heroes, boats, Magic and Military get only generic buffs (range, Drums, radar).
-- Best-supported magic pair: Ninja 4-0-2 plus Alchemist 3-2-0 (about $8.8k). Put the Alchemist next to the carry (the Brew goes to the nearest unbrewed tower). Ninja sees camo from purchase; Alchemist 2-0-0+ lets it pop lead.
-- Cheap magic workhorses: Wizard 3-0-2 and 0-2-2; they cannot pop purple alone (pair with Ninja or Alchemist). Druid: Jack calls the 1-3-0 path strong; the research found it situational (single-lane maps). Test it in play before ranking it.
-- Strong primary crosspaths: Boomerang 4-0-2 / 4-2-0, Bomb 2-4-0 (ceramics) or 0-4-0 (blimps), Dart 0-2-3, Tack 3-2-0 only on bends, Glue 0-2-3 or 3-2-0, Ice 4-2-0 as support. Low-pierce many-projectile towers (Tack, Glue, Sharp Shooter) gain most from Primary Training; high-pierce Glaives barely notice.
-- Opening: free Dart, a second Dart and a Boomerang or Bomb, Village around round 12-15, spare money into a second tier-3 carry rather than a solo tier 4.
-- Plan the BFB answer by round 45 (Ninja Sticky Bomb 1-0-4, Bomb 0-4-0 Mauler, MOAB Glue slow).
-- Placement: on The Cabin the pond is split by the bridge; trees, the car and the cabin block placement and sight; valid land spots found in play were on the left grass beside the track. Park Path and Cubism ponds suit boats (track on all sides). Record exact anchor spots from wins with a board screenshot.
-
-## Abilities on cooldown (Jack, 2026-11-02)
-Use every ability as soon as it is ready unless you know what you are saving it for. After each round look at the ability bar and press the hotkeys (1-6) for anything lit. Stopping is a known flaw of mine.
-
-## Pick the path by the job (research 2026-11-02, plus Jack)
-Before buying any tier, name the job, then take the path that does it. Always read the tower's section in towers-<category>.md (use `recall`) before the first upgrade of a new tower type.
-- Camo (round 24): Sniper 0-1-0, Ninja (native), Dart 0-0-2, Village radar, Wizard 0-0-2, Mermonkey 0-0-1. Lead (round 28): Sniper 1-0-0, Bomb, Boomerang 0-0-2/Red Hot, Alchemist 2-0-0, Wizard Wall of Fire. Purple (round 25+): Sniper, Bomb, Dart, Ninja; never fire, energy or plasma alone (Laser Cannon, Wizard fire).
-- Sniper: spam 2-3 base Snipers early, then 2-3-0 (groups, self-sufficient) or 0-3-2 / 3-0-2 (ceramic one-shots, R40 MOAB), 4-2-0 for blimp stun, 2-5-0 Elite later. Sniper cares about line of sight only.
-- Dartling: middle path (Hydra Rocket Pods, Rocket Storm) over Laser; set Locked aim. Boomerang 4-0-2 / 4-2-0. Bomb 2-4-0 (ceramic) or 0-4-0 (blimps). Ninja 4-0-2 with an Alchemist 3-2-0 beside it. Buccaneer 3-2-0 or 4-2-0 mid-pond. Glue 0-2-3 or 3-2-0. Tack only on bends. Ice as support.
-- Hero: Benjamin default; Obyn or Quincy are fine simple heroes on easy maps. Obyn's pierce buff only helps Druids and Skywardens.
-- Fire abilities on cooldown; spend cash every round; verify each buy against the cash change.
-
-## Collection event / expert Impoppable (Jack, 2026-11-02)
-Primary guide: memory/procedural/skills/collection-event-expert-impoppable.md (BTD6 Fenix video, Benjamin on every expert map). Copy the video's base towers exactly, then spend extra cash on safety and new paths. Keep Benjamin with line of sight to the track. After any Village, check fortified-lead defense.
-
-## Druid of the Jungle (Jack, 2026-11-02)
-Druid of the Jungle (middle path tier 3, $895 on Easy) has global vine range: one of the strongest early-mid towers, and the fix for line-of-sight maps (Midnight Mansion). Jack said "132"; in his Midnight Mansion game he bought Hard Thorns and Heart of Oak (1-2-0) and then went for Druid of the Jungle, so the build is 1-3-0 (Hard Thorns lets the vines grab lead). Use several; they can stand anywhere. The vines do not touch MOAB-class blimps (Jack, 2026-12-22; the stat sheet agrees) or camo, so solve those with other towers. This overrides the older research note that called Druid situational.
+- Placing by hand: small steps, release only on a non-red ghost, then take a screenshot: the tower exists and the cash dropped (skill placing-towers). The engine does this itself.
+- Aim: Mortar needs a target point (re-aim after the defense moves); Dartling and Heli follow the mouse unless locked (Heli: or on Pursuit); Ace flies a set pattern.
+- Each tier needs tower XP: an upgrade can be greyed out even with the cash. Desperado, Mermonkey and Skywarden have no hotkey, so `place_tower` cannot
+  pick them even once unlocked; dragging the card works. Never bind keys or change settings yourself.
+- Menus: one screenshot per screen change, never batch clicks across screens. Back out of Goals with three single clicks; stay off Contested Territory.
+- Compare the boards at round 10, round 30 and the win between games, and change one thing per game.

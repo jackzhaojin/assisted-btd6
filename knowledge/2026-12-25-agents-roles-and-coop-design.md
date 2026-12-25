@@ -15,7 +15,7 @@ This is the decision, why, what is built and what is not. Research behind it: [o
 Why not one agent for everything: the main session's context is full of code, pictures and talk, and the player must answer in about a second. Why not a player per mode:
 - Eyes, hands, pace and records are the same in every mode. On 2026-12-25 alone several faults were fixed in that shared part (life count, shield reading, waits, lesson saving).
 - Both reports say the same: start with one agent and loadable knowledge; split by context, not by job title. Our 48,000 characters are far below the limits they name.
-- Two roles that read alike are the known trap. Ours differ in what they may do and what they read: the bank reads 12,000 characters, the farmer 23,000, solo 49,000.
+- Two roles that read alike are the known trap. Ours differ in what they may do and what they read: the bank reads 12,000 characters, the farmer 23,000, solo 42,000 (49,000 before the clean-up below).
 
 A second agent may earn its place *after* a game, as a reviewer with fresh eyes. Not built; see below.
 
@@ -41,6 +41,15 @@ New for the person: `btd6 tell hold` stops everything until `btd6 tell go`. Cash
 
 Left for later: facts joined up in the look ("camo in two rounds, nothing on the left sees camo"), skills with a trigger, writing down an expectation, a reviewer agent.
 Not for us: game state through a mod, skills as code, an agent that rewrites its own rules during play.
+
+## The solo memory, cleaned up
+
+The same day the lessons went from 255 to 75: many said the same thing after one game after another. Merged lessons carry the number of games behind them; the 238 old ones are retired with a reason, none deleted. `towers-core.md` went from
+24,700 to 18,400 characters, with Jack's rules in one place and every tower line unchanged. Menu and event lessons got the scope `ui:...`, which the live player does not load.
+
+Checked with `scripts/ask_again.py`'s method on eight saved moments of four won games (first look, and the look at round 27 or 28 after the conversation was renewed), old and new memory, two answers each: every answer was valid, the openings
+were the same towers on the same spots, and the next purchase was the same in all eight. That says nothing broke at those moments; it does not say the player got better. No full game has been played with it yet.
+Before the clean-up: tag `v0.1.0`.
 
 ## Tested, and not
 
