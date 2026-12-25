@@ -145,6 +145,12 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L207] (fact, map:dark-castle, +0/-0, seen 2026-12-25, 58.2) This board won Easy with 200 lives and no leaks: Benjamin (562,345), Druids 2-3-0 at (620,341) and (556,586), Boomerang 4-2-0 at (497,585), Darts 0-2-4 at (528,546) and (594,383), Spike Factory 2-1-0 at (700,585), Sub 2-0-2 at (806,566), Bomb 1-4-0 at (678,333).
 - [L208] (fact, map:dark-castle, +0/-0, seen 2026-12-25, 58.2) Two Darts at 0-2-3 beside the merge, one on each side of the road, were in place for the round 33 camo wave and it did not leak; one was 0-2-4 by round 36, which also did not leak.
 
+## map:dark-dungeons
+
+- [L228] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) A no-leak Easy win (200/200) had one Dart and one Druid per lane: left dart (150,741) and druid (162,663), middle dart (537,419) and druid (408,491), right dart (1086,252) and druid (1049,218), plus Benjamin (481,394) and a Sub 0-0-3 at (1016,697).
+- [L229] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) Timing that leaked nothing on Easy: three Darts 0-2-3 by round 27, third Druid 1-3-0 in round 30, all Druids 2-3-0 by round 34, Sharp Shooters in rounds 35, 36 and 38, MOAB Mauler in round 37.
+- [L230] (fact, map:dark-dungeons, +0/-0, seen 2026-12-25, 58.2) The round 40 MOAB took the middle lane again and did not leak against Bombs at (661,480) and (719,480), both 0-3-1, a Bomb 0-2-0 and a Dart 0-2-4; MOAB Assassin was not needed.
+
 ## map:in-the-loop
 
 - [L013] (fact, map:in-the-loop, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) In The Loop's pond fits Admiral Brickell plus one Sub, no more; its west edge refuses placement. Plan the rest of the defense on land.
@@ -264,6 +270,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L183] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) Taking the Druid on to 2-4-0 paid off: one was top tower with 27,464 of 56,656 pops. Lives also rose by 1 per round after the first 2-4-0 and by 2 per round after the second, so the tier 4 seems to give a life each round.
 - [L187] (fact, tower:druid, +0/-0, seen 2026-12-22, 58.2) The Druid of the Jungle vine (x-3-0) reaches the whole map without line of sight, but it never touches MOAB-class blimps, so every Druid build still needs a MOAB answer.
 - [L223] (fact, tower:druid, +0/-0, seen 2026-12-25, 58.2) Two Druids of the Jungle 1-3-0, the second finished in round 30 and both raised to 2-3-0 in rounds 36 and 37, were the main lead answer on four lanes, and rounds 28, 30, 37 and 38 leaked nothing; two Bomb Shooters helped in the last two.
+- [L231] (fact, tower:druid, +0/-0, seen 2026-12-25, 58.2) Three Druids 2-3-0 with three camo Darts and a few Bombs held the lead and ceramic rounds 37 and 38 on Easy without a leak, on a map where walls split the lanes.
 
 ## tower:farm
 

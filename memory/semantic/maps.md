@@ -120,7 +120,10 @@ Pixels on the 1440x900 picture; from our two wins and research on 2026-12-25 ([t
   upper right room (955,231), (1064,191), (1072,245); bottom left room (150,720), (269,619), (130,600); water only in the green pool x 992 to 1155, y 640 to 755: a Sub (1073,697) sees the lower right lane only.
 - An opening with one shooter per lane for about $835 (worked out, not tried): Benjamin (476,395) middle, the free Dart (157,723) left, a second Dart (1073,252) right.
 - Free spike traps on the outer lanes: tap the torch at (424,310) or (807,310); the engine may not be able to. Leave the statue alone.
-- Won twice on Easy: 87/200 and 126/200. Both times rounds 35 to 39 took 85 to 118 lives on lanes without camo or damage. **Camo on every lane by round 24, and the Sharp Shooter, third Druid and Bomb by round 33, not 37.**
+- **Won 200/200 on 2026-12-25 with one shooter per lane from round 1, and one camo Dart plus one Druid per lane later** (left (150,741) and (162,663), middle (537,419) and (408,491), right (1086,252) and (1049,218)),
+  a Sub 0-0-3 at (1016,697) and two Bombs 0-3-1 at (661,480) and (719,480). All three Darts had camo sight by round 24, the third Druid stood by round 30, all Druids were 2-3-0 by round 34. Only round 5 let
+  bloons through: 15 bonus lives, no real one.
+- Two earlier Easy wins ended at 87/200 and 126/200. Both times rounds 35 to 39 took 85 to 118 lives on lanes without camo or damage. **Camo on every lane by round 24, and the Sharp Shooter, third Druid and Bomb by round 33, not 37.**
 
 ## Tricky Tracks (expert)
 Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides-2.md)).
