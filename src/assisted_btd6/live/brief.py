@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 from ..engine.actions import TOWERS
@@ -78,7 +79,7 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str) -> str:
     won = memory.builds.text(map_name, difficulty)
     return "\n\n".join(filter(None, [
         RULES.format(grammar=GRAMMAR),
-        f"THIS GAME: {map_name}, {difficulty}.",
+        f"THIS GAME: {map_name}, {difficulty}, played on {date.today()}.",
         _map_notes(memory, map_name),
         "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, "
         "and fix what leaked)\n" + won if won else "",

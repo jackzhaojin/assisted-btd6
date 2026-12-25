@@ -147,6 +147,8 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
                     watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause)
     if saved:
         player.restore(json.dumps(saved))
+        if not watch_only:
+            player.recount()
 
     def keep() -> None:
         if not watch_only:

@@ -477,6 +477,18 @@ class Player:
         self.round, self.lives, self.moves = d["round"], d["lives"], d.get("moves", [])
         self.news.append(self._handover("the player was restarted"))
 
+    def recount(self) -> list[str]:
+        """After picking a game up: take off the list every tower that is not on the map. The game's own save can be a
+        round older than ours, so the last tower bought may be gone (Infernal, 2026-12-25)."""
+        gone = [t.name for t in self.board.towers if self.hands.tower_at(t.x, t.y) is None]
+        for name in gone:
+            self.board.remove(name)
+            self.moves = [m for m in self.moves if m["tower"] != name]
+        if gone:
+            self.news.append(f"Not on the map any more, taken off the list: {', '.join(gone)}.")
+            self.log("recount", {"gone": gone})
+        return gone
+
 
 class Blockade(RuntimeError):
     """The engine withheld input for a reason that will not pass by itself."""

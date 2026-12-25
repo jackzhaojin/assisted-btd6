@@ -457,3 +457,6 @@ def test_the_player_remembers_its_moves_across_a_restart():
     q = Player(w, Script(w, replies), Board())
     q.restore(p.state())
     assert q.moves == p.moves
+    assert q.recount() == [] and len(q.board.towers) == 1
+    w.tower_at = lambda x, y: None  # the game's save was older: the Druid is not there
+    assert q.recount() == ["druid1"] and not q.board.towers and not q.moves

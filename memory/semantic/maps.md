@@ -53,7 +53,7 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
 ## Infernal (expert)
 
 Positions are game points on the 1440x900 picture. Four ramps at the corners, lava streams between them, a rock in the upper middle and
-one in the lower middle, four pads near the corners. No obstacles to clear. Won three times on Easy.
+one in the lower middle, four pads near the corners. No obstacles to clear. Won four times on Easy.
 - **The route changes, even from one round to the next. Between rounds the map shows it: green arrows on the ramp where the next round comes in,
   red ones on the ramp where it leaves. Read them before every start.** On 2026-12-25 round 1 took the top route and round 2 the bottom route, so
   build for both from the start: a Druid's vines reach everywhere, and Benjamin and the pads cover one side each. Routes seen:
@@ -63,6 +63,8 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
   - Top route (2026-11-08 evening, rounds 1 to 30+): down the top-left ramp, round the UPPER rock (left side x about 430, top y about 110,
     right side x about 770), out by the top-right ramp. From about round 36 camo also came up the bottom-left ramp.
   - The 2026-11-02 game: in at the top left, out by the bottom-left ramp.
+  - **2026-12-25: it alternated all game, odd rounds on the top route, even rounds on the bottom route.** A build with the same on both sides
+    won with 200 lives and no leak, first try: the saved build of that date.
 - **Spots that work.** Left cliff (always near an entry): Benjamin (55,440) or (55,480), Druids (70,530) and (40,410).
   Right cliff: Druid (1180,470), Spike Factory (1180,545), which reaches the bottom-right exit only.
   Pads: top left (335,230) and bottom right (880,680) are land, for a Dart or a Sniper; bottom left (335,690) and top right (895,200) are
@@ -71,7 +73,7 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
   2-3-0), a Bomb 2-4-0 by round 34 on the rock inside the loop in use, a Sub on the pad of the route in use, camo on BOTH ramps by round 30.
 - **What went wrong:** the opening towers stood on the other route (134 lives gone in rounds 3 to 7); no camo where the late route comes
   in (16 lives, rounds 33 and 34); lead with nothing on the lane that pops it (all 200 lives in round 37).
-- Episodes 2026-11-02-3600, 2026-11-08-5000 (bottom route), 2026-11-08-5040 (top route).
+- Episodes 2026-11-02-3600, 2026-11-08-5000 (bottom route), 2026-11-08-5040 (top route), 2026-12-25-115556 (alternating, live player).
 
 ## Dark Dungeons (expert)
 - Better plan (2nd win, 126 lives, first try): two Druids of the Jungle by rounds 7 and 14 (below the Dart, upper-right room) held 196-200 lives to round 35. Add the Sharp Shooter and Bomb by round 33.
@@ -108,3 +110,56 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 - Five wavy vertical mud lanes with ground and puddles between them; entrances change round by round, and between rounds green chevrons preview where the next round enters. Plan for every lane, not the first one you see.
 - Won 200/200 on Easy 2026-11-08 (first try): Ben in the centre (700,300), Sub in the centre-left puddle (420,560), Druids of the Jungle at (560,300), (940,426), (274,316), Snipers at (1170,640) and (60,480), Darts by the top-left and right lanes. Lives dipped to 115 by r9 before the Druids; build the first Druid of the Jungle by r7. Episode 2026-11-08-5020.
 - 2nd win 2026-11-08 evening, 200/200 (lowest 169): Ben first, Darts on the two lanes the round-1 chevrons previewed, Druid of the Jungle by r6 and r12, camo Sniper by r14. The leak left is rounds 4-6; add the Sub or a second Druid by round 4. Episode 2026-11-08-5050.
+
+## Ravine (expert)
+
+From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played yet. Places are pixels
+on the 1440x900 picture read off small videos: up to 100 px out, so trust the picture and the peek over them.
+- Two ways in at the top, four ways out, and the entrance alternates. **Even rounds enter at the top centre (570,40)**, odd rounds at the top right (1020,40).
+  Two lanes run at once. The middle bridge is used every round. All lanes are short. Read the arrows before each start.
+- The lanes end around the **bottom-left grass field**: put the damage there. (197,533) in the crook of the left junction, (357,608) upper field,
+  (554,641) right end of the field at the foot of the middle bridge, (620,758) between the two bottom trees.
+- Bridge walls and trees block sight and cannot be removed, so vines that ignore walls (Druid x-3-0) and Snipers up by the sword stone
+  (772,159) matter. A Sniper low on the field does not see the entrances. The river is too low for a Sub or a boat.
+- Danger rounds 24, 28, 36, 38 and 40 come in at the top centre. 33 (camo), 35, 37 and 39 at the top right.
+- **Round 40: a player with 200 lives and $4,296 unspent lost 189 of them to the MOAB.** Have a MOAB Assassin or Maim MOAB by round 36.
+
+## Flooded Valley (expert)
+
+From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played yet; places up to 100 px out.
+- One road along the top of a tall dam, used by two lanes in both directions at the same time, every round. **Towers on the ground cannot see up to it**, and
+  the free Dart does almost nothing at the start.
+- **Build in the water right of the dam**: outside the upper bend (701,142), beside it (763,192), inside the lower bend (763,616), right of the middle
+  stretch (836,358). Someone held 200 lives on Easy with two Buccaneers, one Sub and a hero.
+- Snipers on the rock tops see over the dam: small rock (418,625), bottom-left rock (197,591). A Druid x-3-0 works from any ground, its vines ignore the dam.
+- Camo: Sniper 0-1-0 on a rock, or a Sub 3-0-0. Lead: Buccaneer 0-2-0 Hot Shot or Druid 1-x-x. Rounds 32 to 38 in that win: Buccaneers 3-2-0 and 2-3-0, Sub 2-0-3.
+- Do not touch the hidden button in the dam wall ($5,000): it floods the low ground and sells the towers there.
+
+## Quad (expert)
+
+From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played yet; places up to 100 px out.
+- The road is a diamond round a pond with an arch at each corner: top (615,75), left (86,433), right (1132,433), bottom (615,824). **All four arches are entrances
+  and exits at once, every round, clockwise**; each lane runs two sides of the diamond. The top-right and bottom-left sides together carry all four lanes.
+- An empty corner leaks without looking like it. Someone won on Easy at 200 lives with a Dart inside each corner in round 1: top (615,225), left (295,450),
+  right (947,450), bottom (615,650); then a Sub in the pond (615,458), 2-0-0 by round 10 so it shoots what every Dart sees; Benjamin on the outside
+  grass (1046,150); a Druid inside each side: (443,334), (800,342), (787,550), (431,550).
+- Round 24 camo and the round 40 MOAB come from the left arch: top-left side, top corner, top-right side, out at the right. Round 33 camo comes on several lanes.
+- Bloons under an arch cannot be hit. The arches can be removed for $1,500 each; nobody needed that on Easy.
+
+## Glacial Trail (expert)
+
+From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played yet; places up to 100 px out.
+- **Towers freeze solid for two rounds in every ten, counted from the round they were placed in: a tower placed for round N sleeps in rounds N+9 and N+10, N+19 and N+20, and so on.**
+  Frozen means no attack, no ability, no upgrade. Ice Monkeys never freeze. Everything placed on round 1 sleeps on 10, 11, 20, 21, 30, 31 and 40.
+  So spread the placing rounds: rounds ending in 2 miss every danger round, and the round-40 MOAB answer must not be placed on a round ending in 0 or 1.
+- One lane, the longest of the expert roads: in at the left (0,333), loop round icicles at (320,392), behind the glacier (nothing reaches it well there),
+  loop round icicles at (922,550), out at the right (1230,516).
+- Spots: (1009,517), (1082,542) and (1021,591) by the second loop; (221,425) and (160,442) in the snow under the first loop; (984,250) high on the right for a hero that needs no view.
+- Icicles and the glacier block sight; Snipers are poor here, boats and Subs see nothing from the canal.
+- Somebody never fell below 200 lives on Easy with a hero, one Dart and three Ice Monkeys. The usual loss: the whole opening asleep on rounds 10 and 11.
+
+## Blons (expert)
+
+From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played; no video of an Easy win was found.
+- One tiny corner of road at the top left, under the lives counter: in at (0,217), corner near (225,200), out at the top (234,34). A red bloon crosses it in four seconds.
+- Towers go tight round that corner: inside it (160,134) for a Tack Shooter, (295,267) and (98,300) outside. Spikes on the road early, since nothing gets a second shot.

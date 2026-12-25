@@ -4,6 +4,7 @@ Read this before picking a map. Each line links the episode with the full build.
 
 | Date | Map | Category | Difficulty / mode | Hero | Lives left | Core build | Help | Episode |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | Infernal (4th win, alternating route) | Expert | Easy Standard | Benjamin | 200/200 (no life lost, 1st try, 8.5 min) | Three Druids 2-3-0 on the cliffs, Bomb 2-4-0 and Bomb 2-3-0 on the two rocks, a Sub on each water pad, five Darts on the land pads for camo | live player, none | [2026-12-25-115556-infernal-easy](2026-12-25-115556-infernal-easy/summary.md), [build](../procedural/builds/infernal-easy-2026-12-25.md) |
 | 2026-12-15 | Tree Stump | Beginner | Easy Standard | Benjamin | 200/200 at all observed checks | Dart 4-2-0 between rings, Ninja 4-0-2 in Alchemist 4-2-0 range, Bomb 2-4-0 by lower inner loop | Skydive, direct input | [2026-12-15-tree-stump-easy-skydive](2026-12-15-tree-stump-easy-skydive/summary.md) |
 | 2026-11-08 | Bloody Puddles (2nd win) | Expert | Easy Standard | Benjamin | 200/200 (dipped to 169 at r6) | Four Druids 2-3-0, Sniper 4-2-0, Sub 2-2-0, Darts on the previewed lanes, Ben first | none | 2026-11-08-5050-bloody-puddles-easy-ben-first |
 | 2026-11-08 | Infernal (3rd win, top route) | Expert | Easy Standard | Benjamin | 193/200 (dipped to 66 at r7) | Three Druids 2-3-0 on the cliffs, Bomb 2-4-0 on the upper rock, Sub 2-2-0 top-right pool, Dart 2-0-4 top-left pad, Sniper 3-2-0 | none | 2026-11-08-5040-infernal-easy-ben-top-route |

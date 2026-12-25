@@ -137,6 +137,9 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:infernal
 
 - [L159] (do, map:infernal, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Infernal spots found with validity probes: the lower central rock (about 620,600 in game points) is the only land inside the U loop, and a Bomb 2-4-0 there covers most of the loop. The left cliff fits Ben plus two Druids (40,410 and 70,530); the right cliff by the exit fits a Spike Factory (1180,545). Pads: top-left land (Dart), bottom-left water (Sub), bottom-right land (Dart), top-right water. Two Druids 2-3-0, Bomb 2-4-0, Spike 3-0-2, Sub 2-0-3 and two Darts held 200/200 on Easy.
+- [L190] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) On 2026-12-25 the route alternated every round: odd rounds in at the top left and out at the top right, even rounds in at the bottom left and out at the bottom right. Check the arrows, and build both sides evenly.
+- [L191] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) No-leak Easy build: Benjamin (90,480), Druids 2-3-0 at (75,530), (67,409) and (1208,470), Bomb 2-4-0 at (648,600), Bomb 2-3-0 at (648,290), three Darts on the top left pad, two on the bottom right pad, a Sub on each water pad.
+- [L192] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) Darts with Enhanced Eyesight and Crossbow on the top left and bottom right pads were the camo answer for rounds 33, 36 and 37, with no leaks. The top left pad fits three Darts at (302,232), (348,250) and (341,205).
 - [L158] (fact, map:infernal, +0/-1, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Infernal's bloon route changes between games, not only by round. Morning 2026-11-08: rounds 1-30 up the bottom-left ramp, a U around the lower rock, out the bottom-right ramp; the top-left ramp joined at about round 33. Evening 2026-11-08: rounds 1-30+ down the top-left ramp, a U around the upper rock, out the top-right ramp; camo came up the bottom-left ramp from about round 36. Watch round 1 before building, and keep a global camo tower for the other ramp late.
 
 ## map:luminous-cove
@@ -191,6 +194,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:bomb
 
 - [L063] (do, tower:bomb, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Two Bomb Shooters (4-0-2 and 2-0-3) beside the lower lane plus an Ice 0-2-2 won In The Loop Easy at 200 lives where the support-heavy build died at round 39. Buy Bomb Shooters by round 10 and upgrade each round.
+- [L193] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) MOAB Assassin cost $2,930 on Easy. Saving from round 36 bought it during round 38, and round 40 with its single MOAB ended without a leak.
 
 ## tower:buccaneer
 
