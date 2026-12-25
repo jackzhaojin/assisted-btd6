@@ -470,11 +470,12 @@ def test_a_win_keeps_its_build_and_the_next_game_reads_it(tmp_path):
 
 def test_a_leak_into_the_bonus_shield_is_told():
     w = World(rounds=3)
-    values = iter([25, 15, 25])
+    values = iter([25, 15, 20, 18, 23, 23])  # at the start and the end of each round: 10 lost, then 2 behind a refill of 5
     w.shield = lambda image: next(values)
     p, mind, _, _ = play(w, starts_when_idle)
-    assert [h.get("shield_lost") for h in p.history] == [None, 10, None]
+    assert [h.get("shield_lost") for h in p.history] == [10, 2, None]
     assert sum("shield fell from 25 to 15" in text for _, text, _ in mind.asked) == 1
+    assert sum("shield fell from 20 to 18" in text for _, text, _ in mind.asked) == 1
 
 
 def test_the_player_remembers_its_moves_across_a_restart():

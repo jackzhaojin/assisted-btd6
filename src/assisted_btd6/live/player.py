@@ -73,6 +73,7 @@ class Player:
         self.history: list[dict] = []  # one entry per finished round
         self.moves: list[dict] = []  # every tower placed, upgraded or sold, with the round it was for
         self.shield: int | None = None  # bonus lives, read once a round; they fall before the lives do
+        self._shield_round: int | None = None  # the round whose start it was read at
         self._view: Any = None  # the picture of the last sight
         self.board_view: Any = None  # the last picture between rounds: the whole build, no bloons in front
         self.end_view: Any = None  # the picture the game ended on
@@ -159,10 +160,19 @@ class Player:
         if self.ride is not None:
             self.log("ride", {"step": self.ride.step, "on": {n: v[0] for n, v in self.ride.on.items()}})
 
+    def _read_shield(self) -> int | None:
+        read = getattr(self.hands, "shield", None)
+        return read(self._view) if read and self._view is not None else None
+
+    def _shield_at_start(self) -> None:
+        """It fills up again between rounds, so a small leak would hide behind the refill without a look at the start."""
+        if self._phase == "running" and self._shield_round != self.started and self._view is not None:
+            self._shield_round = self.started
+            self.shield = max((n for n in (self.shield, self._read_shield()) if n is not None), default=None)
+
     def _look_at_shield(self, rec: dict) -> None:
         """Bonus lives take the first leaks, so a round can leak without a life lost. Say so."""
-        read = getattr(self.hands, "shield", None)
-        now = read(self._view) if read and self._view is not None else None
+        now = self._read_shield()
         if now is None:
             return
         if self.shield is not None and now < self.shield:
@@ -423,6 +433,7 @@ class Player:
         self._off_since = None
         self._view = s.image
         self._notice(s)
+        self._shield_at_start()
         if self.ride is not None and s.image is not None:
             self.ride.see(s.image, self.board.towers, self.started)
         if self._phase == "idle":
