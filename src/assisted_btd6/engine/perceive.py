@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from . import ocr
 from .capture import Frame
@@ -96,12 +96,31 @@ def hud(frame: Frame) -> Hud:
 
 def shield(image: Image.Image) -> int | None:
     """The blue '+25' under the heart: bonus lives that take the first leaks and fill up again, so the life counter can
-    stand still while bloons get through. Read on its own from the 1440x900 picture; it gave a number on 520
-    of 528 saved pictures of 2026-12-25 and nothing on the rest."""
-    crop = image.convert("RGB").crop((30, 78, 104, 122)).resize((444, 264), Image.LANCZOS)
-    for t in ocr.read(crop):
-        m = re.search(r"(\d{1,2})$", t.text.strip().upper().replace("O", "0"))
-        if m and int(m[1]) <= 50:
+    stand still while bloons get through. Read off the 1440x900 picture from the blue ink alone, and only believed when
+    as many digits were read as are drawn: read straight off the picture, Dark Dungeons (2026-12-25) gave nothing on 24
+    of 85 pictures and 5 for 25 on four, and a leak in round 4 was reported a round late."""
+    a = np.asarray(image.convert("RGB").crop((30, 84, 104, 118)).resize((296, 136), Image.LANCZOS)).astype(int)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    ink = Image.fromarray(np.where((b > 170) & (b - r > 70) & (g - r > 10), 0, 255).astype("uint8")).copy()  # a picture made from an array cannot be drawn on
+    for x in range(ink.width):  # the lower edge of the heart's ring hangs in from above
+        if ink.getpixel((x, 0)) == 0:
+            ImageDraw.floodfill(ink, (x, 0), 255)
+    col = (np.asarray(ink) == 0).sum(axis=0)
+    runs, start = [], None
+    for i, v in enumerate([*col, 0]):
+        if v and start is None:
+            start = i
+        elif not v and start is not None:
+            if i - start >= 12:
+                runs.append((start, i))
+            start = None
+    if not 2 <= len(runs) <= 3:  # the plus sign and one or two digits
+        return None
+    pad = Image.new("RGB", (376, 216), "white")
+    pad.paste(ink.convert("RGB"), (40, 40))
+    for t in ocr.read(pad):
+        m = re.fullmatch(r"\D?\s*(\d{1,2})", t.text.strip().upper().replace("O", "0"))
+        if m and len(m[1]) == len(runs) - 1 and int(m[1]) <= 50:
             return int(m[1])
     return None
 

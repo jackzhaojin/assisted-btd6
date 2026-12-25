@@ -1,6 +1,6 @@
 # Dark Dungeons, easy: won with 200 lives on 2026-12-25
 
-Lives lost by round: none. Taken by the bonus shield: R5 15. Game version 58.2. Episode 2026-12-25-134209-dark-dungeons-easy.
+Lives lost by round: none. Taken by the bonus shield: R4 15. Game version 58.2. Episode 2026-12-25-134209-dark-dungeons-easy.
 
 What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
 - R1: place hero at (481,394); place dart1 at (150,741); place dart2 at (1086,252)

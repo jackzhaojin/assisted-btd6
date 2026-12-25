@@ -453,4 +453,7 @@ def test_the_bonus_shield_is_read():
     img = Image.new("RGB", (1440, 900), (90, 90, 90))
     img.paste(Image.open(FIX / "hud_shield_15.png").convert("RGB"), (0, 0))  # Ravine, round 5, 2026-12-25
     assert perceive.shield(img) == 15
+    for name, want in (("hud_shield_dark_10.png", 10), ("hud_shield_dark_25.png", 25)):  # Dark Dungeons: once unread, once read as 5
+        img.paste(Image.open(FIX / name).convert("RGB"), (0, 0))
+        assert perceive.shield(img) == want
     assert perceive.shield(Image.new("RGB", (1440, 900), (90, 90, 90))) is None

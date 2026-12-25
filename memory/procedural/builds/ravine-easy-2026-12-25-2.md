@@ -1,6 +1,6 @@
 # Ravine, easy: won with 200 lives on 2026-12-25
 
-Lives lost by round: none. Game version 58.2. Episode 2026-12-25-125357-ravine-easy.
+Lives lost by round: none. The bonus shield took 1 at round 5. Game version 58.2. Episode 2026-12-25-125357-ravine-easy.
 
 What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
 - R1: place hero at (859,270); place dart1 at (806,282); place dart2 at (1015,284)

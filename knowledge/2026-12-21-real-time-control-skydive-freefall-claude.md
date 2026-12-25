@@ -228,8 +228,8 @@ Read 2026-12-21. Web pages were read through a fetch agent; repositories through
 
 Jack asked for up to six Expert maps on Easy Standard for the collection event. All six were won on the first try with 200 of 200 lives. The
 life counter never fell. That is not the same as nothing getting through: the account has a shield of 25 bonus lives that takes the first leaks and fills
-up again. Read off about 530 saved pictures, it fell to 15 at round 5 of the first Ravine game and to 22 at round 7 on Sanctuary, and was never seen below 25 in
-the other four. The logs and the player see only the lives, not the shield.
+up again, five a round. Read off every saved picture: Ravine lost 10 of it in round 5 and 2 in round 7, Ravine again 1 in round 5, Sanctuary 3 in round 6; the other three nothing.
+(Corrected the same day: the first count, with a weaker reader, had Sanctuary at round 7 and missed the two small Ravine leaks.)
 
 | | Infernal | Bloody Puddles | Ravine | Sanctuary | Dark Castle | Ravine again |
 |---|---|---|---|---|---|---|

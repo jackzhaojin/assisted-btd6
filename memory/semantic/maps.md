@@ -121,7 +121,7 @@ Pixels on the 1440x900 picture; from our two wins and research on 2026-12-25 ([t
 - An opening with one shooter per lane for about $835 (worked out, not tried): Benjamin (476,395) middle, the free Dart (157,723) left, a second Dart (1073,252) right.
 - Free spike traps on the outer lanes: tap the torch at (424,310) or (807,310); the engine may not be able to. Leave the statue alone.
 - **Won 200/200 on 2026-12-25 with one shooter per lane from round 1, and one camo Dart plus one Druid per lane later** (left (150,741) and (162,663), middle (537,419) and (408,491), right (1086,252) and (1049,218)),
-  a Sub 0-0-3 at (1016,697) and two Bombs 0-3-1 at (661,480) and (719,480). All three Darts had camo sight by round 24, the third Druid stood by round 30, all Druids were 2-3-0 by round 34. Only round 5 let
+  a Sub 0-0-3 at (1016,697) and two Bombs 0-3-1 at (661,480) and (719,480). All three Darts had camo sight by round 24, the third Druid stood by round 30, all Druids were 2-3-0 by round 34. Only round 4 let
   bloons through: 15 bonus lives, no real one.
 - Two earlier Easy wins ended at 87/200 and 126/200. Both times rounds 35 to 39 took 85 to 118 lives on lanes without camo or damage. **Camo on every lane by round 24, and the Sharp Shooter, third Druid and Bomb by round 33, not 37.**
 
@@ -176,7 +176,7 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
 - **The lower middle pillar always stays beside the two middle exits**, so short-range towers earn most there. The upper pillars come next to the centre vines only in
   some rounds (upper left in rounds 6, 7, 8 of every 8; upper right in 0, 1, 2) and are far out in the corners in others: put towers there that need no short reach.
 - Point at the flat top of a pillar. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin refused a Sub at all 49 points tried.
-- **Won 200/200 on 2026-12-25** (the bonus shield lost 3 at round 7, nothing after): a Druid 2-3-0 on each lower pillar (1-3-0 by rounds 15, 20 and 21), a camo Sniper beside the first from round 4, a second
+- **Won 200/200 on 2026-12-25** (the bonus shield lost 3 at round 6, nothing after): a Druid 2-3-0 on each lower pillar (1-3-0 by rounds 15, 20 and 21), a camo Sniper beside the first from round 4, a second
   Sniper and a Dart 0-2-3 by round 31.
 - Earlier wins on Easy: 193/200 on 2026-11-02 (two Druids on the bottom pillars, Sniper for camo; the camo of round 33 cost 42 lives because the Sniper came
   only then) and 124/200 on 2026-11-08 (four Druids 2-3-0, Sniper 4-2-0; lives went in rounds 13 to 28 with thousands unspent).
@@ -197,7 +197,7 @@ Roads read off our own picture on 2026-12-25 (places are pixels on the 1440x900 
     right (680,140), (740,220), over the middle bridge (640,390), down (590,620), out at the bottom (740,860).
   - Odd rounds, top right (1040,40), splitting at (1050,190): lane C goes left (900,210), over the middle bridge, then left along (400,570) and (240,510), out at the left edge
     (0,480). Lane D goes down (1070,330), over the right bridge (1010,590), round (900,790) and (640,730), out at the bottom left (250,860).
-- **Won twice at 200/200 (2026-12-25, the first time on the first try ever; that time the bonus shield lost 10 at round 5, the second time nothing) by building only above the river**, in the two grass patches named next. The field below the
+- **Won twice at 200/200 (2026-12-25, the first time on the first try ever; that time the bonus shield lost 10 at round 5 and 2 at round 7, the second time 1 at round 5) by building only above the river**, in the two grass patches named next. The field below the
   bridges, which the videos use, was not needed. Benjamin (871,269); the saved build has the rest.
 - **Before the bridges everything is in the open and close together:** the grass at (930,330) lies between lanes C and D and next to the road onto the middle bridge
   (740,220); the grass at (500,150), inside the top-centre fork, lies between lanes A and B.
