@@ -9,7 +9,9 @@ NEVER = {"ice"}
 
 
 def asleep(towers, n: int) -> list[str]:
-    """Placed while the counter showed N: frozen in N+9 and N+10, then every ten rounds (from guides, 2026-12-25; not measured yet)."""
+    """`since` is the first round a tower stood there from the start. It sleeps in the tenth and eleventh round from then, and again
+    every ten rounds. Seen on 2026-12-25: placed before round 1, ice in 10 and 11; before 9, in 18 and 19; during 3, in 13 and 14;
+    during 5, in 15 and 16."""
     return [t.name for t in towers if t.kind not in NEVER and t.since is not None and n > t.since and (n - t.since) % 10 in (9, 0)]
 
 

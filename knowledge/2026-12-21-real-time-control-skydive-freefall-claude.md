@@ -290,4 +290,26 @@ Same day, same rules, all won on the first try with 200 of 200 lives; sixteen in
 - The first shield reader of the afternoon read nothing on Workshop, whose blue barrels lie behind the number; fixed after that game.
 - A live player overwrote a lesson that had been corrected while it played; the lesson file is now read again before every change.
 
-Not shown yet: a game in which it has to recover from large leaks, Medium or harder on an Expert map, the other Expert maps with this player, co-op. Sixteen wins on Easy say little about those.
+### Regression: five more after the refactoring
+
+After version 0.1 the player got roles, new orders and about a third of the lessons it had before (255 live ones cut to 75). Jack asked for five solo games to see whether that
+broke anything. All five won on the first try with 200 of 200 lives; twenty-one in a row that day.
+
+| | Tricky Tracks | #Ouch | Dark Dungeons | Infernal | Glacial Trail |
+|---|---|---|---|---|---|
+| Bonus lives lost | 0 | 0 | 0 | 0 seen | 0 |
+| Playing time, min (same map before the change) | 8.0 | 7.6 (7.3) | 7.9 (7.9) | 8.2 (8.2) | 10.7 |
+| First order after a look, median / 90th pct / slowest, s | 1.12 / 1.54 / 2.21 | 0.95 / 1.23 / 2.08 | 0.95 / 1.33 / 3.03 | 0.91 / 1.26 / 2.14 | 1.28 / 2.14 / 2.95 |
+| Median before the change, s | - | 0.81 | 1.04 | 1.03 | - |
+| Orders carried out, failed (failed before) | 92, 1 | 90, 1 (0) | 96, 1 (1) | 104, 0 (4) | 132, 30 |
+| Tokens at list prices (covered by the plan) | $3.09 | $3.10 | $3.37 | $3.49 | $3.43 |
+
+- **No regression seen.** On #Ouch the cash after the round was the same to the dollar as in the game before the change in 23 of 40 rounds, among them rounds 1 to 11 and 18 to 26. It is one game per map, with a saved build to
+  read on three of the five, so it shows that nothing broke, not that the shorter memory plays better.
+- **The new review judges what it was given.** Over the five games it marked lessons as held 36 times, never as wrong, and added three new ones, all on the new map. That it never says "wrong" is worth watching.
+- **Glacial Trail was never played before**, and went by research alone. Towers there freeze for two rounds in ten. The guides' rule was right; our list of sleepers was one round early for every tower placed after round 1 had begun,
+  because the board noted the round that was over, not the next one. The player saw the ice on the pictures, distrusted the list and said so in its review. Fixed the same day; the fix has tests but no game yet.
+- 27 of the 30 failed orders there were spots the game refused (16 placements, 11 peeks): little of the snow can be built on. In round 14 the player suspected a misreading, tried the ice floes in the canal instead and put its second Druid there.
+- The bonus shield could not be read on 67 of that game's 84 pictures while it played, because the snow is nearly as blue as the number. A stricter test for blue reads 73 of them and changes nothing on the other maps; seen by eye, the shield was full in all 84.
+
+Not shown yet: a game in which it has to recover from large leaks, Medium or harder on an Expert map, the other Expert maps with this player, co-op. Twenty-one wins on Easy say little about those.

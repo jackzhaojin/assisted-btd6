@@ -434,7 +434,8 @@ class Player:
             r = Result("verified", f"Placed {o.tower}.", r.evidence)
         if not r.ok:
             return Result(r.status, ("Refused. " if r.status == "refused" else "") + r.note, r.evidence)
-        t = self.board.add(o.tower, at[0], at[1], self.round)
+        # The first round it stands there from the start. Glacial Trail counts its freeze from that (measured 2026-12-25).
+        t = self.board.add(o.tower, at[0], at[1], self.next_round + (self._phase == "running"))
         self._learn_size(t, r.evidence)
         self.moves.append({"round": self.next_round, "did": "place", "tower": t.name, "x": t.x, "y": t.y})
         self.stats["placed"].append({"name": t.name, "asked": [o.x, o.y], "at": at, "contacts": r.evidence.get("contacts"), "probes": r.evidence.get("probes")})

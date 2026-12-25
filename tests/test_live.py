@@ -541,6 +541,10 @@ def test_the_player_is_told_who_freezes_when():
         b.add(kind, 100, 100, since)
     assert [frost.asleep(b.towers, n) for n in (9, 10, 11, 12, 14, 15, 20, 21, 40)] == [[], ["hero"], ["hero"], [], ["druid1"], ["druid1"], ["hero"], ["hero"], ["hero"]]
     assert "R40 hero." in frost.ahead(b.towers, 40, last=40)
+    for since, ice in ((1, (10, 11)), (9, (18, 19)), (4, (13, 14)), (6, (15, 16))):  # before 1, before 9, during 3, during 5
+        assert tuple(n for n in range(1, 20) if frost.asleep([Tower("t", "dart", 0, 0, since=since)], n)) == ice
     w = World(rounds=2)
-    p, mind, _, _ = play(w, lambda t: ["place dart 300 300", "start"] if "no towers yet" in t else starts_when_idle(t), freezing=True)
+    says = lambda t: ["place dart 300 300", "start"] if "no towers yet" in t else ["place dart 500 300"] if "RUNNING" in t and "dart2" not in t else starts_when_idle(t)
+    p, mind, _, _ = play(w, says, freezing=True)
+    assert (p.board.get("dart1").since, p.board.get("dart2").since) == (1, 2)  # before round 1, during round 1
     assert any("Frozen solid" in text and "R2 nobody" in text for _, text, _ in mind.asked)

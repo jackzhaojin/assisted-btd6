@@ -106,7 +106,7 @@ def shield(image: Image.Image) -> int | None:
 def _blue_number(image: Image.Image, limit: int) -> int | None:
     a = np.asarray(image.convert("RGB").crop((30, 84, 104, 118)).resize((296, 136), Image.LANCZOS)).astype(int)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    ink = Image.fromarray(np.where((b > limit) & (b - r > 70) & (g - r > 10), 0, 255).astype("uint8")).copy()  # a picture made from an array cannot be drawn on
+    ink = Image.fromarray(np.where((b > limit) & (b - r > 110) & (g - r > 10), 0, 255).astype("uint8")).copy()  # a picture made from an array cannot be drawn on
     for x in range(ink.width):  # the lower edge of the heart's ring hangs in from above
         if ink.getpixel((x, 0)) == 0:
             ImageDraw.floodfill(ink, (x, 0), 255)
