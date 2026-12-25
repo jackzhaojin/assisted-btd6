@@ -386,6 +386,25 @@ def test_insta_reward_card_is_not_a_danger_screen():
     assert not perceive.insta_reveal(shop)
 
 
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_only_the_tiles_of_a_free_crate_may_be_clicked_among_insta_labels():
+    # The filled crate of 2026-12-25. Jack: choose Banana Farm or Super Monkey when they are offered, else anything.
+    f = frame_with([("event_choose_insta.jpg", (0, 0))])
+    assert perceive.danger(f) is None
+    for x, y in ((1116, 337), (1219, 337), (1116, 430), (1219, 430)):
+        assert perceive.forbidden_at(f, x, y) is None, (x, y)
+    assert perceive.forbidden_at(f, 1167, 253)  # the label itself
+    assert perceive.forbidden_at(f, 1010, 300)  # beside the tiles
+    from assisted_btd6.engine.ocr import Text
+
+    words = [t for t in perceive.texts(f) if t.text.strip().upper() != "COLLECT"]
+    g = frame_with([])
+    g._texts = words  # type: ignore[attr-defined]  # the same label without a crate to collect
+    assert perceive.featured_choice(g) is None and perceive.forbidden_at(g, 1219, 337)
+    g._texts = [Text("FEATURED INSTAS", 1.0, 1085, 270, 1250, 290), Text("4/20", 1.0, 900, 465, 980, 495)]  # type: ignore[attr-defined]
+    assert perceive.forbidden_at(g, 1219, 337)  # the plain event page
+
+
 def test_white_outline_beats_red_sprite_parts():
     from assisted_btd6.engine.placement import OWN_COLOURS, Probe
 

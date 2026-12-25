@@ -12,8 +12,9 @@ first try at 200/200, about 8 minutes each and 12 presents per win. Results: `me
 4. Map > Easy > Standard. A saved game or an overwrite question on the map: stop and ask Jack.
 5. `btd6e stop`, then `uv run btd6 live --map "NAME" --difficulty easy`. It buys, places and starts rounds by itself. Tell it things with `btd6 tell "..."`.
 6. After a win it has saved its build and pictures (`memory/procedural/builds/`), the episode and its lessons. Next > Home. At 20 presents the event page opens by itself:
-   Collect, turn the cards one by one, Continue. The engine will not click the "Choose featured Insta" tiles; collecting works without choosing.
+   Collect, turn the cards one by one, Continue. First choose the featured Insta: Banana Farm or Super Monkey if offered, else any (rewards-and-crates.md).
 7. Add the row to maps-beaten.md, correct the map's section if the game showed something new, commit.
+   Leaks are fine as long as the level is beaten and the play keeps getting better (Jack, 2026-12-25): do not restart a game that is winning only to save lives.
 8. After a defeat: Restart is free, never pay for Continue. Read the log first: was it the play, or a placement the engine got wrong?
 
 What the wins had in common: Benjamin first; attackers where every lane passes; two or three Druids of the Jungle (1-3-0 by rounds 9 to 21, then 2-3-0); Darts 0-2-3 and a Sniper with

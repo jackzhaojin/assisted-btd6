@@ -170,6 +170,18 @@ def insta_reveal(frame: Frame) -> bool:
     return len(rest) < len(ts) and len(rest) <= 2 and any(re.fullmatch(r"\d-\d-\d", t) for t in rest)
 
 
+def featured_choice(frame: Frame) -> tuple[float, float, float, float] | None:
+    """The box holding the four tiles under 'CHOOSE FEATURED INSTA' on a filled Collection Event crate, else None.
+    Choosing one says which monkey a free crate should favour; nothing is used or spent (Jack allowed it, 2026-12-25).
+    The crate's own COLLECT button must be on screen too, so the same words anywhere else stay blocked."""
+    ts = [(t, t.text.strip().upper()) for t in texts(frame)]
+    label = next((t for t, up in ts if up.startswith("CHOOSE FEATURED INSTA")), None)
+    if label is None or not any(up == "COLLECT" for _, up in ts) or not any(re.fullmatch(r"\d+/20", up) for _, up in ts):
+        return None
+    x, y = label.center
+    return x - 95, y + 45, x + 95, y + 218
+
+
 def danger(frame: Frame) -> str | None:
     """A word on screen that marks a purchase, currency or competitive screen, else None."""
     if insta_reveal(frame):
@@ -263,8 +275,12 @@ def forbidden_at(frame: Frame, gx: float, gy: float) -> str | None:
     each label's box is grown 40 pt sideways and 90 up and down (the defeat screen's paid
     'Continue?' has its Monkey Money price above it)."""
     scr = screen(frame)
+    tiles = featured_choice(frame)
+    chosen = tiles is not None and tiles[0] <= gx <= tiles[2] and tiles[1] <= gy <= tiles[3]
     for t in texts(frame):
         up = t.text.upper()
+        if chosen and up.strip().startswith("CHOOSE FEATURED INSTA"):
+            continue
         if any(w in up for w in NEVER_CLICK) or (scr == "defeat" and "CONTINUE" in up):
             if t.x0 - 40 <= gx <= t.x1 + 40 and t.y0 - 90 <= gy <= t.y1 + 90:
                 return t.text
