@@ -73,12 +73,19 @@ def open_panel(eng: Engine) -> Frame:
 
 def join_screen(frame: Frame) -> bool:
     up = [t.text.strip().upper() for t in perceive.texts(frame)]
-    return "JOIN MATCH" in up and any(u.startswith("ENTER CODE") for u in up)
+    return "JOIN MATCH" in up and any(u.startswith("ENTER COD") for u in up)  # now and then read as CODG
 
 
 def field_text(frame: Frame) -> str:
     """What stands in the code field, as read."""
     return "".join(t.text for t in perceive.texts(frame) if 445 <= t.center[0] <= 832 and 478 <= t.center[1] <= 548).replace(" ", "").upper()
+
+
+def reads_as(got: str, code: str) -> bool:
+    """Is this the code? O and 0, I and 1 and L look alike, and the blinking cursor behind the last letter is read as one more I."""
+    alike = str.maketrans("O0I1L|", "001111")
+    got, code = got.translate(alike), code.translate(alike)
+    return got == code or got == code + "1"
 
 
 def enter_code(eng: Engine, code: str) -> Result:
@@ -92,17 +99,21 @@ def enter_code(eng: Engine, code: str) -> Result:
         raise Blocked("The screen with the code field is not open (Home > Play Social > Join Match).", "screen")
     eng.click(*CODE_FIELD, planned=f.game)
     time.sleep(0.4)
-    for _ in range(len(field_text(f))):
+    for _ in range(12 if field_text(f) else 0):  # more than it can hold: the reading may have missed a letter
         eng.key("backspace")
     eng.type_code(code)
-    time.sleep(0.4)
-    g = eng.look()
-    if not join_screen(g):
-        return Result("unknown", "The code screen is gone after typing; look at the picture.")
-    got = field_text(g)
-    same = got.translate(str.maketrans("O0I1L", "00111")) == code.translate(str.maketrans("O0I1L", "00111"))
-    return Result("verified", f"All {len(code)} characters are in the field.") if same else \
-        Result("unknown", f"The field shows {len(got)} characters and they do not read like the code. Compare it with the picture before pressing GO.")
+    got = None
+    for _ in range(3):  # one reading in a few misses a word or takes the cursor for something else
+        time.sleep(0.4)
+        g = eng.look()
+        if not join_screen(g):
+            continue
+        got = field_text(g)
+        if reads_as(got, code):
+            return Result("verified", f"All {len(code)} characters are in the field.")
+    if got is None:
+        return Result("unknown", "The code screen could not be read after typing; look at the picture.")
+    return Result("unknown", f"The field shows {len(got)} characters and they do not read like the code. Compare it with the picture before pressing GO.")
 
 
 def close_panel(eng: Engine) -> bool:

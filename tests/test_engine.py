@@ -517,5 +517,7 @@ def test_a_match_code_is_typed_only_on_its_own_screen_and_never_repeated():
     assert "ABOXYZ" not in str(r.as_dict()).upper()
     assert coop.enter_code(Eng(join(), "QQQQQQ"), "ABCDEF").status == "unknown"
     assert coop.enter_code(Eng(join(), ""), "a b;c").status == "failed"
+    typed = coop.field_text(frame_with([("join_match_typed.jpg", (0, 0))]))  # a made-up code in the real field, with the cursor behind it
+    assert coop.reads_as(typed, "ZQOXIW") and not coop.reads_as(typed, "ZQOXIV") and not coop.reads_as(typed, "ZQOXI")
     with pytest.raises(Blocked):
         coop.enter_code(Eng(frame_with([("play_social.jpg", (0, 0))]), ""), "ABCDEF")
