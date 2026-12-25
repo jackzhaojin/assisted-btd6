@@ -21,6 +21,8 @@ Roles: [../roles/README.md](../roles/README.md). Private matches with Jack's own
 4. The coins tab: one `btd6e send --times 1 --keep 200`, then check both wallets. The button places are from one picture of 2026-11-02; the X that closes the panel has never been clicked.
 5. Is Benjamin's round income his owner's alone? Read both wallets before and after a round's end.
 6. The speech bubble tab: which emojis are there (one report says only those the account owns; the agent's account buys none), how long one stays on the other screen, where it appears. Then agree with Jack what five or six of them mean and write it into coop.md.
+7. How to stay together for the next game (what is known: "Several games in a row" in [coop.md](../../semantic/coop.md)). Are the two accounts friends in the game? If so, does an invite from Jack's lobby reach BTD6+?
+   At the end of a game, a picture of both screens before anybody clicks: is there a Restart, and does it keep both in? Is the second lobby's code the same as the first? Never press Continue: it costs Monkey Money.
 
 ## During the game
 - `btd6 tell "..."` passes Jack's words to the player. Until emojis work, that is how he talks to it: by chat to the main session.

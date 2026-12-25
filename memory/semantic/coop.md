@@ -12,6 +12,7 @@ Sources (retrieved 2026-11-01):
 - https://store.steampowered.com/eula/2876550_eula_0 (Ninja Kiwi Terms of Service, last updated 5 April 2024, fetched in full); older versions https://store.steampowered.com/eula/1276390_eula_0 (1 Sep 2021) and https://store.steampowered.com/eula/979060_eula_0 (15 Aug 2018); canonical page https://ninjakiwi.com/terms (did not render for the fetcher)
 - https://www.bloonswiki.com/Hacker_flag and https://breezewiki.discard.no/bloons/wiki/Hacking (hacker flag details, via search summaries)
 - https://en.wikipedia.org/wiki/Bloons_TD_6 (up to four players)
+- https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=960090 (Ninja Kiwi's update notes in full, 89 posts from 2019 to 2026-12-01, retrieved 2026-12-25)
 - https://btd6apk.com/btd6-coop-guide/ (third-party APK site, May 2026 - used only where it agrees with others; low confidence)
 
 ## Lobbies
@@ -20,6 +21,13 @@ Sources (retrieved 2026-11-01):
 - **Quick Match** = public matchmaking. **Private Match** = invite-only by code. Host flow (2023 guide): Play Social -> Co-Op box -> Create Match -> pick map and mode -> set Private -> copy the code and send it. Joiners: Join Match -> enter the code -> wait in the lobby. Code length/format unverified. This project only uses private lobbies with Jack's own accounts.
 - **Cross-platform**: Ninja Kiwi support says BTD6+ and standard BTD6 can play quick and private co-op together when both run the latest version. BTD6 on console uses a separate system and cannot co-op with other platforms. PC and mobile play together per several guides.
 - All players must be on the same game version (update both machines before a session).
+- **Several games in a row, without a new code each time?** (researched 2026-12-25; "notes" = Ninja Kiwi's update notes, read in full in Steam's news feed; not tried by us)
+  - **A lobby still ends with its game.** No rematch, lasting lobby or fixed code in any notes up to 58.0; those of 58.0 (2026-12-01) still list "a proper co-op lobby system" as something they are thinking about. So a new lobby for each new map.
+  - **But typing a code is not the only way in:** the host can invite friends straight from the lobby (notes 40.0, December 2023); a share link opens the lobby (25.0); "codeless" local matches for players on the same wifi (18.0, 2020).
+    The two accounts must be friends in the game for an invite. Whether invites, links and the wifi list work between BTD6+ (Apple Arcade) and the normal game: not found.
+  - **The end screens of co-op have Freeplay, Restart and Continue buttons** (notes 30.0, February 2022: a timer was added to them). After a loss, Restart may keep the group together on the same map; a wiki summary says that
+    only those who press it move on [low]. By another wiki summary there is no Restart from the pause menu in co-op [medium]. Continue costs Monkey Money: the agent never presses it (rule 3).
+  - Whether a code works twice: no source.
 - Community etiquette (Steam 2024): host waits for everyone to pick a hero; avoid powers and Insta Monkeys.
 
 ## Map split
