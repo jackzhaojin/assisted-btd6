@@ -181,14 +181,18 @@ From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-1
 
 ## Quad (expert)
 
-From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played yet; places up to 100 px out.
-- The road is a diamond round a pond with an arch at each corner: top (615,75), left (86,433), right (1132,433), bottom (615,824). **All four arches are entrances
-  and exits at once, every round, clockwise**; each lane runs two sides of the diamond. The top-right and bottom-left sides together carry all four lanes.
-- An empty corner leaks without looking like it. Someone won on Easy at 200 lives with a Dart inside each corner in round 1: top (615,225), left (295,450),
-  right (947,450), bottom (615,650); then a Sub in the pond (615,458), 2-0-0 by round 10 so it shoots what every Dart sees; Benjamin on the outside
-  grass (1046,150); a Druid inside each side: (443,334), (800,342), (787,550), (431,550).
-- Round 24 camo and the round 40 MOAB come from the left arch: top-left side, top corner, top-right side, out at the right. Round 33 camo comes on several lanes.
-- Bloons under an arch cannot be hit. The arches can be removed for $1,500 each; nobody needed that on Easy.
+Roads read off our own picture on 2026-12-25; the rest is from research ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)): an Easy win on video at 200 lives.
+- The road is a diamond round a pond, with an arch at each corner: top (615,100), left (170,455), right (1050,455), bottom (615,770). **All four arches are entrances and exits at once,
+  every round, and everything runs clockwise, each lane along two sides.** Sides: top left (190,420) to (560,160), top right (680,160) to (1040,400),
+  bottom right (1040,500) to (690,730), bottom left (560,740) to (190,500).
+- Left arch: top-left side, top corner, top-right side, out at the right. Top arch: top-right side, right corner, bottom-right side, out at the bottom. Right arch: bottom-right side, bottom
+  corner, bottom-left side, out at the left. Bottom arch: bottom-left side, left corner, top-left side, out at the top. So **every lane passes one corner, and each corner sees two lanes.**
+- **An empty corner leaks without looking like it.** The spots inside the corners: top (615,275), left (300,455), right (930,455), bottom (615,635). The video win had a Dart in all four
+  in round 1 (about $510 for three, the fourth is free), then a Sub in the pond with 2-0-0 by round 10 so that it shoots what every Dart sees, Benjamin only by round 13 to 16,
+  and from round 20 a Druid inside each side.
+- The pond is x 490 to 750, y 350 to 555. The sides are about 300 px from its middle, further than a Sub or a boat shoots without help: moor near the bank, or count on Advanced Intel.
+- Round 24 camo and the round 40 MOAB come from the left arch. Round 33 camo comes on several lanes, so camo sight is needed on all sides.
+- The arches block sight, and bloons under one cannot be hit. They can be removed for $1,500 each; nobody needed that on Easy. The rest is open grass.
 
 ## Glacial Trail (expert)
 

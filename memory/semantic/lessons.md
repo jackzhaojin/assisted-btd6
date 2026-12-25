@@ -129,6 +129,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L210] (fact, general, +0/-0, seen 2026-12-25, 58.2) On Easy, cash income in rounds 35 to 39 was roughly $1,300 to $1,700 per round with Benjamin, so a $1,745 upgrade in round 36 still left time to buy a $2,935 one before round 40.
 - [L214] (fact, general, +0/-0, seen 2026-12-25, 58.2) Ordering start and then the MOAB Assassin ability in the same reply for round 40 worked: the ability fired and the single MOAB did not leak.
 - [L215] (fact, general, +0/-0, seen 2026-12-25, 58.2) The blue number under the heart is a shield of 25 bonus lives on this account; it takes the first leaks and fills up again, so the life counter can stay at 200 while bloons get through. Seen 2026-12-25: 15 of 25 left at round 5 on Ravine, 22 at round 7 on Sanctuary. A falling blue number is the first warning of a leak.
+- [L218] (fact, general, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against a Sub 2-0-4, two Darts 0-2-4, a Sniper 2-3-0 and a Spike Factory 3-0-1, with no Bomb Shooter.
 
 ## map:bloody-puddles
 
@@ -167,6 +168,11 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L001] (do, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Monkey Meadow Medium with only Military monkeys: Silas at the center plus Snipers won with no leaks. Sniper A went 0-1-0, 0-2-0, 0-3-0 by R16, 1-3-0 by R18, 2-3-0 by R25, 2-4-0 by R45 and 2-5-0 by R54; Sniper B 4-0-2 Maim MOAB by R41.
 - [L033] (do, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A good default defense on Monkey Meadow Medium: the free Dart Monkey on the upper loop's inside corner, a Tack Shooter in the left loop, a hero at the lane entrance, and two Snipers in the open ground right of the lane with camo, lead, Bouncing Bullet and Maim MOAB; held 150/150 lives with two different heroes.
 - [L044] (fact, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Hard-mode win on a map is what unlocks Alternate Bloons Rounds (and other Hard variants) on that map; Hard is 80 rounds, 100 lives +25, prices about 8% higher. Sauda, Sniper-heavy towers, an Alchemist top path and bombs held it at 127 lives.
+
+## map:ouch
+
+- [L216] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) Won Easy 200/200 on 2026-12-25 with hero (846,620), Sub 2-0-4 (625,455), Darts 0-2-4 at (406,372) and (842,556), Druids 1-3-0 (845,390) and 2-3-0 (401,552), Sniper 2-3-0 (871,349), Spike Factory 3-0-1 (893,657). No leaks in rounds 30 to 40.
+- [L217] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) For the round 33 camo wave, a Dart 0-0-2 at the lower-right crossing (842,556), added to a camo Dart at the upper-left crossing and a camo Sniper at the upper right, held with no leak.
 
 ## map:ravine
 
@@ -284,6 +290,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:spike
 
 - [L127] (do, tower:spike, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Spike Factory at the exit (Jack, 2026-11-02): on maps with a single exit, especially Workshop, put a Spike Factory (about 3-0-2) right at the end of the track. Jack dropped one on Workshop Easy and said it would not have won without it. The video build ends with Spike Factory spam too; place it early enough, not only at round 87+.
+- [L219] (fact, tower:spike, +0/-0, seen 2026-12-25, 58.2) On Easy, White Hot Spikes took $1,190 in upgrades after placing (Bigger Stacks $680, White Hot $510), so place the factory by round 35 to have it ready before the round 37 leads.
 
 ## tower:sub
 
