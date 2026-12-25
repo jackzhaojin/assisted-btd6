@@ -154,6 +154,7 @@ Military is the long-range and specialist category: global or near-global attack
 **Agent notes**:
 - Water only: the placement circle shows red on land. Small footprint, fits tiny ponds.
 - 3-0-0 auto-switches to Submerge when bought; it stops shooting while submerged. Toggle it off on rounds with no camo, on for camo rounds (needs remembering).
+- **Line of sight counts for the Sub, also after 2-0-0 Advanced Intel** (Jack, watching Bloody Puddles, 2026-12-25): the truck beside the centre-left puddle blocked it like a Sniper. Peek at the red area and choose the edge of the water that looks past the obstacle.
 - Advanced Intel needs other towers' ranges over the lanes; pairing with a Sniper for global reach is in doubt (see above), so count on normal-range towers along the track, and pair with a camo-seeing tower for camo.
 - First Strike: ability key; aims itself at the strongest bloon. Will not fire with no bloon on screen.
 - XP: Intel 750, Submerge 2,250, Heat-tipped 600, Airburst 1,000, Triple Guns 2,750, AP Darts 10,000, Reactor 11,000, First Strike 20,000 (account Sub XP reported very high).

@@ -129,6 +129,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:bloody-puddles
 
 - [L167] (fact, map:bloody-puddles, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) On Bloody Puddles the five lanes take turns: entrances and exits change round by round, and between rounds the game previews the next round's entrances with green chevrons. Three Druids of the Jungle (global vines) plus a camo Sniper by round 16 covered every lane and held 200/200 from round 26 to 40.
+- [L194] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) From round 25 the lanes, counted from the left, followed a cycle of four: 1+5 (R25, R29, R33, R37), 2+4 (R26, R30, R34, R38), 3 (R27, R31, R35, R39), 2+4 (R28, R32, R36). Still check the chevrons before each round.
+- [L195] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) Easy rounds 25 to 40 held at 200 lives with Druids 2-3-0 at (564,285), (948,377), (287,351), (746,332), Darts at (281,420), (934,433), (1080,498) and a Sniper 3-2-0 at (1170,640).
 
 ## map:in-the-loop
 
@@ -207,6 +209,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:dart
 
 - [L148] (do, tower:dart, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Dart Monkeys must sit close to the track (Jack, Sanctuary 2026-11-02). Short range means a Dart on a far pillar does nothing; check its range circle covers the lane. On Sanctuary the pillars move between rounds, so re-check.
+- [L196] (fact, tower:dart, +0/-0, seen 2026-12-25, 58.2) Dart 0-2-3 is a cheap camo answer: the Crossbow step costs $490 on Easy. One at each side lane plus a camo Sniper held the round 33 camo wave, and a third by lane 4 was added during round 36.
 
 ## tower:dartling
 
@@ -253,6 +256,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L128] (avoid, tower:sniper, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) On expert maps line of sight matters even for Snipers (Jack): on Workshop the machines blocked most of the Sniper's view (red shading when selected). Check the shading before upgrading, and place attackers right beside the belt; my far placements leaked 58 lives early.
 - [L181] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) A Sniper needs line of sight. While it is still in hand the game draws red lines where walls or buildings block its shot: look at them (peek) before dropping it.
 - [L188] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) Put a Sniper on the highest spot there is. On Middle of the Road the top of the round water tower (1014,227) shows no red at all, while behind a building most of the map is red.
+- [L197] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) Maim MOAB costs $5,355 on Easy and was not needed for the single MOAB of round 40. A 3-2-0 Sniper, two 0-2-4 Darts and a small 1-0-1 Sniper were on the board and it did not leak.
 
 ## tower:spike
 
@@ -262,6 +266,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L012] (do, tower:sub, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Monkey Sub with Advanced Intel (2-0-x) shoots any bloon another tower can see, so next to an infinite-range Sniper even a Sub in a tiny pond covers the whole map. Sub 2-0-4 plus Sniper 4-2-0 and Brickell won In The Loop Easy with no leaks.
 - [L179] (fact, tower:sub, +0/-0, seen 2026-12-22, 58.2) The Sub's top path tier 2 (2-0-x Advanced Intel) lets every attack hit bloons inside the range circles of your other towers, so it covers wherever they stand. 2-0-3 and 2-0-4 are very strong (Jack). Whether a Sniper lends it the whole map is not settled: test with one Sniper and nothing else near a far lane.
+- [L198] (avoid, tower:sub, +0/-0, seen 2026-12-25, 58.2) Line of sight blocks a Sub just as it blocks a Sniper, and 2-x-x Advanced Intel does not change that (Jack, watching, 2026-12-25: the truck on Bloody Puddles). Peek at the red area and moor the Sub at the edge of the water with the clearest view of the road.
 
 ## tower:village
 

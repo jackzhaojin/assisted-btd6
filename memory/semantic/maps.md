@@ -113,6 +113,7 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 - So: the first Druid at 1-3-0 by round 7, the second by round 13, a camo Sniper by round 20, and no unspent cash.
 
 ## Bloody Puddles (expert)
+- **The yellow truck in the middle (about x 570 to 770, y 470 to 650) and the rock pile (470 to 610, 300 to 450) block sight.** A Sub in the centre-left puddle, (420,560), stands right behind the truck and sees nothing to its right, even with Advanced Intel (Jack, 2026-12-25). Other water: bottom centre puddle (760,760), top right (900,140), left (120,380). Peek before choosing.
 - Five wavy vertical mud lanes with ground and puddles between them; entrances change round by round, and between rounds green chevrons preview where the next round enters. Plan for every lane, not the first one you see.
 - Won 200/200 on Easy 2026-11-08 (first try): Ben in the centre (700,300), Sub in the centre-left puddle (420,560), Druids of the Jungle at (560,300), (940,426), (274,316), Snipers at (1170,640) and (60,480), Darts by the top-left and right lanes. Lives dipped to 115 by r9 before the Druids; build the first Druid of the Jungle by r7. Episode 2026-11-08-5020.
 - 2nd win 2026-11-08 evening, 200/200 (lowest 169): Ben first, Darts on the two lanes the round-1 chevrons previewed, Druid of the Jungle by r6 and r12, camo Sniper by r14. The leak left is rounds 4-6; add the Sub or a second Druid by round 4. Episode 2026-11-08-5050.
