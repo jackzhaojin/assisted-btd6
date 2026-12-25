@@ -52,6 +52,9 @@ Low-XP towers (cheap upgrades still locked, worth playing to level): Mortar 10k,
 | Heroes | 9/13 |
 | Powers | 5/15 |
 
+2026-12-25: 83 points unlocked, 0 unspent. Primary 15/32, Military 24/32, Magic 9/25, Support 18/28, Heroes 12/13, Powers 5/15 (three trees have more points than in November).
+Jack bought **Monkeys Together Strong** that day (1,000 Monkey Money, 29,969 to 28,969): heroes earn 5% more XP. The Heroes tree is complete except Weak Point. No tower price changed by it.
+
 Military and Support are strongest; Primary and Magic have the most left. Individual nodes not yet read (open each tree to record them). New points come from player levels; spend them with Jack.
 
 ## Playing this account from the agent
