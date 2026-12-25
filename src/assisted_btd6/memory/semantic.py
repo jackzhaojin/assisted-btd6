@@ -147,9 +147,15 @@ class LessonStore:
             self._save()
         return l
 
-    def relevant(self, map_slug: str | None, round_no: int | None, towers: set[str], limit: int = 14) -> list[Lesson]:
+    def relevant(self, map_slug: str | None, round_no: int | None, towers: set[str], limit: int = 14, scopes: tuple[str, ...] = ()) -> list[Lesson]:
+        """The lessons that fit this moment, strongest and newest first. `scopes` narrows them for a role: general, map, coop,
+        or tower:NAME. Co-op lessons (coop, coop:MAP) only come when asked for."""
         def fits(l: Lesson) -> bool:
             if l.retired or l.strength <= 0:
+                return False
+            if l.scope == "coop" or l.scope.startswith("coop:"):
+                return "coop" in scopes and l.scope in ("coop", f"coop:{map_slug}")
+            if scopes and l.scope not in scopes and l.scope.partition(":")[0] not in scopes:
                 return False
             if l.scope == "general":
                 return True

@@ -22,6 +22,7 @@ from .gate import Blocked
 
 COOP_BUTTON = (1173, 198)
 PANEL_X = (900, 1235)
+CLOSE_X = (928, 168)
 MONEY = re.compile(r"^\$\s*[\d,\.]+$")
 
 
@@ -68,6 +69,16 @@ def open_panel(eng: Engine) -> Frame:
     return g
 
 
+def close_panel(eng: Engine) -> bool:
+    """Shut the panel with its X if it is open. True when it is shut afterwards."""
+    f = eng.look()
+    if not panel_open(f):
+        return True
+    eng.click(*CLOSE_X, planned=f.game)
+    time.sleep(0.5)
+    return not panel_open(eng.look())
+
+
 def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int = 0) -> Result:
     """Press a partner's send button up to `times` times, each verified by both wallets.
     Stops early if own cash would fall below `keep`."""
@@ -102,7 +113,7 @@ def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int
         else:
             log.append(f"press did not move either wallet (mine {mine} -> {after_mine})")
             break
-    ev = {"partner": row.name if row else None, "presses": log}
+    ev = {"partner": row.name if row else None, "presses": log, "sent": sent}
     if sent:
         return Result("verified", f"Sent ${sent} to {row.name} in {len([l for l in log if l.startswith('sent')])} press(es).", ev)
     return Result("failed", "No cash was sent.", ev)

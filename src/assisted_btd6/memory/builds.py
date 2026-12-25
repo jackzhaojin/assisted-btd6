@@ -17,23 +17,28 @@ class Builds:
     def __init__(self, folder: Path):
         self.dir = folder
 
-    def files(self, map_name: str, difficulty: str) -> list[Path]:
-        """Every winning build here, newest first (the date is in the name)."""
-        return sorted(self.dir.glob(f"{slug(map_name)}-{slug(difficulty)}-20*.md"), reverse=True)
+    @staticmethod
+    def _stem(map_name: str, difficulty: str, role: str | None) -> str:
+        """Co-op wins are kept under their own names: a build made on half the income beside a partner is no solo build."""
+        return f"{f'coop-{slug(role)}-' if role else ''}{slug(map_name)}-{slug(difficulty)}"
 
-    def text(self, map_name: str, difficulty: str, limit: int = 2) -> str:
-        return "\n\n".join(p.read_text().strip() for p in self.files(map_name, difficulty)[:limit])
+    def files(self, map_name: str, difficulty: str, role: str | None = None) -> list[Path]:
+        """Every winning build here, newest first (the date is in the name)."""
+        return sorted(self.dir.glob(f"{self._stem(map_name, difficulty, role)}-20*.md"), reverse=True)
+
+    def text(self, map_name: str, difficulty: str, limit: int = 2, role: str | None = None) -> str:
+        return "\n\n".join(p.read_text().strip() for p in self.files(map_name, difficulty, role)[:limit])
 
     def save(self, *, map_name: str, difficulty: str, day: str, lives: int | None, moves: list[dict[str, Any]], history: list[dict[str, Any]],
-             board: str, episode: str, version: str | None = None, picture=None) -> Path:
+             board: str, episode: str, version: str | None = None, picture=None, role: str | None = None) -> Path:
         self.dir.mkdir(parents=True, exist_ok=True)
-        stem = f"{slug(map_name)}-{slug(difficulty)}-{day}"
+        stem = f"{self._stem(map_name, difficulty, role)}-{day}"
         n, name = 2, stem
         while (self.dir / f"{name}.md").exists():
             name, n = f"{stem}-{n}", n + 1
         lost = ", ".join(f"R{h['round']} {h['lost']}" for h in history if h.get("lost")) or "none"
         dents = ", ".join(f"R{h['round']} {h['shield_lost']}" for h in history if h.get("shield_lost"))
-        out = [f"# {map_name}, {difficulty}: won with {lives if lives is not None else '?'} lives on {day}", "",
+        out = [f"# {map_name}, {difficulty}{f', co-op as {role}' if role else ''}: won with {lives if lives is not None else '?'} lives on {day}", "",
                f"Lives lost by round: {lost}. {'Taken by the bonus shield: ' + dents + '. ' if dents else ''}Game version {version or 'unknown'}. Episode {episode}.", "",
                "What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):"]
         out += [f"- R{r}: {'; '.join(what)}" for r, what in _by_round(moves)]

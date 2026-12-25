@@ -14,7 +14,7 @@ from pathlib import Path
 from ..config import Settings
 from ..memory import Episode, Memory
 from ..memory.semantic import slug
-from . import brief
+from . import brief, roles
 from .board import Board, Prices
 from .mind import ClaudeMind, Done, Line
 from ..engine.pause import pause
@@ -111,10 +111,17 @@ def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode
         m = re.match(r"lesson\s+([\w:-]+)\s*\|\s*(.+)", l, re.I)
         if m:
             text = m[2].replace("\u2014", "-").replace("\u2013", "-").strip()
-            memory.semantic.lessons.add(text, m[1].lower(), "fact", evidence=f"live player, episode {episode.id}", game=episode.id, version=version)
+            memory.semantic.lessons.add(text, _scope(m[1].lower(), player.role), "fact", evidence=f"live player, episode {episode.id}", game=episode.id, version=version)
         else:
             story.append(l.replace("\u2014", "-").replace("\u2013", "-"))
     return "\n".join(story)
+
+
+def _scope(scope: str, role: roles.Role) -> str:
+    """What a co-op game teaches is kept apart: half the income and a partner's towers would mislead a solo player."""
+    if not role.coop:
+        return scope
+    return f"coop:{scope.partition(':')[2]}" if scope.startswith("map:") else "coop"
 
 
 def _keepsakes(memory: Memory, episode: Episode, out: Outcome, player: Player, map_name: str, difficulty: str, version: str | None) -> None:
@@ -125,14 +132,15 @@ def _keepsakes(memory: Memory, episode: Episode, out: Outcome, player: Player, m
     if out.result == "victory":
         memory.builds.save(map_name=map_name, difficulty=difficulty, day=episode.id[:10], lives=out.lives, moves=player.moves, history=player.history,
                            board="\n".join(t.name + f" ({t.x:.0f},{t.y:.0f})" + ("" if t.kind == "hero" else " " + t.code) for t in player.board.towers),
-                           episode=episode.id, version=version, picture=player.board_view)
+                           episode=episode.id, version=version, picture=player.board_view, role=player.role.name if player.role.coop else None)
 
 
 def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
-             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True) -> Outcome:
+             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo") -> Outcome:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
-    system = brief.standing(memory, root, map_name, difficulty)
+    part = roles.load(root, role)
+    system = brief.standing(memory, root, map_name, difficulty, part)
     if hands is None:
         from .hands import EngineHands
 
@@ -143,7 +151,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         raise SystemExit(f"No game is on screen (it shows '{first_sight.screen}'). Start one, then run this again.")
     saved = json.loads(STATE.read_text()) if resume and STATE.exists() else None
     same = saved and saved.get("episode") and (memory.episodic.dir / saved["episode"] / "game.json").exists()
-    episode = None if watch_only else Episode(memory.episodic.dir / saved["episode"]) if same else Episode.start(memory.episodic.dir, map_name, difficulty, "live")
+    episode = None if watch_only else Episode(memory.episodic.dir / saved["episode"]) if same else Episode.start(memory.episodic.dir, map_name, difficulty, f"live co-op {part.name}" if part.coop else "live")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
     (diary.dir / "system.md").write_text(system)
@@ -154,7 +162,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
     board = Board(Prices(root / "semantic" / "towers.json", difficulty, root / "accounts" / ACCOUNT / "prices.json"))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
-                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None)
+                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part)
     if saved:
         player.restore(json.dumps(saved))
         if not watch_only:
@@ -166,7 +174,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
             STATE.write_text(json.dumps(json.loads(player.state()) | {"episode": episode.id if episode else None}))
 
     diary.after = keep
-    diary("start", {"map": map_name, "difficulty": difficulty, "model": model, "effort": effort, "watch": watch_only, "resume": resume})
+    diary("start", {"map": map_name, "difficulty": difficulty, "model": model, "effort": effort, "role": part.name, "watch": watch_only, "resume": resume})
     # A plain `kill` ends it as cleanly as Ctrl-C. (Ctrl-C itself never reaches a job started with `&`.)
     if threading.current_thread() is threading.main_thread():
         signal.signal(signal.SIGTERM, lambda *_: signal.raise_signal(signal.SIGINT))

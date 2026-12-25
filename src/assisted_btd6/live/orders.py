@@ -12,18 +12,26 @@ PLACEABLE = set(TOWERS) | {"hero"}
 ALIASES = {"ben": "hero", "benjamin": "hero", "spactory": "spike", "boat": "buccaneer", "alch": "alchemist", "engi": "engineer",
            "cannon": "bomb", "spikefactory": "spike", "bananafarm": "farm"}
 
-GRAMMAR = """\
-place TOWER X Y        put a tower near X Y; the engine finds the legal spot and tucks it against its neighbours
-peek TOWER X Y         hold a tower there without buying it: your next picture shows its reach, and in red what a wall hides
-up NAME PATH           buy the next upgrade on a tower: up druid1 3   (add x2 to buy two: up druid1 2 x2)
-sell NAME
-ability N              fire ability N now (1 is the leftmost icon)
-auto N N N             keep firing these abilities whenever a round is running; auto off stops
-start                  start the next round
-speed fast|normal      fast unless you need the time
-wake cash N            during a round: ask me again when cash reaches N
-plan TEXT              one line to yourself; it is shown back to you every time and survives a fresh conversation
-wait                   nothing to do now"""
+# Every order there is, with its line in the instructions. A role may use only some of them (roles.py).
+VERBS = {
+    "place": "place TOWER X Y        put a tower near X Y; the engine finds the legal spot and tucks it against its neighbours",
+    "peek": "peek TOWER X Y         hold a tower there without buying it: your next picture shows its reach, and in red what a wall hides",
+    "up": "up NAME PATH           buy the next upgrade on a tower: up druid1 3   (add x2 to buy two: up druid1 2 x2)",
+    "sell": "sell NAME",
+    "ability": "ability N              fire ability N now (1 is the leftmost icon)",
+    "auto": "auto N N N             keep firing these abilities whenever a round is running; auto off stops",
+    "start": "start                  start the next round",
+    "speed": "speed fast|normal      fast unless you need the time",
+    "wake": "wake cash N            during a round: ask me again when cash reaches N",
+    "plan": "plan TEXT              one line to yourself; it is shown back to you every time and survives a fresh conversation",
+    "wait": "wait                   nothing to do now",
+    "collect": "collect NAME NAME      rest the mouse on these farms and keep moving it a little, so their bananas come to you; collect off stops",
+    "send": "send N keep CASH       press the button that gives your partner a fifth of your cash, N times, never going below CASH",
+}
+
+
+def grammar(verbs) -> str:
+    return "\n".join(VERBS[v] for v in VERBS if v in verbs)
 
 
 @dataclass(frozen=True)
@@ -37,6 +45,7 @@ class Order:
     n: int = 1
     keys: tuple[int, ...] = field(default=())
     text: str = ""
+    keep: int = 0  # cash that send leaves alone
 
 
 class Unclear(ValueError):
@@ -48,8 +57,15 @@ def _clean(line: str) -> str:
     return re.sub(r"^(?:[-*>]\s+|\d+[.)]\s+)", "", line)
 
 
-def parse(line: str) -> Order | None:
-    """The order on this line, None for a blank or decorative line, or raise Unclear."""
+def parse(line: str, verbs=None) -> Order | None:
+    """The order on this line, None for a blank or decorative line, or raise Unclear. `verbs` are the ones this role has."""
+    o = _parse(line)
+    if o is not None and verbs is not None and o.verb not in verbs:
+        raise Unclear(f"'{o.verb}' is not yours to order in this role")
+    return o
+
+
+def _parse(line: str) -> Order | None:
     raw = _clean(line)
     if not raw or raw.startswith(("#", "```")):
         return None
@@ -93,4 +109,15 @@ def parse(line: str) -> Order | None:
         return Order("speed", raw, text=low[0])
     if v == "wake" and len(low) == 2 and low[0] == "cash" and re.fullmatch(r"\$?\d[\d,]*", low[1]):
         return Order("wake", raw, n=int(low[1].strip("$").replace(",", "")))
+    if v == "collect" and low:
+        if low == ["off"]:
+            return Order("collect", raw)
+        if all(re.fullmatch(r"farm\d+", p) for p in low):
+            return Order("collect", raw, text=" ".join(dict.fromkeys(low)))
+        raise Unclear("collect needs farms by name, for example collect farm1 farm2, or collect off")
+    if v == "send":
+        m = re.fullmatch(r"(\d{1,2})(?:\s*x)?(?:\s+keep\s+\$?(\d[\d,]*))?", " ".join(p.lower() for p in w[1:]))
+        if not m or not 1 <= int(m[1]) <= 12:
+            raise Unclear("send should be: send N keep CASH, with N from 1 to 12, for example send 3 keep 500")
+        return Order("send", raw, n=int(m[1]), keep=int((m[2] or "0").replace(",", "")))
     raise Unclear(f"'{raw[:80]}' is not an order")

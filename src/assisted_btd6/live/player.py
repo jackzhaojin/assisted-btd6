@@ -20,6 +20,7 @@ from . import brief
 from .board import Board, allowed
 from .mind import Done, Line, Mind
 from .orders import Order, Unclear, parse
+from .roles import SOLO, Role
 
 RUNNING = ("normal", "fast")
 
@@ -30,6 +31,8 @@ class Pace:
     calm: float = 9.0  # and when there is not
     spare_cash: int = 200  # less than this buys nothing worth a question
     auto: float = 6.0  # seconds between presses of the abilities on auto
+    collect: float = 2.0  # seconds between two moves of the mouse over farms; bananas rot after about 15
+    partner: float = 12.0  # seconds between questions while a partner takes their time before a round
     cut_after: float = 1.2  # an answer slower than this is cut off by bad news
     stall: float = 25.0  # an answer slower than this is cut off anyway
     renew_context: int = 150_000  # tokens after which a fresh conversation is started, between rounds
@@ -49,7 +52,7 @@ class Player:
     def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
                  log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
                  watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
-                 coach: Callable[[], str | None] | None = None, ride=None,
+                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.hands, self.mind, self.board = hands, mind, board
         self.ahead, self.pace = ahead or {}, pace or Pace()
@@ -57,6 +60,12 @@ class Player:
         self.on_look = on_look or (lambda name, image: None)
         self.coach = coach or (lambda: None)  # what a person watching has just said, if anything
         self.ride = ride  # keeps the board true on a map whose ground moves
+        self.role = role
+        self.farms: tuple[str, ...] = ()  # farms the mouse rests on, by name
+        self._farm_at, self._farm_step = -1e9, 0
+        self._idle_since = -1e9
+        self._still: int | None = None  # own cash between rounds, when nothing of ours is moving it
+        self._more: int | None = None  # a higher reading, to be seen twice
         self.said = ""
         self.peeked: Any = None  # the picture of a held tower, for the next look
         self.watch_only, self.rounds, self.stop_after = watch_only, rounds, stop_after
@@ -110,6 +119,7 @@ class Player:
             if self._phase == "running" and self._playing is not None:
                 self._close_round(self._playing)
             self._phase, self._new_phase, self._idle_asks = phase, True, 0
+            self._idle_since = self.clock()
             if phase == "running":
                 self._round_start_lives = self.lives
         if phase == "running" and self.round != self._playing:
@@ -156,6 +166,7 @@ class Player:
         self.history.append(rec)
         self._round_start_lives = self.lives
         self.news.append(f"Round {n} is over" + (f", {rec['lost']} lives lost in it." if rec["lost"] else ", no lives lost."))
+        self._still = self._more = None
         self.log("round", rec)
         if self.ride is not None:
             self.log("ride", {"step": self.ride.step, "on": {n: v[0] for n, v in self.ride.on.items()}})
@@ -180,6 +191,22 @@ class Player:
             self.news.append(f"The bonus shield fell from {self.shield} to {now} in round {rec['round']}: bloons got through, though no life may be lost yet.")
         self.shield = now
 
+    def _gift(self) -> None:
+        """Between rounds nothing pays, so cash that rises by itself came from the partner."""
+        if self._phase != "idle" or self.cash is None or self.clock() - self._idle_since < 1.5:  # the last income is still landing
+            self._still = self._more = None
+        elif self._still is None or self.cash < self._still:
+            # The first readings after a round still hold its last income.
+            self._still = self.cash if self._more == self.cash else None
+            self._more = self.cash
+        elif self.cash > self._still:
+            if self._more == self.cash:
+                self.news.append(f"Your partner sent you ${self.cash - self._still:,}.")
+                self.log("gift", {"amount": self.cash - self._still})
+                self._still = self.cash
+                self._idle_asks = 0  # money to use is worth a question at once
+            self._more = self.cash
+
     # -- asking ---------------------------------------------------------------
 
     def _coming(self) -> dict[int, str]:
@@ -195,7 +222,13 @@ class Player:
         """The reason to ask now, or None."""
         since = self.clock() - self._asked_at
         if self._phase == "idle":
-            return "between rounds"
+            if self.role.leads:
+                return "between rounds"
+            # The partner starts the round, whenever they like. Ask when there is something new, else now and then.
+            fresh = self._new_phase or self.said or self.peeked is not None or self.results or self.news or self.unclear
+            if fresh and self._idle_asks < self.pace.idle_asks:
+                return "between rounds" if since >= 1.0 else None
+            return "between rounds" if since >= self.pace.partner else None
         if self._phase != "running":
             return None
         if self.urgent:
@@ -213,11 +246,11 @@ class Player:
 
     def _ask(self, s, why: str) -> None:
         if why == "between rounds":
-            if self._idle_asks >= self.pace.idle_asks:
+            if self.role.leads and self._idle_asks >= self.pace.idle_asks:
                 self._force_start()
                 return
             self._idle_asks += 1
-            if self._idle_asks > 1:
+            if self.role.leads and self._idle_asks > 1:
                 self.news.append("The round has not started; write start when you are ready.")
             if self._idle_asks == 1 and self.mind.turns and self.mind.context > self.pace.renew_context:
                 self._renew("the conversation was getting long")
@@ -286,7 +319,7 @@ class Player:
 
     def _do(self, line: str) -> None:
         try:
-            o = parse(line)
+            o = parse(line, self.role.orders)
         except Unclear as u:
             self.unclear.append(str(u))
             self.stats["failed"] += 1
@@ -303,6 +336,8 @@ class Player:
         if r is None:
             return
         self.stats["failed"] += not r.ok
+        if o.verb in ("place", "up", "sell", "send"):
+            self._still = self._more = None  # our own doing moves the cash; learn it afresh
         self.log("order", {"line": o.raw, "status": r.status, "note": r.note, "took": round(self.clock() - t0, 2), "evidence": r.evidence})
         if o.verb not in ("start", "auto") or not r.ok:
             self.results.append(f"{o.raw}: {r.note}")
@@ -322,6 +357,38 @@ class Player:
         self.auto = o.keys
         self._auto_at = -1e9
         return Result("verified", f"abilities on auto: {', '.join(map(str, o.keys)) or 'none'}")
+
+    def _collect(self, o: Order) -> Result:
+        """Keep the mouse on farms that drop bananas. The player says which; the loop only keeps the mouse moving."""
+        farms = [self.board.get(n) for n in o.text.split()]
+        missing = [n for n, t in zip(o.text.split(), farms) if t is None]
+        if missing:
+            return Result("failed", f"no tower called {', '.join(missing)}")
+        paid = [t.name for t in farms if t.tiers[2] >= 3 or t.tiers[1] >= 3]
+        self.farms = tuple(t.name for t in farms if t.name not in paid)
+        self._farm_at, self._farm_step = -1e9, 0
+        note = f"the mouse rests on {', '.join(self.farms)}" if self.farms else "the mouse is free"
+        return Result("verified", note + (f"; {', '.join(paid)} drops no bananas (Marketplace or Bank)" if paid else ""))
+
+    def _tend(self) -> None:
+        """One small move of the mouse over the farms, the way a person collects."""
+        if not self.farms or self.watch_only or self.clock() - self._farm_at < self.pace.collect:
+            return
+        spots = [(t.x + dx, t.y + dy) for t in map(self.board.get, self.farms) if t for dx, dy in ((-45, -10), (0, -40), (45, -10), (0, 30))]
+        if spots:
+            x, y = spots[self._farm_step % len(spots)]
+            r = self.hands.rest(x, y)
+            self._farm_step += 1
+            if not r.ok:
+                self.log("collect_failed", {"note": r.note})
+        self._farm_at = self.clock()
+
+    def _send(self, o: Order) -> Result:
+        if self.cash is not None and self.cash <= o.keep:
+            return Result("failed", f"you have ${self.cash:,}, not more than the ${o.keep:,} to keep")
+        r = self.hands.send(o.n, o.keep)
+        self.stats["sent"] = self.stats.get("sent", 0) + int(r.evidence.get("sent") or 0)
+        return r
 
     def _peek(self, o: Order) -> Result:
         r, image = self.hands.peek(o.tower, o.x, o.y)
@@ -434,6 +501,8 @@ class Player:
         self._view = s.image
         self._notice(s)
         self._shield_at_start()
+        if self.role.coop:
+            self._gift()
         if self.ride is not None and s.image is not None:
             self.ride.see(s.image, self.board.towers, self.started)
         if self._phase == "idle":
@@ -462,6 +531,7 @@ class Player:
             if why:
                 self._ask(s, why)
         self._fire_auto()
+        self._tend()
         self.sleep(0.05)
         return None
 
@@ -505,7 +575,7 @@ class Player:
 
     def state(self) -> str:
         return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
-                           "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
+                           "farms": list(self.farms), "role": self.role.name, "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
 
     def restore(self, text: str) -> None:
         from .board import Tower
@@ -515,6 +585,7 @@ class Player:
         self.board._count, self.board.unit = d["count"], d["unit"]
         self.plan, self.auto, self.history = d["plan"], tuple(d["auto"]), d["history"]
         self.round, self.lives, self.moves = d["round"], d["lives"], d.get("moves", [])
+        self.farms = tuple(d.get("farms", []))
         self.news.append(self._handover("the player was restarted"))
 
     def recount(self) -> list[str]:

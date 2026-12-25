@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 from PIL import Image
 
-from ..engine import actions, perceive, placement
+from ..engine import actions, coop, perceive, placement
 from ..engine.actions import Result
 from ..engine.core import Engine
 from ..engine.gate import Blocked
@@ -97,6 +97,22 @@ class EngineHands:
             self.eng.key(str(n))
             return Result("verified", f"fired ability {n}")
         return self._through(press)
+
+    def rest(self, x: float, y: float) -> Result:
+        """Leave the mouse here. Nothing is clicked."""
+        def go() -> Result:
+            self.eng.hover(x, y)
+            return Result("verified", "")
+        return self._through(go)
+
+    def send(self, times: int, keep: int) -> Result:
+        """Give the co-op partner cash, then close the panel, which covers a corner of the map."""
+        def go() -> Result:
+            try:
+                return coop.send_cash(self.eng, times, None, keep)
+            finally:
+                coop.close_panel(self.eng)
+        return self._through(go)
 
     def start(self) -> Result:
         def go() -> Result:

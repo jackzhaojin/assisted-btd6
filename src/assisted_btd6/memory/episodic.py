@@ -103,9 +103,9 @@ class Episodic:
                 out.append(meta)
         return out
 
-    def recollection(self, map_name: str, limit: int = 3) -> str:
-        """Short memories of the last few games on this map, newest last."""
-        games = [g for g in self.games(map_name) if g.get("result")][-limit:]
+    def recollection(self, map_name: str, limit: int = 3, coop: bool = False) -> str:
+        """Short memories of the last few games on this map, newest last. Solo and co-op games are kept apart."""
+        games = [g for g in self.games(map_name) if g.get("result") and ("co-op" in (g.get("mode") or "")) == coop][-limit:]
         if not games:
             return "No finished games on this map yet."
         parts = []

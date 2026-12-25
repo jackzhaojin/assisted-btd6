@@ -10,7 +10,8 @@ from pathlib import Path
 from ..engine.actions import TOWERS
 from ..memory import Memory
 from ..memory.semantic import slug
-from .orders import GRAMMAR
+from .orders import grammar
+from .roles import SOLO, Role
 
 LESSONS = 70  # general, map and tower lessons, the most confirmed first and then the newest
 
@@ -70,22 +71,35 @@ def _map_notes(memory: Memory, map_name: str) -> str:
     return "\n".join("## " + p.strip() for p in parts[1:] if slug(p.splitlines()[0]).startswith(want))
 
 
-def standing(memory: Memory, root: Path, map_name: str, difficulty: str) -> str:
-    """The system prompt: rules, tower knowledge (AGENTS.md rule 7), this map, lessons, past games."""
-    sem = root / "semantic"
-    core = (sem / "towers-core.md").read_text() if (sem / "towers-core.md").exists() else ""
-    lessons = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS)
-    past = memory.episodic.recollection(map_name, limit=3)
-    won = memory.builds.text(map_name, difficulty)
+def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO) -> str:
+    """The system prompt: the rules and orders, then the memory this role reads (AGENTS.md rule 7: tower knowledge before play)."""
+    def lessons() -> str:
+        found = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS, scopes=role.lessons)
+        return "LESSONS FROM EARLIER GAMES\n" + "\n".join(f"- {l.text}" for l in found)
+
+    def builds(of: str | None) -> str:
+        won = memory.builds.text(map_name, difficulty, role=of)
+        return "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, " \
+            "fix what leaked, and where the map notes or a lesson say a spot was bad, they win over the build)\n" + won if won else ""
+
+    def towers() -> str:
+        core = root / "semantic" / "towers-core.md"
+        return "TOWER KNOWLEDGE\n" + (core.read_text() if core.exists() else "")
+
+    blocks = {
+        "map": lambda: _map_notes(memory, map_name),
+        "builds": lambda: builds(role.name if role.coop else None),
+        "solo-builds": lambda: builds(None),
+        "past": lambda: "PAST GAMES HERE (picture coordinates; the same map can route bloons differently)\n"
+                        + memory.episodic.recollection(map_name, limit=3, coop=role.coop),
+        "lessons": lessons,
+        "towers-core": towers,
+    }
     return "\n\n".join(filter(None, [
-        RULES.format(grammar=GRAMMAR),
+        RULES.format(grammar=grammar(role.orders)),
         f"THIS GAME: {map_name}, {difficulty}, played on {date.today()}.",
-        _map_notes(memory, map_name),
-        "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, "
-        "fix what leaked, and where the map notes or a lesson say a spot was bad, they win over the build)\n" + won if won else "",
-        "PAST GAMES HERE (picture coordinates; the same map can route bloons differently)\n" + past,
-        "LESSONS FROM EARLIER GAMES\n" + "\n".join(f"- {l.text}" for l in lessons),
-        "TOWER KNOWLEDGE\n" + core,
+        f"YOUR ROLE: {role.name}, {role.about}\n{role.job}" if role.coop else role.job,
+        *(blocks[r]() if r in blocks else memory.semantic.read(r) for r in role.reads),
     ]))
 
 
