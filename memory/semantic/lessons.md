@@ -126,12 +126,18 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L185] (fact, general, +0/-0, seen 2026-12-22, 58.2) When rounds 40 to 55 pass with no leaks and cash goes over about 3,000, buy the support towers (Village to 2-2-0, Alchemist) then, instead of waiting until after round 50.
 - [L186] (fact, general, +0/-0, seen 2026-12-22, 58.2) Line of sight holds for every monkey, not only Snipers: a Dart Monkey cannot throw over a building. Hold a tower (peek) and read the red area before dropping it. Wizard 1-0-0 Guided Magic and Etienne's drones do go over buildings.
 - [L206] (fact, general, +0/-0, seen 2026-12-25, 58.2) Name the next upgrade and set wake cash to its exact price: each one was bought in the middle of a round as soon as it was affordable, and only $447 was left at the end.
+- [L210] (fact, general, +0/-0, seen 2026-12-25, 58.2) On Easy, cash income in rounds 35 to 39 was roughly $1,300 to $1,700 per round with Benjamin, so a $1,745 upgrade in round 36 still left time to buy a $2,935 one before round 40.
 
 ## map:bloody-puddles
 
 - [L167] (fact, map:bloody-puddles, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) On Bloody Puddles the five lanes take turns: entrances and exits change round by round, and between rounds the game previews the next round's entrances with green chevrons. Three Druids of the Jungle (global vines) plus a camo Sniper by round 16 covered every lane and held 200/200 from round 26 to 40.
 - [L194] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) From round 25 the lanes, counted from the left, followed a cycle of four: 1+5 (R25, R29, R33, R37), 2+4 (R26, R30, R34, R38), 3 (R27, R31, R35, R39), 2+4 (R28, R32, R36). Still check the chevrons before each round.
 - [L195] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) Easy rounds 25 to 40 held at 200 lives with Druids 2-3-0 at (564,285), (948,377), (287,351), (746,332), Darts at (281,420), (934,433), (1080,498) and a Sniper 3-2-0 at (1170,640).
+
+## map:dark-castle
+
+- [L207] (fact, map:dark-castle, +0/-0, seen 2026-12-25, 58.2) This board won Easy with 200 lives and no leaks: Benjamin (562,345), Druids 2-3-0 at (620,341) and (556,586), Boomerang 4-2-0 at (497,585), Darts 0-2-4 at (528,546) and (594,383), Spike Factory 2-1-0 at (700,585), Sub 2-0-2 at (806,566), Bomb 1-4-0 at (678,333).
+- [L208] (fact, map:dark-castle, +0/-0, seen 2026-12-25, 58.2) Two Darts at 0-2-3 beside the merge, one on each side of the road, were in place for the round 33 camo wave and it did not leak; one was 0-2-4 by round 36, which also did not leak.
 
 ## map:in-the-loop
 
@@ -207,6 +213,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L063] (do, tower:bomb, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Two Bomb Shooters (4-0-2 and 2-0-3) beside the lower lane plus an Ice 0-2-2 won In The Loop Easy at 200 lives where the support-heavy build died at round 39. Buy Bomb Shooters by round 10 and upgrade each round.
 - [L193] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) MOAB Assassin cost $2,930 on Easy. Saving from round 36 bought it during round 38, and round 40 with its single MOAB ended without a leak.
 - [L202] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter bought in round 29 reached MOAB Mauler in round 32 and MOAB Assassin ($2,930) in round 38, with a third Druid and a Sharp Shooter Dart also bought in between, so starting it around round 29 is early enough for round 40.
+- [L209] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed in round 32 reached MOAB Mauler ($850) in round 34 and MOAB Assassin ($2,935) in round 38, even with a $1,745 Sharp Shooter bought in between, and the round 40 MOAB did not leak.
 
 ## tower:buccaneer
 

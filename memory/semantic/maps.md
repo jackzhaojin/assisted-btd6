@@ -38,7 +38,15 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
 - What fails: defending only the inner room by the exit (I lost about 10 lives a round and was down to 24 by round 13).
 
 ## Dark Castle (expert)
-- Lanes leave the left forest and merge into one road to the castle gate (single exit). Defend along the merged road: Ben above it, Druids of the Jungle (two by round 20), Boomerang 4-0-2 below it, Spike Factory and a Bomb at the gate. 200/200 on Easy.
+- Places read off our own picture on 2026-12-25. Four lanes leave the forest on the left and become one road: top (280,170) by (430,260) to (500,400); upper middle
+  (210,350) to (330,440); lower middle (230,580) to (330,490); bottom (340,750) by (450,620) to (520,520). **From (500,460) on there is one road**, over the drawbridge
+  (770 to 980, 466) into the gate at (1010,466), the only exit. The road is short, so what gets past the merge is soon gone. Round 1 used all four lanes at once.
+- The grass above the road, about (600,330), and below it, about (600,600), sees the merge and the whole last stretch. Nothing blocks sight there.
+- **The moat is water on both sides of the drawbridge**, about (850,320) above and (850,610) below: a Sub or a Buccaneer there lies right beside the exit.
+- **Won 200/200 with no leak on 2026-12-25** with everything between (500,330) and (700,590), on both sides of the merge; a Sub in the lower moat from round 1.
+- Won 200/200 on Easy (2026-11-02) after dropping to 134 lives by round 5: Benjamin above the road, two Druids of the Jungle (the second by round 20),
+  Boomerang 4-0-2 below, Spike Factory and Bomb by the gate. The free Dart stood out of reach of the road and did nothing at first. **The early rounds are the danger here:
+  put the first attackers right at the merge.**
 
 ## Muddy Puddles (expert)
 - Four wavy vertical lanes. Sub in the centre puddle covers lanes 2-3; Druids of the Jungle (global vines) between the lanes cover all four. Put camo on BOTH halves by round 24: rounds 36-39 cost me 82 lives with camo only on the right half.

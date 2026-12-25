@@ -1,5 +1,26 @@
 # Collection event farming: expert and advanced bonus maps with Benjamin
 
+## The loop that works best: the live player (2026-12-25)
+
+First games won this way: Infernal, Bloody Puddles, Ravine (never played before) and Sanctuary, all on Easy Standard, all first try with 200/200 and
+no leak, about 8 minutes each and 12 presents per win. Results: `memory/episodic/maps-beaten.md`.
+
+1. Game in a window at Screen Size 1920 x 1200, not full screen; Auto Start off; Benjamin selected; `btd6e serve` running (engine-control.md).
+2. Home > the event icon on the right > Play: the list shows one Expert map with BONUS REWARDS. **It changes after every win on it**, so look again each time.
+3. Read that map's section in `memory/semantic/maps.md`. New map: research it first (Fandom wiki, videos on Easy; bloonswiki asks for a human check, leave that), open the map,
+   and write its lanes and spots into maps.md as pixels off our own picture. That is what the player plays from; 20 minutes of reading won Ravine first try.
+4. Map > Easy > Standard. A saved game or an overwrite question on the map: stop and ask Jack.
+5. `btd6e stop`, then `uv run btd6 live --map "NAME" --difficulty easy`. It buys, places and starts rounds by itself. Tell it things with `btd6 tell "..."`.
+6. After a win it has saved its build and pictures (`memory/procedural/builds/`), the episode and its lessons. Next > Home. At 20 presents the event page opens by itself:
+   Collect, turn the cards one by one, Continue. The engine will not click the "Choose featured Insta" tiles; collecting works without choosing.
+7. Add the row to maps-beaten.md, correct the map's section if the game showed something new, commit.
+8. After a defeat: Restart is free, never pay for Continue. Read the log first: was it the play, or a placement the engine got wrong?
+
+What the wins had in common: Benjamin first; attackers where every lane passes; two or three Druids of the Jungle (1-3-0 by rounds 9 to 21, then 2-3-0); Darts 0-2-3 and a Sniper with
+Night Vision for camo before round 33 on every side; the MOAB of round 40 fell to a Bomb 2-4-0, or to Sharp Shooter Darts and Snipers without one; never more than about $1,000 lying idle.
+
+The rest of this page is the older routine, played by hand with the engine. Its numbers and builds still hold.
+
 Primary guide (Jack, 2026-11-02): the BTD6 Fenix video breakdown in
 knowledge/2026-11-02-fenix-collection-event-expert-impoppable.md and its frames in
 knowledge/2026-11-02-fenix-collection-frames/. On 2026-11-02 I won 16 bonus-map games on Easy with the
