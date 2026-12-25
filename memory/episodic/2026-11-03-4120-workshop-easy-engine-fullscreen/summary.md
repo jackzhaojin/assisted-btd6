@@ -1,5 +1,8 @@
 # Workshop, Easy, Standard, Benjamin (engine, fullscreen, collection bonus map, 2026-11-03)
 
+**Corrected 2026-12-25:** this game ended with 28 lives, not 200. The victory card in `board-end.png` shows 28 lives, 0 MOABs popped, 5 towers and $15,936 unspent. The round-40 MOAB
+most likely got through: blimps enter this map by the chute on the right, and the only Bomb was placed at the last moment. "Lives never dropped" below was true before round 40 at most.
+
 Result: WON round 40 at 200/200, first try, all input through the engine with the game in its
 Window > Fullscreen mode (1800x1130 real, 1440x900 game points). 12 candies for the collection event.
 Last time (2026-11-02) Jack had to add the exit Spike Factory to win; this time it went in by round 13.

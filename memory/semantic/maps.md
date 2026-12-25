@@ -49,19 +49,36 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
   put the first attackers right at the merge.**
 
 ## Muddy Puddles (expert)
-- Four wavy vertical lanes. Sub in the centre puddle covers lanes 2-3; Druids of the Jungle (global vines) between the lanes cover all four. Put camo on BOTH halves by round 24: rounds 36-39 cost me 82 lives with camo only on the right half.
+Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides-2.md)).
+- Four wavy lanes, all from top to bottom, 200 px apart. **Only one lane is used in each round, going 1-2-3-4-3-2-1-2 from left to right and back:**
+  lane 1 in rounds 1, 7, 13, 19, 25, 31, 37; lane 2 in 2, 6, 8, 12, 14, 18, 20, 24, 26, 30, 32, 36, 38; lane 3 in 3, 5, 9, 11, 15, 17, 21, 23, 27, 29, 33, 35, 39; lane 4 in 4, 10, 16, 22, 28, 34, 40.
+- The lanes at heights y 34, 180, 370, 560, 730, 866: lane 1 x 170, 160, 285, 140, 265, 215; lane 2 x 425, 405, 540, 395, 520, 465; lane 3 x 690, 680, 820, 670, 800, 745; lane 4 x 955, 940, 1075, 930, 1050, 1000.
+- What comes where: first camo (24) lane 2; first lead (28) lane 4; camo rush (33) lane 3; camo regrow (36) lane 2; camo whites and leads (37) lane 1; ceramics (38) lane 2; **the MOAB (40) lane 4, on the far right.**
+  Lane 4 sees no camo on Easy; lanes 1, 2 and 3 all do.
+- **Nothing blocks sight: a Sniper sees all four lanes from anywhere**, for example (680,817). Two Snipers alone held rounds 33 to 40 in one video.
+- Water: left puddle x 40 to 262, y 308 to 462; centre puddle x 425 to 640, y 467 to 625 (between lanes 2 and 3); right puddle x 865 to 1052, y 340 to 462 (between lanes 3 and 4).
+- Won 128/200 on 2026-11-02: lane 1 leaked early (nothing stood there), rounds 36 to 39 took 82 lives with camo sight only on the right half. So: something on lane 1 by round 7, a camo Sniper by round 15
+  to 20, two camo towers by round 33, blimp damage that reaches lane 4 by round 38.
 
 ## Workshop (expert)
-- Single exit. Spike Factory at the exit (Jack). The machines block line of sight; place attackers right beside the belt.
-- Spots that worked twice (game points): Ben (450,415) and the free Dart (376,421) above the belt, Druids (700,410) above and (534,520), (817,565) below the belt, Spike Factory (1168,359) at the exit, Bomb (900,359). 2026-11-08: 200/200 with no life lost, round by round. Episode 2026-11-08-5030.
+Pixels on the 1440x900 picture; from our wins and research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides-2.md)).
+- One lane in rounds 1 to 39: in at the left (0,462), straight along the belt (y 435 to 490), out at the right (1215,462), the single exit. Bloons ride the belt 50% faster than they walk.
+- **From round 40 blimps come another way: down the blue box chute at the top, x 775 to 875, onto the belt at (825,462), then right to the exit.** The MOAB never passes the left half and is on the road for
+  only about six seconds. So the MOAB answer and the exit Spike Factory belong on the RIGHT side, about (900,359) and (1168,359).
+- The machines block sight: a Sniper at the top left was blind over most of the map. Attackers go right beside the belt. No water, nothing to remove.
+- Spots that worked: Benjamin (450,415), Dart (376,421), Druids (700,410), (534,520), (817,565), (221,566), Bomb (900,359), Spike Factory (1168,359).
+- **2026-11-03: won with only 28 lives left.** No MOAB was popped and $15,936 was unspent: there was no finished Bomb on the right when the MOAB came down the chute.
+- 2026-11-08: 200/200 and no life lost: Druid 1-3-0 by round 7, Spike Factory at the exit by round 9, second Druid by round 14, camo Dart by round 15, Bomb 2-4-0 by round 34. Towers away
+  from the belt cost 58 lives in rounds 6 to 10 on 2026-11-02.
 
 ## #Ouch (expert)
 - Places read off our own picture on 2026-12-25. Four short straight roads, like the sign #: two run left to right at y 316 and y 586, two run top to bottom at x 444
-  and x 804. Bloons enter at the left and the top, leave at the right and the bottom. **Round 1 used all four at once;** the November notes say the lane changes from round to round, so read the arrows.
+  and x 804. Bloons enter at the left and the top, leave at the right and the bottom. **All four are in use at once, every round** (the November note that the lane changes was wrong).
 - They cross at (444,316), (804,316), (444,586) and (804,586), and **every bloon passes two of these crossings, all four round the pond**: x 500 to 755, y 370 to 540.
   A Sub near the middle of the pond (625,455) reaches all four crossings. It carried the November win (2-0-2 by round 8, 2-0-4 by round 21).
 - The rest is open stone with no walls: towers fit in all nine blocks between the roads. The four exits lie far apart, so guard the crossings, not the exits.
   The lower-right crossing is the last one for two of the roads: the November win had its Spike Factory there (block at about (900,680)).
+- **Won 200/200 on 2026-12-25 and the bonus shield was never touched**: Benjamin, the free Dart and the Sub all fitted in the first $850. No Bomb Shooter was needed for the MOAB.
 - Won 200/200 on Easy (2026-11-02) with five towers besides Benjamin: that Sub, a Dart 2-0-4, a Sniper 2-3-0 and the Spike Factory 3-0-2.
 
 ## Infernal (expert)
@@ -90,11 +107,27 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 - Episodes 2026-11-02-3600, 2026-11-08-5000 (bottom route), 2026-11-08-5040 (top route), 2026-12-25-115556 (alternating, live player).
 
 ## Dark Dungeons (expert)
-- Better plan (2nd win, 126 lives, first try): two Druids of the Jungle by rounds 7 and 14 (below the Dart, upper-right room) held 196-200 lives to round 35. Add the Sharp Shooter and Bomb by round 33.
-- Three entrances at the bottom and walls everywhere; placement is very limited. Camo and damage are needed on every lane by round 24-30. Valid: left of the centre-left lane beside Ben, the doorway sides, the upper-right room, the pond (Sub).
+Pixels on the 1440x900 picture; from our two wins and research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides-2.md)).
+- **Three lanes, all from bottom to top, all three at once in every round.** Left: in (165,866), (290,785), (290,690), (25,690), (25,595), (165,595), out at the top (165,34). Middle: in (745,866), (745,705), (625,705),
+  (625,840), (475,840), (475,462), (615,462), out through the dark doorway (615,385). Right: in (1125,866), (1125,790), (945,790), (945,590), (1125,590), out at the top (1125,34).
+- **Walls block all sight between the six rooms: one tower sees one lane.** Each lane needs its own pops, camo and lead. Only things that ignore walls help everywhere: Druid x-3-0 vines, a Monkey Ace (it flies),
+  a Heli. A Sniper sees one column. The only 200-life Easy win found was carried by an Ace, 0-0-2 by round 16 and 0-0-3 by round 28, with a Village 0-2-0 beside it for camo by round 33.
+- **The MOAB of round 40 comes up the middle lane, in at (745,866)**, round the bottom middle room.
+- Spots: middle room, left of the doorway (476,395), (412,380), (411,493); right of it (699,480), (784,446), where an Ace runway fits; bottom middle room (571,699), (678,753), (544,712);
+  upper right room (955,231), (1064,191), (1072,245); bottom left room (150,720), (269,619), (130,600); water only in the green pool x 992 to 1155, y 640 to 755: a Sub (1073,697) sees the lower right lane only.
+- Free spike traps on the outer lanes: tap the torch at (424,310) or (807,310); the engine may not be able to. Leave the statue alone.
+- Won twice on Easy: 87/200 and 126/200. Both times rounds 35 to 39 took 85 to 118 lives on lanes without camo or damage. **Camo on every lane by round 24, and the Sharp Shooter, third Druid and Bomb by round 33, not 37.**
 
 ## Tricky Tracks (expert)
-- Towers only on the brick platforms between the tracks. Bloons clump and pause at the centre, so short-range towers next to the middle of the tracks hit all three lanes.
+Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides-2.md)).
+- Three straight diagonal rail tracks, each with two lanes in opposite directions: six entrances and six exits, all at once, every round. Top track (0,577) to (890,34), middle track (0,822) to (1230,55),
+  bottom track (300,866) to (1230,300).
+- **Bloons rush in, nearly stop at the middle of each track, and rush out**: the slow points are about (450,300), (615,440) and (765,583). Pop them there; guards at the exits do little.
+- Towers fit only on the brick platforms, never on the rails. Between the top and middle tracks: (330,490), (435,355), (490,380), (579,255). Between the middle and bottom tracks: (496,644), (555,520), (645,454), (708,415).
+- The MOAB of round 40 comes down the middle track from the top right.
+- Sight is good from the platforms; the train (x 920 to 1230, y 420 to 740) and the station wall at the top left block some. No water. Do not click the lamps at (678,215), (830,360), (983,500): trains for $2,500.
+- Won 200/200 on Easy, first try (2026-11-02): Benjamin (429,357), Dart (708,415), Sniper (579,255) with camo and lead by round 7, Boomerang 4-0-2 (496,382) by round 16, Spike Factory 3-0-2 (325,487) by round 33,
+  Bomb 2-4-0 (496,644) by round 38. No Druid then; the vines would reach all six lanes. The bottom track is the one that build covered least.
 
 ## Cargo (advanced)
 - One lane until round 39, then a MOAB-only lane down the middle (trucks move). Towers right of the MOAB lane and below its first bend. Spend the bank on MOAB damage before rounds 55-60 on Medium.
