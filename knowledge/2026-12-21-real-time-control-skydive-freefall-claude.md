@@ -253,4 +253,22 @@ What changed since the first two games:
 - **Real prices.** The account's Monkey Knowledge takes $1,000 off Maim MOAB and $100 off Heart of Oak; the price list did not know, and the player dropped a good plan because of it.
 - **Waits that end on time** (`engine/pause.py`): with the game in full screen macOS naps the hidden Claude app and everything it started, and placements took 20 s instead of 5.
 
-Not shown yet: a game in which it has to recover from leaks, Medium or harder on an Expert map, #Ouch and the seven other Expert maps with this player, co-op.
+### Five more the same afternoon
+
+Jack asked for five more to make sure it was not luck. All five won on the first try, 200 of 200 lives; eleven in a row that day.
+
+| | #Ouch | Quad | Bloody Puddles | Dark Dungeons | #Ouch again |
+|---|---|---|---|---|---|
+| Best before | 200 | never played by the agent | 200 | 126 | (the win before) |
+| Bonus lives lost | 0 | 0 | 0 | 15 in round 4 | 0 |
+| Playing time, min | 7.6 | 8.1 | 7.8 | 8.3 | 7.3 |
+| First order after a look, median / 90th pct / slowest, s | 0.88 / 1.42 / 4.09 | 1.00 / 1.76 / 3.55 | 0.83 / 1.12 / 1.90 | 0.99 / 1.85 / 4.18 | 0.81 / 1.16 / 2.65 |
+| Orders carried out, failed | 85, 0 | 94, 1 | 99, 0 | 99, 2 | 85, 0 |
+| Tokens at list prices (covered by the plan) | $3.09 | $3.41 | $3.40 | $3.34 | $3.14 |
+
+- **It adapts to the map.** Quad needs a tower at every corner in round 1, so it skipped Benjamin and won without a hero. On Dark Dungeons, where walls split the lanes, it built one camo Dart and one Druid per lane.
+- **Memory can carry a mistake forward.** On Bloody Puddles it copied the Sub behind the truck from its own saved build, although the map notes warned about it. It was told in round 3 and put no more money there.
+  Since then corrections are written into the build file itself, and the prompt says that notes overrule a build. Not tested in a game yet.
+- **The player now sees the bonus shield.** Its first reader reported the Dark Dungeons leak a round late; the one that replaced it that afternoon read 949 of 950 saved pictures, and has not played a game yet.
+
+Not shown yet: a game in which it has to recover from large leaks, Medium or harder on an Expert map, the other Expert maps with this player, co-op. Eleven wins on Easy say little about those.

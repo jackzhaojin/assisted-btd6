@@ -2,8 +2,8 @@
 
 ## The loop that works best: the live player (2026-12-25)
 
-First games won this way: Infernal, Bloody Puddles, Ravine (never played before), Sanctuary, Dark Castle and Ravine again, all on Easy Standard, all six won on the
-first try at 200/200, about 8 minutes each and 12 presents per win. Results: `memory/episodic/maps-beaten.md`.
+Eleven games on 2026-12-25, all Easy Standard, all won on the first try at 200/200, about 8 minutes each and 12 presents per win: Infernal, Bloody Puddles twice, Ravine twice (never
+played before), Sanctuary, Dark Castle, #Ouch twice, Quad and Dark Dungeons. Results: `memory/episodic/maps-beaten.md`.
 
 1. Game in a window at Screen Size 1920 x 1200, not full screen; Auto Start off; Benjamin selected; `btd6e serve` running (engine-control.md).
 2. Home > the event icon on the right > Play: the list shows one Expert map with BONUS REWARDS. **It changes after every win on it** (and a map can come back: Ravine was up twice in four wins), so look again each time.
@@ -11,7 +11,7 @@ first try at 200/200, about 8 minutes each and 12 presents per win. Results: `me
    and write its lanes and spots into maps.md as pixels off our own picture. That is what the player plays from; 20 minutes of reading won Ravine first try.
 4. Map > Easy > Standard. A saved game or an overwrite question on the map: stop and ask Jack.
 5. `btd6e stop`, then `uv run btd6 live --map "NAME" --difficulty easy`. It buys, places and starts rounds by itself. Tell it things with `btd6 tell "..."`.
-6. After a win it has saved its build and pictures (`memory/procedural/builds/`), the episode and its lessons. Next > Home. At 20 presents the event page opens by itself:
+6. After a win it has saved its build and pictures (`memory/procedural/builds/`), the episode and its lessons. Next > Home. At 20 presents (30 once the event total has passed 100) the event page opens by itself:
    Collect, turn the cards one by one, Continue. First choose the featured Insta: Banana Farm or Super Monkey if offered, else any (rewards-and-crates.md).
 7. Add the row to maps-beaten.md, correct the map's section if the game showed something new, commit.
    Leaks are fine as long as the level is beaten and the play keeps getting better (Jack, 2026-12-25): do not restart a game that is winning only to save lives.

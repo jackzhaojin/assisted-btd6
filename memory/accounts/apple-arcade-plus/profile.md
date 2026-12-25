@@ -204,3 +204,9 @@ Unlocking was paused. No further game was started and the app was closed on Home
 - Crates gave Insta Monkeys: Monkey Village 0-1-1 (new), Buccaneer 1-1-0, Spike Factory 0-0-1 (new), Glue Gunner 0-1-1 (new), Ice Monkey 0-2-1 (new), Engineer 0-1-0 (new).
 - Monkey Money 27,824 to 28,814 from map rewards; nothing was spent. Level 113, one Monkey Knowledge point still unspent.
 - The game's Screen Size is now 1920 x 1200 in a window (it was 1440 x 900 before full screen changed it; that size is not on the laptop's list). Auto Start is off.
+
+Later the same day, five more (Jack: "let's run 5 more"): #Ouch, Quad (first time for the agent), Bloody Puddles, Dark Dungeons, #Ouch again, all Easy Standard, all 200/200, all first try.
+- 60 presents: two chests opened, 22 of 30 toward the next (a chest costs 30 once the event total has passed 100 presents). The bonus map after that was Workshop.
+- Featured Insta chosen each time; Banana Farm and Super Monkey were not among the four on offer, so Mermonkey and then Boomerang. Both cards of a chest were the chosen monkey:
+  Mermonkey 1-1-0 and 1-0-0, Boomerang 2-0-0 and 1-2-0, all new.
+- Monkey Money 28,814 to 29,309 from map rewards; nothing was spent.

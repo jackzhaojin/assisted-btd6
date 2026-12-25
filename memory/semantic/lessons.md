@@ -131,6 +131,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L215] (fact, general, +0/-0, seen 2026-12-25, 58.2) The blue number under the heart is a shield of 25 bonus lives on this account; it takes the first leaks and fills up again, so the life counter can stay at 200 while bloons get through. Seen 2026-12-25: 15 of 25 left at round 5 on Ravine, 22 at round 7 on Sanctuary. A falling blue number is the first warning of a leak.
 - [L218] (fact, general, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against a Sub 2-0-4, two Darts 0-2-4, a Sniper 2-3-0 and a Spike Factory 3-0-1, with no Bomb Shooter.
 - [L227] (fact, general, +0/-0, seen 2026-12-25, 58.2) If a look reports a huge life loss but the life counter has not changed, treat it as a misread and keep to the plan.
+- [L235] (fact, general, +0/-0, seen 2026-12-25, 58.2) Setting wake cash to the exact price of the next named upgrade worked in every round from 31 to 39: each big upgrade was bought in the middle of a round, as soon as it was affordable.
 
 ## map:bloody-puddles
 
@@ -182,6 +183,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L216] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) Won Easy 200/200 on 2026-12-25 with hero (846,620), Sub 2-0-4 (625,455), Darts 0-2-4 at (406,372) and (842,556), Druids 1-3-0 (845,390) and 2-3-0 (401,552), Sniper 2-3-0 (871,349), Spike Factory 3-0-1 (893,657). No leaks in rounds 30 to 40.
 - [L217] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) For the round 33 camo wave, a Dart 0-0-2 at the lower-right crossing (842,556), added to a camo Dart at the upper-left crossing and a camo Sniper at the upper right, held with no leak.
+- [L232] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) Won Easy 200/200 again on 2026-12-25 with hero (846,620), Sub 2-0-4 (625,455), Darts 0-2-4 (406,381) and (842,556), Druids 2-3-0 (845,395) and (401,552), Sniper 2-3-0 (872,355), Spike Factory 2-0-0 (892,657) and Bomb 0-3-0 (402,428). No leaks in rounds 30 to 40.
+- [L233] (fact, map:ouch, +0/-0, seen 2026-12-25, 58.2) Buying order that held from round 31 on Easy: second Druid to 1-3-0 (R31), Dart at (842,556) to 0-0-3 (R31-32), Spike Factory (R34) to White Hot (R35), left Dart Sharp Shooter (R36), both Hearts of Thunder (R37), second Sharp Shooter (R38), Sniper 2-3-0 and Bomb (R39).
 
 ## map:quad
 
@@ -240,6 +243,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L202] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter bought in round 29 reached MOAB Mauler in round 32 and MOAB Assassin ($2,930) in round 38, with a third Druid and a Sharp Shooter Dart also bought in between, so starting it around round 29 is early enough for round 40.
 - [L209] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed in round 32 reached MOAB Mauler ($850) in round 34 and MOAB Assassin ($2,935) in round 38, even with a $1,745 Sharp Shooter bought in between, and the round 40 MOAB did not leak.
 - [L213] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a new Bomb Shooter to 0-3-0 did not fit in $1,630. The listed steps are $320 to place, $340 for Missile Launcher and $850 for MOAB Mauler, plus the first middle tier, so have about $1,800 ready.
+- [L234] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed for $320 at the end of round 39 went from 0-0-0 to 0-3-0 MOAB Mauler before round 40 out of $1,503, so it can be the last purchase if about $1,750 is free by then.
 
 ## tower:buccaneer
 

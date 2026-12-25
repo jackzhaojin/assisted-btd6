@@ -80,7 +80,8 @@ Pixels on the 1440x900 picture; from our wins and research on 2026-12-25 ([the g
   A Sub near the middle of the pond (625,455) reaches all four crossings. It carried the November win (2-0-2 by round 8, 2-0-4 by round 21).
 - The rest is open stone with no walls: towers fit in all nine blocks between the roads. The four exits lie far apart, so guard the crossings, not the exits.
   The lower-right crossing is the last one for two of the roads: the November win had its Spike Factory there (block at about (900,680)).
-- **Won 200/200 on 2026-12-25 and the bonus shield was never touched**: Benjamin, the free Dart and the Sub all fitted in the first $850. No Bomb Shooter was needed for the MOAB.
+- **Won 200/200 twice on 2026-12-25 and the bonus shield was never touched**: Benjamin, the free Dart and the Sub all fitted in the first $850. The first win had no Bomb Shooter for the MOAB, the second a Bomb 0-3-0 at (402,428)
+  bought just before round 40; both times the MOAB died.
 - Won 200/200 on Easy (2026-11-02) with five towers besides Benjamin: that Sub, a Dart 2-0-4, a Sniper 2-3-0 and the Spike Factory 3-0-2.
 
 ## Infernal (expert)
