@@ -159,6 +159,12 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L033] (do, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A good default defense on Monkey Meadow Medium: the free Dart Monkey on the upper loop's inside corner, a Tack Shooter in the left loop, a hero at the lane entrance, and two Snipers in the open ground right of the lane with camo, lead, Bouncing Bullet and Maim MOAB; held 150/150 lives with two different heroes.
 - [L044] (fact, map:monkey-meadow, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) A Hard-mode win on a map is what unlocks Alternate Bloons Rounds (and other Hard variants) on that map; Hard is 80 rounds, 100 lives +25, prices about 8% higher. Sauda, Sniper-heavy towers, an Alchemist top path and bombs held it at 127 lives.
 
+## map:ravine
+
+- [L199] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) Easy was won at 200/200 with no leaks by building only above the river: one cluster around (500,170) inside the top centre fork and one around (900,290) between the top right lanes. Nothing was needed below the bridges.
+- [L200] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) A camo Dart 0-2-3 near (565,188) plus two at (796,287) and (1003,318) were in place for the camo in rounds 33, 36 and 37, and none leaked. The top centre one was added in round 31.
+- [L201] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) The round 40 MOAB did not leak against a Bomb Shooter 2-4-0 at (424,181), Sharp Shooter Darts 0-2-4 at (565,188) and (796,287), and a 1-2-0 Sniper at (563,144), without the Assassin ability being ordered.
+
 ## map:resort
 
 - [L054] (do, map:resort, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Open-interior maps (Resort: a long lane wraps around a big sand area with a pool): the hero goes in the middle of the open area right beside the nearest lane stretch, not in a far corner. A prop (lounge chairs, table, pool) shows a red ghost, so test two or three nearby grey spots and take the one nearest the lane and the centre. Jack's coaching: try the middle first.
@@ -197,6 +203,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L063] (do, tower:bomb, +0/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Two Bomb Shooters (4-0-2 and 2-0-3) beside the lower lane plus an Ice 0-2-2 won In The Loop Easy at 200 lives where the support-heavy build died at round 39. Buy Bomb Shooters by round 10 and upgrade each round.
 - [L193] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) MOAB Assassin cost $2,930 on Easy. Saving from round 36 bought it during round 38, and round 40 with its single MOAB ended without a leak.
+- [L202] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter bought in round 29 reached MOAB Mauler in round 32 and MOAB Assassin ($2,930) in round 38, with a third Druid and a Sharp Shooter Dart also bought in between, so starting it around round 29 is early enough for round 40.
 
 ## tower:buccaneer
 
