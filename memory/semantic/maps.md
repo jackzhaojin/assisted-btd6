@@ -122,7 +122,9 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 - **The lower middle pillar always stays beside the two middle exits**, so short-range towers earn most there. The upper pillars come next to the centre vines only in
   some rounds (upper left in rounds 6, 7, 8 of every 8; upper right in 0, 1, 2) and are far out in the corners in others: put towers there that need no short reach.
 - Point at the flat top of a pillar. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin refused a Sub at all 49 points tried.
-- Wins on Easy: 193/200 on 2026-11-02 (two Druids on the bottom pillars, Sniper for camo; the camo of round 33 cost 42 lives because the Sniper came
+- **Won 200/200 with no leak on 2026-12-25**: a Druid 2-3-0 on each lower pillar (1-3-0 by rounds 15, 20 and 21), a camo Sniper beside the first from round 4, a second
+  Sniper and a Dart 0-2-3 by round 31.
+- Earlier wins on Easy: 193/200 on 2026-11-02 (two Druids on the bottom pillars, Sniper for camo; the camo of round 33 cost 42 lives because the Sniper came
   only then) and 124/200 on 2026-11-08 (four Druids 2-3-0, Sniper 4-2-0; lives went in rounds 13 to 28 with thousands unspent).
 - So: the first Druid at 1-3-0 by round 7, the second by round 13, a camo Sniper by round 20, and no unspent cash.
 

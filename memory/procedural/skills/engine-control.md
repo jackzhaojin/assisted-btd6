@@ -52,6 +52,9 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 - `btd6e send --times N [--partner NAME] [--keep CASH]` (co-op): presses the partner's green send button,
   each press verified by your cash falling and theirs rising. Panel reading is tested on a real co-op frame;
   the first live press is still to come, so check both wallets after it. If the panel will not open, ask Jack to open the coin tab once.
+- Sanctuary's pillars step once at the start of each round and then stand still (measured 2026-12-25; the table is in
+  `memory/semantic/maps.md`). Between rounds, and from a second into a round, `near` and the live player's placing work there as anywhere;
+  the live player also keeps its tower list true as the pillars step (`live/ride.py`). By hand, look again after every start.
 - `btd6e plat <tower> x y [--dx 0 --dy -20]`: for platforms that move (Sanctuary's pillars). Finds the stone platform
   nearest (x, y) by colour, measures its speed from two frames, holds the tower and clicks where the platform will be,
   at (dx, dy) from its centre. `near` and `validity` fail there: their 10 s of probing compares against a frame from

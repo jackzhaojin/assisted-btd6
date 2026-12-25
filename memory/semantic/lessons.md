@@ -125,6 +125,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L180] (fact, general, +0/-0, seen 2026-12-22, 58.2) Water makes a map easier, so many expert maps have none. When a map has water, use it.
 - [L185] (fact, general, +0/-0, seen 2026-12-22, 58.2) When rounds 40 to 55 pass with no leaks and cash goes over about 3,000, buy the support towers (Village to 2-2-0, Alchemist) then, instead of waiting until after round 50.
 - [L186] (fact, general, +0/-0, seen 2026-12-22, 58.2) Line of sight holds for every monkey, not only Snipers: a Dart Monkey cannot throw over a building. Hold a tower (peek) and read the red area before dropping it. Wizard 1-0-0 Guided Magic and Etienne's drones do go over buildings.
+- [L206] (fact, general, +0/-0, seen 2026-12-25, 58.2) Name the next upgrade and set wake cash to its exact price: each one was bought in the middle of a round as soon as it was affordable, and only $447 was left at the end.
 
 ## map:bloody-puddles
 
@@ -172,6 +173,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:sanctuary
 
 - [L163] (fact, map:sanctuary, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Sanctuary's pillars move during rounds (about 8 px/s at x3) and stand still between rounds when Auto Start is off; towers ride them. Place with `btd6e plat` (finds the pillar by colour and leads its motion), and take a fresh look before every upgrade, because a click at an old position finds no tower.
+- [L203] (fact, map:sanctuary, +0/-0, seen 2026-12-25, 58.2) Easy was won 200/200 with no leaks by Druids 2-3-0 on the lower left, lower middle and lower right pillars, Snipers 2-3-0 (lower middle), 3-2-0 (upper right) and 3-0-2 (lower right), a Dart 0-2-4 on the upper left and Benjamin on the upper right.
+- [L204] (fact, map:sanctuary, +0/-0, seen 2026-12-25, 58.2) Two camo Snipers and a 0-2-3 Dart in place before round 33 held the camo rounds 33, 36 and 37 without a leak.
 
 ## map:spa-pits
 
@@ -264,6 +267,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L181] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) A Sniper needs line of sight. While it is still in hand the game draws red lines where walls or buildings block its shot: look at them (peek) before dropping it.
 - [L188] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) Put a Sniper on the highest spot there is. On Middle of the Road the top of the round water tower (1014,227) shows no red at all, while behind a building most of the map is red.
 - [L197] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) Maim MOAB costs $5,355 on Easy and was not needed for the single MOAB of round 40. A 3-2-0 Sniper, two 0-2-4 Darts and a small 1-0-1 Sniper were on the board and it did not leak.
+- [L205] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-2 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB.
 
 ## tower:spike
 
