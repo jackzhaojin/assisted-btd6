@@ -128,6 +128,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L206] (fact, general, +0/-0, seen 2026-12-25, 58.2) Name the next upgrade and set wake cash to its exact price: each one was bought in the middle of a round as soon as it was affordable, and only $447 was left at the end.
 - [L210] (fact, general, +0/-0, seen 2026-12-25, 58.2) On Easy, cash income in rounds 35 to 39 was roughly $1,300 to $1,700 per round with Benjamin, so a $1,745 upgrade in round 36 still left time to buy a $2,935 one before round 40.
 - [L214] (fact, general, +0/-0, seen 2026-12-25, 58.2) Ordering start and then the MOAB Assassin ability in the same reply for round 40 worked: the ability fired and the single MOAB did not leak.
+- [L215] (fact, general, +0/-0, seen 2026-12-25, 58.2) The blue number under the heart is a shield of 25 bonus lives on this account; it takes the first leaks and fills up again, so the life counter can stay at 200 while bloons get through. Seen 2026-12-25: 15 of 25 left at round 5 on Ravine, 22 at round 7 on Sanctuary. A falling blue number is the first warning of a leak.
 
 ## map:bloody-puddles
 

@@ -130,7 +130,7 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 - **The lower middle pillar always stays beside the two middle exits**, so short-range towers earn most there. The upper pillars come next to the centre vines only in
   some rounds (upper left in rounds 6, 7, 8 of every 8; upper right in 0, 1, 2) and are far out in the corners in others: put towers there that need no short reach.
 - Point at the flat top of a pillar. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin refused a Sub at all 49 points tried.
-- **Won 200/200 with no leak on 2026-12-25**: a Druid 2-3-0 on each lower pillar (1-3-0 by rounds 15, 20 and 21), a camo Sniper beside the first from round 4, a second
+- **Won 200/200 on 2026-12-25** (the bonus shield lost 3 at round 7, nothing after): a Druid 2-3-0 on each lower pillar (1-3-0 by rounds 15, 20 and 21), a camo Sniper beside the first from round 4, a second
   Sniper and a Dart 0-2-3 by round 31.
 - Earlier wins on Easy: 193/200 on 2026-11-02 (two Druids on the bottom pillars, Sniper for camo; the camo of round 33 cost 42 lives because the Sniper came
   only then) and 124/200 on 2026-11-08 (four Druids 2-3-0, Sniper 4-2-0; lives went in rounds 13 to 28 with thousands unspent).
@@ -151,7 +151,7 @@ Roads read off our own picture on 2026-12-25 (places are pixels on the 1440x900 
     right (680,140), (740,220), over the middle bridge (640,390), down (590,620), out at the bottom (740,860).
   - Odd rounds, top right (1040,40), splitting at (1050,190): lane C goes left (900,210), over the middle bridge, then left along (400,570) and (240,510), out at the left edge
     (0,480). Lane D goes down (1070,330), over the right bridge (1010,590), round (900,790) and (640,730), out at the bottom left (250,860).
-- **Won twice at 200/200 with no leak (2026-12-25, the first time on the first try ever) by building only above the river**, in the two grass patches named next. The field below the
+- **Won twice at 200/200 (2026-12-25, the first time on the first try ever; that time the bonus shield lost 10 at round 5, the second time nothing) by building only above the river**, in the two grass patches named next. The field below the
   bridges, which the videos use, was not needed. Benjamin (871,269); the saved build has the rest.
 - **Before the bridges everything is in the open and close together:** the grass at (930,330) lies between lanes C and D and next to the road onto the middle bridge
   (740,220); the grass at (500,150), inside the top-centre fork, lies between lanes A and B.

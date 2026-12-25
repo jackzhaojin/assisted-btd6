@@ -1,6 +1,6 @@
 # Sanctuary, easy: won with 200 lives on 2026-12-25
 
-Lives lost by round: none. Game version 58.2. Episode 2026-12-25-123155-sanctuary-easy.
+Lives lost by round: none. The bonus shield took 3 at round 7. Game version 58.2. Episode 2026-12-25-123155-sanctuary-easy.
 
 Places are where the pillar stood in that round, and the pillars walk (see the map notes): what counts is which pillar. Lower middle: sniper1, druid1. Lower left: druid2.
 Lower right: druid3, sniper3. Upper left: dart1. Upper right: hero, sniper2.
