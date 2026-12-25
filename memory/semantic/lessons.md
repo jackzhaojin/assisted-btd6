@@ -134,6 +134,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L235] (fact, general, +0/-0, seen 2026-12-25, 58.2) Setting wake cash to the exact price of the next named upgrade worked in every round from 31 to 39: each big upgrade was bought in the middle of a round, as soon as it was affordable.
 - [L243] (fact, general, +0/-0, seen 2026-12-25, 58.2) On Easy with Benjamin, rounds 36, 37 and 38 each brought in about $1,200 to $1,600, enough for roughly one $1,745 to $1,870 upgrade per round when some cash is carried over.
 - [L247] (fact, general, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-1 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB.
+- [L251] (fact, general, +0/-0, seen 2026-12-25, 58.2) Add up the prices of all orders in one reply before sending: a small upgrade bought first can leave too little for the tower that matters more, so put the important purchase first.
 
 ## map:bloody-puddles
 
@@ -166,6 +167,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L190] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) On 2026-12-25 the route alternated every round: odd rounds in at the top left and out at the top right, even rounds in at the bottom left and out at the bottom right. Check the arrows, and build both sides evenly.
 - [L191] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) No-leak Easy build: Benjamin (90,480), Druids 2-3-0 at (75,530), (67,409) and (1208,470), Bomb 2-4-0 at (648,600), Bomb 2-3-0 at (648,290), three Darts on the top left pad, two on the bottom right pad, a Sub on each water pad.
 - [L192] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) Darts with Enhanced Eyesight and Crossbow on the top left and bottom right pads were the camo answer for rounds 33, 36 and 37, with no leaks. The top left pad fits three Darts at (302,232), (348,250) and (341,205).
+- [L248] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) The alternating route showed up again on 2026-12-25 (odd rounds top, even rounds bottom), and the same build with both sides covered won a second time with 200 lives and no leak seen.
+- [L249] (fact, map:infernal, +0/-0, seen 2026-12-25, 58.2) A third Druid at (1208,478), placed in round 27 and 1-3-0 during round 29, then 2-3-0 in round 34, fitted the budget along with camo Crossbow Darts on both pads by round 35.
 - [L158] (fact, map:infernal, +0/-1, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Infernal's bloon route changes between games, not only by round. Morning 2026-11-08: rounds 1-30 up the bottom-left ramp, a U around the lower rock, out the bottom-right ramp; the top-left ramp joined at about round 33. Evening 2026-11-08: rounds 1-30+ down the top-left ramp, a U around the upper rock, out the top-right ramp; camo came up the bottom-left ramp from about round 36. Watch round 1 before building, and keep a global camo tower for the other ramp late.
 
 ## map:luminous-cove
@@ -254,6 +257,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L213] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a new Bomb Shooter to 0-3-0 did not fit in $1,630. The listed steps are $320 to place, $340 for Missile Launcher and $850 for MOAB Mauler, plus the first middle tier, so have about $1,800 ready.
 - [L234] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed for $320 at the end of round 39 went from 0-0-0 to 0-3-0 MOAB Mauler before round 40 out of $1,503, so it can be the last purchase if about $1,750 is free by then.
 - [L239] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a second Bomb went from nothing to 0-3-0 at the end of round 39 with $1,822 in hand, and Bigger Bombs plus Heavy Bombs cost $770 more.
+- [L250] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy, MOAB Mauler in round 35 and then saving everything from round 36 bought MOAB Assassin ($2,935) late in round 37, with Heavy Bombs and a second Bomb at 2-3-0 still affordable before round 40.
 
 ## tower:buccaneer
 
