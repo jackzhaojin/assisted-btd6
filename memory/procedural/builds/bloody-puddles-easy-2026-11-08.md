@@ -2,6 +2,8 @@
 
 Lives lost: R4 to R6 31. Game version 57.4. Episode 2026-11-08-5050-bloody-puddles-easy-ben-first. The leak was rounds 4 to 6: a second Druid or the Sub by round 4 would close it.
 
+**Do not copy the Sub at (420,560):** the truck blocks its view to the right, even with 2 points in the top path (Jack, 2026-12-25). It did little in this win.
+
 What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
 - R1: place hero at (700,300); place dart1 at (300,420) by the left lane; place dart2 at (1100,560) by the right lane (the lanes the arrows showed)
 - R6: place druid1 at (560,300)

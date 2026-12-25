@@ -82,7 +82,7 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str) -> str:
         f"THIS GAME: {map_name}, {difficulty}, played on {date.today()}.",
         _map_notes(memory, map_name),
         "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, "
-        "and fix what leaked)\n" + won if won else "",
+        "fix what leaked, and where the map notes or a lesson say a spot was bad, they win over the build)\n" + won if won else "",
         "PAST GAMES HERE (picture coordinates; the same map can route bloons differently)\n" + past,
         "LESSONS FROM EARLIER GAMES\n" + "\n".join(f"- {l.text}" for l in lessons),
         "TOWER KNOWLEDGE\n" + core,

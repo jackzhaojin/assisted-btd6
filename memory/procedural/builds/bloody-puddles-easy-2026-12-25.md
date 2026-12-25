@@ -2,6 +2,8 @@
 
 Lives lost by round: none. Game version 58.2. Episode 2026-12-25-121214-bloody-puddles-easy.
 
+**Do not copy the Sub at (420,560):** the truck blocks its view to the right, even with 2 points in the top path (Jack, 2026-12-25). It did little in this win.
+
 What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
 - R1: place hero at (698,304); place dart1 at (281,420); place sub1 at (420,560)
 - R2: place dart2 at (934,433)
