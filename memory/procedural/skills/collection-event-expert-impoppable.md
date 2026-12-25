@@ -5,6 +5,7 @@
 Eleven games on 2026-12-25, all Easy Standard, all won on the first try at 200/200, about 8 minutes each and 12 presents per win: Infernal, Bloody Puddles twice, Ravine twice (never
 played before), Sanctuary, Dark Castle, #Ouch twice, Quad and Dark Dungeons. Results: `memory/episodic/maps-beaten.md`.
 
+0. First thing in a session: `uv run btd6e startup` (starting-the-game.md). The menu clicks below are in `scripts/event.py`: `bonus`, `open X Y`, `next`, `crate`.
 1. Game in a window at Screen Size 1920 x 1200, not full screen; Auto Start off; Benjamin selected; `btd6e serve` running (engine-control.md).
 2. Home > the event icon on the right > Play: the list shows one Expert map with BONUS REWARDS. **It changes after every win on it** (and a map can come back: Ravine was up twice in four wins), so look again each time.
 3. Read that map's section in `memory/semantic/maps.md`. New map: research it first (Fandom wiki, videos on Easy; bloonswiki asks for a human check, leave that), open the map,

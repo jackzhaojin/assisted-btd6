@@ -76,6 +76,7 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("look")
     sub.add_parser("front")
     sub.add_parser("status")
+    sub.add_parser("startup", help="before the first game: past the title, open the daily present, check which monkey is being unlocked")
     p = sub.add_parser("tap"); p.add_argument("label"); p.add_argument("--nth", type=int, default=0); p.add_argument("--contains", action="store_true")
     p = sub.add_parser("click"); p.add_argument("x", type=float); p.add_argument("y", type=float)
     p = sub.add_parser("hover"); p.add_argument("x", type=float); p.add_argument("y", type=float)
@@ -222,6 +223,10 @@ def run(eng, args) -> dict:
             return result
         if args.cmd == "front":
             result["how"] = eng.front()
+        elif args.cmd == "startup":
+            from . import startup
+
+            result["result"] = startup.prepare(eng)
         elif args.cmd == "wait":
             time.sleep(args.seconds)
         elif args.cmd == "near":
@@ -397,6 +402,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     if args.cmd == "serve":
         return serve()
+    if args.cmd == "startup":
+        from . import startup
+
+        startup.launch()
     out = _client(argv)
     if out is None:
         if args.cmd == "stop":

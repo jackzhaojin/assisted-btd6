@@ -1,0 +1,43 @@
+"""scripts/event.py stops at the first thing it did not expect; menus only, no game needed."""
+
+import importlib.util
+from pathlib import Path
+
+import pytest
+
+spec = importlib.util.spec_from_file_location("event", Path(__file__).resolve().parent.parent / "scripts" / "event.py")
+event = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(event)
+
+
+def fake(monkeypatch, *screens, block=None):
+    sent, looks = [], list(screens)
+
+    def engine(*args):
+        if args == ("look",):
+            name, text = looks.pop(0) if len(looks) > 1 else looks[0]
+            return {"ok": True, "screen": name, "text": [[w, 0, 0] for w in text]}
+        sent.append(" ".join(args))
+        return {"ok": args[0] != block, "reason": "denied"}
+
+    monkeypatch.setattr(event, "engine", engine)
+    monkeypatch.setattr(event.time, "sleep", lambda s: None)
+    return sent
+
+
+def test_a_full_crate_is_left_for_someone_to_choose(monkeypatch):
+    sent = fake(monkeypatch, ("other", ["CHOOSE FEATURED INSTA", "24/20", "COLLECT"]))
+    with pytest.raises(event.Stop, match="Choose the featured Insta"):
+        event.main(["bonus"])
+    assert sent == ["click 1365 265"]
+
+
+def test_a_saved_game_and_a_refused_click_stop_it(monkeypatch):
+    sent = fake(monkeypatch, ("difficulty", ["EASY", "Saved game"]))
+    with pytest.raises(event.Stop, match="Ask Jack"):
+        event.main(["open", "367", "530"])
+    assert sent == ["click 367 530"]
+    sent = fake(monkeypatch, ("other", []), block="tap")
+    with pytest.raises(event.Stop, match="denied"):
+        event.main(["crate"])
+    assert sent == ["tap COLLECT"]

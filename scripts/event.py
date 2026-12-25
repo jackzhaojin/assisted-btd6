@@ -1,0 +1,96 @@
+"""The clicks around a collection event game, so that no session has to find them again. Menus only: it never plays, buys or
+picks a reward, goes through the gated engine (`btd6e serve` must run), and stops at the first thing it did not expect.
+
+  uv run python scripts/event.py bonus            Home > event page > the list of bonus maps
+  uv run python scripts/event.py open X Y         a map of that list, by its place on the picture > Easy > Standard
+  uv run python scripts/event.py next             after a win: Next > Home > event page > list (stops when a crate is full)
+  uv run python scripts/event.py crate            a full two-card crate, after the featured Insta was chosen by hand > list
+  uv run python scripts/event.py do STEP STEP..   single steps: "tap LABEL", "click X Y", "wait S", "expect WORDS"
+
+Every command ends with a look; the picture is .btd6-engine/look.png. Places are game points on the 1440x900 picture (2026-12-25)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LIST = ["click 1365 265", "expect featured insta"], ["click 1341 790", "wait 2", "expect bonus"]
+CRATE = ["tap COLLECT", "wait 3", "click 594 445", "wait 2.5", "click 845 445", "wait 1.5", "click 845 445", "wait 2.5",
+         "click 720 750", "wait 1.5", "tap CONTINUE", "wait 2.5", "expect featured instas", *LIST[1]]
+
+
+class Stop(SystemExit):
+    pass
+
+
+def engine(*args: str) -> dict:
+    out = subprocess.run(["uv", "run", "btd6e", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
+    return json.loads(out[-1]) if out else {"ok": False, "reason": "the engine gave no answer; is `btd6e serve` running?"}
+
+
+def words(look: dict) -> str:
+    return " ".join(t[0] for t in look.get("text", []))
+
+
+def steps(todo: list[str]) -> dict:
+    for step in todo:
+        verb, *rest = step.split()
+        if verb == "wait":
+            time.sleep(float(rest[0]))
+        elif verb == "expect":
+            want = " ".join(rest).lower()
+            for _ in range(8):
+                look = engine("look")
+                if look.get("screen") == want or want in words(look).lower():
+                    break
+                time.sleep(1)
+            else:
+                raise Stop(f"STOP: expected '{want}', saw {look.get('screen')}: {words(look)[:300]}")
+        else:
+            done = engine(*step.split())
+            if not done.get("ok"):
+                raise Stop(f"STOP at '{step}': {done.get('reason')}")
+    return engine("look")
+
+
+def to_list() -> dict:
+    look = steps(LIST[0])
+    if "collect" in [t[0].strip().lower() for t in look.get("text", [])]:
+        raise Stop("A crate is full. Choose the featured Insta (Banana Farm or Super Monkey, else any), look, then run `crate`.")
+    return steps(LIST[1])
+
+
+def main(argv: list[str]) -> int:
+    what, rest = (argv[0], argv[1:]) if argv else ("", [])
+    if what == "bonus":
+        look = to_list()
+    elif what == "open" and len(rest) == 2:
+        look = steps([f"click {rest[0]} {rest[1]}", "expect difficulty", "wait 1"])
+        if "saved game" in words(look).lower():
+            raise Stop("STOP: there is a saved game on this map. Ask Jack.")
+        look = steps(["tap EASY", "expect mode", "tap STANDARD", "wait 4", "expect ingame"])
+    elif what == "next":
+        look = steps(["tap NEXT", "expect freeplay", "click 518 703", "wait 4"])
+        if look.get("screen") == "home":
+            look = to_list()
+        elif "choose featured" in words(look).lower():
+            raise Stop("A crate is full. Choose the featured Insta (Banana Farm or Super Monkey, else any), look, then run `crate`.")
+        else:
+            raise Stop(f"STOP: expected Home, saw: {words(look)[:300]}")
+    elif what == "crate":
+        look = steps(CRATE)
+    elif what == "do" and rest:
+        look = steps(rest)
+    else:
+        print(__doc__)
+        return 2
+    print(look.get("screen"), look.get("hud") or "", words(look)[:600])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

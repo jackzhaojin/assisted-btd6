@@ -4,6 +4,7 @@ Written by Claude from its own play and from Jack's coaching on 2026-11-01 (Bloo
 
 | Skill | Use it when |
 |---|---|
+| [starting-the-game.md](starting-the-game.md) | At the start of every session: daily present, monkey to unlock |
 | [ui-safety.md](ui-safety.md) | Before touching any menu, store, skin or unlock screen |
 | [placing-towers.md](placing-towers.md) | Placing a tower or hero |
 | [upgrades-and-abilities.md](upgrades-and-abilities.md) | Buying upgrades, firing abilities, spending cash |

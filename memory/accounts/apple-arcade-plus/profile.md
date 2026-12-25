@@ -210,3 +210,10 @@ Later the same day, five more (Jack: "let's run 5 more"): #Ouch, Quad (first tim
 - Featured Insta chosen each time; Banana Farm and Super Monkey were not among the four on offer, so Mermonkey and then Boomerang. Both cards of a chest were the chosen monkey:
   Mermonkey 1-1-0 and 1-0-0, Boomerang 2-0-0 and 1-2-0, all new.
 - Monkey Money 28,814 to 29,309 from map rewards; nothing was spent.
+
+### Daily reward and unlocking, 2026-12-25
+
+- Daily reward collected: 165 Monkey Money (29,309 to 29,474). The next is day 78. Days 79 and 81 show an Insta Monkey, day 80 shows 180 Monkey Money.
+- Unlocking: **Mermonkey is selected, 715,068 of 3,000,000 pops to go** (912,669 on 2026-12-15). So 197,601 pops counted in ten days, nearly all from Easy games: thirteen are on record since then, two on
+  2026-12-22 (one of them Medium) and eleven on 2026-12-25. Easy does count; the screen says Medium and Hard give the most.
+- Also locked, all at 0 of 3,500,000: Skywarden, Desperado and one more with a blue wheeled gun (name not shown); a fifth card is half hidden below.

@@ -386,6 +386,27 @@ def test_insta_reward_card_is_not_a_danger_screen():
     assert not perceive.insta_reveal(shop)
 
 
+def test_the_daily_chests_money_card_may_be_clicked_away():
+    from assisted_btd6.engine.ocr import Text
+
+    f = frame_with([("daily_chest_money.jpg", (0, 0))])  # 2026-12-25; the words as they were read off the sharper live picture
+    f._texts = [Text("165", 1.0, 665, 490, 775, 545), Text("Monkey Money", 1.0, 590, 615, 850, 650)]  # type: ignore[attr-defined]
+    assert perceive.money_reveal(f) and perceive.danger(f) is None and perceive.forbidden_at(f, 720, 450) is None
+    for words in (["165", "Monkey Money", "Buy"], ["$165", "Monkey Money"], ["Monkey Money"]):  # a shop, a price, a label
+        f._texts = [Text(w, 1.0, 600, 500, 700, 540) for w in words]  # type: ignore[attr-defined]
+        assert not perceive.money_reveal(f) and perceive.danger(f)
+    g = frame_with([])
+    g._texts = [Text("165", 1.0, 660, 490, 780, 545), Text("Monkey Money", 1.0, 590, 615, 850, 650)]  # type: ignore[attr-defined]
+    assert not perceive.money_reveal(g)  # the same words on an ordinary screen
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_the_daily_reward_panel_may_be_closed():
+    f = frame_with([("daily_reward_panel.jpg", (0, 0))])
+    assert perceive.daily_reward(f) and perceive.danger(f) is None and perceive.forbidden_at(f, 406, 324) is None
+    assert not perceive.daily_reward(frame_with([("event_choose_insta.jpg", (0, 0))]))
+
+
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 def test_only_the_tiles_of_a_free_crate_may_be_clicked_among_insta_labels():
     # The filled crate of 2026-12-25. Jack: choose Banana Farm or Super Monkey when they are offered, else anything.

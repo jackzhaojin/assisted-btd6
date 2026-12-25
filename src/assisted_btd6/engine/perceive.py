@@ -201,6 +201,35 @@ def insta_reveal(frame: Frame) -> bool:
     return len(rest) < len(ts) and len(rest) <= 2 and any(re.fullmatch(r"\d-\d-\d", t) for t in rest)
 
 
+def money_reveal(frame: Frame) -> bool:
+    """The card a free chest shows for Monkey Money: an amount, the words 'Monkey Money', nothing else, on a screen that is
+    black at the edges. A click there only moves on to the next reward. A price has a dollar sign, a button or more words."""
+    ts = sorted(t.text.strip().upper() for t in texts(frame))
+    if len(ts) != 2 or ts[1] != "MONKEY MONEY" or not re.fullmatch(r"\d[\d,]*", ts[0]):
+        return False
+    return _dark_edges(frame)
+
+
+def daily_reward(frame: Frame) -> bool:
+    """The 'DAILY REWARD' panel after the daily chest: today's gift (TODAY, or CLAIMED later on) and the next four days. It sells
+    nothing; the only button is its X."""
+    up = " | ".join(t.text.strip().upper() for t in texts(frame))
+    return "DAILY REWARD" in up and len(re.findall(r"\bDAY \d+", up)) >= 3
+
+
+def reward_card(frame: Frame) -> bool:
+    """One gift out of a chest on the dark star background: a name and an amount, no price and no button."""
+    if insta_reveal(frame) or money_reveal(frame):
+        return True
+    words = [t.text.strip().upper() for t in texts(frame)]
+    return 0 < len(words) <= 3 and not any("$" in w for w in words) and danger(frame) is None and _dark_edges(frame)
+
+
+def _dark_edges(frame: Frame) -> bool:
+    a = np.asarray(frame.image.convert("RGB")).astype(int)
+    return all(a[y0:y0 + 40, x0:x0 + 40].max() < 60 for y0 in (0, a.shape[0] - 40) for x0 in (0, a.shape[1] - 40))
+
+
 def featured_choice(frame: Frame) -> tuple[float, float, float, float] | None:
     """The box holding the four tiles under 'CHOOSE FEATURED INSTA' on a filled Collection Event crate, else None.
     Choosing one says which monkey a free crate should favour; nothing is used or spent (Jack allowed it, 2026-12-25).
@@ -215,7 +244,7 @@ def featured_choice(frame: Frame) -> tuple[float, float, float, float] | None:
 
 def danger(frame: Frame) -> str | None:
     """A word on screen that marks a purchase, currency or competitive screen, else None."""
-    if insta_reveal(frame):
+    if insta_reveal(frame) or money_reveal(frame) or daily_reward(frame):
         return None
     up = " ".join(t.text.upper() for t in texts(frame))
     ingame = screen(frame) == "ingame"

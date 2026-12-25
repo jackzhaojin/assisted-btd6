@@ -69,6 +69,7 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
   (Dart 32: about 132 px left and right, 115 px up and down). Footprints have the same shape (measured 2026-12-22).
 - Tower Placement Snapping is on: a click on a refused spot keeps the tower in hand, moved back to the last legal spot
   (white outline); a second click in the same place puts it down there. `near` and the live player do this themselves; `place` drops the tower and reports `refused`.
+- `btd6e startup`: opens the game if needed, collects the daily present, reads which monkey is being unlocked (starting-the-game.md).
 - `btd6e status`: presence tap, how long since a person touched input, and the key guard's state.
 - `btd6e sell x y [--expect NAME]`, `btd6e start [--fast]`, `btd6e speed fast`, `btd6e key 1` (abilities), `btd6e tap LABEL`, `btd6e click x y`.
 - Towers: dart boomerang bomb tack ice glue sniper sub buccaneer ace heli mortar dartling wizard super ninja alchemist druid farm spike village engineer beast hero.

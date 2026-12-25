@@ -47,6 +47,7 @@ Botting BTD6 is easy without AI; that is not the point.
   `memory/procedural/skills/engine-control.md` before the first click. The engine re-reads the
   window and monitors before every input, gates every event, and verifies every action. If it
   blocks, stop and read the reason; never work around the gate.
+- Every session that opens the game starts with `uv run btd6e startup` (daily present, monkey being unlocked): `memory/procedural/skills/starting-the-game.md`.
 - `btd6 live` (`src/assisted_btd6/live/`) is the live player: one open Claude conversation for the whole game, short order
   lines carried out as they are written. It must never add a build of its own (rule 1; a test checks this). Keep `hands` and
   `mind` injectable: the tests play whole games on a simulated one.
