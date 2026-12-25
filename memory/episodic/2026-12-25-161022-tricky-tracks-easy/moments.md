@@ -1,0 +1,2 @@
+- ![The board before the last round](moments/01-r040-the-board-before-the-last-round.jpg) Round 40: The board before the last round
+- ![Victory](moments/02-r040-victory.jpg) Round 40: Victory

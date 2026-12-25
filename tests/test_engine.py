@@ -401,6 +401,15 @@ def test_the_daily_chests_money_card_may_be_clicked_away():
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_on_the_play_social_screen_only_join_match_may_be_clicked():
+    f = frame_with([("play_social.jpg", (0, 0))])
+    assert perceive.refused_at(f, 605, 300) is None and perceive.refused_at(f, 65, 48) is None  # and the way back
+    for x, y in ((177, 300), (391, 300), (224, 730), (1210, 300), (890, 300), (390, 460), (605, 440), (1174, 628), (580, 614)):
+        assert perceive.refused_at(f, x, y), (x, y)  # quick match, create, contested territory, custom content, events
+    assert perceive.join_tile(frame_with([("event_choose_insta.jpg", (0, 0))])) is None
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 def test_the_daily_reward_panel_may_be_closed():
     f = frame_with([("daily_reward_panel.jpg", (0, 0))])
     assert perceive.daily_reward(f) and perceive.danger(f) is None and perceive.forbidden_at(f, 406, 324) is None
@@ -478,3 +487,35 @@ def test_the_bonus_shield_is_read():
         img.paste(Image.open(FIX / name).convert("RGB"), (0, 0))
         assert perceive.shield(img) == want
     assert perceive.shield(Image.new("RGB", (1440, 900), (90, 90, 90))) is None
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_a_match_code_is_typed_only_on_its_own_screen_and_never_repeated():
+    from assisted_btd6.engine import coop
+    from assisted_btd6.engine.gate import Blocked
+    from assisted_btd6.engine.ocr import Text
+
+    class Eng:
+        def __init__(self, frame, shows):
+            self.frame, self.shows, self.did = frame, shows, []
+
+        def look(self):
+            f = self.frame
+            if any(d[0] == "type" for d in self.did):
+                f._texts = [*perceive.texts(f), Text(self.shows, 1.0, 460, 490, 700, 535)]
+            return f
+
+        def click(self, x, y, planned=None): self.did.append(("click", x, y))
+        def key(self, k): self.did.append(("key", k))
+        def type_code(self, s): self.did.append(("type", s))
+
+    join = lambda: frame_with([("join_match.jpg", (0, 0))])
+    assert coop.join_screen(join()) and not coop.join_screen(frame_with([("play_social.jpg", (0, 0))]))
+    e = Eng(join(), "AB0XYZ")  # the letter O read as a zero is the same code
+    r = coop.enter_code(e, " abOxyz ")
+    assert r.status == "verified" and e.did == [("click", 638, 513), ("type", "ABOXYZ")]
+    assert "ABOXYZ" not in str(r.as_dict()).upper()
+    assert coop.enter_code(Eng(join(), "QQQQQQ"), "ABCDEF").status == "unknown"
+    assert coop.enter_code(Eng(join(), ""), "a b;c").status == "failed"
+    with pytest.raises(Blocked):
+        coop.enter_code(Eng(frame_with([("play_social.jpg", (0, 0))]), ""), "ABCDEF")

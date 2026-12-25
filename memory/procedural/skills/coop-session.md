@@ -8,7 +8,9 @@ Roles: [../roles/README.md](../roles/README.md). Private matches with Jack's own
 ## Getting in
 1. `uv run btd6e startup`. Both sides need the same game version.
 2. Jack hosts a private match on the main account and gives the code in chat. The code goes into the game only: not into files, logs, episodes or commits (this repo is public).
-3. Home > Play Social > Co-Op > Join Match > type the code > lobby: choose Benjamin, ready [not seen]. The engine has no way to type a code yet; Jack may have to do this step the first time.
+3. `uv run python scripts/coop.py code CODE` goes Home > Play Social > Join Match (605,300) and types the code; compare the field with the code on the picture, then `scripts/coop.py go`. Seen on 2026-12-25 up to the
+   empty code field; typing and GO have not been tried in the game. The Join Match screen also has "Show games on your local network" (82,828): when Jack hosts on the same network that may do without a code [not seen].
+   The lobby after it: choose Benjamin, ready [not seen]. The engine opens only the Join Match tile on Play Social; Quick Match, Create Match and the events stay refused.
 4. Agree on the role before the first round.
 
 ## First evening: find these out, in this order, each with a picture

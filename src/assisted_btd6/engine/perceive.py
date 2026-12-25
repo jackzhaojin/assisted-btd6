@@ -247,6 +247,28 @@ def featured_choice(frame: Frame) -> tuple[float, float, float, float] | None:
     return x - 95, y + 45, x + 95, y + 218
 
 
+def join_tile(frame: Frame) -> tuple[float, float, float, float] | None:
+    """The JOIN MATCH tile on the Play Social screen, else None. Joining needs a code that someone gave us, so it leads only to
+    a private match; Quick Match, Contested Territory and the rest of that screen stay closed (AGENTS.md rule 4)."""
+    ts = [(t, t.text.strip().upper()) for t in texts(frame)]
+    label = next((t for t, up in ts if up == "JOIN MATCH"), None)
+    if label is None or not any(up == "PLAY SOCIAL" for _, up in ts) or not any(up == "CREATE MATCH" for _, up in ts):
+        return None
+    x, y = label.center
+    return x - 90, y - 145, x + 90, y + 8
+
+
+def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
+    """Why a click at this spot is not allowed, or None."""
+    near = forbidden_at(frame, gx, gy)
+    if near:
+        return near
+    tile = join_tile(frame)
+    if tile is not None and (tile[0] <= gx <= tile[2] and tile[1] <= gy <= tile[3] or (28 <= gx <= 102 and 12 <= gy <= 84)):
+        return None  # the tile itself, or the back arrow out of that screen
+    return danger(frame)
+
+
 def danger(frame: Frame) -> str | None:
     """A word on screen that marks a purchase, currency or competitive screen, else None."""
     if insta_reveal(frame) or money_reveal(frame) or daily_reward(frame):

@@ -76,6 +76,7 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("look")
     sub.add_parser("front")
     sub.add_parser("status")
+    p = sub.add_parser("code", help="co-op: type a match code into the Join Match screen; does not press GO"); p.add_argument("text")
     sub.add_parser("startup", help="before the first game: past the title, open the daily present, check which monkey is being unlocked")
     p = sub.add_parser("tap"); p.add_argument("label"); p.add_argument("--nth", type=int, default=0); p.add_argument("--contains", action="store_true")
     p = sub.add_parser("click"); p.add_argument("x", type=float); p.add_argument("y", type=float)
@@ -223,6 +224,10 @@ def run(eng, args) -> dict:
             return result
         if args.cmd == "front":
             result["how"] = eng.front()
+        elif args.cmd == "code":
+            from . import coop
+
+            result["result"] = coop.enter_code(eng, args.text).as_dict()
         elif args.cmd == "startup":
             from . import startup
 
@@ -313,7 +318,7 @@ def run(eng, args) -> dict:
                     if again and perceive.screen(last) == perceive.screen(before) and _similar(before, last):
                         raise Blocked(f"Neither '{args.label}' nor the icon above it responded (locked, or not a button).", "no_response")
             elif args.cmd == "click":
-                bad = perceive.forbidden_at(before, args.x, args.y) or perceive.danger(before)
+                bad = perceive.refused_at(before, args.x, args.y)
                 if bad:
                     raise Blocked(f"'{bad}' is on screen at or near that spot; the engine will not click there.", "denied")
                 eng.click(args.x, args.y, planned=before.game)

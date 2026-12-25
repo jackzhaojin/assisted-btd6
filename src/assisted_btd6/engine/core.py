@@ -113,6 +113,19 @@ class Engine:
         self.game = game
         return game
 
+    def type_code(self, text: str, planned: Game | None = None) -> Game:
+        """Letters and digits into a text field. Only for a screen the caller has just recognised as one with a field:
+        in a game the same keys are hotkeys."""
+        if not text.isalnum() or not text.isascii():
+            raise Blocked("Only letters and digits can be typed.", "key")
+        game = planned or self.game
+        for ch in text.lower():
+            game = self.gate.all(game, keys=True)
+            self.hands.key(ch)
+            pause(0.06)
+        self.game = game
+        return game
+
     def space(self, planned: Game | None = None) -> Game:
         """Play / fast forward. Separate from key() so it is never sent by accident."""
         game = self.gate.all(planned or self.game, keys=True)

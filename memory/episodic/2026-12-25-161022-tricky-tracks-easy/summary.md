@@ -1,0 +1,5 @@
+- Won with all 200 lives, and no bonus lives were seen lost. I only remember rounds 29 to 40 directly; the earlier rounds I know only from the summary.
+- What worked: the whole defense packed on the two platforms beside the middle track, near the slow points. Two Druids 2-3-0, Darts 0-3-2 and 0-2-4, Sniper 2-3-0, Boomerang 4-0-2 and Bomb 2-4-0 covered all six lanes.
+- Naming the next upgrade and waking at its price put cash to use almost every round: Bouncing Bullet before 31, Mauler in 32, Sharp Shooter in 34, M.O.A.R Glaives before 36, MOAB Assassin before 38.
+- Nothing came close to going wrong from round 29 on. The camo of 33, the pinks of 36 and the leads of 37 and 38 all died without a leak.
+- Differently: the second Bomb 0-3-0 before round 40 was only spare safety, and $827 was left at the end. The same order of purchases is worth repeating here.
