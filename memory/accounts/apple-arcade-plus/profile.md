@@ -195,3 +195,12 @@ showed **2,087,331 / 3,000,000 pops** (912,669 remaining) and recommended Medium
 and Hard games for the most pops. This was a cumulative snapshot. The gain from
 the Easy game is unknown. Recheck the target and count before planning another run.
 Unlocking was paused. No further game was started and the app was closed on Home.
+
+## Holiday collection event 2026-12-25
+
+- Event ends in 18 days from 2026-12-25 (about 2027-01-12). Presents instead of candies: 20 fill a crate; an Easy Standard win on the Expert bonus map pays 12.
+- Six Easy Expert bonus-map wins with the live player, all 200/200: Infernal, Bloody Puddles, Ravine (new bronze medal), Sanctuary, Dark Castle, Ravine again.
+  72 presents: three crates opened, 12 of 20 toward the next. The bonus map after that was #Ouch.
+- Crates gave Insta Monkeys: Monkey Village 0-1-1 (new), Buccaneer 1-1-0, Spike Factory 0-0-1 (new), Glue Gunner 0-1-1 (new), Ice Monkey 0-2-1 (new), Engineer 0-1-0 (new).
+- Monkey Money 27,824 to 28,814 from map rewards; nothing was spent. Level 113, one Monkey Knowledge point still unspent.
+- The game's Screen Size is now 1920 x 1200 in a window (it was 1440 x 900 before full screen changed it; that size is not on the laptop's list). Auto Start is off.

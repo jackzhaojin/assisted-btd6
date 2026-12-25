@@ -127,6 +127,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L186] (fact, general, +0/-0, seen 2026-12-22, 58.2) Line of sight holds for every monkey, not only Snipers: a Dart Monkey cannot throw over a building. Hold a tower (peek) and read the red area before dropping it. Wizard 1-0-0 Guided Magic and Etienne's drones do go over buildings.
 - [L206] (fact, general, +0/-0, seen 2026-12-25, 58.2) Name the next upgrade and set wake cash to its exact price: each one was bought in the middle of a round as soon as it was affordable, and only $447 was left at the end.
 - [L210] (fact, general, +0/-0, seen 2026-12-25, 58.2) On Easy, cash income in rounds 35 to 39 was roughly $1,300 to $1,700 per round with Benjamin, so a $1,745 upgrade in round 36 still left time to buy a $2,935 one before round 40.
+- [L214] (fact, general, +0/-0, seen 2026-12-25, 58.2) Ordering start and then the MOAB Assassin ability in the same reply for round 40 worked: the ability fired and the single MOAB did not leak.
 
 ## map:bloody-puddles
 
@@ -171,6 +172,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L199] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) Easy was won at 200/200 with no leaks by building only above the river: one cluster around (500,170) inside the top centre fork and one around (900,290) between the top right lanes. Nothing was needed below the bridges.
 - [L200] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) A camo Dart 0-2-3 near (565,188) plus two at (796,287) and (1003,318) were in place for the camo in rounds 33, 36 and 37, and none leaked. The top centre one was added in round 31.
 - [L201] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) The round 40 MOAB did not leak against a Bomb Shooter 2-4-0 at (424,181), Sharp Shooter Darts 0-2-4 at (565,188) and (796,287), and a 1-2-0 Sniper at (563,144), without the Assassin ability being ordered.
+- [L211] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) Easy was won a second time at 200 lives with only the two clusters above the river, this time with no Sniper on the final board: three Druids 2-3-0, Darts 0-2-4 at (540,209) and (806,282), a Dart 0-2-3 at (1018,327) and a Bomb 2-4-0 at (425,179).
+- [L212] (fact, map:ravine, +0/-0, seen 2026-12-25, 58.2) With the Bomb Shooter bought before round 28 and Mauler before round 33, there was cash for a Sharp Shooter Dart before round 36 and still MOAB Assassin during round 38, then a second Sharp Shooter in round 39.
 
 ## map:resort
 
@@ -214,6 +217,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L193] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) MOAB Assassin cost $2,930 on Easy. Saving from round 36 bought it during round 38, and round 40 with its single MOAB ended without a leak.
 - [L202] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter bought in round 29 reached MOAB Mauler in round 32 and MOAB Assassin ($2,930) in round 38, with a third Druid and a Sharp Shooter Dart also bought in between, so starting it around round 29 is early enough for round 40.
 - [L209] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a Bomb Shooter placed in round 32 reached MOAB Mauler ($850) in round 34 and MOAB Assassin ($2,935) in round 38, even with a $1,745 Sharp Shooter bought in between, and the round 40 MOAB did not leak.
+- [L213] (fact, tower:bomb, +0/-0, seen 2026-12-25, 58.2) On Easy a new Bomb Shooter to 0-3-0 did not fit in $1,630. The listed steps are $320 to place, $340 for Missile Launcher and $850 for MOAB Mauler, plus the first middle tier, so have about $1,800 ready.
 
 ## tower:buccaneer
 

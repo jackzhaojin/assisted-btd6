@@ -223,3 +223,33 @@ Read 2026-12-21. Web pages were read through a fetch agent; repositories through
 15. https://aistudio.google.com/docs/live-api/capabilities
 16. https://support.claude.com/en/articles/17154008
 17. https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/
+
+## Six Expert maps in a row, 2026-12-25
+
+Jack asked for up to six Expert maps on Easy Standard for the collection event. All six were won on the first try with 200 of 200 lives. The
+life counter never fell. That is not the same as nothing getting through: the account's extra shield of 25 took a few early leaks (7 points were gone by round 8 of
+the first Ravine game) and was full again at the end of all six. The logs record lives, not the shield.
+
+| | Infernal | Bloody Puddles | Ravine | Sanctuary | Dark Castle | Ravine again |
+|---|---|---|---|---|---|---|
+| Best before | 200 | 200 | never played | 193, on the third try | 200 | (the win before) |
+| Lowest lives in earlier wins | 66 | 115 | - | 64 | 134 | 200 |
+| Playing time, min | 9.7 | 8.2 | 8.3 | 7.9 | 7.9 | 7.7 |
+| First order after a look, median / 90th pct / slowest, s | 1.05 / 2.14 / 6.68 | 0.89 / 1.94 / 4.33 | 0.85 / 1.28 / 3.11 | 1.09 / 2.29 / 5.34 | 0.93 / 1.56 / 3.32 | 0.89 / 1.32 / 2.38 |
+| Orders carried out, failed | 113, 5 | 100, 1 | 101, 2 | 84, 2 | 103, 2 | 118, 1 |
+| Towers touching two / one / none | 4 / 10 / 0 | 3 / 6 / 2 | 3 / 8 / 0 | 3 / 4 / 0 | 5 / 2 / 2 | 6 / 5 / 0 |
+| Tokens at list prices (covered by the plan) | $3.71 | $3.75 | $3.61 | $2.86 | $3.43 | $3.23 |
+
+Infernal was interrupted after round 1 and Sanctuary at rounds 4 and 5 to fix the engine; the playing time leaves those pauses out. Sanctuary's round 5 was
+started by a measuring script, not by the player; nothing was bought in it.
+
+What changed since the first two games:
+- **It reads its own wins.** Before, the November wins were invisible to it ("No finished games on this map yet"). Now every win is written to `memory/procedural/builds/`
+  and read back. On the second Ravine it opened on the same spots within a second, and had its third Druid of the Jungle at round 22 instead of 35, which was its own advice.
+- **Map notes with pixels off our own picture.** Ravine had none; a helper read guides and videos for 20 minutes, the spots were corrected on the real map, and it won first try.
+- **Arrows.** Between rounds the maps show where the next round enters. The player read the pattern by itself (Infernal every other round, Bloody Puddles a cycle of four).
+- **Sanctuary's pillars** step once per round on a fixed walk (`live/ride.py`). The November note said they drift; a player that believes that clicks the empty floor.
+- **Real prices.** The account's Monkey Knowledge takes $1,000 off Maim MOAB and $100 off Heart of Oak; the price list did not know, and the player dropped a good plan because of it.
+- **Waits that end on time** (`engine/pause.py`): with the game in full screen macOS naps the hidden Claude app and everything it started, and placements took 20 s instead of 5.
+
+Not shown yet: a game in which it has to recover from leaks, Medium or harder on an Expert map, #Ouch and the seven other Expert maps with this player, co-op.

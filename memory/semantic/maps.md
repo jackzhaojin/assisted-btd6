@@ -151,7 +151,7 @@ Roads read off our own picture on 2026-12-25 (places are pixels on the 1440x900 
     right (680,140), (740,220), over the middle bridge (640,390), down (590,620), out at the bottom (740,860).
   - Odd rounds, top right (1040,40), splitting at (1050,190): lane C goes left (900,210), over the middle bridge, then left along (400,570) and (240,510), out at the left edge
     (0,480). Lane D goes down (1070,330), over the right bridge (1010,590), round (900,790) and (640,730), out at the bottom left (250,860).
-- **Won 200/200 with no leak on the first try (2026-12-25) by building only above the river**, in the two grass patches named next. The field below the
+- **Won twice at 200/200 with no leak (2026-12-25, the first time on the first try ever) by building only above the river**, in the two grass patches named next. The field below the
   bridges, which the videos use, was not needed. Benjamin (871,269); the saved build has the rest.
 - **Before the bridges everything is in the open and close together:** the grass at (930,330) lies between lanes C and D and next to the road onto the middle bridge
   (740,220); the grass at (500,150), inside the top-centre fork, lies between lanes A and B.

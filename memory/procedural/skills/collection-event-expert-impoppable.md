@@ -2,11 +2,11 @@
 
 ## The loop that works best: the live player (2026-12-25)
 
-First games won this way: Infernal, Bloody Puddles, Ravine (never played before) and Sanctuary, all on Easy Standard, all first try with 200/200 and
-no leak, about 8 minutes each and 12 presents per win. Results: `memory/episodic/maps-beaten.md`.
+First games won this way: Infernal, Bloody Puddles, Ravine (never played before), Sanctuary, Dark Castle and Ravine again, all on Easy Standard, all six won on the
+first try at 200/200, about 8 minutes each and 12 presents per win. Results: `memory/episodic/maps-beaten.md`.
 
 1. Game in a window at Screen Size 1920 x 1200, not full screen; Auto Start off; Benjamin selected; `btd6e serve` running (engine-control.md).
-2. Home > the event icon on the right > Play: the list shows one Expert map with BONUS REWARDS. **It changes after every win on it**, so look again each time.
+2. Home > the event icon on the right > Play: the list shows one Expert map with BONUS REWARDS. **It changes after every win on it** (and a map can come back: Ravine was up twice in four wins), so look again each time.
 3. Read that map's section in `memory/semantic/maps.md`. New map: research it first (Fandom wiki, videos on Easy; bloonswiki asks for a human check, leave that), open the map,
    and write its lanes and spots into maps.md as pixels off our own picture. That is what the player plays from; 20 minutes of reading won Ravine first try.
 4. Map > Easy > Standard. A saved game or an overwrite question on the map: stop and ask Jack.

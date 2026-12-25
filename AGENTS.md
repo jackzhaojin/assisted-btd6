@@ -50,6 +50,9 @@ Botting BTD6 is easy without AI; that is not the point.
 - `btd6 live` (`src/assisted_btd6/live/`) is the live player: one open Claude conversation for the whole game, short order
   lines carried out as they are written. It must never add a build of its own (rule 1; a test checks this). Keep `hands` and
   `mind` injectable: the tests play whole games on a simulated one.
+- Every win of the live player is kept as text and a picture in `memory/procedural/builds/`, and read back before that map is played
+  again. That is memory, not a script: it reaches the player as a report of a past game. Do not turn it into code that buys.
+- Play the game in a window (Jack, 2026-12-25), not full screen: any 16:10 size, on whatever monitor there is.
 - `uv run pytest` before committing. The session test drives the real loop with a fake
   window and a scripted brain, so keep `Brain` and `HudReader` injectable.
 - Research and decisions go in [knowledge/](knowledge/README.md), dated, with sources, in
