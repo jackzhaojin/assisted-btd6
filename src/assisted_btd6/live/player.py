@@ -49,13 +49,14 @@ class Player:
     def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
                  log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
                  watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
-                 coach: Callable[[], str | None] | None = None,
+                 coach: Callable[[], str | None] | None = None, ride=None,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.hands, self.mind, self.board = hands, mind, board
         self.ahead, self.pace = ahead or {}, pace or Pace()
         self.log = log or (lambda kind, data: None)
         self.on_look = on_look or (lambda name, image: None)
         self.coach = coach or (lambda: None)  # what a person watching has just said, if anything
+        self.ride = ride  # keeps the board true on a map whose ground moves
         self.said = ""
         self.peeked: Any = None  # the picture of a held tower, for the next look
         self.watch_only, self.rounds, self.stop_after = watch_only, rounds, stop_after
@@ -396,6 +397,8 @@ class Player:
             return self._away(s)
         self._off_since = None
         self._notice(s)
+        if self.ride is not None and s.image is not None:
+            self.ride.see(s.image, self.board.towers)
         if self._phase == "idle":
             self.board_view = s.image
         if self.stop_after and self.history and self.history[-1]["round"] >= self.stop_after and self._phase == "idle":

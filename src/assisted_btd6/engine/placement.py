@@ -415,11 +415,11 @@ def validity_map(eng: Engine, tower: str, box: tuple[float, float, float, float]
     return h.probes
 
 
-def platforms(frame: Frame, min_area: int = 6000) -> list[tuple[float, float, int]]:
-    """Stone platforms (Sanctuary's moving pillars): khaki stone, where red at least matches green
-    and blue is low, unlike the green vines and the dark floor. Returns (x, y, area) per platform,
-    largest first, from a flood fill on an 8x downsampled mask."""
-    a = frame.rgb.astype(np.int16)
+def stones(rgb: np.ndarray, min_area: int = 6000) -> list[tuple[np.ndarray, np.ndarray]]:
+    """The pixels (xs, ys) of each stone platform on the map (Sanctuary's moving pillars), largest first: khaki
+    stone, where red at least matches green and blue is low, unlike the green vines and the dark floor. A flood
+    fill on an 8x downsampled mask."""
+    a = rgb.astype(np.int16)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     m = (r >= g - 5) & (r > 90) & (b < r - 35) & (g > 70)
     x0, y0, x1, y1 = PLAY
@@ -440,11 +440,15 @@ def platforms(frame: Frame, min_area: int = 6000) -> list[tuple[float, float, in
                 if 0 <= ny < small.shape[0] and 0 <= nx < small.shape[1] and small[ny, nx] and not seen[ny, nx]:
                     seen[ny, nx] = True
                     stack.append((ny, nx))
-        area = len(cells) * 64
-        if area >= min_area:
-            ys, xs = zip(*cells)
-            out.append((float(np.mean(xs)) * 8 + 4, float(np.mean(ys)) * 8 + 4, area))
-    return sorted(out, key=lambda p: -p[2])
+        if len(cells) * 64 >= min_area:
+            ys, xs = np.array(cells).T
+            out.append((xs * 8 + 4, ys * 8 + 4))
+    return sorted(out, key=lambda c: -len(c[0]))
+
+
+def platforms(frame: Frame, min_area: int = 6000) -> list[tuple[float, float, int]]:
+    """The stone platforms as (centre x, centre y, area), largest first."""
+    return [(float(xs.mean()), float(ys.mean()), len(xs) * 64) for xs, ys in stones(frame.rgb, min_area)]
 
 
 def _nearest(plats: list[tuple[float, float, int]], gx: float, gy: float) -> tuple[float, float, int] | None:

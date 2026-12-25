@@ -460,3 +460,41 @@ def test_the_player_remembers_its_moves_across_a_restart():
     assert q.recount() == [] and len(q.board.towers) == 1
     w.tower_at = lambda x, y: None  # the game's save was older: the Druid is not there
     assert q.recount() == ["druid1"] and not q.board.towers and not q.moves
+
+
+# -- ground that moves ------------------------------------------------------------------------------
+
+
+def test_towers_ride_the_pillars_they_stand_on():
+    """Sanctuary: the pillars walk about during rounds. The real board of 2026-11-08, shifted pillar by pillar."""
+    import numpy as np
+    from PIL import Image
+
+    from assisted_btd6.live.ride import Riders, anchors
+
+    board = np.asarray(Image.open(ROOT / "memory/episodic/2026-11-08-5010-sanctuary-easy-ben-druids-moving-pillars/r38-board.png").convert("RGB"))
+    boxes = {"left": (150, 330, 380, 570), "right": (1010, 180, 1215, 415), "front": (470, 700, 640, 862)}
+
+    def scene(moves):
+        out = board.copy()
+        for n, (x0, y0, x1, y1) in boxes.items():
+            out[y0:y1, x0:x1] = (10, 15, 25)
+        for n, (x0, y0, x1, y1) in boxes.items():
+            dx, dy = moves.get(n, (0, 0))
+            h = min(y1, 862 - dy) - y0
+            out[y0 + dy:y0 + dy + h, x0 + dx:x1 + dx] = board[y0:y0 + h, x0:x1]
+        return Image.fromarray(out)
+
+    start = scene({})
+    assert len(anchors(start)) >= 5
+    towers = [Tower("druid1", "druid", 262, 415), Tower("dart1", "dart", 322, 370), Tower("hero", "hero", 1117, 260), Tower("druid2", "druid", 555, 750)]
+    r = Riders()
+    r.see(start, towers)
+    assert (towers[0].x, towers[0].y) == (262, 415)
+    for k in (1, 2, 3):
+        r.see(scene({"left": (20 * k, 15 * k), "right": (-15 * k, 20 * k), "front": (10 * k, 0)}), towers)
+    want = {"druid1": (322, 460), "dart1": (382, 415), "hero": (1072, 320), "druid2": (585, 750)}
+    for t in towers:
+        assert abs(t.x - want[t.name][0]) <= 10 and abs(t.y - want[t.name][1]) <= 10, (t.name, t.x, t.y)
+    r.see(start, towers[:1])  # sold towers are forgotten
+    assert set(r.on) == {"druid1"}

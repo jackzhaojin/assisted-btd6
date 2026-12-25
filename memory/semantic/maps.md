@@ -101,10 +101,16 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 - Left and right ships alternate every 5 rounds (right 1-4, left 5-9, ...; both from 45). Keep both sides upgraded. The lanes merge down the middle of the deck.
 
 ## Sanctuary (expert)
-- Bloons enter top-left and top-right, merge in the centre, and leave by four bottom exits. Towers fit on the stone pillars, which MOVE between rounds, and in the top basin when it holds water (it was dry at times). The dark floor is invalid.
-- Win (3rd attempt, 193/200): two Druids of the Jungle on the bottom pillars plus a Sniper 4-2-0 for camo. Drop towers onto a pillar's CURRENT spot and confirm at once, or place between rounds with Auto Start off.
-- First try (Easy): lost 167 lives by round 8 while placing with Auto Start on; restarted. Second try: Jack stopped me at round 1 ("Dart has to be closer to the track"). Turn Auto Start off before placing here, and keep short-range towers right next to the lanes.
-- 2026-11-08 (2nd win, 124/200): pillars move during rounds and stop between rounds with Auto Start off; place with `btd6e plat` and look again before each upgrade. The top basin refused a Sub even with water showing. Four Druids 2-3-0 plus a Sniper 4-2-0 held rounds 29-40 with no leaks; the early rounds leaked because I built tools with the game running. Episode 2026-11-08-5010.
+- Bloons enter top left and top right, merge at the centre (615,520), and leave by four exits: left, two at the bottom, right.
+- **Towers fit only on the five stone pillars, and the pillars walk about while a round runs, carrying their towers.** Between rounds they
+  stand still: place and upgrade then. Read the pillars off the picture you have; places from an older picture are worth nothing here.
+  The live player follows the pillars itself (since 2026-12-25), so the tower list shows where each tower is now.
+- Point at the flat top of a pillar, off its candles. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin
+  refused a Sub at all 49 points tried, even with water showing.
+- A Dart's reach is short and its pillar wanders: put it on the pillar nearest the vines the bloons run on (Jack: "Dart has to be closer to the track").
+- Wins on Easy: 193/200 on 2026-11-02 (two Druids on the bottom pillars, Sniper for camo; the camo of round 33 cost 42 lives because the Sniper came
+  only then) and 124/200 on 2026-11-08 (four Druids 2-3-0, Sniper 4-2-0; lives went in rounds 13 to 28 with thousands unspent).
+- So: the first Druid at 1-3-0 by round 7, the second by round 13, a camo Sniper by round 20, and no unspent cash.
 
 ## Bloody Puddles (expert)
 - Five wavy vertical mud lanes with ground and puddles between them; entrances change round by round, and between rounds green chevrons preview where the next round enters. Plan for every lane, not the first one you see.

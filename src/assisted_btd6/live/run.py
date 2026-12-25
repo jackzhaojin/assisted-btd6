@@ -19,6 +19,7 @@ from .board import Board, Prices
 from .mind import ClaudeMind, Done, Line
 from ..engine.pause import pause
 from .player import Outcome, Player
+from .ride import MOVING, Riders
 
 ROOT = Path(__file__).resolve().parents[3]
 LIVE = ROOT / ".btd6-engine" / "live"
@@ -128,6 +129,8 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         from .hands import EngineHands
 
         hands = EngineHands()
+    moving = slug(map_name) in MOVING
+    hands.moving = moving
     first_sight = hands.sight()  # before any record is made: is there a game, and is the screen ours?
     if first_sight.screen != "ingame":
         raise SystemExit(f"No game is on screen (it shows '{first_sight.screen}'). Start one, then run this again.")
@@ -144,7 +147,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
     board = Board(Prices(root / "semantic" / "towers.json", difficulty))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
-                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause)
+                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None)
     if saved:
         player.restore(json.dumps(saved))
         if not watch_only:
