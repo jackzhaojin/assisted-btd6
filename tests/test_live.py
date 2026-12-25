@@ -426,3 +426,34 @@ def test_a_win_is_recorded_even_when_the_game_ends_mid_answer(tmp_path, monkeypa
     assert game["result"] == "victory" and game["last_round"] == 2
     lessons = [l.text for l in mem.semantic.lessons.items]
     assert (lessons == ["Short games are easy."] and "no leaks" in game["summary"]) if review_works else (lessons == [] and game["summary"] is None)
+
+
+# -- winning builds ---------------------------------------------------------------------------------
+
+
+def test_a_win_keeps_its_build_and_the_next_game_reads_it(tmp_path):
+    from PIL import Image
+
+    mem = Memory.open(tmp_path)
+    moves = [{"round": 1, "did": "place", "tower": "hero", "x": 55.0, "y": 440.0}, {"round": 1, "did": "place", "tower": "druid1", "x": 70.0, "y": 530.0},
+             {"round": 6, "did": "up", "tower": "druid1", "tiers": "0-1-0"}, {"round": 6, "did": "up", "tower": "druid1", "tiers": "0-3-0"}, {"round": 9, "did": "sell", "tower": "druid1"}]
+    keep = lambda **kw: mem.builds.save(map_name="Dark Castle", difficulty="easy", day="2026-12-25", lives=196, moves=moves, board="hero (55,440)",
+                                        history=[{"round": 5, "lost": 4}, {"round": 6, "lost": 0}], episode="ep", version="58.2", **kw)
+    first = keep(picture=Image.new("RGB", (1440, 900)))
+    text = first.read_text()
+    assert "won with 196 lives" in text and "Lives lost by round: R5 4." in text and first.with_suffix(".jpg").exists()
+    assert "- R1: place hero at (55,440); place druid1 at (70,530)" in text and "- R6: druid1 to 0-3-0\n" in text and "- R9: sell druid1" in text
+    assert keep().name == "dark-castle-easy-2026-12-25-2.md"  # a second win the same day does not overwrite the first
+    told = brief.standing(mem, tmp_path, "Dark Castle", "easy")
+    assert "BUILDS THAT WON HERE" in told and "druid1 to 0-3-0" in told
+    assert "BUILDS THAT WON HERE" not in brief.standing(mem, tmp_path, "Dark Castle", "medium")
+
+
+def test_the_player_remembers_its_moves_across_a_restart():
+    w = World(rounds=3)
+    replies = lambda text: ["place druid 560 300", "up druid1 2", "start"] if "no towers yet" in text else starts_when_idle(text)
+    p, _, out, _ = play(w, replies)
+    assert [m["did"] for m in p.moves] == ["place", "up"] and all(m["round"] == 1 for m in p.moves)
+    q = Player(w, Script(w, replies), Board())
+    q.restore(p.state())
+    assert q.moves == p.moves

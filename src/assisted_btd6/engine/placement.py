@@ -19,6 +19,7 @@ from .actions import HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, heade
 from .capture import Frame
 from .core import Engine
 from .snug import UNIT, UNITS, Disc, Spot, ground_distance, to_ground, to_screen, tuck
+from .pause import pause
 
 PLAY = (10, 42, 1222, 860)
 HERO_CARD = (1288, 212)  # first shop card when the list is scrolled to the top  # the map area on the 1440x900 layout (shop column and borders excluded)
@@ -161,7 +162,7 @@ class Holder:
         """Pick the hero up from its card (the hero hotkey only selects a placed hero). The shop
         header names a card only after it is clicked, so click, read, and drop it if wrong."""
         self.eng.click(*HERO_CARD, planned=self.base.game)
-        time.sleep(0.2)
+        pause(0.2)
         head = header(self.eng.look())
         name = next((h for h in HEROES if h in head), None)
         if name is None:
@@ -177,9 +178,9 @@ class Holder:
             key, word = TOWERS[self.tower]
             self.eng.key(key, planned=self.base.game)
         self.eng.hover(gx + 14, gy + 10)
-        time.sleep(0.04)
+        pause(0.04)
         self.eng.hover(gx, gy)
-        time.sleep(0.12)
+        pause(0.12)
         f = self.eng.look()
         head = header(f)
         # Under load (fast forward, busy rounds) the ghost and its red X can take a few frames to
@@ -187,7 +188,7 @@ class Holder:
         for _ in range(5):
             if perceive.red_x(f) and word in head:
                 break
-            time.sleep(0.12)
+            pause(0.12)
             f = self.eng.look()
             head = header(f)
         if not perceive.red_x(f) or word not in head:
@@ -198,17 +199,17 @@ class Holder:
 
     def probe(self, gx: float, gy: float, settle: float | None = None) -> Probe:
         self.eng.nudge(gx, gy)
-        time.sleep(settle if settle is not None else 0.03 if self.calm else 0.05)
+        pause(settle if settle is not None else 0.03 if self.calm else 0.05)
         now = self.eng.look(fast=True)
         again = None
         if not self.calm:
-            time.sleep(0.06)
+            pause(0.06)
             again = self.eng.look(fast=True)
         red, white = outline(self.base, now, gx, gy, again)
         own = OWN_COLOURS.get(self.tower, (0, 0))
         if min(white - own[0], red - own[1]) > 500:
             # Both outlines at once is a frame caught in mid-change (one reading in about 200): look again.
-            time.sleep(0.05)
+            pause(0.05)
             red, white = outline(self.base, self.eng.look(fast=True), gx, gy)
         p = Probe(gx, gy, redness(self.base, now, gx, gy), red, white, own)
         if p.valid and self.mark is None:
@@ -343,7 +344,7 @@ def peek(eng: Engine, tower: str, gx: float, gy: float, max_r: float = 96) -> tu
     if best is None:
         return _nowhere(h, gx, gy, max_r), None
     eng.nudge(best.x, best.y)
-    time.sleep(0.25)
+    pause(0.25)
     f = eng.look()
     h.drop()
     return Result("verified", f"held at ({best.x:.0f},{best.y:.0f}), not bought", {"at": [round(best.x), round(best.y)]}), f
@@ -461,7 +462,7 @@ def place_on_platform(eng: Engine, tower: str, gx: float, gy: float, dx: float =
         p1 = _nearest(platforms(f1), gx, gy)
         if p1 is None or math.hypot(p1[0] - gx, p1[1] - gy) > reach:
             return Result("failed", f"No stone platform within {reach:.0f} px of ({gx:.0f}, {gy:.0f}).")
-        time.sleep(0.25)
+        pause(0.25)
         f2 = eng.look(fast=True)
         p2 = _nearest(platforms(f2), p1[0], p1[1])
         if p2 is None:

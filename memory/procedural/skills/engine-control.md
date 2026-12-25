@@ -10,8 +10,15 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 - Only ONE process may capture the game at a time: two capturing at once stall each other on this Mac.
   A capture lock enforces it; a second process gets "Another engine process owns capture". Send
   commands through the server instead of running separate capture scripts. Stop it with `uv run btd6e stop`, restart it after changing engine code.
-- The game must be at its 1440 resolution setting (1440x900 game area). `look` reports `game`; if it
-  is not [1440, 900], ask Jack to set it (settings are his, AGENTS.md rule 3).
+- **Screen size: a window, not full screen** (Jack, 2026-12-25). On the laptop: Settings (home screen) > Screen Size > 1920 x 1200, a
+  960x600-point window in the middle of the screen. Any 16:10 size works, on any monitor: the engine finds the window each time and
+  scales it to its own 1440x900 picture. Full screen also works but hides the Claude window, and macOS then slows everything
+  Claude started: 30 ms waits took 110 ms and placements 20 seconds instead of 5. The engine now copes (`engine/pause.py`).
+  After full screen the game keeps 3600 x 2260 as its size, too big for the laptop; set it back in Settings.
+- macOS asks permission when a program reads another app's data. The engine used to read the game's preferences for its resolution and
+  made one such pop-up per process, on top of the game. It no longer does (2026-12-25). Pop-ups are Jack's to answer.
+- Just after the game comes to the front it can lay a window of its own over the picture for a second (`covered: BloonsTD6+ is on top
+  of the game`). Wait and look again; do not send the next click blind.
 
 - `btd6 live --map "Tree Stump" --difficulty easy` plays the game on screen with one open Claude conversation (built
   2026-12-22, `src/assisted_btd6/live/`). Get into the map with `btd6e` first, turn Auto Start off, then `btd6e stop`: only one

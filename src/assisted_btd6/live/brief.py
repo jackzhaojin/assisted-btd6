@@ -75,10 +75,13 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str) -> str:
     core = (sem / "towers-core.md").read_text() if (sem / "towers-core.md").exists() else ""
     lessons = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS)
     past = memory.episodic.recollection(map_name, limit=3)
+    won = memory.builds.text(map_name, difficulty)
     return "\n\n".join(filter(None, [
         RULES.format(grammar=GRAMMAR),
         f"THIS GAME: {map_name}, {difficulty}.",
         _map_notes(memory, map_name),
+        "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, "
+        "and fix what leaked)\n" + won if won else "",
         "PAST GAMES HERE (picture coordinates; the same map can route bloons differently)\n" + past,
         "LESSONS FROM EARLIER GAMES\n" + "\n".join(f"- {l.text}" for l in lessons),
         "TOWER KNOWLEDGE\n" + core,

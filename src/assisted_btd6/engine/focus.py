@@ -13,6 +13,7 @@ import time
 
 from . import geometry
 from .gate import Blocked, Gate
+from .pause import pause
 
 ACTIVATE_QUIET = 5.0  # seconds with no human input before the engine may take the focus
 
@@ -22,7 +23,7 @@ def _wait_front(gate: Gate, pid: int, timeout: float) -> bool:
     while time.monotonic() < end:
         if gate.frontmost_pid() == pid:
             return True
-        time.sleep(0.05)
+        pause(0.05)
     return gate.frontmost_pid() == pid
 
 
@@ -62,9 +63,9 @@ def ensure_front(gate: Gate | None = None, hands=None, allow_click: bool = True,
         top = geometry.window_at(x, y)
         if top is not None and int(top.get("kCGWindowNumber", -1)) == game.wid and gate.person_idle() >= ACTIVATE_QUIET:
             hands.path(x, y)
-            time.sleep(0.05)
+            pause(0.05)
             hands.down(x, y)
-            time.sleep(0.05)
+            pause(0.05)
             hands.up(x, y)
             if _wait_front(gate, game.pid, 1.5):
                 return "title_click"

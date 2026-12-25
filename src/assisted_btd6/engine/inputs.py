@@ -13,6 +13,8 @@ import math
 import time
 from dataclasses import dataclass
 
+from .pause import pause
+
 MARKER = 0x62746436  # "btd6"
 
 KEYCODES = {
@@ -82,7 +84,7 @@ class Hands:
             k = i / n
             k = k * k * (3 - 2 * k)  # ease in and out
             self._mouse(kind, sx + (x - sx) * k, sy + (y - sy) * k)
-            time.sleep(self.t.step)
+            pause(self.t.step)
         self.last = (x, y)
 
     def down(self, x: float, y: float) -> None:
@@ -97,5 +99,5 @@ class Hands:
         down = Q.CGEventCreateKeyboardEvent(self.src, code, True)
         up = Q.CGEventCreateKeyboardEvent(self.src, code, False)
         self._post(down)
-        time.sleep(self.t.key_hold if hold is None else hold)
+        pause(self.t.key_hold if hold is None else hold)
         self._post(up)

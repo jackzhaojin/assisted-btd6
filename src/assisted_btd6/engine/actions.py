@@ -5,7 +5,6 @@ different spot: when something fails the agent hears why and decides what to do 
 
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -14,6 +13,7 @@ from . import perceive
 from .capture import Frame
 from .core import Engine
 from .gate import Blocked
+from .pause import pause
 
 # Default BTD6 hotkeys. The hero key (U) only selects a hero that is already placed, so an
 # unplaced hero is placed from its card instead.
@@ -148,7 +148,7 @@ def _cancel_hold(eng: Engine) -> bool:
     if not perceive.red_x(f):
         return True
     eng.key("esc", planned=f.game)
-    time.sleep(0.25)
+    pause(0.25)
     return not perceive.red_x(eng.look())
 
 
@@ -158,7 +158,7 @@ def released(eng: Engine, cash0: int | None, wait: float = 0.3, polls: int = 6, 
     X still showed 0.3 s after the click, so a single look called him kept in hand. Keep looking
     for about a second; the tower is placed once the X is gone or the cash has fallen (cash only
     falls when something is bought). Only an X that stays with cash unchanged means refused."""
-    time.sleep(wait)
+    pause(wait)
     f = eng.look()
     for i in range(polls + 1):
         if not perceive.red_x(f):
@@ -167,7 +167,7 @@ def released(eng: Engine, cash0: int | None, wait: float = 0.3, polls: int = 6, 
         if cash0 is not None and cash is not None and cash < cash0:
             return f, True
         if i < polls:
-            time.sleep(gap)
+            pause(gap)
             f = eng.look()
     return f, False
 
@@ -176,7 +176,7 @@ def _close_panel(eng: Engine) -> None:
     f = eng.look()
     if panel(f) is not None and not perceive.red_x(f):
         eng.key("esc", planned=f.game)
-        time.sleep(0.25)
+        pause(0.25)
         g = eng.look()
         if perceive.screen(g) == "paused":
             raise Blocked("Escape opened the pause menu. Close it with Continue.", "paused")
@@ -200,9 +200,9 @@ def place(eng: Engine, tower: str, gx: float, gy: float) -> Result:
         return Result("failed", f"Unknown tower '{tower}'. Known: {', '.join(sorted(TOWERS))}. Heroes: place_hero.")
     # The ghost appears only once the cursor moves over the map: approach, then settle.
     eng.hover(gx + 14, gy + 10)
-    time.sleep(0.04)
+    pause(0.04)
     eng.hover(gx, gy)
-    time.sleep(0.15)
+    pause(0.15)
     f1 = eng.look()
     head = header(f1)
     if not perceive.red_x(f1) or word not in head:
@@ -247,7 +247,7 @@ def select(eng: Engine, gx: float, gy: float) -> tuple[Frame, dict | None]:
         _close_panel(eng)
         f0 = eng.look()
     eng.click(gx, gy, planned=f0.game)
-    time.sleep(0.3)
+    pause(0.3)
     f1 = eng.look()
     return f1, panel(f1)
 
@@ -267,7 +267,7 @@ def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1) -> Res
     for i in range(times):
         price = path_price(f, p["side"], path)
         eng.key(UPGRADE_KEYS[path], planned=f.game)
-        time.sleep(0.35)
+        pause(0.35)
         g = eng.look()
         now = tiers(g, p["side"])
         if now[path - 1] == before[path - 1] + 1:
@@ -293,7 +293,7 @@ def sell(eng: Engine, gx: float, gy: float, expect: str | None = None) -> Result
         return Result("refused", f"The tower there is {p['name']}, not {expect}. Not selling.")
     cash0 = _cash(f1)
     eng.key("backspace", planned=f1.game)
-    time.sleep(0.35)
+    pause(0.35)
     f2 = eng.look()
     cash2 = _cash(f2)
     ev = {"tower": p["name"], "sell_value": p["sell_value"], "cash_before": cash0, "cash_after": cash2}

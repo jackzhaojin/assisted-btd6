@@ -4,7 +4,6 @@ gate, and the gate runs again after the cursor arrives, right before the button 
 from __future__ import annotations
 
 import math
-import time
 
 from . import capture, focus, geometry
 from .capture import Frame
@@ -12,6 +11,7 @@ from .gate import Blocked, Gate
 from .geometry import Game
 from .inputs import MARKER, Hands, Timing
 from .presence import KeyGuard, Watcher, save_state
+from .pause import pause
 
 # Keys the engine will press. Shift is never set (Shift+number fires Powers, which cost
 # account currency), and Space is absent: starting rounds goes through its own verb.
@@ -60,7 +60,7 @@ class Engine:
         game = self.gate.all(planned, [(gx, gy)])
         x, y = game.to_global(gx, gy)
         self.hands.path(x, y, dragging=dragging)
-        time.sleep(self.hands.t.settle)
+        pause(self.hands.t.settle)
         cx, cy = self.hands.cursor()
         if math.hypot(cx - x, cy - y) > 1.5:
             raise Blocked("The cursor is not where the engine put it; a person moved it. Stopping.", "person")
@@ -84,7 +84,7 @@ class Engine:
     def click(self, gx: float, gy: float, planned: Game | None = None) -> Game:
         game, x, y = self._arrive(planned or self.game, gx, gy)
         self.hands.down(x, y)
-        time.sleep(self.hands.t.click_hold)
+        pause(self.hands.t.click_hold)
         self.hands.up(x, y)
         self.game = game
         return game
@@ -93,11 +93,11 @@ class Engine:
         game, x0, y0 = self._arrive(planned or self.game, *start)
         self.gate.point(game, *end)
         self.hands.down(x0, y0)
-        time.sleep(0.08)
+        pause(0.08)
         try:
             x1, y1 = game.to_global(*end)
             self.hands.path(x1, y1, dragging=True, max_step=12.0)
-            time.sleep(self.hands.t.settle)
+            pause(self.hands.t.settle)
             self.gate.place(game)
         finally:
             x1, y1 = self.hands.last or (x0, y0)
@@ -121,4 +121,4 @@ class Engine:
         return game
 
     def wait(self, seconds: float) -> None:
-        time.sleep(seconds)
+        pause(seconds)

@@ -51,11 +51,27 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
 - Monkey Sub in the middle of the central pond reaches all four roads. Spike Factory where two exit roads meet (bottom-right block).
 
 ## Infernal (expert)
-- 2026-11-02 note: "Bloons enter at the top-left ramp and exit down the bottom-left ramp. Ben on the left cliff, Sub on the bottom-left water pad, Spike Factory on the left cliff by the exit from round 10 with White Hot. Round 37 (lead plus camo) kills a build with no lead popping on the lane."
-- Correction 2026-11-08 (watched in play): the route changes during the game. Rounds 1 to about 30 enter up the BOTTOM-LEFT ramp, run the left lava stream to the centre, loop a U around the lower rock and leave down the BOTTOM-RIGHT ramp. From about round 33 bloons also come down the top-left ramp past the left cliff (camo among them). So the 2026-11-02 route was the late one.
-- Correction 2026-11-08 evening: the route also changes BETWEEN games. The evening game came down the top-left ramp, looped the UPPER rock and left down the top-right ramp for rounds 1-30+, with camo coming up the bottom-left ramp from about r36. Watch round 1 before placing anything except Ben. The upper rock takes a Bomb (615,300) like the lower one; the top-right pool takes a Sub; near the top-right exit no Spike Factory spot reaches the stream. Episode 2026-11-08-5040.
-- Spots (validity probes): the lower central rock is the only land inside the U (Bomb 2-4-0 there); left cliff fits Ben and two Druids; right cliff by the exit ramp fits a Spike Factory; top-left and bottom-right pads are land (Darts), bottom-left and top-right pads are water (Sub).
-- Won 200/200 on Easy 2026-11-08 with two Druid 2-3-0 on the left cliff, the Bomb on the rock, Spike 3-0-2 by the exit, Sub 2-0-3 and two Darts. Next time: first Druid by round 5 and camo on the top-left Dart by round 30. Episode 2026-11-08-5000.
+
+Positions are game points on the 1440x900 picture. Four ramps at the corners, lava streams between them, a rock in the upper middle and
+one in the lower middle, four pads near the corners. No obstacles to clear. Won three times on Easy.
+- **The route changes, even from one round to the next. Between rounds the map shows it: green arrows on the ramp where the next round comes in,
+  red ones on the ramp where it leaves. Read them before every start.** On 2026-12-25 round 1 took the top route and round 2 the bottom route, so
+  build for both from the start: a Druid's vines reach everywhere, and Benjamin and the pads cover one side each. Routes seen:
+  - Bottom route (2026-11-08 morning, rounds 1 to about 30): up the bottom-left ramp, down the left side of the LOWER rock (x about 455),
+    under it (y about 780), up its right side (x about 780), out by the bottom-right ramp. From about round 33 bloons also came down the
+    top-left ramp past the left cliff, camo among them.
+  - Top route (2026-11-08 evening, rounds 1 to 30+): down the top-left ramp, round the UPPER rock (left side x about 430, top y about 110,
+    right side x about 770), out by the top-right ramp. From about round 36 camo also came up the bottom-left ramp.
+  - The 2026-11-02 game: in at the top left, out by the bottom-left ramp.
+- **Spots that work.** Left cliff (always near an entry): Benjamin (55,440) or (55,480), Druids (70,530) and (40,410).
+  Right cliff: Druid (1180,470), Spike Factory (1180,545), which reaches the bottom-right exit only.
+  Pads: top left (335,230) and bottom right (880,680) are land, for a Dart or a Sniper; bottom left (335,690) and top right (895,200) are
+  water, for a Sub. Rocks: upper (615,300) and lower (620,600), each fits one Bomb and sits inside its loop.
+- **What the wins had in common:** Benjamin first, two or three Druids of the Jungle on the cliffs (first 1-3-0 by round 7 to 12, then
+  2-3-0), a Bomb 2-4-0 by round 34 on the rock inside the loop in use, a Sub on the pad of the route in use, camo on BOTH ramps by round 30.
+- **What went wrong:** the opening towers stood on the other route (134 lives gone in rounds 3 to 7); no camo where the late route comes
+  in (16 lives, rounds 33 and 34); lead with nothing on the lane that pops it (all 200 lives in round 37).
+- Episodes 2026-11-02-3600, 2026-11-08-5000 (bottom route), 2026-11-08-5040 (top route).
 
 ## Dark Dungeons (expert)
 - Better plan (2nd win, 126 lives, first try): two Druids of the Jungle by rounds 7 and 14 (below the Dart, upper-right room) held 196-200 lives to round 35. Add the Sharp Shooter and Bomb by round 33.

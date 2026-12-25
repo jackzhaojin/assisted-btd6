@@ -70,6 +70,9 @@ class Player:
         self.lives: int | None = None
         self.cash: int | None = None
         self.history: list[dict] = []  # one entry per finished round
+        self.moves: list[dict] = []  # every tower placed, upgraded or sold, with the round it was for
+        self.board_view: Any = None  # the last picture between rounds: the whole build, no bloons in front
+        self.end_view: Any = None  # the picture the game ended on
         self._phase = ""  # idle or running, as last seen
         self._maybe_lives: int | None = None
         self._round_start_lives: int | None = None
@@ -308,6 +311,7 @@ class Player:
             return Result(r.status, ("Refused. " if r.status == "refused" else "") + r.note, r.evidence)
         t = self.board.add(o.tower, at[0], at[1], self.round)
         self._learn_size(t, r.evidence)
+        self.moves.append({"round": self.next_round, "did": "place", "tower": t.name, "x": t.x, "y": t.y})
         self.stats["placed"].append({"name": t.name, "asked": [o.x, o.y], "at": at, "contacts": r.evidence.get("contacts"), "probes": r.evidence.get("probes")})
         snug = {2: ", touching two things", 1: ", touching one thing"}.get(r.evidence.get("contacts") or 0, "")
         return Result("verified", f"placed as {t.name} at ({at[0]:.0f},{at[1]:.0f}){snug}", r.evidence)
@@ -339,6 +343,8 @@ class Player:
         r = self.hands.upgrade(t.x, t.y, o.path, o.n)
         if r.evidence.get("tiers"):
             t.tiers = [int(v) for v in r.evidence["tiers"].split("-")]
+        if r.ok:
+            self.moves.append({"round": self.next_round, "did": "up", "tower": t.name, "tiers": t.code})
         return Result(r.status, f"{t.name} is now {t.code}" if r.ok else r.note, r.evidence)
 
     def _sell(self, o: Order) -> Result:
@@ -349,6 +355,7 @@ class Player:
         gone = r.ok or (r.status == "unknown" and self.hands.tower_at(t.x, t.y) is None)
         if gone:
             self.board.remove(t.name)
+            self.moves.append({"round": self.next_round, "did": "sell", "tower": t.name})
             return Result("verified", f"sold {t.name}", r.evidence)
         return r
 
@@ -389,6 +396,8 @@ class Player:
             return self._away(s)
         self._off_since = None
         self._notice(s)
+        if self._phase == "idle":
+            self.board_view = s.image
         if self.stop_after and self.history and self.history[-1]["round"] >= self.stop_after and self._phase == "idle":
             return self._over("stopped")
         self._hear()
@@ -429,6 +438,7 @@ class Player:
         if s.screen in ("victory", "defeat") and gone >= self.pace.lost:
             if self._phase == "running" and self._playing:
                 self._close_round(self._playing)
+            self.end_view = s.image
             return self._over(s.screen)
         if gone > 45:
             self.on_look("stuck", s.image)
@@ -455,7 +465,7 @@ class Player:
 
     def state(self) -> str:
         return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
-                           "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history})
+                           "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
 
     def restore(self, text: str) -> None:
         from .board import Tower
@@ -464,7 +474,7 @@ class Player:
         self.board.towers = [Tower(**t) for t in d["towers"]]
         self.board._count, self.board.unit = d["count"], d["unit"]
         self.plan, self.auto, self.history = d["plan"], tuple(d["auto"]), d["history"]
-        self.round, self.lives = d["round"], d["lives"]
+        self.round, self.lives, self.moves = d["round"], d["lives"], d.get("moves", [])
         self.news.append(self._handover("the player was restarted"))
 
 

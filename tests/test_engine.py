@@ -40,11 +40,16 @@ def frame_with(pieces: list[tuple[str, tuple[int, int]]], game: Game | None = No
 
 
 def test_title_bar_is_stripped_for_16_10_content(monkeypatch):
-    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
     g = game_at(195, 1479)
     assert g.title_bar == 32
     assert g.size == (1440, 900)
     assert g.to_global(0, 0) == (195, 1511)
+
+
+def test_title_bar_is_32_when_the_window_is_not_quite_16_10():
+    """After full screen the game came back as a 1800x1162 window (2026-12-25)."""
+    window = Box(0, 39, 1800, 1162)
+    assert geometry.content_box(window, LAYOUT) == Box(0, 71, 1800, 1130)
 
 
 def test_fullscreen_window_has_no_title_bar():
@@ -53,7 +58,6 @@ def test_fullscreen_window_has_no_title_bar():
 
 
 def test_same_place_detects_window_and_monitor_changes(monkeypatch):
-    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
     a = game_at(195, 1479)
     assert a.same_place(game_at(195, 1479))
     assert not a.same_place(game_at(195, 30))  # moved to the DELL
@@ -62,11 +66,32 @@ def test_same_place_detects_window_and_monitor_changes(monkeypatch):
 
 
 def test_negative_origin_display_maps_points(monkeypatch):
-    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
     left = Layout((DELL, Display(3, Box(-1800, 100, 1800, 1169), 2.0, False)))
     g = game_at(-1700, 200, left)
     assert g.to_global(10, 10) == (-1690, 242)
     assert left.display_at(*g.to_global(720, 450)).id == 3
+
+
+def test_a_pause_ends_on_time_even_when_sleep_does_not(monkeypatch):
+    """A napping app's sleeps come back 80 ms late (2026-12-25). The first late one is noticed; the rest are not left to it."""
+    import time
+
+    from assisted_btd6.engine import pause
+
+    real, slept = time.sleep, []
+
+    def napping(s):
+        slept.append(s)
+        real(s + 0.08 if s else 0)
+
+    monkeypatch.setattr(pause, "_watch_until", -1e9)
+    monkeypatch.setattr(pause.time, "sleep", napping)
+    pause.pause(0.02)
+    t = time.perf_counter()
+    for _ in range(5):
+        pause.pause(0.02)
+    assert 0.1 <= time.perf_counter() - t < 0.18
+    assert [s for s in slept if s] == [0.02]
 
 
 # -- gate ---------------------------------------------------------------------------------------
@@ -76,7 +101,6 @@ def test_negative_origin_display_maps_points(monkeypatch):
 def gate(monkeypatch):
     from assisted_btd6.engine.gate import Gate
 
-    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
     return Gate()
 
 
@@ -232,7 +256,6 @@ def test_coop_panel_partner_row():
 def test_fullscreen_fill_has_no_title_bar_and_scales_game_points(monkeypatch):
     # The game's Window > Fullscreen on the laptop: 1800x1130 under the menu bar, no title bar
     # (the 32 pt strip is a separate window that slides in). Game points stay 1440x900.
-    monkeypatch.setattr(geometry, "content_aspect", lambda: 1.6)
     window = Box(0, 1479, 1800, 1130)
     g = Game(pid=111, wid=222, window=window, content=geometry.content_box(window, LAYOUT), layout=LAYOUT)
     assert g.content == window
@@ -265,7 +288,7 @@ def test_glyphs_count_the_drawn_digits_not_the_heart():
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 @pytest.mark.parametrize("name, lives", [("hud_119.png", 119), ("hud_194.png", 194), ("hud_99.png", 99),
-                                         ("hud_panel_125.png", 125)])
+                                         ("hud_panel_125.png", 125), ("hud_holiday_200.png", 200)])
 def test_hud_reads_lives(name, lives):
     assert perceive.hud(hud_frame(name)).lives == lives
 
@@ -332,7 +355,7 @@ def test_released_waits_out_a_lingering_cancel_x(monkeypatch, frames, let_go, lo
     from assisted_btd6.engine import actions
 
     monkeypatch.setattr(actions, "_cash", lambda f: f.test_cash)
-    monkeypatch.setattr(actions.time, "sleep", lambda s: None)
+    monkeypatch.setattr(actions, "pause", lambda s: None)
     eng = Scripted(frames)
     _, ok = actions.released(eng, 850)
     assert ok is let_go and eng.looks == looks

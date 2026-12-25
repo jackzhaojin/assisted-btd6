@@ -17,6 +17,7 @@ from ..memory.semantic import slug
 from . import brief
 from .board import Board, Prices
 from .mind import ClaudeMind, Done, Line
+from ..engine.pause import pause
 from .player import Outcome, Player
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -107,6 +108,17 @@ def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode
     return "\n".join(story)
 
 
+def _keepsakes(memory: Memory, episode: Episode, out: Outcome, player: Player, map_name: str, difficulty: str, version: str | None) -> None:
+    """The board and the end screen, kept with the episode; and after a win, the build for next time."""
+    for view, caption in ((player.board_view, "The board before the last round"), (player.end_view, out.result.capitalize())):
+        if hasattr(view, "save"):
+            episode.moment(view, caption, out.round)
+    if out.result == "victory":
+        memory.builds.save(map_name=map_name, difficulty=difficulty, day=episode.id[:10], lives=out.lives, moves=player.moves, history=player.history,
+                           board="\n".join(t.name + f" ({t.x:.0f},{t.y:.0f})" + ("" if t.kind == "hero" else " " + t.code) for t in player.board.towers),
+                           episode=episode.id, version=version, picture=player.board_view)
+
+
 def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
              stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True) -> Outcome:
     root = memory_root or ROOT / "memory"
@@ -132,7 +144,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
     board = Board(Prices(root / "semantic" / "towers.json", difficulty))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
-                    watch_only=watch_only, stop_after=stop_after, coach=heard)
+                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause)
     if saved:
         player.restore(json.dumps(saved))
 
@@ -158,6 +170,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         if episode is not None:
             episode.finish(out.result, out.round)  # the result is kept whatever happens to the review
             if out.result in ("victory", "defeat"):
+                _keepsakes(memory, episode, out, player, map_name, difficulty, s.game.version or None)
                 try:
                     story = _review(mind, out, player, memory, episode, map_name, s.game.version or None)
                     episode.finish(out.result, out.round, story or None)

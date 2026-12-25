@@ -112,7 +112,11 @@ def glyphs(frame: Frame, x0: float, x1: float, y0: float, y1: float) -> list[tup
         if v and start is None:
             start = i
         elif not v and start is not None:
-            if col[start:i].max() >= 0.4 * h and 0.12 * h <= i - start <= 0.9 * h:
+            tall = col[start:i].max()
+            # Ink cut off by the left edge of the window belongs to something wider standing there: the holiday
+            # heart's white ring (2026-12-25) counted as a fourth digit of 200 and left the lives unread.
+            ring = start == 0 and tall < 0.6 * h
+            if tall >= 0.4 * h and 0.12 * h <= i - start <= 0.9 * h and not ring:
                 out.append((x0 + start / k, x0 + i / k))
             start = None
     return out

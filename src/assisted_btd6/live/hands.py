@@ -14,6 +14,7 @@ from ..engine.core import Engine
 from ..engine.gate import Blocked
 from ..engine.perceive import Hud
 from ..engine.snug import UNIT, Disc
+from ..engine.pause import pause
 
 YIELD = {"person", "focus", "modifier"}  # blocks that pass once the person is done
 
@@ -51,7 +52,7 @@ class EngineHands:
             except Blocked as b:
                 if b.code not in YIELD or time.monotonic() > end:
                     return Result("blocked", b.reason, {"code": b.code})
-                time.sleep(1.0)
+                pause(1.0)
                 try:
                     self.eng.front()
                 except Blocked:
@@ -98,14 +99,14 @@ class EngineHands:
             f = self.eng.look()
             if perceive.play_state(f) == "idle":
                 self.eng.space(planned=f.game)
-                time.sleep(0.5)
+                pause(0.5)
                 f = self.eng.look()
             state = perceive.play_state(f)
             if state == "idle":
                 return Result("failed", "pressed Space but the round did not start")
             if state == "normal":
                 self.eng.space(planned=f.game)
-                time.sleep(0.3)
+                pause(0.3)
             return Result("verified", "round started")
         return self._through(go)
 

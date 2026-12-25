@@ -39,6 +39,9 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
 
 `skills/` holds how-to notes (UI safety, placing towers, upgrades, game flow, rewards, team goals) written by hand from play and Jack's coaching; read `skills/README.md`.
 
+`builds/` holds every winning build: steps by round, what leaked and a picture of the board. The live player writes one
+after each win and reads the two newest for a map before playing it again; see [builds/README.md](procedural/builds/README.md).
+
 `playbooks/<map>__<difficulty>.json` holds every game as a run of steps: the board before
 the round, the moves made, whether the round went clean. A **habit** is a move from a past
 game that started from the exact same board on the same round. In `auto` mode the agent

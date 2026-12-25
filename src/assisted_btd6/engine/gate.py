@@ -33,10 +33,14 @@ class Gate:
     watcher: presence.Watcher | None = None
 
     def frontmost_pid(self) -> int | None:
-        from AppKit import NSDate, NSRunLoop, NSWorkspace
+        import CoreFoundation as CF
+        from AppKit import NSWorkspace
 
-        # Let AppKit apply pending activation changes, or frontmostApplication can be stale.
-        NSRunLoop.currentRunLoop().runUntilDate_(NSDate.dateWithTimeIntervalSinceNow_(0.005))
+        # Let AppKit apply pending activation changes, or frontmostApplication can be stale. No waiting: a 5 ms
+        # wait took 100 ms once macOS held this process's timers back (see pause.py).
+        for _ in range(20):
+            if CF.CFRunLoopRunInMode(CF.kCFRunLoopDefaultMode, 0, True) != CF.kCFRunLoopRunHandledSource:
+                break
         ws = NSWorkspace.sharedWorkspace()
         front, bar = ws.frontmostApplication(), ws.menuBarOwningApplication()
         if front is None or bar is None or front.processIdentifier() != bar.processIdentifier():

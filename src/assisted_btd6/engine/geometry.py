@@ -7,9 +7,7 @@ NSScreen is bottom-left, and this module never uses it).
 
 from __future__ import annotations
 
-import subprocess
 from dataclasses import dataclass
-from functools import lru_cache
 
 BUNDLE_ID = "com.ninjakiwi.bloonstd6plus"
 WINDOW_TITLE = "BloonsTD6+"
@@ -137,41 +135,29 @@ def _box(w: dict) -> Box:
     return Box(float(b["X"]), float(b["Y"]), float(b["Width"]), float(b["Height"]))
 
 
-@lru_cache(maxsize=1)
-def content_aspect() -> float | None:
-    """The game's own render resolution (width / height) from its preferences, if stored."""
-    try:
-        out = subprocess.run(["defaults", "read", BUNDLE_ID], capture_output=True, text=True, timeout=3).stdout
-    except Exception:
-        return None
-    vals = {}
-    for line in out.splitlines():
-        line = line.strip().rstrip(";")
-        for key in ("Screenmanager Resolution Width", "Screenmanager Resolution Height"):
-            if line.startswith(f'"{key}"'):
-                try:
-                    vals[key] = float(line.split("=")[-1])
-                except ValueError:
-                    pass
-    w, h = vals.get("Screenmanager Resolution Width"), vals.get("Screenmanager Resolution Height")
-    return w / h if w and h else None
+TITLE_BAR = 32.0  # points, macOS 26
+ASPECT = 16 / 10  # the 1440x900 game; full screen on this laptop gives 1.593
 
 
 def content_box(window: Box, layout: Layout) -> Box:
     """The window minus its title bar. Fullscreen windows (covering a display, or filling it
     under the menu bar, where the title bar is a separate strip that slides in) have none: the
-    window's own shape already matches the game's aspect."""
+    window's own shape already matches the game's aspect.
+
+    Worked out from the shape alone. Reading the game's preferences for its resolution made macOS
+    ask "allow access to data from other apps" for every engine process (2026-12-25)."""
     for d in layout.displays:
         if d.bounds == window:
             return window
-    for aspect in filter(None, (content_aspect(), 16 / 10)):
-        if abs(window.h - window.w / aspect) < 12:
-            return window
-    for aspect in filter(None, (content_aspect(), 16 / 10, 16 / 9)):
+    if abs(window.h - window.w / ASPECT) < 12:
+        return window
+    if abs(window.w / (window.h - TITLE_BAR) - ASPECT) < 0.015:
+        return Box(window.x, window.y + TITLE_BAR, window.w, window.h - TITLE_BAR)
+    for aspect in (ASPECT, 16 / 9):
         bar = window.h - window.w / aspect
         if 16 <= bar <= 60:
             return Box(window.x, window.y + bar, window.w, window.h - bar)
-    return Box(window.x, window.y + 32, window.w, window.h - 32)
+    return Box(window.x, window.y + TITLE_BAR, window.w, window.h - TITLE_BAR)
 
 
 def find_game() -> Game:
