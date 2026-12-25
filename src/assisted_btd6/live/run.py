@@ -78,6 +78,13 @@ class Diary:
             image.convert("RGB").save(self.dir / f"{name}.jpg", quality=80)
 
 
+def _leaks(history: list[dict]) -> str:
+    """The whole game's leaks: by the end the conversation has been renewed and no longer holds the early rounds."""
+    lives = ", ".join(f"R{h['round']} -{h['lost']}" for h in history if h["lost"]) or "none"
+    bonus = ", ".join(f"R{h['round']} -{h['shield_lost']}" for h in history if h.get("shield_lost")) or "none seen"
+    return f"Lives lost in the whole game: {lives}. Bonus lives lost to leaks: {bonus}."
+
+
 def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode, map_name: str, version: str | None) -> str:
     """Ask the player what it learned, in its own words, and keep the lessons."""
     # The game can end while Claude is still answering the last look. Let that go first.
@@ -86,9 +93,9 @@ def _review(mind, out: Outcome, player: Player, memory: Memory, episode: Episode
     while mind.busy and time.monotonic() < end:
         mind.poll()
         time.sleep(0.05)
-    leaks = ", ".join(f"R{h['round']} -{h['lost']}" for h in player.history if h["lost"]) or "none"
+    leaks = _leaks(player.history)
     asked = mind.ask(brief.REVIEW.format(result=out.result, round=out.round, lives=out.lives, slug=slug(map_name),
-                                 facts=f"Leaks: {leaks}. Towers at the end:\n{player.board.text()}\nOrders {player.stats['orders']}, failed {player.stats['failed']}."))
+                                 facts=f"{leaks} Towers at the end:\n{player.board.text()}\nOrders {player.stats['orders']}, failed {player.stats['failed']}."))
     lines, end = [], time.monotonic() + 60
     while time.monotonic() < end:
         for e in mind.poll():

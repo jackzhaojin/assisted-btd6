@@ -132,6 +132,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L218] (fact, general, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against a Sub 2-0-4, two Darts 0-2-4, a Sniper 2-3-0 and a Spike Factory 3-0-1, with no Bomb Shooter.
 - [L227] (fact, general, +0/-0, seen 2026-12-25, 58.2) If a look reports a huge life loss but the life counter has not changed, treat it as a misread and keep to the plan.
 - [L235] (fact, general, +0/-0, seen 2026-12-25, 58.2) Setting wake cash to the exact price of the next named upgrade worked in every round from 31 to 39: each big upgrade was bought in the middle of a round, as soon as it was affordable.
+- [L243] (fact, general, +0/-0, seen 2026-12-25, 58.2) On Easy with Benjamin, rounds 36, 37 and 38 each brought in about $1,200 to $1,600, enough for roughly one $1,745 to $1,870 upgrade per round when some cash is carried over.
 
 ## map:bloody-puddles
 
@@ -140,6 +141,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L195] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) Easy rounds 25 to 40 held at 200 lives with Druids 2-3-0 at (564,285), (948,377), (287,351), (746,332), Darts at (281,420), (934,433), (1080,498) and a Sniper 3-2-0 at (1170,640).
 - [L224] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) Four Druids at 1-3-0 by round 27, all 2-3-0 by round 35, plus Darts 0-2-3 at (281,425), (930,440) and (1080,498) by round 31 and a camo Sniper at (1170,640), leaked nothing in rounds 27 to 40 on Easy.
 - [L225] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) The lane cycle from round 25 held again: 1+5 in rounds 29, 33, 37, lane 3 in rounds 27, 31, 35, 39, and 2+4 in the even rounds, with the round 40 MOAB seen on lane 2.
+- [L240] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) No Sub is needed on Easy: four Druids 2-3-0, three Darts 0-2-4 and a Sniper 3-2-0 at (1170,640) won with 200 lives; only round 7 let two bloons through, into the bonus lives.
+- [L241] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) Buying order that leaked nothing from round 27 on Easy: Druids all 1-3-0 by round 26, Darts 0-2-3 by round 30, Sniper 1-2-0 in round 30, Druids 2-3-0 by round 34, Sniper 3-2-0 before round 37, then Darts 0-2-4.
 
 ## map:dark-castle
 
@@ -312,6 +315,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L197] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) Maim MOAB costs $5,355 on Easy and was not needed for the single MOAB of round 40. A 3-2-0 Sniper, two 0-2-4 Darts and a small 1-0-1 Sniper were on the board and it did not leak.
 - [L205] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-2 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB.
 - [L226] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) On Easy the top path cost $300, $1,105 and $1,870 for tiers 1 to 3, and Maim MOAB showed $4,355 after that. The round 40 MOAB did not leak without it, with a 3-2-0 Sniper and two 0-2-4 Darts on the board.
+- [L242] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) On Easy a Sniper bought for $200 before round 28 reached 3-2-0 before round 37 for about $4,060 in total, with four $725 Druid upgrades and a $490 Dart upgrade bought in between.
 
 ## tower:spike
 

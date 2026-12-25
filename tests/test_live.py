@@ -478,6 +478,13 @@ def test_a_leak_into_the_bonus_shield_is_told():
     assert sum("shield fell from 20 to 18" in text for _, text, _ in mind.asked) == 1
 
 
+def test_the_closing_question_names_leaks_from_the_whole_game():
+    from assisted_btd6.live.run import _leaks
+
+    assert _leaks([{"round": 7, "lost": 0, "shield_lost": 2}, {"round": 9, "lost": 4}]) == "Lives lost in the whole game: R9 -4. Bonus lives lost to leaks: R7 -2."
+    assert "none seen" in _leaks([{"round": 1, "lost": 0}])
+
+
 def test_the_player_remembers_its_moves_across_a_restart():
     w = World(rounds=3)
     replies = lambda text: ["place druid 560 300", "up druid1 2", "start"] if "no towers yet" in text else starts_when_idle(text)
