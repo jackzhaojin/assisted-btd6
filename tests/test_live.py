@@ -305,6 +305,16 @@ def test_one_misread_life_count_is_not_a_leak():
     assert p.history[0]["lost"] == 0 and not any("LEAKING" in t for _, t, _ in mind.asked)
 
 
+def test_one_life_count_read_too_high_is_not_believed():
+    w = World(rounds=2)
+    p, _, _, log = play(w, starts_when_idle)
+    for n in (200, 1200, 200):
+        p._lives(n)
+    assert p.lives == 200
+    p._lives(260), p._lives(260)  # really more lives, seen twice
+    assert p.lives == 260
+
+
 def test_no_start_is_asked_for_and_finally_given():
     w = World(rounds=1)
     p, mind, out, _ = play(w, lambda t: ["wait"])

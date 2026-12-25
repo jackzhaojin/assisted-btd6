@@ -130,12 +130,15 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L214] (fact, general, +0/-0, seen 2026-12-25, 58.2) Ordering start and then the MOAB Assassin ability in the same reply for round 40 worked: the ability fired and the single MOAB did not leak.
 - [L215] (fact, general, +0/-0, seen 2026-12-25, 58.2) The blue number under the heart is a shield of 25 bonus lives on this account; it takes the first leaks and fills up again, so the life counter can stay at 200 while bloons get through. Seen 2026-12-25: 15 of 25 left at round 5 on Ravine, 22 at round 7 on Sanctuary. A falling blue number is the first warning of a leak.
 - [L218] (fact, general, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against a Sub 2-0-4, two Darts 0-2-4, a Sniper 2-3-0 and a Spike Factory 3-0-1, with no Bomb Shooter.
+- [L227] (fact, general, +0/-0, seen 2026-12-25, 58.2) If a look reports a huge life loss but the life counter has not changed, treat it as a misread and keep to the plan.
 
 ## map:bloody-puddles
 
 - [L167] (fact, map:bloody-puddles, +1/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) On Bloody Puddles the five lanes take turns: entrances and exits change round by round, and between rounds the game previews the next round's entrances with green chevrons. Three Druids of the Jungle (global vines) plus a camo Sniper by round 16 covered every lane and held 200/200 from round 26 to 40.
 - [L194] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) From round 25 the lanes, counted from the left, followed a cycle of four: 1+5 (R25, R29, R33, R37), 2+4 (R26, R30, R34, R38), 3 (R27, R31, R35, R39), 2+4 (R28, R32, R36). Still check the chevrons before each round.
 - [L195] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) Easy rounds 25 to 40 held at 200 lives with Druids 2-3-0 at (564,285), (948,377), (287,351), (746,332), Darts at (281,420), (934,433), (1080,498) and a Sniper 3-2-0 at (1170,640).
+- [L224] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) Four Druids at 1-3-0 by round 27, all 2-3-0 by round 35, plus Darts 0-2-3 at (281,425), (930,440) and (1080,498) by round 31 and a camo Sniper at (1170,640), leaked nothing in rounds 27 to 40 on Easy.
+- [L225] (fact, map:bloody-puddles, +0/-0, seen 2026-12-25, 58.2) The lane cycle from round 25 held again: 1+5 in rounds 29, 33, 37, lane 3 in rounds 27, 31, 35, 39, and 2+4 in the even rounds, with the round 40 MOAB seen on lane 2.
 
 ## map:dark-castle
 
@@ -293,6 +296,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L188] (fact, tower:sniper, +0/-0, seen 2026-12-22, 58.2) Put a Sniper on the highest spot there is. On Middle of the Road the top of the round water tower (1014,227) shows no red at all, while behind a building most of the map is red.
 - [L197] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) Maim MOAB costs $5,355 on Easy and was not needed for the single MOAB of round 40. A 3-2-0 Sniper, two 0-2-4 Darts and a small 1-0-1 Sniper were on the board and it did not leak.
 - [L205] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-2 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB.
+- [L226] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) On Easy the top path cost $300, $1,105 and $1,870 for tiers 1 to 3, and Maim MOAB showed $4,355 after that. The round 40 MOAB did not leak without it, with a 3-2-0 Sniper and two 0-2-4 Darts on the board.
 
 ## tower:spike
 

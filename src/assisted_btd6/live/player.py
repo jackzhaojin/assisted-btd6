@@ -131,6 +131,9 @@ class Player:
 
     def _lives(self, now: int) -> None:
         """A drop counts once two sights agree, so one misread digit is not a disaster."""
+        if self.lives is not None and now > self.lives + 50 and self._maybe_lives != now:
+            self._maybe_lives = now  # 200 read once as 1200 became "Lost 1000 lives" a moment later (2026-12-25)
+            return
         if self.lives is None or now >= self.lives:
             self.lives, self._maybe_lives = now, None
             return

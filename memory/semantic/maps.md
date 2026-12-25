@@ -115,6 +115,7 @@ Pixels on the 1440x900 picture; from our two wins and research on 2026-12-25 ([t
 - **Walls block all sight between the six rooms: one tower sees one lane.** Each lane needs its own pops, camo and lead. Only things that ignore walls help everywhere: Druid x-3-0 vines, a Monkey Ace (it flies),
   a Heli. A Sniper sees one column. The only 200-life Easy win found was carried by an Ace, 0-0-2 by round 16 and 0-0-3 by round 28, with a Village 0-2-0 beside it for camo by round 33.
 - **The MOAB of round 40 comes up the middle lane, in at (745,866)**, round the bottom middle room.
+- The green arrows at the right edge (1210,333) and in the upper right room are the blimps' own path: up, left behind the statue, out at the left edge (0,290). On Easy the one MOAB took the middle lane.
 - Spots: middle room, left of the doorway (476,395), (412,380), (411,493); right of it (699,480), (784,446), where an Ace runway fits; bottom middle room (571,699), (678,753), (544,712);
   upper right room (955,231), (1064,191), (1072,245); bottom left room (150,720), (269,619), (130,600); water only in the green pool x 992 to 1155, y 640 to 755: a Sub (1073,697) sees the lower right lane only.
 - An opening with one shooter per lane for about $835 (worked out, not tried): Benjamin (476,395) middle, the free Dart (157,723) left, a second Dart (1073,252) right.

@@ -188,7 +188,7 @@ def featured_choice(frame: Frame) -> tuple[float, float, float, float] | None:
     The crate's own COLLECT button must be on screen too, so the same words anywhere else stay blocked."""
     ts = [(t, t.text.strip().upper()) for t in texts(frame)]
     label = next((t for t, up in ts if up.startswith("CHOOSE FEATURED INSTA")), None)
-    if label is None or not any(up == "COLLECT" for _, up in ts) or not any(re.fullmatch(r"\d+/20", up) for _, up in ts):
+    if label is None or not any(up == "COLLECT" for _, up in ts) or not any(re.fullmatch(r"\d+/\d+", up) for _, up in ts):
         return None
     x, y = label.center
     return x - 95, y + 45, x + 95, y + 218
