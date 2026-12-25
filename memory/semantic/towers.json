@@ -358,7 +358,7 @@
     "key_upgrades": [
       {"path": 1, "tier": 1, "code": "1-0-0", "name": "Faster Shooting", "cost_medium": 275, "solves": [], "note": "", "xp_to_unlock": 150},
       {"path": 1, "tier": 2, "code": "2-0-0", "name": "Double Shot", "cost_medium": 425, "solves": [], "note": "", "xp_to_unlock": 700},
-      {"path": 1, "tier": 3, "code": "3-0-0", "name": "Destroyer", "cost_medium": 3350, "solves": ["crowd"], "note": "Destroyer", "xp_to_unlock": 3000},
+      {"path": 1, "tier": 3, "code": "3-0-0", "name": "Destroyer", "cost_medium": 3450, "solves": ["crowd"], "note": "Destroyer", "xp_to_unlock": 3000},
       {"path": 1, "tier": 4, "code": "4-0-0", "name": "Aircraft Carrier", "cost_medium": 8000, "solves": [], "note": "", "xp_to_unlock": 12500},
       {"path": 1, "tier": 5, "code": "5-0-0", "name": "Carrier Flagship", "cost_medium": 26000, "solves": ["support"], "note": "Carrier Flagship: land towers can stand on deck", "xp_to_unlock": 37000},
       {"path": 2, "tier": 1, "code": "0-1-0", "name": "Grape Shot", "cost_medium": 550, "solves": ["crowd"], "note": "Grape Shot", "xp_to_unlock": 200},

@@ -27,16 +27,18 @@ class Tower:
 
 
 class Prices:
-    """Upgrade prices from towers.json at this difficulty. Close, not exact: discounts exist, and the
-    price in the game wins."""
+    """Upgrade prices from towers.json at this difficulty, less what this account's Monkey Knowledge takes off.
+    Close, not exact: some discounts depend on what else is on the map, and the price in the game wins."""
 
-    def __init__(self, towers_json: Path, difficulty: str):
+    def __init__(self, towers_json: Path, difficulty: str, account_json: Path | None = None):
         self.k = MULTIPLIER.get(difficulty.lower(), 1.0)
+        own = json.loads(account_json.read_text()) if account_json and account_json.exists() else {}
+        self.off = {name: v["off"] for name, v in own.items() if name != "_meta"}
         rows = json.loads(towers_json.read_text()) if towers_json.exists() else []
         self.rows = {r.get("key"): r for r in rows if r.get("key") != "_meta"}
 
     def _at(self, medium: float) -> int:
-        return int(round(medium * self.k / 5) * 5)
+        return int(medium * self.k / 5 + 0.5 + 1e-9) * 5  # halves go up, as in the game: $250 is $215 on Easy
 
     def base(self, kind: str) -> int | None:
         c = self.rows.get(kind, {}).get("base_cost_medium")
@@ -51,7 +53,7 @@ class Prices:
             want[p - 1] += 1
             u = ups.get((p, want[p - 1]))
             if u and u.get("cost_medium") and allowed(want):
-                out[p] = (u["name"], self._at(u["cost_medium"]))
+                out[p] = (u["name"], self._at(u["cost_medium"]) - self.off.get(u["name"], 0))
         return out
 
 

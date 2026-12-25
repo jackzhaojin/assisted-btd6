@@ -120,16 +120,21 @@ one in the lower middle, four pads near the corners. No obstacles to clear. Won 
 
 ## Ravine (expert)
 
-From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played yet. Places are pixels
-on the 1440x900 picture read off small videos: up to 100 px out, so trust the picture and the peek over them.
-- Two ways in at the top, four ways out, and the entrance alternates. **Even rounds enter at the top centre (570,40)**, odd rounds at the top right (1020,40).
-  Two lanes run at once. The middle bridge is used every round. All lanes are short. Read the arrows before each start.
-- The lanes end around the **bottom-left grass field**: put the damage there. (197,533) in the crook of the left junction, (357,608) upper field,
-  (554,641) right end of the field at the foot of the middle bridge, (620,758) between the two bottom trees.
-- Bridge walls and trees block sight and cannot be removed, so vines that ignore walls (Druid x-3-0) and Snipers up by the sword stone
-  (772,159) matter. A Sniper low on the field does not see the entrances. The river is too low for a Sub or a boat.
-- Danger rounds 24, 28, 36, 38 and 40 come in at the top centre. 33 (camo), 35, 37 and 39 at the top right.
-- **Round 40: a player with 200 lives and $4,296 unspent lost 189 of them to the MOAB.** Have a MOAB Assassin or Maim MOAB by round 36.
+Roads read off our own picture on 2026-12-25 (places are pixels on the 1440x900 picture); the rest is from research
+([the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), two Easy wins on video without Benjamin or Druids.
+- Two entrances at the top, three bridges over a river, four exits below. **The entrance alternates and every round uses two lanes at once.** Read the green arrows.
+  - Even rounds, top centre (540,40): lane A goes left (330,130), over the left bridge (210,280), out at the left edge, low (0,730): very short. Lane B goes
+    right (680,140), (740,220), over the middle bridge (640,390), down (590,620), out at the bottom (740,860).
+  - Odd rounds, top right (1040,40), splitting at (1050,190): lane C goes left (900,210), over the middle bridge, then left along (400,570) and (240,510), out at the left edge
+    (0,480). Lane D goes down (1070,330), over the right bridge (1010,590), round (900,790) and (640,730), out at the bottom left (250,860).
+- **Before the bridges everything is in the open and close together:** the grass at (930,330) lies between lanes C and D and next to the road onto the middle bridge
+  (740,220); the grass at (500,150), inside the top-centre fork, lies between lanes A and B.
+- **After the bridges, the big field at (270,650)** has lane C above it, lane A on its left and lane D below it: the last stretch of three of the four lanes.
+  Videos used its top corner (200,560) for a Dart or a Boomerang.
+- The stone walls of the bridges and the trees block sight and cannot be removed: a tower above the river sees little below it, and the other way round.
+  Things that ignore walls (Druid x-3-0 vines) are worth more here. Peek every Sniper. The river is too low for a Sub or a boat.
+- Danger rounds 24, 28, 36, 38 and 40 come in at the top centre (even), 33 (camo), 35, 37 and 39 at the top right (odd): camo sight is needed on both sides.
+- **Round 40: a player with 200 lives and $4,296 unspent lost 189 of them to the one MOAB.** It comes in at the top centre, and lane A is very short. Have blimp damage there by round 38.
 
 ## Flooded Valley (expert)
 

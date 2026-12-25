@@ -76,6 +76,15 @@ def test_board_names_towers_and_prices_the_next_upgrades():
     assert b.add("druid", 1, 1).name == "druid3"  # names are never reused
 
 
+def test_prices_are_the_ones_the_game_shows_on_this_account():
+    """Read off upgrade panels in play, 2026-11-02 to 2026-12-25."""
+    easy, medium = (Prices(TOWERS, d, ROOT / "memory/accounts/apple-arcade-plus/prices.json") for d in ("easy", "medium"))
+    price = lambda p, kind, tiers, path: p.next(Tower("t", kind, 0, 0, tiers))[path][1]
+    assert price(easy, "druid", [0, 0, 0], 2) == 215 and price(easy, "druid", [0, 1, 0], 2) == 200 and price(easy, "druid", [1, 3, 0], 1) == 725
+    assert price(easy, "sniper", [3, 2, 0], 1) == 4355 and price(medium, "sniper", [3, 2, 0], 1) == 5300
+    assert price(medium, "druid", [0, 1, 0], 2) == 250 and price(easy, "sub", [2, 0, 0], 3) == 385
+
+
 # -- the loop, on a simulated game ------------------------------------------------------------------
 
 
