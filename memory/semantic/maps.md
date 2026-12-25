@@ -65,6 +65,7 @@ Pixels on the 1440x900 picture; from our wins and research on 2026-12-25 ([the g
 - One lane in rounds 1 to 39: in at the left (0,462), straight along the belt (y 435 to 490), out at the right (1215,462), the single exit. Bloons ride the belt 50% faster than they walk.
 - **From round 40 blimps come another way: down the blue box chute at the top, x 775 to 875, onto the belt at (825,462), then right to the exit.** The MOAB never passes the left half and is on the road for
   only about six seconds. So the MOAB answer and the exit Spike Factory belong on the RIGHT side, about (900,359) and (1168,359).
+- The boxes over the chute slide away after round 38: that is the warning. A Sniper at (771,394) sees the whole belt and the chute (read off a picture, not tried).
 - The machines block sight: a Sniper at the top left was blind over most of the map. Attackers go right beside the belt. No water, nothing to remove.
 - Spots that worked: Benjamin (450,415), Dart (376,421), Druids (700,410), (534,520), (817,565), (221,566), Bomb (900,359), Spike Factory (1168,359).
 - **2026-11-03: won with only 28 lives left.** No MOAB was popped and $15,936 was unspent: there was no finished Bomb on the right when the MOAB came down the chute.
@@ -74,6 +75,7 @@ Pixels on the 1440x900 picture; from our wins and research on 2026-12-25 ([the g
 ## #Ouch (expert)
 - Places read off our own picture on 2026-12-25. Four short straight roads, like the sign #: two run left to right at y 316 and y 586, two run top to bottom at x 444
   and x 804. Bloons enter at the left and the top, leave at the right and the bottom. **All four are in use at once, every round** (the November note that the lane changes was wrong).
+- The MOAB of round 40 comes down the LEFT vertical road, in at (444,34) (seen in today's game): blimp damage belongs near the two left crossings.
 - They cross at (444,316), (804,316), (444,586) and (804,586), and **every bloon passes two of these crossings, all four round the pond**: x 500 to 755, y 370 to 540.
   A Sub near the middle of the pond (625,455) reaches all four crossings. It carried the November win (2-0-2 by round 8, 2-0-4 by round 21).
 - The rest is open stone with no walls: towers fit in all nine blocks between the roads. The four exits lie far apart, so guard the crossings, not the exits.
@@ -115,6 +117,7 @@ Pixels on the 1440x900 picture; from our two wins and research on 2026-12-25 ([t
 - **The MOAB of round 40 comes up the middle lane, in at (745,866)**, round the bottom middle room.
 - Spots: middle room, left of the doorway (476,395), (412,380), (411,493); right of it (699,480), (784,446), where an Ace runway fits; bottom middle room (571,699), (678,753), (544,712);
   upper right room (955,231), (1064,191), (1072,245); bottom left room (150,720), (269,619), (130,600); water only in the green pool x 992 to 1155, y 640 to 755: a Sub (1073,697) sees the lower right lane only.
+- An opening with one shooter per lane for about $835 (worked out, not tried): Benjamin (476,395) middle, the free Dart (157,723) left, a second Dart (1073,252) right.
 - Free spike traps on the outer lanes: tap the torch at (424,310) or (807,310); the engine may not be able to. Leave the statue alone.
 - Won twice on Easy: 87/200 and 126/200. Both times rounds 35 to 39 took 85 to 118 lives on lanes without camo or damage. **Camo on every lane by round 24, and the Sharp Shooter, third Druid and Bomb by round 33, not 37.**
 
