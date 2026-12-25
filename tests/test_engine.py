@@ -446,3 +446,11 @@ def test_a_tower_the_game_moved_back_is_found_by_its_outline():
     x, y, share = find_ghost(base, frame((937, 338)), mark, (898, 373))
     assert abs(x - 937) <= 1 and abs(y - 338) <= 1 and share > 0.8
     assert find_ghost(base, base, mark, (898, 373)) is None  # nothing there: do not guess
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_the_bonus_shield_is_read():
+    img = Image.new("RGB", (1440, 900), (90, 90, 90))
+    img.paste(Image.open(FIX / "hud_shield_15.png").convert("RGB"), (0, 0))  # Ravine, round 5, 2026-12-25
+    assert perceive.shield(img) == 15
+    assert perceive.shield(Image.new("RGB", (1440, 900), (90, 90, 90))) is None

@@ -458,6 +458,15 @@ def test_a_win_keeps_its_build_and_the_next_game_reads_it(tmp_path):
     assert "BUILDS THAT WON HERE" not in brief.standing(mem, tmp_path, "Dark Castle", "medium")
 
 
+def test_a_leak_into_the_bonus_shield_is_told():
+    w = World(rounds=3)
+    values = iter([25, 15, 25])
+    w.shield = lambda image: next(values)
+    p, mind, _, _ = play(w, starts_when_idle)
+    assert [h.get("shield_lost") for h in p.history] == [None, 10, None]
+    assert sum("shield fell from 25 to 15" in text for _, text, _ in mind.asked) == 1
+
+
 def test_the_player_remembers_its_moves_across_a_restart():
     w = World(rounds=3)
     replies = lambda text: ["place druid 560 300", "up druid1 2", "start"] if "no towers yet" in text else starts_when_idle(text)

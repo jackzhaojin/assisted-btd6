@@ -94,6 +94,18 @@ def hud(frame: Frame) -> Hud:
     return out
 
 
+def shield(image: Image.Image) -> int | None:
+    """The blue '+25' under the heart: bonus lives that take the first leaks and fill up again, so the life counter can
+    stand still while bloons get through. Read on its own from the 1440x900 picture; it gave a number on 520
+    of 528 saved pictures of 2026-12-25 and nothing on the rest."""
+    crop = image.convert("RGB").crop((30, 78, 104, 122)).resize((444, 264), Image.LANCZOS)
+    for t in ocr.read(crop):
+        m = re.search(r"(\d{1,2})$", t.text.strip().upper().replace("O", "0"))
+        if m and int(m[1]) <= 50:
+            return int(m[1])
+    return None
+
+
 def glyphs(frame: Frame, x0: float, x1: float, y0: float, y1: float) -> list[tuple[float, float]]:
     """The HUD's white digits between x0 and x1 (game points) in the band y0..y1, one (start, end)
     per glyph. The digits are pure white with a black outline, so each is a run of columns holding

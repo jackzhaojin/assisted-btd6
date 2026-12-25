@@ -56,7 +56,13 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
 - Spots that worked twice (game points): Ben (450,415) and the free Dart (376,421) above the belt, Druids (700,410) above and (534,520), (817,565) below the belt, Spike Factory (1168,359) at the exit, Bomb (900,359). 2026-11-08: 200/200 with no life lost, round by round. Episode 2026-11-08-5030.
 
 ## #Ouch (expert)
-- Monkey Sub in the middle of the central pond reaches all four roads. Spike Factory where two exit roads meet (bottom-right block).
+- Places read off our own picture on 2026-12-25. Four short straight roads, like the sign #: two run left to right at y 316 and y 586, two run top to bottom at x 444
+  and x 804. Bloons enter at the left and the top, leave at the right and the bottom. **Round 1 used all four at once;** the November notes say the lane changes from round to round, so read the arrows.
+- They cross at (444,316), (804,316), (444,586) and (804,586), and **every bloon passes two of these crossings, all four round the pond**: x 500 to 755, y 370 to 540.
+  A Sub near the middle of the pond (625,455) reaches all four crossings. It carried the November win (2-0-2 by round 8, 2-0-4 by round 21).
+- The rest is open stone with no walls: towers fit in all nine blocks between the roads. The four exits lie far apart, so guard the crossings, not the exits.
+  The lower-right crossing is the last one for two of the roads: the November win had its Spike Factory there (block at about (900,680)).
+- Won 200/200 on Easy (2026-11-02) with five towers besides Benjamin: that Sub, a Dart 2-0-4, a Sniper 2-3-0 and the Spike Factory 3-0-2.
 
 ## Infernal (expert)
 

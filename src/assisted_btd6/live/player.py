@@ -72,6 +72,8 @@ class Player:
         self.cash: int | None = None
         self.history: list[dict] = []  # one entry per finished round
         self.moves: list[dict] = []  # every tower placed, upgraded or sold, with the round it was for
+        self.shield: int | None = None  # bonus lives, read once a round; they fall before the lives do
+        self._view: Any = None  # the picture of the last sight
         self.board_view: Any = None  # the last picture between rounds: the whole build, no bloons in front
         self.end_view: Any = None  # the picture the game ended on
         self._phase = ""  # idle or running, as last seen
@@ -146,12 +148,24 @@ class Player:
             return
         start = self._round_start_lives if self._round_start_lives is not None else self.lives
         rec = {"round": n, "lives": self.lives, "cash": self.cash, "lost": max(0, (start or 0) - (self.lives or 0)), "towers": len(self.board.towers)}
+        self._look_at_shield(rec)
         self.history.append(rec)
         self._round_start_lives = self.lives
-        self.news.append(f"Round {n} is over" + (f", {rec['lost']} lives lost in it." if rec["lost"] else ", nothing leaked."))
+        self.news.append(f"Round {n} is over" + (f", {rec['lost']} lives lost in it." if rec["lost"] else ", no lives lost."))
         self.log("round", rec)
         if self.ride is not None:
             self.log("ride", {"step": self.ride.step, "on": {n: v[0] for n, v in self.ride.on.items()}})
+
+    def _look_at_shield(self, rec: dict) -> None:
+        """Bonus lives take the first leaks, so a round can leak without a life lost. Say so."""
+        read = getattr(self.hands, "shield", None)
+        now = read(self._view) if read and self._view is not None else None
+        if now is None:
+            return
+        if self.shield is not None and now < self.shield:
+            rec["shield_lost"] = self.shield - now
+            self.news.append(f"The bonus shield fell from {self.shield} to {now} in round {rec['round']}: bloons got through, though no life may be lost yet.")
+        self.shield = now
 
     # -- asking ---------------------------------------------------------------
 
@@ -223,7 +237,7 @@ class Player:
     def _handover(self, why: str) -> str:
         lost = [f"R{h['round']} lost {h['lost']}" for h in self.history if h["lost"]]
         return (f"This is a fresh conversation in the middle of the game ({why}). You are the same player. So far: {len(self.history)} rounds played, "
-                f"lives {self.lives}. {'Leaks: ' + ', '.join(lost) + '.' if lost else 'Nothing has leaked.'} "
+                f"lives {self.lives}. {'Leaks: ' + ', '.join(lost) + '.' if lost else 'No lives lost.'} "
                 f"{'Your plan was: ' + self.plan if self.plan else 'You had no written plan.'}")
 
     def _renew(self, why: str) -> None:
@@ -404,6 +418,7 @@ class Player:
         if s.screen != "ingame":
             return self._away(s)
         self._off_since = None
+        self._view = s.image
         self._notice(s)
         if self.ride is not None and s.image is not None:
             self.ride.see(s.image, self.board.towers, self.started)

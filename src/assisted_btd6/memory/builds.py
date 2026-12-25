@@ -32,8 +32,9 @@ class Builds:
         while (self.dir / f"{name}.md").exists():
             name, n = f"{stem}-{n}", n + 1
         lost = ", ".join(f"R{h['round']} {h['lost']}" for h in history if h.get("lost")) or "none"
+        dents = ", ".join(f"R{h['round']} {h['shield_lost']}" for h in history if h.get("shield_lost"))
         out = [f"# {map_name}, {difficulty}: won with {lives if lives is not None else '?'} lives on {day}", "",
-               f"Lives lost by round: {lost}. Game version {version or 'unknown'}. Episode {episode}.", "",
+               f"Lives lost by round: {lost}. {'Taken by the bonus shield: ' + dents + '. ' if dents else ''}Game version {version or 'unknown'}. Episode {episode}.", "",
                "What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):"]
         out += [f"- R{r}: {'; '.join(what)}" for r, what in _by_round(moves)]
         out += ["", "The board at the end:", *(f"- {line}" for line in board.splitlines())]

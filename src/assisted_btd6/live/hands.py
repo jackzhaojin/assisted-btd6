@@ -42,6 +42,10 @@ class EngineHands:
             return Sight(scr, "unknown", Hud(), f.image, f.t)
         return Sight(scr, perceive.play_state(f), perceive.hud(f), f.image, f.t)
 
+    def shield(self, image: Image.Image) -> int | None:
+        """The bonus lives that take the first leaks."""
+        return perceive.shield(image)
+
     def _through(self, act) -> Result:
         """Carry an action out. When a person is using the computer, wait for them to finish, bring the
         game back to the front and try once more. Any other block is reported, never worked around."""
