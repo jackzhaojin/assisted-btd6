@@ -59,10 +59,22 @@ class LessonStore:
         self.jsonl = jsonl
         self.markdown = markdown
         self.items: list[Lesson] = []
-        if jsonl.exists():
-            for line in jsonl.read_text().splitlines():
-                if line.strip():
-                    self.items.append(Lesson(**json.loads(line)))
+        self._load()
+
+    def _load(self) -> None:
+        """Read the file again. Every change starts with this: a live player holds its store open for a whole game, and wrote
+        back an old copy over a correction made meanwhile (2026-12-25). Lessons already handed out are updated in place."""
+        if not self.jsonl.exists():
+            return
+        known = {l.id: l for l in self.items}
+        self.items = []
+        for line in self.jsonl.read_text().splitlines():
+            if line.strip():
+                now = Lesson(**json.loads(line))
+                held = known.get(now.id)
+                if held is not None:
+                    vars(held).update(vars(now))
+                self.items.append(held or now)
 
     def _save(self) -> None:
         self.jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -75,6 +87,7 @@ class LessonStore:
     def add(self, text: str, scope: str, kind: str, evidence: str | None = None, game: str | None = None,
             version: str | None = None) -> tuple[Lesson, bool]:
         """Store a lesson, or count it as confirmed if the same lesson is already known."""
+        self._load()
         text, scope = text.strip(), scope.strip().lower() or "general"
         kind = kind if kind in KINDS else "fact"
         now = datetime.now().isoformat(timespec="seconds")
@@ -102,6 +115,7 @@ class LessonStore:
         return lesson, True
 
     def judge(self, lesson_id: str, confirmed: bool, note: str = "") -> Lesson | None:
+        self._load()
         l = self.get(lesson_id)
         if not l:
             return None
@@ -116,6 +130,7 @@ class LessonStore:
         return l
 
     def rewrite(self, lesson_id: str, text: str) -> Lesson | None:
+        self._load()
         l = self.get(lesson_id)
         if l:
             l.notes.append(f"was: {l.text}")
@@ -124,6 +139,7 @@ class LessonStore:
         return l
 
     def retire(self, lesson_id: str, reason: str) -> Lesson | None:
+        self._load()
         l = self.get(lesson_id)
         if l:
             l.retired = True

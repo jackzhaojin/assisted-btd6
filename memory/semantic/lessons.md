@@ -133,6 +133,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L227] (fact, general, +0/-0, seen 2026-12-25, 58.2) If a look reports a huge life loss but the life counter has not changed, treat it as a misread and keep to the plan.
 - [L235] (fact, general, +0/-0, seen 2026-12-25, 58.2) Setting wake cash to the exact price of the next named upgrade worked in every round from 31 to 39: each big upgrade was bought in the middle of a round, as soon as it was affordable.
 - [L243] (fact, general, +0/-0, seen 2026-12-25, 58.2) On Easy with Benjamin, rounds 36, 37 and 38 each brought in about $1,200 to $1,600, enough for roughly one $1,745 to $1,870 upgrade per round when some cash is carried over.
+- [L247] (fact, general, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-1 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB.
 
 ## map:bloody-puddles
 
@@ -212,6 +213,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L163] (fact, map:sanctuary, +0/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Sanctuary's pillars move during rounds (about 8 px/s at x3) and stand still between rounds when Auto Start is off; towers ride them. Place with `btd6e plat` (finds the pillar by colour and leads its motion), and take a fresh look before every upgrade, because a click at an old position finds no tower.
 - [L203] (fact, map:sanctuary, +0/-0, seen 2026-12-25, 58.2) Easy was won 200/200 with no leaks by Druids 2-3-0 on the lower left, lower middle and lower right pillars, Snipers 2-3-0 (lower middle), 3-2-0 (upper right) and 3-0-2 (lower right), a Dart 0-2-4 on the upper left and Benjamin on the upper right.
 - [L204] (fact, map:sanctuary, +0/-0, seen 2026-12-25, 58.2) Two camo Snipers and a 0-2-3 Dart in place before round 33 held the camo rounds 33, 36 and 37 without a leak.
+- [L244] (fact, map:sanctuary, +0/-0, seen 2026-12-25, 58.2) The core of three Druids 2-3-0 on the lower pillars, camo Snipers and a camo Dart on the upper left won Easy 200/200 again, with no leaks in rounds 28 to 40.
+- [L245] (fact, map:sanctuary, +0/-0, seen 2026-12-25, 58.2) The camo of round 33 did not leak with Snipers at 1-3-0 (lower middle) and 1-2-0 (upper right) plus a Dart 0-2-3 on the upper left.
 
 ## map:spa-pits
 
@@ -316,6 +319,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L205] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-2 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB.
 - [L226] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) On Easy the top path cost $300, $1,105 and $1,870 for tiers 1 to 3, and Maim MOAB showed $4,355 after that. The round 40 MOAB did not leak without it, with a 3-2-0 Sniper and two 0-2-4 Darts on the board.
 - [L242] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) On Easy a Sniper bought for $200 before round 28 reached 3-2-0 before round 37 for about $4,060 in total, with four $725 Druid upgrades and a $490 Dart upgrade bought in between.
+- [L246] (fact, tower:sniper, +0/-0, seen 2026-12-25, 58.2) On Easy the top path of a new Sniper costs $3,575 in all: $300 to place, then $300, $1,105 and $1,870. One placed before round 38 was 3-0-0 by the end of round 39.
 
 ## tower:spike
 
