@@ -425,7 +425,8 @@ class Player:
         before, self._seen_cash = self._seen_cash, self.cash
         if self._pay[0] != (self.round, self._phase):
             self._pay = ((self.round, self._phase), self.clock())
-        settled = self.clock() - self._pay[1] > self.pace.payday
+        # Right after a burst the cash still reads as before for a moment: that was once taken for a gift, and pouring stopped (2026-12-25).
+        settled = self.clock() - self._pay[1] > self.pace.payday and self.clock() - self._poured_at > 3 * self.pace.pour
         if settled and before is not None and self.cash - before >= (50 if self._phase == "idle" else self.pace.lump):
             self.pouring = None
             self.news.append(f"Your partner seems to have sent you cash; you have ${self.cash:,}. Pouring has stopped, so that you can use it.")

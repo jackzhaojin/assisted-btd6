@@ -7,6 +7,7 @@ upgrade panel's live price beats any number here. For depth `recall` a tower by 
 
 ## Jack's rules (his coaching, 2026-11-02 unless another date is given)
 
+- **Pops inside a Monkey Town, Monkey City or Monkeyopolis pay more** (2026-12-25): when there is such a Village (bottom path 3 or higher), yours or a partner's, put the towers that do the damage inside its circle.
 - **Every dollar has a purpose.** Farm early, or spend toward a named goal: the next tier of the carry, the next gap (camo, lead, ceramics, MOAB), a new
   tower inside a buff circle. Never carry more than about 5,000 unspent into rounds 25+: idle cash was common to every early loss, and Medium wins ended with
   $19k to $36k because every tower was at its crosspath cap. Decide by round 30 what late cash will buy (more towers in the hex, a second Village, a

@@ -67,7 +67,9 @@ Sources (retrieved 2026-11-01):
 ### Emojis on the agent's account (seen 2026-12-25)
 The speech bubble tab holds 30, three in a row, and scrolls. `say NAME`: fine more hi / ready well-done good-job / thanks sorry slow / afk gg freeplay / stop yes cool / think laugh happy / giggle dizzy cry /
 camo lead ceramic / moab weapons money / farm dj benjamin. The bubble stands on the map beside a P2 sign for a few seconds. Agreed so far: `money` = I just sent you cash; `camo` `lead` `ceramic` `moab` = coming in a round or two;
-`sorry` = I cannot. Jack on the first camo warning: "very good warning"; and he likes the positive ones. The agent cannot read Jack's emojis yet.
+`sorry` = I cannot. Jack on the first camo warning: "very good warning"; and he likes the positive ones. The agent sees Jack's emojis since that evening
+(a bubble above the red P1 sign). **What Jack's mean** (proposed that evening, in use since the second game): `weapons` = stop pouring and build defense where it is weakest; `camo` `lead` `moab` = build against that; `farm` = build a farm;
+`money` or `more` = send everything again; `stop` = stop building, only send money; `fine` = carry on; `thanks` `hi` `gg` = one back.
 
 ### Perks (seen 2026-12-25)
 What the agent's account has is in [perks.md](../accounts/apple-arcade-plus/perks.md), which every player reads. In co-op the two players' perks add up. A tap on a perk may switch it off.
