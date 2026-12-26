@@ -114,6 +114,22 @@ class EngineHands:
                 coop.close_panel(self.eng)
         return self._through(go)
 
+    def pour(self, keep: int) -> Result:
+        """Tap the partner's send button; the panel stays open for the next time."""
+        return self._through(lambda: coop.pour(self.eng, keep))
+
+    def shut_panel(self) -> Result:
+        return self._through(lambda: Result("verified" if coop.close_panel(self.eng) else "failed", "co-op panel closed"))
+
+    def say(self, name: str) -> Result:
+        """Show the co-op partner an emoji."""
+        def go() -> Result:
+            try:
+                return coop.say(self.eng, name)
+            finally:
+                coop.close_panel(self.eng)
+        return self._through(go)
+
     def start(self) -> Result:
         def go() -> Result:
             f = self.eng.look()

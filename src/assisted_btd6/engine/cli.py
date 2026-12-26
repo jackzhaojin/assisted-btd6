@@ -76,6 +76,7 @@ def parser() -> argparse.ArgumentParser:
     sub.add_parser("look")
     sub.add_parser("front")
     sub.add_parser("status")
+    p = sub.add_parser("say", help="co-op: show the partner an emoji"); p.add_argument("name")
     p = sub.add_parser("code", help="co-op: type a match code into the Join Match screen; does not press GO"); p.add_argument("text")
     sub.add_parser("startup", help="before the first game: past the title, open the daily present, check which monkey is being unlocked")
     p = sub.add_parser("tap"); p.add_argument("label"); p.add_argument("--nth", type=int, default=0); p.add_argument("--contains", action="store_true")
@@ -224,6 +225,10 @@ def run(eng, args) -> dict:
             return result
         if args.cmd == "front":
             result["how"] = eng.front()
+        elif args.cmd == "say":
+            from . import coop
+
+            result["result"] = coop.say(eng, args.name).as_dict()
         elif args.cmd == "code":
             from . import coop
 

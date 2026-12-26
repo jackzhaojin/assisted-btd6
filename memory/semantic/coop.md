@@ -28,6 +28,8 @@ Sources (retrieved 2026-11-01):
   - **The end screens of co-op have Freeplay, Restart and Continue buttons** (notes 30.0, February 2022: a timer was added to them). After a loss, Restart may keep the group together on the same map; a wiki summary says that
     only those who press it move on [low]. By another wiki summary there is no Restart from the pause menu in co-op [medium]. Continue costs Monkey Money: the agent never presses it (rule 3).
   - Whether a code works twice: no source.
+  - **Tried by us on 2026-12-25, BTD6+ on the Mac with the normal game on Jack's iPad, both on one wifi:** Join Match listed Jack's lobby by name with a GO! button, no code typed. After a defeat the host pressed Restart
+    and both were back on the same map in the same game; the guest only gets a notice "Game restarted" with OK (718,608). So a lost game needs no new lobby. After a victory: not seen yet.
 - Community etiquette (Steam 2024): host waits for everyone to pick a hero; avoid powers and Insta Monkeys.
 
 ## Map split
@@ -55,9 +57,23 @@ Sources (retrieved 2026-11-01):
 - Achievement "Monkey Philanthropist": give $1,000,000 in total across co-op games.
 - Unverified community claim: Monkey Knowledge activated by any player applies to everyone; hero XP is split between the heroes on screen.
 
+### Seen in our own games (2026-12-25, Infernal on Impoppable)
+- Two players on Fast Track started at round 29 with $3,650 each. The hero placed first comes with levels; sold and placed again he starts at level 1 and costs more.
+- The send button gives 20% from $500 up, $100 from $499 to $100, and the whole rest below $100 (nine presses in a row, both wallets read). It takes quick taps: 13 in under two seconds emptied $2,715.
+- The panel opens on the tab that was used last. After an emoji it shuts by itself.
+- The other wallet follows about a second later; so does our own cash after buying something.
+- The map split of Infernal is one shared zone (the four-coloured "A"): both may build everywhere.
+
+### Emojis on the agent's account (seen 2026-12-25)
+The speech bubble tab holds 30, three in a row, and scrolls. `say NAME`: fine more hi / ready well-done good-job / thanks sorry slow / afk gg freeplay / stop yes cool / think laugh happy / giggle dizzy cry /
+camo lead ceramic / moab weapons money / farm dj benjamin. The bubble stands on the map beside a P2 sign for a few seconds. Agreed so far: `money` = I just sent you cash; `camo` `lead` `ceramic` `moab` = coming in a round or two;
+`sorry` = I cannot. Jack on the first camo warning: "very good warning". The agent cannot read Jack's emojis yet.
+
 ## Ways to play together (Jack, 2026-12-25)
 
 Jack plays on the main account; the agent joins from its own. Four ways, from easy to hard:
+
+**Auto Start stays off on the agent's side in every co-op game** (Jack: so that he can switch his own off when he needs to). Jack starts the rounds.
 
 1. **Bank:** place Benjamin and nothing else. By the wiki notes above, Benjamin's income goes only to his owner, so this only helps Jack if the cash is sent on (not checked in play).
 2. **Farmer:** Jack sends cash, the agent turns it into Marketplaces and sends the income back.
@@ -66,6 +82,8 @@ Jack plays on the main account; the agent joins from its own. Four ways, from ea
 
 - **Sending cash is one of the strongest tools in co-op**, because cash can multiply in farms. Not in CHIMPS (Jack).
 - Jack wants to talk with emojis in the game, both ways. Some emojis are bought with Trophies; Jack buys those, never the agent.
+  On 2026-12-25 Jack bought some for the agent's account, and gave it a picture (green monkey with a jungle hat) and a banner of its own, so that he finds it at once. His plan for the first game:
+  the agent hands over all its money, opens the emoji menu, learns which emojis it has, and then talks to him with them.
 - The co-op panel (picture of 2026-11-02): a coins tab (each partner's cash, a send button, Request $) and a speech bubble tab beside it, which should hold the emojis (not opened yet).
 - A round sign with a letter shows whose ground it is. On Tricky Tracks one four-coloured "A" stood in the middle: most likely everyone may build everywhere (read off a picture, not tried).
 - One press sends 20%: three presses hand over 49% of the cash, five 67%, ten 89%.

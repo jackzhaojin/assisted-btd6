@@ -7,6 +7,7 @@ import re
 from dataclasses import dataclass, field
 
 from ..engine.actions import TOWERS
+from ..engine.coop import EMOJIS
 
 PLACEABLE = set(TOWERS) | {"hero"}
 ALIASES = {"ben": "hero", "benjamin": "hero", "spactory": "spike", "boat": "buccaneer", "alch": "alchemist", "engi": "engineer",
@@ -27,6 +28,8 @@ VERBS = {
     "wait": "wait                   nothing to do now",
     "collect": "collect NAME NAME      rest the mouse on these farms and keep moving it a little, so their bananas come to you; collect off stops",
     "share": "share above CASH       after every round send your partner what you have above CASH, until you write share off",
+    "pour": "pour above CASH        keep tapping the send button all the time, also during rounds, down to CASH; it stops by itself when your partner sends you money; pour off stops it",
+    "say": "say EMOJI              show your partner one emoji: fine more hi ready well-done good-job thanks sorry slow gg stop yes cool think laugh happy giggle dizzy cry camo lead ceramic moab weapons money farm dj benjamin",
     "send": "send N keep CASH       press the button that gives your partner a fifth of your cash, N times, never going below CASH",
 }
 
@@ -116,11 +119,15 @@ def _parse(line: str) -> Order | None:
         if all(re.fullmatch(r"farm\d+", p) for p in low):
             return Order("collect", raw, text=" ".join(dict.fromkeys(low)))
         raise Unclear("collect needs farms by name, for example collect farm1 farm2, or collect off")
-    if v == "share":
+    if v in ("share", "pour"):
         m = re.fullmatch(r"(?:above|over)\s+\$?(\d[\d,]*)|off", " ".join(low))
         if not m:
-            raise Unclear("share should be: share above CASH, or share off")
-        return Order("share", raw, n=1 if m[1] else 0, keep=int((m[1] or "0").replace(",", "")))
+            raise Unclear(f"{v} should be: {v} above CASH, or {v} off")
+        return Order(v, raw, n=1 if m[1] else 0, keep=int((m[1] or "0").replace(",", "")))
+    if v == "say" and len(low) == 1:
+        if low[0] not in EMOJIS:
+            raise Unclear(f"no emoji '{low[0]}'. There are: {' '.join(EMOJIS)}")
+        return Order("say", raw, text=low[0])
     if v == "send":
         m = re.fullmatch(r"(\d{1,2})(?:\s*x)?(?:\s+keep\s+\$?(\d[\d,]*))?", " ".join(p.lower() for p in w[1:]))
         if not m or not 1 <= int(m[1]) <= 12:

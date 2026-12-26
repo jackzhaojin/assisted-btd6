@@ -23,9 +23,17 @@ from .gate import Blocked
 COOP_BUTTON = (1173, 198)
 PANEL_X = (900, 1235)
 CLOSE_X = (928, 168)
+COINS_TAB, TALK_TAB = (1037, 139), (1160, 139)
 CODE_FIELD = (638, 513)
 GO = (952, 510)
-MONEY = re.compile(r"^\$\s*[\d,\.]+$")
+# The emojis on the agent's account (Jack bought them; seen 2026-12-25): name -> x, y, and whether that is with the list at its top.
+# The list has ten rows of three; a drag takes it from the top to the end.
+_ROWS = [(y, True) for y in (217, 307, 397, 487, 577)] + [(y, False) for y in (268, 358, 448, 538, 628)]
+EMOJIS = {n: (x, y, top) for (y, top), names in zip(_ROWS, (
+    ("fine", "more", "hi"), ("ready", "well-done", "good-job"), ("thanks", "sorry", "slow"), ("afk", "gg", "freeplay"), ("stop", "yes", "cool"),
+    ("think", "laugh", "happy"), ("giggle", "dizzy", "cry"), ("camo", "lead", "ceramic"), ("moab", "weapons", "money"), ("farm", "dj", "benjamin")))
+    for x, n in zip((987, 1077, 1167), names)}
+MONEY = re.compile(r"^(?:[^0-9A-Za-z\s]|S)\s*(?:\d[\d,\.]*|[Oo])$")  # the $ is now and then read as a dot, a section sign or an S
 
 
 @dataclass
@@ -58,16 +66,43 @@ def partners(frame: Frame) -> list[Partner]:
     return out
 
 
-def open_panel(eng: Engine) -> Frame:
+def panel_shown(frame: Frame) -> bool:
+    """Is the co-op panel up, on either tab? Its orange X stands at its top left corner."""
+    box = frame.rgb[152:186, 910:946].astype(int)
+    return int(((box[:, :, 0] > 190) & (box[:, :, 1] > 50) & (box[:, :, 1] < 140) & (box[:, :, 2] < 90)).sum()) > 350
+
+
+def _open(eng: Engine) -> Frame:
     f = eng.look()
     _ingame(f)
-    if panel_open(f):
+    if panel_open(f) or panel_shown(f):
         return f
     eng.click(*COOP_BUTTON, planned=f.game)
     time.sleep(0.6)
-    g = eng.look()
+    return eng.look()
+
+
+def open_panel(eng: Engine) -> Frame:
+    """The panel on its coins tab. It opens on the tab that was used last (seen 2026-12-25)."""
+    g = _open(eng)
+    if not panel_open(g) and panel_shown(g):
+        eng.click(*COINS_TAB, planned=g.game)
+        time.sleep(0.5)
+        g = eng.look()
     if not panel_open(g):
         raise Blocked("The co-op cash panel did not open (not a co-op game, or the button moved). Open it once by hand.", "coop")
+    return g
+
+
+def open_talk(eng: Engine) -> Frame:
+    """The panel on its speech bubble tab: the emojis this account owns."""
+    g = _open(eng)
+    if panel_open(g):
+        eng.click(*TALK_TAB, planned=g.game)
+        time.sleep(0.5)
+        g = eng.look()
+    if panel_open(g) or not panel_shown(g):
+        raise Blocked("The emoji tab did not open.", "coop")
     return g
 
 
@@ -119,11 +154,63 @@ def enter_code(eng: Engine, code: str) -> Result:
 def close_panel(eng: Engine) -> bool:
     """Shut the panel with its X if it is open. True when it is shut afterwards."""
     f = eng.look()
-    if not panel_open(f):
+    if not panel_open(f) and not panel_shown(f):
         return True
     eng.click(*CLOSE_X, planned=f.game)
     time.sleep(0.5)
-    return not panel_open(eng.look())
+    g = eng.look()
+    return not panel_open(g) and not panel_shown(g)
+
+
+def _at_top(frame: Frame) -> bool:
+    """Is the emoji list scrolled to its top? Then the red stop sign is whole, in the fifth row."""
+    box = frame.rgb[550:606, 958:1016].astype(int)
+    return int(((box[:, :, 0] > 170) & (box[:, :, 1] < 70) & (box[:, :, 2] < 70)).sum()) > 400
+
+
+def say(eng: Engine, name: str) -> Result:
+    """Show the partner one emoji. The panel shuts by itself after it, and the bubble stands on the map for a few seconds."""
+    if name not in EMOJIS:
+        return Result("failed", f"No emoji called '{name}'. There are: {', '.join(EMOJIS)}.")
+    col, row, top = EMOJIS[name]
+    f = open_talk(eng)
+    for _ in range(2):
+        if _at_top(f) == top:
+            break
+        eng.drag((1032, 300), (1032, 655)) if top else eng.drag((1032, 655), (1032, 300))
+        time.sleep(0.7)
+        f = eng.look()
+    if not panel_shown(f) or _at_top(f) != top:
+        close_panel(eng)
+        return Result("failed", "The emoji list did not scroll to the right place; nothing was sent.")
+    eng.click(col, row, planned=f.game)
+    time.sleep(0.4)
+    g = eng.look()
+    return Result("unknown", "Pressed, but the panel is still open.") if panel_shown(g) else Result("verified", f"said {name}")
+
+
+def presses_for(cash: int, keep: int = 0, most: int = 15) -> int:
+    """How many presses of the send button bring `cash` down to `keep`: a fifth each from $500 up, then $100 each, then the rest."""
+    n = 0
+    while n < most and cash > keep:
+        one = cash // 5 if cash >= 500 else min(cash, 100)
+        if one <= 0 or cash - one < keep:
+            break
+        cash, n = cash - one, n + 1
+    return n
+
+
+def pour(eng: Engine, keep: int = 0) -> Result:
+    """Tap the send button until own cash is down to `keep`, and leave the panel open for the next time. Jack, 2026-12-25:
+    spam it like a person, about every 100 ms. Not checked press by press; the next reading of the cash shows what is left."""
+    f = open_panel(eng)
+    rows, cash = partners(f), _cash(f)
+    if len(rows) != 1 or rows[0].send_at is None:
+        return Result("failed", "The send button could not be read." if len(rows) < 2 else "There are several partners; use send.")
+    n = presses_for(cash, keep) if cash is not None else 0 if keep else 3  # unread: a few taps do no harm when all of it goes
+    if n:
+        eng.presses(*rows[0].send_at, times=n, planned=f.game)
+    return Result("verified", f"tapped {n} times", {"cash": cash, "presses": n})
 
 
 def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int = 0) -> Result:
@@ -138,11 +225,15 @@ def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int
     row = next((r for r in rows if partner is None or partner.lower() in r.name.lower()), None)
     if row is None:
         return Result("failed", f"No partner called '{partner}' in the panel ({', '.join(r.name for r in rows)}).")
-    sent, log = 0, []
+    sent, log, name, alone = 0, [], row.name, len(rows) == 1
     for _ in range(times):
-        f = eng.look()
-        rows = partners(f)
-        row = next((r for r in rows if r.name == row.name), None)
+        for _ in range(4):  # the button's amount blinks through a change and is misread now and then
+            f = open_panel(eng)  # it can be closed again after a press (first live game, 2026-12-25)
+            rows = partners(f)
+            row = next((r for r in rows if r.name == name), rows[0] if alone and len(rows) == 1 else None)
+            if row is not None and row.send_at is not None and row.send_amount:
+                break
+            time.sleep(0.25)
         mine = _cash(f)
         if row is None or row.send_at is None or not row.send_amount:
             break
@@ -154,7 +245,7 @@ def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int
         time.sleep(0.8)  # co-op actions sync with a short delay
         g = eng.look()
         after_rows = partners(g)
-        after_partner = next((r.cash for r in after_rows if r.name == row.name), None)
+        after_partner = next((r.cash for r in after_rows if r.name == name or alone), None)
         after_mine = _cash(g)
         dropped = mine is not None and after_mine is not None and after_mine < mine
         rose = before_partner is not None and after_partner is not None and after_partner > before_partner
@@ -164,7 +255,7 @@ def send_cash(eng: Engine, times: int = 1, partner: str | None = None, keep: int
         else:
             log.append(f"press did not move either wallet (mine {mine} -> {after_mine})")
             break
-    ev = {"partner": row.name if row else None, "presses": log, "sent": sent}
+    ev = {"partner": name, "presses": log, "sent": sent}
     if sent:
-        return Result("verified", f"Sent ${sent} to {row.name} in {len([l for l in log if l.startswith('sent')])} press(es).", ev)
+        return Result("verified", f"Sent ${sent} to {name} in {len([l for l in log if l.startswith('sent')])} press(es).", ev)
     return Result("failed", "No cash was sent.", ev)

@@ -76,7 +76,7 @@ def hud(frame: Frame) -> Hud:
     out = Hud()
     for t in found:
         s = t.text.strip()
-        m = re.fullmatch(r"\$\s*([\d,\.]+)", s)
+        m = re.fullmatch(r"\$\s*([\d,\.]+)", "$0" if re.fullmatch(r"[^\w\s]\s*[Oo0]", s) else s)  # an empty wallet reads as a letter
         if m and out.cash is None:
             out.cash = cash_text(m.group(1))
             continue
@@ -175,6 +175,8 @@ def _lives(frame: Frame, t: Text, n: int, cash_x: float) -> int | None:
     while hi + 1 < len(runs) and runs[hi + 1][0] - runs[hi][1] <= 0.35 * h:
         hi += 1
     drawn = runs[lo:hi + 1]
+    if len(drawn) == 1 and n >= 10:  # Impoppable's lone 1 beside the heart came back as 50 (2026-12-25)
+        return 1 if drawn[0][1] - drawn[0][0] < 0.5 * h else None
     if len(drawn) <= len(str(n)):
         return n
     crop = np.asarray(frame.crop(drawn[0][0] - 1, t.y0 - 0.1 * h, drawn[-1][1] + 1, t.y1 + 0.1 * h, hires=True)).astype(int)

@@ -33,6 +33,9 @@ class Pace:
     auto: float = 6.0  # seconds between presses of the abilities on auto
     collect: float = 2.0  # seconds between two moves of the mouse over farms; bananas rot after about 15
     partner: float = 12.0  # seconds between questions while a partner takes their time before a round
+    pour: float = 1.5  # seconds between two bursts on the send button
+    payday: float = 8.0  # after a round ends or starts, cash may still be that round's income
+    lump: int = 600  # so much at once in the middle of a round is a gift, not pops
     cut_after: float = 1.2  # an answer slower than this is cut off by bad news
     stall: float = 25.0  # an answer slower than this is cut off anyway
     renew_context: int = 150_000  # tokens after which a fresh conversation is started, between rounds
@@ -66,6 +69,9 @@ class Player:
         self._farm_at, self._farm_step = -1e9, 0
         self._idle_since = -1e9
         self.share: int | None = None  # after every round, pass on what is above this
+        self.pouring: int | None = None  # the same all the time, also during rounds
+        self._poured_at, self._seen_cash = -1e9, None
+        self._pay = (None, -1e9)  # the round and phase last seen, and since when
         self._shared = 0  # the last round after which that was done
         self.held = False  # the person asked for a pause
         self._still: int | None = None  # own cash between rounds, when nothing of ours is moving it
@@ -334,6 +340,8 @@ class Player:
             return
         self.stats["orders"] += 1
         t0 = self.clock()
+        if self.pouring is not None and o.verb in ("place", "peek", "up", "sell") and not self.watch_only:
+            self.hands.shut_panel()  # it covers a corner of the map
         if self.watch_only and o.verb not in ("plan", "wait", "wake", "auto"):
             r = Result("verified", "watch only, not carried out")
         else:
@@ -395,9 +403,42 @@ class Player:
         self.stats["sent"] = self.stats.get("sent", 0) + int(r.evidence.get("sent") or 0)
         return r
 
+    def _say(self, o: Order) -> Result:
+        return self.hands.say(o.text)
+
     def _share(self, o: Order) -> Result:
         self.share = o.keep if o.n else None
         return Result("verified", f"after every round what is above ${o.keep:,} goes to your partner" if o.n else "sharing is off")
+
+    def _pour(self, o: Order) -> Result:
+        self.pouring, self.share = (o.keep, None) if o.n else (None, self.share)
+        if not o.n and not self.watch_only:
+            self.hands.shut_panel()
+        return Result("verified", f"everything above ${o.keep:,} goes to your partner as it comes in" if o.n else "pouring is off")
+
+    def _keep_pouring(self) -> None:
+        """Carry out the standing order to pour. Cash that arrives between rounds after the round's own income, or a big lump
+        during one, is the partner's: then it stops, because they want it used here."""
+        if self.pouring is None or self.watch_only or self.cash is None:
+            return
+        before, self._seen_cash = self._seen_cash, self.cash
+        if self._pay[0] != (self.round, self._phase):
+            self._pay = ((self.round, self._phase), self.clock())
+        settled = self.clock() - self._pay[1] > self.pace.payday
+        if settled and before is not None and self.cash - before >= (50 if self._phase == "idle" else self.pace.lump):
+            self.pouring = None
+            self.news.append(f"Your partner seems to have sent you cash; you have ${self.cash:,}. Pouring has stopped, so that you can use it.")
+            self.log("gift", {"cash": self.cash, "before": before})
+            self._idle_asks, self.urgent = 0, True
+            self.hands.shut_panel()
+            return
+        if self.cash - self.pouring < (50 if self._phase == "running" else 1) or self.clock() - self._poured_at < self.pace.pour:
+            return
+        r = self.hands.pour(self.pouring)
+        self._poured_at = self.clock()
+        self.stats["poured"] = self.stats.get("poured", 0) + int(r.evidence.get("cash") or 0) * r.ok
+        self.log("pour", {"note": r.note, "cash": self.cash})
+        self._seen_cash = min(self.cash, self.pouring + 100) if r.ok else self.cash
 
     def _pass_on(self) -> None:
         """Carry out the standing order to share, once after each round, when its income has landed."""
@@ -407,7 +448,7 @@ class Player:
             return
         self._shared = done
         times, left = 0, float(self.cash)
-        while left * 0.8 >= self.share and times < 8 and left >= 100:
+        while left * 0.8 >= self.share and times < 12 and left >= 100:
             times, left = times + 1, left * 0.8
         if times:
             self._do(f"send {times} keep {self.share}")
@@ -564,6 +605,7 @@ class Player:
             if why:
                 self._ask(s, why)
         self._fire_auto()
+        self._keep_pouring()
         self._pass_on()
         self._tend()
         self.sleep(0.05)
@@ -609,7 +651,7 @@ class Player:
 
     def state(self) -> str:
         return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
-                           "farms": list(self.farms), "share": self.share, "role": self.role.name, "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
+                           "farms": list(self.farms), "share": self.share, "pouring": self.pouring, "role": self.role.name, "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
 
     def restore(self, text: str) -> None:
         from .board import Tower
@@ -620,6 +662,7 @@ class Player:
         self.plan, self.auto, self.history = d["plan"], tuple(d["auto"]), d["history"]
         self.round, self.lives, self.moves = d["round"], d["lives"], d.get("moves", [])
         self.farms, self.share = tuple(d.get("farms", [])), d.get("share")
+        self.pouring = d.get("pouring")
         self.news.append(self._handover("the player was restarted"))
 
     def recount(self) -> list[str]:

@@ -89,6 +89,19 @@ class Engine:
         self.game = game
         return game
 
+    def presses(self, gx: float, gy: float, times: int, gap: float = 0.1, planned: Game | None = None) -> Game:
+        """The same button several times in a row, about as fast as a person taps. The gate looks before each press."""
+        game, x, y = self._arrive(planned or self.game, gx, gy)
+        for i in range(times):
+            if i:
+                pause(max(0.0, gap - self.hands.t.click_hold))
+                game = self.gate.all(game, [(gx, gy)])
+            self.hands.down(x, y)
+            pause(self.hands.t.click_hold)
+            self.hands.up(x, y)
+        self.game = game
+        return game
+
     def drag(self, start: tuple[float, float], end: tuple[float, float], planned: Game | None = None) -> Game:
         game, x0, y0 = self._arrive(planned or self.game, *start)
         self.gate.point(game, *end)

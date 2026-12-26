@@ -89,6 +89,9 @@ Pixels on the 1440x900 picture; from our wins and research on 2026-12-25 ([the g
 
 ## Infernal (expert)
 
+**In co-op with Jack (his words, 2026-12-25): keep the left cliff free.** It is for his Heli pads and farms. In a support role Benjamin and the free Dart go together on the top left island: Benjamin (370,215),
+the Dart (335,250), both legal. With Fast Track on, the first hero comes with levels; sold and placed again he starts at level 1 and costs more ($1,295 instead of $935), so the first spot has to be right.
+
 Positions are game points on the 1440x900 picture. Four ramps at the corners, lava streams between them, a rock in the upper middle and
 one in the lower middle, four pads near the corners. No obstacles to clear. Won four times on Easy.
 - **The route changes, even from one round to the next. Between rounds the map shows it: green arrows on the ramp where the next round comes in,
