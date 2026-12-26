@@ -57,6 +57,10 @@ Jack bought **Monkeys Together Strong** that day (1,000 Monkey Money, 29,969 to 
 
 After five more Easy wins the same evening: 597,608 pops to go for the Mermonkey (about 11,700 a game), Monkey Money 29,860.
 
+**Co-op on Impoppable fills it much faster, and the partner's pops count.** After the first co-op evening (2026-12-25, 19:17: one win to round 100 and three short losses) 331,243 to go: 266,365 pops, about as many as
+23 Easy games. The end screen of the win gave 261,531 pops for Jack and 709 for the agent. Rank XP went from 641,208 to 940,273 of 1,300,000, Monkey Money to 30,556. Got a Druid 0-1-3 (round 100), Mermonkeys 0-2-0 and 2-0-3
+(first silver event chest, 40 presents), and Thrive (the daily present). Jack wants the counter read again after the next Impoppable game.
+
 Military and Support are strongest; Primary and Magic have the most left. Individual nodes not yet read (open each tree to record them). New points come from player levels; spend them with Jack.
 
 ## Playing this account from the agent
