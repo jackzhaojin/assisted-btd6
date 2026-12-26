@@ -110,3 +110,25 @@ def test_the_partners_emoji_is_noticed_once_while_it_shows():
     assert abs(x - 452) <= 4 and abs(y - 444) <= 4
     assert s.see(shown, 1.5) is None and s.see(shown, 2.0) is None  # still the same one
     assert s.see(plain, 3.0) is None and s.see(shown, 5.0)
+
+
+def test_a_window_over_the_game_is_waited_out_and_reported_when_it_stays(monkeypatch):
+    from assisted_btd6.engine.gate import Blocked
+    from assisted_btd6.live import hands
+
+    waits = []
+    monkeypatch.setattr(hands, "pause", waits.append)
+    h = hands.EngineHands.__new__(hands.EngineHands)
+    h.patience = 0
+    tries = iter([Blocked("Notification Center is on top of the game", "covered")] * 2 + [None])
+
+    def act():
+        b = next(tries)
+        if b:
+            raise b
+        return Result("verified", "clicked")
+    assert h._through(act).status == "verified" and len(waits) == 2
+    h.cover = 0
+    tries = iter([Blocked("Window Server is on top of the game", "covered")])
+    r = h._through(act)
+    assert r.status == "blocked" and r.evidence["code"] == "covered"

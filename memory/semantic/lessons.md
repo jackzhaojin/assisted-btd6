@@ -6,6 +6,9 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## coop
 
 - [L317] (fact, coop, +1/-0, seen 2026-12-25, 58.2) Sending cash in co-op with less than $500: one press sends about $100, or everything if you hold less than $100. Three presses emptied a balance of about $250 in round 30, so small sums can go over at once during a round.
+- [L321] (do, coop, +0/-0, seen 2026-12-25) As a late teammate on Impoppable (from round 74) the order MOAB Assassin, MOAB Glue, Maim MOAB, MOAB Eliminator, Cripple MOAB, then an Alchemist beside them and a Spike Storm at the exit held rounds 75 to 100 together with a partner's strong centre. The Eliminator alone did 212,971 damage.
+- [L322] (fact, coop, +0/-0, seen 2026-12-25) In co-op with Fast Track a second Benjamin is probably not worth it: from round 29 to 49 he added only about $160 a round for $935 (one game, worked out from the books). A hero with another job, for example Etienne for camo sight on every tower, was there in the game won on the first try.
+- [L323] (do, coop, +0/-0, seen 2026-12-25) When the partner sends a large sum late in the game, buy the one big upgrade that answers the next danger at once; $28,000 in round 83 became the MOAB Eliminator a round later.
 
 ## general
 

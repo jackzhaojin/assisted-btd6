@@ -48,6 +48,8 @@ class EngineHands:
         """The bonus lives that take the first leaks."""
         return perceive.shield(image)
 
+    cover = 20.0  # seconds to wait for a window on top of the game to go away
+
     def _through(self, act) -> Result:
         """Carry an action out. When a person is using the computer, wait for them to finish, bring the
         game back to the front and try once more. Any other block is reported, never worked around."""
@@ -57,8 +59,9 @@ class EngineHands:
             try:
                 return act()
             except Blocked as b:
-                # A notification banner slides over the game and leaves again by itself; it stopped a co-op game in round 77.
-                if b.code == "covered" and "Notification Center" in b.reason and time.monotonic() < began + 20:
+                # A notification or another system window slides over the game and leaves again by itself; that stopped a co-op
+                # game in rounds 77, 79 and 100. Nothing is clicked meanwhile.
+                if b.code == "covered" and time.monotonic() < began + self.cover:
                     pause(1.0)
                     continue
                 if b.code not in YIELD or time.monotonic() > end:

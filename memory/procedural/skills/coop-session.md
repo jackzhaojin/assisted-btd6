@@ -24,6 +24,9 @@ Roles: [../roles/README.md](../roles/README.md). Private matches with Jack's own
 7. How to stay together for the next game (what is known: "Several games in a row" in [coop.md](../../semantic/coop.md)). Jack thinks the two accounts are friends in the game (2026-12-25, not checked). So try an invite from Jack's lobby first: does it reach BTD6+? If not, the code.
    At the end of a game, a picture of both screens before anybody clicks: is there a Restart, and does it keep both in? Is the second lobby's code the same as the first? Never press Continue: it costs Monkey Money.
 
+8. **New emojis (Jack may buy some, 2026-12-25): open the emoji tab first and compare it with the list in `engine/coop.py` (`EMOJIS`).** The player finds them by their place in the list, so one new emoji shifts others, and it would send the wrong ones.
+   Then agree with Jack on what the new ones mean and write it into coop.md.
+
 ## During the game
 - `btd6 tell "..."` passes Jack's words to the player. Until emojis work, that is how he talks to it: by chat to the main session.
 - `btd6 tell hold` makes the player stop everything; `btd6 tell go` lets it go on.

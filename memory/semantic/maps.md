@@ -161,16 +161,17 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
 - The track is the dark stream, ending in a diagonal down to the bottom-left exit. The left slope above that diagonal is the key spot (Boomerang, Spike Factory, Bomb).
 
 ## Ship Capture (advanced)
-Our own Easy win of 2026-11-02 (113 lives left), and research of 2026-12-25 ([bloon.games](https://bloon.games/btd6-wiki/maps/ship-capture/), a fan site; a [CHIMPS guide](https://dq7reimagined.com/btd6/ship-capture-chimps/)).
+Our Easy win of 2026-11-02 (113 lives left), our co-op win on Impoppable of 2026-12-25 (first try, [build](../procedural/builds/coop-teammate-ship-capture-impoppable-2026-12-25.md)), and research of that day ([bloon.games](https://bloon.games/btd6-wiki/maps/ship-capture/), a fan site; a [CHIMPS guide](https://dq7reimagined.com/btd6/ship-capture-chimps/)).
 - The deck of a ship. An enemy ship on the left or right lays two planks (left at y about 250 and 480, right the same); each pair merges into one lane, and both lanes run down the middle of the deck and end close together
   at the bottom, by the red carpet (620,680).
 - **The ships take turns every 5 rounds.** Left: 5-9, 15-19, 25-29, 35-39 (seen), then by the fan site 50-54, 65-69, 80-84, 95-99. Right: 1-4, 10-14, 20-24, 30-34 (seen), 40-44, 55-59, 70-74, 85-89, 100.
-  **Both at once: 45-49, 60-64, 75-79, 90-94.** Upgrade the side of the next ship before its block starts: an unupgraded left side cost 97 lives in rounds 35 to 39.
+  **Both at once: 45-49, 60-64, 75-79, 90-94.** (Our pictures fit: only the right ship in 72, only the left one in 98.) Upgrade the side of the next ship before its block starts: an unupgraded left side cost 97 lives in rounds 35 to 39.
 - **The hatch in the middle of the deck, about (616,560), 200 px wide and 90 high, opens for $1,000 (Medium price) and is water.** Nothing may stand on it when it is opened. The sea outside cannot be used (fan site).
 - Spots from our win: Benjamin (560,420) by the mast, Boomerangs (615,465) and (500,450), Darts (720,520) and (455,520), Bombs (560,600) and (400,440). The crow's nest at the top (590,130) is high ground for a few small towers.
 - What others use: Spike Factory between the two lanes at the bottom, Glue near the exit, Maim MOAB in the crow's nest, Desperados on the hatch, Druids with Obyn. On Impoppable a Perma-Spike before round 75.
 - Hard rounds: 40, 45 to 49 (both ships), 63, 90 to 100.
-- **Jack's plan (2026-12-25): the Energizer run.** A Sub 5-0-0 gives heroes in its reach (about 215 px) half as much XP again; in the hatch it reaches the middle of the deck, so both heroes can stand beside it. About $38,000 on Impoppable.
+- **Jack's plan (2026-12-25): the Energizer run.** A Sub 5-0-0 gives heroes in its reach (about 215 px) half as much XP again; in the hatch it reaches the middle of the deck, so both heroes can stand beside it. About $38,000 on Impoppable. Done in the co-op win around round 77.
+- Heroes on the closed hatch: Churchill (640,515), Etienne (556,515). They fit side by side, and from there reach both lanes.
 
 ## Sanctuary (expert)
 - Bloons enter top left and top right along the vines, merge at the centre (615,350) to (615,550), and leave by four exits: left (0,690), bottom (400,860),

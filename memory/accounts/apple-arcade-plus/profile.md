@@ -59,7 +59,10 @@ After five more Easy wins the same evening: 597,608 pops to go for the Mermonkey
 
 **Co-op on Impoppable fills it much faster, and the partner's pops count.** After the first co-op evening (2026-12-25, 19:17: one win to round 100 and three short losses) 331,243 to go: 266,365 pops, about as many as
 23 Easy games. The end screen of the win gave 261,531 pops for Jack and 709 for the agent. Rank XP went from 641,208 to 940,273 of 1,300,000, Monkey Money to 30,556. Got a Druid 0-1-3 (round 100), Mermonkeys 0-2-0 and 2-0-3
-(first silver event chest, 40 presents), and Thrive (the daily present). Jack wants the counter read again after the next Impoppable game.
+(first silver event chest, 40 presents), and Thrive (the daily present). Jack wanted the counter read again after the next Impoppable game.
+
+**About 19:47, after the second co-op win: 5,725 pops to go.** The game took off 325,518, which is exactly Jack's 300,663 pops plus the agent's 24,855: in co-op both players' pops count in full. One more Easy game finishes the Mermonkey; then choose
+the next monkey in the middle present. Rank XP 1,206,853 of 1,300,000, Monkey Money 30,853. New Instas: **Bloonscrapper 4-0-2** (round 100; a tower we have no notes on), Boomerang 3-0-0 and 0-2-1, Bomb 1-3-0 and 2-0-3 (two silver chests).
 
 Military and Support are strongest; Primary and Magic have the most left. Individual nodes not yet read (open each tree to record them). New points come from player levels; spend them with Jack.
 
