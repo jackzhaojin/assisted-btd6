@@ -67,9 +67,12 @@ def partners(frame: Frame) -> list[Partner]:
 
 
 def panel_shown(frame: Frame) -> bool:
-    """Is the co-op panel up, on either tab? Its orange X stands at its top left corner."""
-    box = frame.rgb[152:186, 910:946].astype(int)
-    return int(((box[:, :, 0] > 190) & (box[:, :, 1] > 50) & (box[:, :, 1] < 140) & (box[:, :, 2] < 90)).sum()) > 350
+    """Is the co-op panel up, on either tab? The strip under its two tabs is plain brown, and its X is white on orange.
+    The X alone was not enough: a boat on the water behind it is orange too (Infernal, round 80)."""
+    bar = frame.rgb[164:172, 960:1220].astype(int)
+    r, g, b = bar[:, :, 0], bar[:, :, 1], bar[:, :, 2]
+    brown = ((r > 160) & (r < 215) & (r - g > 20) & (r - g < 50) & (r - b > 60) & (r - b < 110)).mean()
+    return bool(brown > 0.8 and (frame.rgb[160:178, 918:938].min(axis=2) > 200).sum() > 120)
 
 
 def _open(eng: Engine) -> Frame:

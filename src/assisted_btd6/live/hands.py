@@ -49,11 +49,16 @@ class EngineHands:
     def _through(self, act) -> Result:
         """Carry an action out. When a person is using the computer, wait for them to finish, bring the
         game back to the front and try once more. Any other block is reported, never worked around."""
-        end = time.monotonic() + self.patience
+        began = time.monotonic()
+        end = began + self.patience
         while True:
             try:
                 return act()
             except Blocked as b:
+                # A notification banner slides over the game and leaves again by itself; it stopped a co-op game in round 77.
+                if b.code == "covered" and "Notification Center" in b.reason and time.monotonic() < began + 20:
+                    pause(1.0)
+                    continue
                 if b.code not in YIELD or time.monotonic() > end:
                     return Result("blocked", b.reason, {"code": b.code})
                 pause(1.0)

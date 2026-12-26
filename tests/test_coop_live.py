@@ -95,3 +95,18 @@ def test_the_send_button_is_found_whatever_its_dollar_sign_reads_as():
     for button in ("$434", "\u00b7434", "\u00a7434"):
         assert row(button)[0].send_amount == 434
     assert row("$O")[0].send_amount == 0
+
+
+def test_the_partners_emoji_is_noticed_once_while_it_shows():
+    from PIL import Image
+
+    from assisted_btd6.live.signs import P1, Signs
+
+    s, plain = Signs(), Image.open("tests/fixtures/engine/coop_emojis_top.jpg").convert("RGB")
+    shown = plain.copy()
+    shown.paste(Image.open(P1), (422, 422))
+    assert s.see(plain, 0) is None and s.see("no picture", 0.5) is None
+    x, y = s.see(shown, 1.0)
+    assert abs(x - 452) <= 4 and abs(y - 444) <= 4
+    assert s.see(shown, 1.5) is None and s.see(shown, 2.0) is None  # still the same one
+    assert s.see(plain, 3.0) is None and s.see(shown, 5.0)

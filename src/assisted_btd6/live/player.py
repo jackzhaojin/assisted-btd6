@@ -55,13 +55,14 @@ class Player:
     def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
                  log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
                  watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
-                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO, freezing: bool = False,
+                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO, freezing: bool = False, signs=None,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.hands, self.mind, self.board = hands, mind, board
         self.ahead, self.pace = ahead or {}, pace or Pace()
         self.log = log or (lambda kind, data: None)
         self.on_look = on_look or (lambda name, image: None)
         self.coach = coach or (lambda: None)  # what a person watching has just said, if anything
+        self.signs = signs  # finds the partner's emojis on the map
         self.ride = ride  # keeps the board true on a map whose ground moves
         self.role = role
         self.freezing = freezing  # the map puts towers to sleep on a schedule (Glacial Trail)
@@ -567,6 +568,13 @@ class Player:
         self._shield_at_start()
         if self.role.coop:
             self._gift()
+        if self.signs is not None:
+            at = self.signs.see(s.image, self.clock())
+            if at:
+                self.log("emoji", {"at": at})
+                self.news.append(f"Your partner just showed you an emoji: the bubble above the red P1 sign near ({at[0]}, {at[1]}) in this picture. Read it, "
+                                 "note in your plan what it said, and answer it: do what it asks if it asks something, else one emoji back.")
+                self.peeked = s.image  # with the next look, even when that comes after the bubble is gone
         if self.ride is not None and s.image is not None:
             self.ride.see(s.image, self.board.towers, self.started)
         if self._phase == "idle":

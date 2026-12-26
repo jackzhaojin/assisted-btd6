@@ -21,6 +21,7 @@ from ..engine.pause import pause
 from .player import Outcome, Player
 from .frost import FREEZING
 from .ride import MOVING, Riders
+from .signs import Signs
 
 ACCOUNT = "apple-arcade-plus"  # the account the Mac plays on; its Monkey Knowledge changes some prices
 ROOT = Path(__file__).resolve().parents[3]
@@ -176,7 +177,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
     board = Board(Prices(root / "semantic" / "towers.json", difficulty, root / "accounts" / ACCOUNT / "prices.json"))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
-                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part, freezing=slug(map_name) in FREEZING)
+                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part, freezing=slug(map_name) in FREEZING, signs=Signs() if part.coop else None)
     if saved:
         player.restore(json.dumps(saved))
         if not watch_only:

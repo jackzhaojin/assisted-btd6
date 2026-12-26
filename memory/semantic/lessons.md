@@ -3,6 +3,10 @@
 Written by the agent from its own play (`lessons.jsonl` is the source of truth).
 Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
+## coop
+
+- [L317] (fact, coop, +1/-0, seen 2026-12-25, 58.2) Sending cash in co-op with less than $500: one press sends about $100, or everything if you hold less than $100. Three presses emptied a balance of about $250 in round 30, so small sums can go over at once during a round.
+
 ## general
 
 - [L257] (do, general, +27/-0, seen 2026-12-25, 58.2) Without camo sight camo walks past every tower and looks like a weak build (Jack). Every lane or side needs it: one source by round 24, a second by 33; rounds 33, 36 and 37 are the real test. All 16 Easy wins of 2026-12-25 had that, no leaks. A side without it cost 118 lives on Dark Dungeons, 82 on Muddy Puddles, 42 on Sanctuary, 16 on Infernal (November). Druids do not count; Dart 0-0-2, Sniper 0-1-0, Ninja and Village 0-2-0 do.
@@ -432,3 +436,6 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L254] The round 40 MOAB came up the middle lane again and did not leak against Bombs 0-3-1 at (661,485) and (722,488), a Bomb 0-1-0 and a Dart 0-2-4, without MOAB Assassin. (retired: merged into L301)
 - [L255] On Easy a second Bomb placed before round 39 with $656 in hand reached 0-3-0 during that same round, and $1,000 was in hand before round 40 for Extra Range on both Bombs and a third Bomb. (retired: merged into L274)
 - [L315] The list of sleepers can miss a round: the picture showed ice on dart2 in round 36 and on dart3 in round 39, when the list said nobody. Check the picture for ice and allow for three frozen rounds. (retired: The list was one round early for towers placed during a round or after one was over (a bug in the harness, fixed 2026-12-25). Counted right, dart2 sleeps in 35 and 36 and dart3 in 38 and 39, as the pictures showed; the freeze is two rounds, not three.)
+- [L318] When the lives in the text and in the picture disagree, trust neither until checked, and play as if the lower number is true. On Infernal Impoppable the text said 50 while every picture showed 1, and the game ended at the next real leak. (retired: A misreading of the lone 1 on Impoppable, fixed the same evening (2026-12-25).)
+- [L319] Impoppable with Fast Track starts at round 29 with 1 life: 50 Yellows and 15 Regrow Yellows came down the top left ramp, and the game was lost in that round with a 0-0-0 Dart and Benjamin on the top left island and a farm and one small monkey on the right cliff. Have real popping power on the entry in use before farms. (retired: Drawn from a round that Jack lost on purpose, to be able to restart (2026-12-25).)
+- [L320] As the bank in co-op, look at the partner's defense before the first start. If the entry in use looks undefended, warn with `stop` or `weapons` about the very next round before warning about later ones. (retired: Drawn from a round that Jack lost on purpose, to be able to restart (2026-12-25).)

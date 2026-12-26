@@ -29,7 +29,7 @@ Sources (retrieved 2026-11-01):
     only those who press it move on [low]. By another wiki summary there is no Restart from the pause menu in co-op [medium]. Continue costs Monkey Money: the agent never presses it (rule 3).
   - Whether a code works twice: no source.
   - **Tried by us on 2026-12-25, BTD6+ on the Mac with the normal game on Jack's iPad, both on one wifi:** Join Match listed Jack's lobby by name with a GO! button, no code typed. After a defeat the host pressed Restart
-    and both were back on the same map in the same game; the guest only gets a notice "Game restarted" with OK (718,608). So a lost game needs no new lobby. After a victory: not seen yet.
+    and both were back on the same map in the same game; the guest only gets a notice "Game restarted" with OK (718,608). So a lost game needs no new lobby. After a victory there is only Home, Review Map and Freeplay: a new game needs a new lobby. The two accounts are friends in the game (sign on the end screen).
 - Community etiquette (Steam 2024): host waits for everyone to pick a hero; avoid powers and Insta Monkeys.
 
 ## Map split
@@ -67,7 +67,7 @@ Sources (retrieved 2026-11-01):
 ### Emojis on the agent's account (seen 2026-12-25)
 The speech bubble tab holds 30, three in a row, and scrolls. `say NAME`: fine more hi / ready well-done good-job / thanks sorry slow / afk gg freeplay / stop yes cool / think laugh happy / giggle dizzy cry /
 camo lead ceramic / moab weapons money / farm dj benjamin. The bubble stands on the map beside a P2 sign for a few seconds. Agreed so far: `money` = I just sent you cash; `camo` `lead` `ceramic` `moab` = coming in a round or two;
-`sorry` = I cannot. Jack on the first camo warning: "very good warning". The agent cannot read Jack's emojis yet.
+`sorry` = I cannot. Jack on the first camo warning: "very good warning"; and he likes the positive ones. The agent cannot read Jack's emojis yet.
 
 ## Ways to play together (Jack, 2026-12-25)
 
