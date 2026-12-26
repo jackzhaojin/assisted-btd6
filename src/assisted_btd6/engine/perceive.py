@@ -260,8 +260,16 @@ def join_tile(frame: Frame) -> tuple[float, float, float, float] | None:
     return x - 90, y - 145, x + 90, y + 8
 
 
+def perks_help(frame: Frame) -> bool:
+    """The help page about perks. It says "unlock Perks as rewards", but its only button is OK, which closes it."""
+    ts = [t.text.strip().lower() for t in texts(frame)]
+    return any("used for the whole season" in t for t in ts) and any("enable up to 3 perks" in t for t in ts)
+
+
 def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
     """Why a click at this spot is not allowed, or None."""
+    if 625 <= gx <= 812 and 715 <= gy <= 778 and perks_help(frame):
+        return None
     near = forbidden_at(frame, gx, gy)
     if near:
         return near

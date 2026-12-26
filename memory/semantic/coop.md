@@ -69,6 +69,9 @@ The speech bubble tab holds 30, three in a row, and scrolls. `say NAME`: fine mo
 camo lead ceramic / moab weapons money / farm dj benjamin. The bubble stands on the map beside a P2 sign for a few seconds. Agreed so far: `money` = I just sent you cash; `camo` `lead` `ceramic` `moab` = coming in a round or two;
 `sorry` = I cannot. Jack on the first camo warning: "very good warning"; and he likes the positive ones. The agent cannot read Jack's emojis yet.
 
+### Perks (seen 2026-12-25)
+What the agent's account has is in [perks.md](../accounts/apple-arcade-plus/perks.md), which every player reads. In co-op the two players' perks add up. A tap on a perk may switch it off.
+
 ## Ways to play together (Jack, 2026-12-25)
 
 Jack plays on the main account; the agent joins from its own. Four ways, from easy to hard:

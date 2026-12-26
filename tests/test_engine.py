@@ -410,6 +410,14 @@ def test_on_the_play_social_screen_only_join_match_may_be_clicked():
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_the_help_page_about_perks_can_only_be_closed():
+    f = frame_with([("perks_help.jpg", (0, 0))])
+    assert perceive.refused_at(f, 718, 748) is None
+    assert perceive.refused_at(f, 720, 320) and perceive.refused_at(f, 65, 48)
+    assert not perceive.perks_help(frame_with([("play_social.jpg", (0, 0))]))
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 def test_the_daily_reward_panel_may_be_closed():
     f = frame_with([("daily_reward_panel.jpg", (0, 0))])
     assert perceive.daily_reward(f) and perceive.danger(f) is None and perceive.forbidden_at(f, 406, 324) is None

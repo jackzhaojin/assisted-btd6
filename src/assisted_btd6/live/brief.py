@@ -62,6 +62,9 @@ def threats(rounds_json: Path) -> dict[int, str]:
     return out
 
 
+ACCOUNT = "apple-arcade-plus"  # the account the Mac plays on: its Monkey Knowledge changes some prices, and it has perks
+
+
 def _map_notes(memory: Memory, map_name: str) -> str:
     path = memory.semantic.dir / "maps.md"
     if not path.exists():
@@ -95,10 +98,12 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: R
         "lessons": lessons,
         "towers-core": towers,
     }
+    perks = root / "accounts" / ACCOUNT / "perks.md"
     return "\n\n".join(filter(None, [
         RULES.format(grammar=grammar(role.orders)),
         f"THIS GAME: {map_name}, {difficulty}, played on {date.today()}.",
         f"YOUR ROLE: {role.name}, {role.about}\n{role.job}" if role.coop else role.job,
+        perks.read_text() if perks.exists() else "",
         *(blocks[r]() if r in blocks else memory.semantic.read(r) for r in role.reads),
     ]))
 

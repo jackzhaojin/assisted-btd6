@@ -161,7 +161,16 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
 - The track is the dark stream, ending in a diagonal down to the bottom-left exit. The left slope above that diagonal is the key spot (Boomerang, Spike Factory, Bomb).
 
 ## Ship Capture (advanced)
-- Left and right ships alternate every 5 rounds (right 1-4, left 5-9, ...; both from 45). Keep both sides upgraded. The lanes merge down the middle of the deck.
+Our own Easy win of 2026-11-02 (113 lives left), and research of 2026-12-25 ([bloon.games](https://bloon.games/btd6-wiki/maps/ship-capture/), a fan site; a [CHIMPS guide](https://dq7reimagined.com/btd6/ship-capture-chimps/)).
+- The deck of a ship. An enemy ship on the left or right lays two planks (left at y about 250 and 480, right the same); each pair merges into one lane, and both lanes run down the middle of the deck and end close together
+  at the bottom, by the red carpet (620,680).
+- **The ships take turns every 5 rounds.** Left: 5-9, 15-19, 25-29, 35-39 (seen), then by the fan site 50-54, 65-69, 80-84, 95-99. Right: 1-4, 10-14, 20-24, 30-34 (seen), 40-44, 55-59, 70-74, 85-89, 100.
+  **Both at once: 45-49, 60-64, 75-79, 90-94.** Upgrade the side of the next ship before its block starts: an unupgraded left side cost 97 lives in rounds 35 to 39.
+- **The hatch in the middle of the deck, about (616,560), 200 px wide and 90 high, opens for $1,000 (Medium price) and is water.** Nothing may stand on it when it is opened. The sea outside cannot be used (fan site).
+- Spots from our win: Benjamin (560,420) by the mast, Boomerangs (615,465) and (500,450), Darts (720,520) and (455,520), Bombs (560,600) and (400,440). The crow's nest at the top (590,130) is high ground for a few small towers.
+- What others use: Spike Factory between the two lanes at the bottom, Glue near the exit, Maim MOAB in the crow's nest, Desperados on the hatch, Druids with Obyn. On Impoppable a Perma-Spike before round 75.
+- Hard rounds: 40, 45 to 49 (both ships), 63, 90 to 100.
+- **Jack's plan (2026-12-25): the Energizer run.** A Sub 5-0-0 gives heroes in its reach (about 215 px) half as much XP again; in the hatch it reaches the middle of the deck, so both heroes can stand beside it. About $38,000 on Impoppable.
 
 ## Sanctuary (expert)
 - Bloons enter top left and top right along the vines, merge at the centre (615,350) to (615,550), and leave by four exits: left (0,690), bottom (400,860),
@@ -184,7 +193,8 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
   The two upper pillars repeat every 8 rounds, the two outer lower ones every 6, the lower middle one every 2. The look before each round says where they step next.
 - **The lower middle pillar always stays beside the two middle exits**, so short-range towers earn most there. The upper pillars come next to the centre vines only in
   some rounds (upper left in rounds 6, 7, 8 of every 8; upper right in 0, 1, 2) and are far out in the corners in others: put towers there that need no short reach.
-- Point at the flat top of a pillar. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin refused a Sub at all 49 points tried.
+- Point at the flat top of a pillar. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin refused a Sub at all 49 points tried. Jack (2026-12-25): there are two tiny water spots, good for
+  military towers; ask him where, we have not found them.
 - **Won 200/200 on 2026-12-25** (the bonus shield lost 3 at round 6, nothing after): a Druid 2-3-0 on each lower pillar (1-3-0 by rounds 15, 20 and 21), a camo Sniper beside the first from round 4, a second
   Sniper and a Dart 0-2-3 by round 31.
 - Earlier wins on Easy: 193/200 on 2026-11-02 (two Druids on the bottom pillars, Sniper for camo; the camo of round 33 cost 42 lives because the Sniper came
