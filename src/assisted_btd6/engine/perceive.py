@@ -274,6 +274,16 @@ def plain(text: str) -> str:
     return text.strip().upper().translate(LOOKALIKES)
 
 
+def upgrade_tree(frame: Frame) -> bool:
+    """The page of one tower's upgrades. "Unlock for 160 XP" there costs experience the tower has earned in games, no money
+    (Jack, 2026-12-29). Any price in money on the page, and it is not trusted."""
+    up = " ".join(plain(t.text) for t in texts(frame))
+    if "INGAME COST" not in up or not re.search(r"XP:? ?[\d,]+", up) or "$" in up or "BUY" in up or "MONKEY MONEY" in up:
+        return False
+    button = " ".join(plain(t.text) for t in texts(frame) if 60 < t.center[0] < 360 and 575 < t.center[1] < 655)
+    return "UNLOCK" not in button or bool(re.search(r"[\d,]+ ?XP", button))
+
+
 NOTICES = ("SHARE CASH AND HERO XP", "CONTINUED BY ANOTHER PLAYER", "RESTARTED BY ANOTHER PLAYER")
 
 
@@ -301,6 +311,8 @@ def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
     if 625 <= gx <= 812 and 715 <= gy <= 778 and perks_help(frame):
         return None
     if 28 <= gx <= 102 and 12 <= gy <= 84 and season_goals(frame):
+        return None
+    if (28 <= gx <= 102 and 12 <= gy <= 84 or 370 <= gx <= 1185 and 200 <= gy <= 700 or 80 <= gx <= 338 and 580 <= gy <= 645) and upgrade_tree(frame):
         return None
     near = forbidden_at(frame, gx, gy)
     if near:

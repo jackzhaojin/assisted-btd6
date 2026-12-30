@@ -537,3 +537,16 @@ def test_the_goals_page_of_a_season_has_a_way_back_and_nothing_else():
     assert perceive.refused_at(f, 65, 48) is None
     assert perceive.refused_at(f, 390, 403) and perceive.refused_at(f, 1348, 795)
     assert not perceive.season_goals(frame_with([("play_social.jpg", (0, 0))]))
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_an_upgrade_may_be_unlocked_with_earned_experience_only():
+    f = frame_with([("upgrade_tree.jpg", (0, 0))])
+    for x, y in ((207, 612), (440, 455), (440, 635), (65, 48)):
+        assert perceive.refused_at(f, x, y) is None, (x, y)
+    assert perceive.refused_at(f, 720, 830) and perceive.refused_at(f, 1150, 50)
+    from assisted_btd6.engine.ocr import Text
+
+    money = frame_with([("upgrade_tree.jpg", (0, 0))])
+    money._texts = [*perceive.texts(f), Text("$500", 1.0, 180, 640, 240, 660)]  # type: ignore[attr-defined]
+    assert perceive.refused_at(money, 207, 612)

@@ -11,6 +11,7 @@ Written by Claude from its own play and from Jack's coaching on 2026-11-01 (Bloo
 | [game-flow.md](game-flow.md) | Starting, speeding up and finishing a game, reading the HUD |
 | [rewards-and-crates.md](rewards-and-crates.md) | After a win: popups, event crates, Insta Monkeys |
 | [coop-session.md](coop-session.md) | Playing a private co-op match with Jack |
+| [unlocking-upgrades.md](unlocking-upgrades.md) | Only when a new monkey is being leveled: unlock its upgrades with experience |
 | [team-goals.md](team-goals.md) | Social season (team) goals and quests |
 
 Skills are living: when play confirms or contradicts one, edit it and say why, do not silently overwrite.

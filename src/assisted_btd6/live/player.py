@@ -655,8 +655,11 @@ class Player:
         if self._off_since is None:
             self._off_since = now
         gone = now - self._off_since
-        if s.screen in ("levelup", "reward", "notice") and not self.watch_only:
-            self.log("level_up", {"note": self.hands.dismiss().note})
+        if s.screen in ("levelup", "reward", "notice", "upgrades") and not self.watch_only:
+            note = self.hands.dismiss().note
+            self.log("level_up", {"note": note})
+            if s.screen == "upgrades":
+                self.news.append("The upgrade you ordered is still locked on this account (it needs experience first), and the game opened its upgrades page. Order another one.")
             self.sleep(1.5)
             return None
         if s.screen in ("victory", "defeat") and gone >= self.pace.lost:

@@ -194,3 +194,18 @@ def test_a_coop_notice_over_the_game_is_closed_by_its_ok():
             clicks.append((round(x), round(y)))
     h = hands.EngineHands(Eng())
     assert h.sight().screen == "notice" and h.dismiss().ok and clicks == [(round(x), round(y))]
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_the_upgrades_page_that_a_locked_upgrade_opens_is_left_again():
+    from assisted_btd6.live import hands
+
+    clicks, f = [], frame_with([("upgrade_tree.jpg", (0, 0))])
+
+    class Eng:
+        def look(self):
+            return f
+        def click(self, x, y, planned=None):
+            clicks.append((x, y))
+    h = hands.EngineHands(Eng())
+    assert h.sight().screen == "upgrades" and h.dismiss().ok and clicks == [(65, 48)]

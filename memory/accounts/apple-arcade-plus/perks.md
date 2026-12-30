@@ -8,8 +8,11 @@ then read the Perks screen again (Home > the season's button > Perks) and correc
 
 To be earned this season (names from the screen, what they do is not read yet): Range Enhancer, Obstacle Demolition, Faster Cooldowns, Ability Overcharge, Shrapnel Burst, Monkey Star, Scrapaganza!
 
-**This season's goals ask for our own work** (each player's stars go to the team; 40 stars for a first tier). One opens the next, and what is done while a goal is locked does not count for it: 1. pop bloons with any monkey, tiers 1 and 2 done, tier 3: 28,326 of 100,000 (180 stars);
-2. win co-op games: tier 1 done, **1 of 2** (80 stars); 3. use 20 abilities: **open now, 0 of 20** (40 stars), so put every ability on auto; 4. take the fortification off bloons. The whole world's goal: pop MOAB-class bloons. So in co-op a player that only sends money earns the team nothing: have some towers of your own that pop, and use abilities.
+**This season's goals ask for our own work** (each player's stars go to the team; 40 stars for a first tier). One opens the next, and what is done while a goal is locked does not count for it: 1. pop bloons with any monkey, tiers 1 and 2 done, tier 3: 36,489 of 100,000 (180 stars);
+2. win co-op games: tiers 1 and 2 done; 3. use 20 abilities: **9 of 20** (40 stars), so put every ability on auto; 4. take the fortification off bloons. The whole world's goal: pop MOAB-class bloons. So in co-op a player that only sends money earns the team nothing: have some towers of your own that pop, and use abilities.
 Not counted: Freeplay, advanced challenges, Deflation, Quests, Legends, Races.
 
 Gone with the last season: Land Advantage (any tower around the Hero, on land or water), Cheap Starter (first monkey or hero 25% off), Trick or Treat Rush (the first tier 3 gets an ability with ghosts).
+
+**Jack's wish for co-op (2026-12-29): when you build, build Mermonkeys too** (`place mermonkey X Y`, land or water, about $360 on Impoppable), so that this account's Mermonkey earns experience. Open for her since that evening: every path to tier 3 and Abyssal Warrior 4-0-x (never order 0-4-0, 0-0-4 or a tier 5: locked);
+the more of both players' cash stands in her, the more of each round's experience she gets, and the rounds after 50 hold most of it.

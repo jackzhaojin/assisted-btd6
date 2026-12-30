@@ -42,6 +42,8 @@ class EngineHands:
             scr = "reward"  # round 100 gives an Insta Monkey, shown before the victory screen (2026-12-25)
         if scr == "ingame" and perceive.notice(f):
             scr = "notice"
+        if scr == "other" and perceive.upgrade_tree(f):
+            scr = "upgrades"  # an order for an upgrade that is still locked opens this page (2026-12-29)
         if scr != "ingame":
             return Sight(scr, "unknown", Hud(), f.image, f.t)
         return Sight(scr, perceive.play_state(f), perceive.hud(f), f.image, f.t)
@@ -167,6 +169,9 @@ class EngineHands:
             if ok:
                 self.eng.click(*ok, planned=f.game)
                 return Result("verified", "closed a notice")
+            if perceive.upgrade_tree(f):
+                self.eng.click(65, 48, planned=f.game)
+                return Result("verified", "went back from the upgrades page: that upgrade is still locked on this account")
             if perceive.screen(f) != "levelup" and not perceive.insta_reveal(f):
                 return Result("failed", "no level-up or reward card on screen")
             self.eng.click(720, 480, planned=f.game)

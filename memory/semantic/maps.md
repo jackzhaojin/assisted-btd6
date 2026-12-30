@@ -168,6 +168,7 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
 - One lane until round 39, then a MOAB-only lane down the middle (trucks move). Towers right of the MOAB lane and below its first bend. Spend the bank on MOAB damage before rounds 55-60 on Medium.
 
 ## Another Brick (advanced)
+- Water: upper pothole x 800 to 1050, y 165 to 295; lower pothole x 430 to 590, y 570 to 750. The road: in at the top left, down x 345, right along y 345, back left along y 520, down x 345 to the exit at the bottom left. Mermonkeys in the upper pothole saw the whole upper lane (2026-12-29).
 - One long lane around the brick wall. Sub in the lower pothole, Boomerang inside the lower loop, Bomb at the bottom-left exit.
 
 ## Underground (advanced)
