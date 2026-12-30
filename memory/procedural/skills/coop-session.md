@@ -3,7 +3,11 @@
 The main session does this: it gets into Jack's match, starts the live player in a role, and keeps the records. Facts about co-op: [../../semantic/coop.md](../../semantic/coop.md).
 Roles: [../roles/README.md](../roles/README.md). Private matches with Jack's own accounts only; never Quick Match (AGENTS.md rule 4).
 
-**Status 2026-12-25: not done yet with the live player.** What is marked [not seen] has no picture. Look at each such screen first, one click at a time, and save a picture before building anything on it.
+**Status 2026-12-29: three Impoppable games won with Jack** (Infernal twice, Ship Capture). On the same wifi no code is needed: Home > Play Social > Join Match lists his lobby with GO.
+What is marked [not seen] below was written before the first evening.
+
+**Order of an evening:** `btd6e startup`, the season's goals and perks (starting-the-game.md), Join Match, in the lobby ask Jack for map, hero and role (he may change map and difficulty there until the last second), close the notices on the board,
+start the player. **It then waits for Jack's word** (his emoji, or `btd6 tell` with words he said for THIS game; never a plan of the main session: on 2026-12-29 the player built from such words and bought a boat he did not want).
 
 ## Getting in
 1. `uv run btd6e startup`. Both sides need the same game version.

@@ -266,9 +266,17 @@ def perks_help(frame: Frame) -> bool:
     return any("used for the whole season" in t for t in ts) and any("enable up to 3 perks" in t for t in ts)
 
 
+def season_goals(frame: Frame) -> bool:
+    """The Goals page of a Social Season. Its "unlock by completing tier 1" lines are no shop; the way back is harmless."""
+    up = " ".join(t.text.upper() for t in texts(frame))
+    return "ADD TO YOUR TEAM TOTALS" in up and "GOALS PHASE" in up
+
+
 def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
     """Why a click at this spot is not allowed, or None."""
     if 625 <= gx <= 812 and 715 <= gy <= 778 and perks_help(frame):
+        return None
+    if 28 <= gx <= 102 and 12 <= gy <= 84 and season_goals(frame):
         return None
     near = forbidden_at(frame, gx, gy)
     if near:

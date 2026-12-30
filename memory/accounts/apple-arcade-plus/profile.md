@@ -31,7 +31,7 @@ Treated as v57.x (2026-11-02): the Gift Box offers Skywarden (added in v56.0), a
 
 Unlocked, with tower XP: Dart 762,745; Boomerang 53,003; Bomb 103,501; Tack 47,898; Ice 134,725; Glue 60,595; Sniper 1,988,941; Sub 2,169,331; Buccaneer 2,055,798; Ace 319,047; Heli 361,266; Mortar 10,281; Dartling 56,846; Wizard 228,263; Super 454,755; Ninja 133,647; Alchemist 491,608; Druid 405,703; Banana Farm 2,205,913; Spike Factory 967,565; Village 984,817; Engineer 476,326; Beast Handler 26,559.
 
-Locked: Desperado (3,500,000 pops), Mermonkey (3,000,000 pops), Skywarden (3,500,000 pops).
+Locked: Bloonscrapper, Skywarden, Desperado (3,500,000 pops each). The Mermonkey is unlocked since 2026-12-29.
 
 How locked monkeys unlock: the Gift Box (the red present on the home screen). Pick one monkey; pops from Medium and Hard games count toward it. Pops from other modes count less or not at all. Nothing to buy.
 - 2026-11-01: switched the Gift Box target from Skywarden to **Mermonkey** (fewest pops, its trident pops lead, and the Mermonkey 1-4-0 Insta goal is open). Progress 0/3,000,000.
@@ -237,3 +237,10 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
   The bonus map after that was Tricky Tracks.
 - Monkey Money 29,474 to 29,969 from map rewards; nothing was spent.
 - **Mermonkey: 656,343 pops to go** (715,068 before). The five Easy games gave 58,725 pops, about 11,700 each, so about 56 more like them. Medium and Hard were not measured.
+
+### 2026-12-29, co-op evening two
+
+- **Mermonkey unlocked** (it needed 5,725 more pops; the co-op game brought 325,522). The rest was lost: the next monkey stood at 0. So when a monkey is nearly done, finish it with a small game, or select another one before a big game.
+- The game then selected the **Bloonscrapper** by itself, 0 of 3,500,000 pops; also locked are Skywarden and Desperado. Which one Jack wants: asked, not answered yet.
+- Level 114 (195,648 of 1,350,000), which gave a Monkey Knowledge point: for Jack to choose. Daily present: Monkey Ace 2-0-0 (new).
+- Infernal on Impoppable: 54 presents and 396 Monkey Money. One silver chest: Beast Handler 0-0-3 and 2-0-3. 15 of 40 presents toward the next.

@@ -91,6 +91,15 @@ Pixels on the 1440x900 picture; from our wins and research on 2026-12-25 ([the g
 
 **In co-op with Jack (his words, 2026-12-25): keep the left cliff free.** It is for his Heli pads and farms. In a support role Benjamin and the free Dart go together on the top left island: Benjamin (370,215),
 the Dart (335,250), both legal. With Fast Track on, the first hero comes with levels; sold and placed again he starts at level 1 and costs more ($1,295 instead of $935), so the first spot has to be right.
+**Heroes in the middle (Jack, 2026-12-29):** one hero on each of the two dark rocks in the middle, as close to each other as the ground allows: on the UPPER rock at its southernmost legal point, on the LOWER rock at its topmost point
+(Jack's Etienne stood at about (620,555)). He wants them edged toward each other. The first try, `place hero 615 290`, ended at (648,290), too far north; aim at (615,370) so that the nearest legal spot is the southern edge.
+Obyn's Wall of Trees (Jack): forward on the track, ideally where the top and the bottom route come together. From (648,290) that is at the very edge of his reach; (462,296), the entry side of the upper loop, worked. From the southern edge of the upper rock he should reach it (not tried).
+**The whole track, seen in round 96 when a partner's vines covered it (2026-12-29).** Upper route: ramp (184,280), (352,384), (512,416), then the loop up the left side (464,304), over the top (640,88), down the right side (776,256), (776,416), out by (880,376), (1120,232).
+Lower route: ramp (160,624), (304,544), (512,476), down the left side (456,624), under the rock (592,800), up the right side (776,640), (752,512), out by (848,512), (1120,704).
+**So the two routes come within 60 px of each other at two places: on the left about (510,445), on the way in, and on the right about (780,450), on the way out.** Whatever should catch every round belongs at the left one.
+**Druid 0-5-0 or higher on the middle path (Spirit of the Forest): its vines cover the entire track (Jack, 2026-12-29), both routes at once.** He had it in the round 96 of that win.
+Income here is boats on the two ponds (top right and bottom left), one good spot each, so two boats in all for both players (Jack, 2026-12-29). A Banana Farm found no room on the right cliff, the pads or the upper rock that day; Jack's own stands on the left cliff.
+So in co-op agree first who gets the ponds; the agent takes none unless Jack asks.
 
 Positions are game points on the 1440x900 picture. Four ramps at the corners, lava streams between them, a rock in the upper middle and
 one in the lower middle, four pads near the corners. No obstacles to clear. Won four times on Easy.

@@ -1,13 +1,15 @@
-# Perks on this account (loaded into every game; seen on 2026-12-25)
+# Perks on this account (loaded into every game; seen on 2026-12-29)
 
-Perks are small bonuses from the Social Seasons: play for the team's goals, get perks. Three can be on at once, in solo and co-op, not in ranked games or CHIMPS; in co-op the partner's come on top.
-**They end when the next season starts, then this list is wrong and new ones have to be earned** (Jack): read the Perks screen again (button at the bottom left of the map screen or the lobby) and correct this file.
+**None at the moment: "Enabled perks 0/3".** A new Social Season began on 2026-12-29 ("Scrappy New Year!", 2 weeks) and the old perks ended with the one before. So no tower on the wrong kind of ground beside the Hero,
+no 25% off the first monkey, no ghosts. In co-op the partner's perks still work for both of us, if he has some.
 
-Seen here on 2026-12-25; effects from wiki summaries of the same day [medium]. The next season starts on 2026-12-29 at 5 pm Eastern [high, Ninja Kiwi's event data], and these three should end then.
+Perks are small bonuses from the Social Seasons: play for the team's goals, get perks. Three can be on at once, in solo and co-op, not in ranked games or CHIMPS. They end when the next season starts (Jack);
+then read the Perks screen again (Home > the season's button > Perks) and correct this file.
 
-On now, all three that we own:
-- **Land Advantage:** any tower can be placed around the Hero, whether on land or water. So a Sub or a Buccaneer can stand on dry land beside the hero, and a land tower on water beside him. How far around: not known, peek.
-- **Cheap Starter:** the first monkey or hero placed costs 25% less (the hero $935 instead of about $1,250 on Impoppable). Only the first: sold and placed again he costs the full price.
-- **Trick or Treat Rush:** the first tier 3 monkey gets an ability that calls ghosts (every 45 s); they can drop $50 candy.
+To be earned this season (names from the screen, what they do is not read yet): Range Enhancer, Obstacle Demolition, Faster Cooldowns, Ability Overcharge, Shrapnel Burst, Monkey Star, Scrapaganza!
 
-In co-op each player's perks work for everybody; the same perk twice does not add up [high, update 54 notes].
+**This season's goals ask for our own work** (each player's stars go to the team; 40 stars for a first tier). One opens the next, and what is done while a goal is locked does not count for it: 1. pop bloons with any monkey, **4,180 of 5,000 after the co-op win of
+2026-12-29**; 2. win 1 co-op game (that win did not count); 3. use 20 abilities (66 used that evening, still 0 of 20); 4. take the fortification off bloons. The whole world's goal: pop MOAB-class bloons. So in co-op a player that only sends money earns the team nothing: have some towers of your own that pop, and use abilities.
+Not counted: Freeplay, advanced challenges, Deflation, Quests, Legends, Races.
+
+Gone with the last season: Land Advantage (any tower around the Hero, on land or water), Cheap Starter (first monkey or hero 25% off), Trick or Treat Rush (the first tier 3 gets an ability with ghosts).

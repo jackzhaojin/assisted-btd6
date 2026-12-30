@@ -14,6 +14,12 @@ Read the answer:
 - `selected: false`: no monkey is being unlocked. Pick one on that screen (the one with the most progress; if all are at zero, ask Jack), look, and check that it says SELECTED.
 - `blocked`: a screen it does not know, for example news, an update or a new kind of gift. It has clicked nothing there. Look at the picture and decide.
 
+**While a Social Season runs, read its goals too, every time** (Jack, 2026-12-29: "always look for objectives, how you can accomplish"): Home > the season's banner (850,60) > GOALS (720,720), back by the arrow (65,48); PERKS at (1331,805).
+Write the open goals with their counters into the account's perks.md, which every player reads, and choose map, role and towers so that the next goal gets done. A goal opens only after tier 1 of the one before,
+and nothing counts toward a locked one. After a game read the counters again.
+
+`startup` stops with "Expected the title" when a window lies over the START button; ChatGPT's Skydive launcher did that on 2026-12-29. Ask Jack to close it, or quit it when he says so.
+
 Then: Auto Start off, Benjamin selected, game in a window at 1920 x 1200, `btd6e serve` running (engine-control.md), and on to the map
 (collection-event-expert-impoppable.md while an event is on).
 

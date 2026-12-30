@@ -80,6 +80,8 @@ Jack plays on the main account; the agent joins from its own. Four ways, from ea
 
 **In a game to round 100, sell what only makes money by about round 95 or 96** (Jack, 2026-12-25), so that the cash is defense for the last rounds. In our first win the agent sold its four boats in rounds 94 to 96: $17,399.
 
+**The agent spends nothing in a new game before Jack has said what he wants, by emoji or in words** (Jack, 2026-12-29, after a boat he had not asked for): no tower, no hero, no free Dart, no sending. The player gets this at its first look, and the engine refuses it too.
+
 **Auto Start stays off on the agent's side in every co-op game** (Jack: so that he can switch his own off when he needs to). Jack starts the rounds.
 
 1. **Bank:** place Benjamin and nothing else. By the wiki notes above, Benjamin's income goes only to his owner, so this only helps Jack if the cash is sent on (not checked in play).

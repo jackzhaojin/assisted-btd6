@@ -51,11 +51,14 @@ class Outcome:
     stats: dict[str, Any] = field(default_factory=dict)
 
 
+SPENDS = ("place", "up", "sell", "send", "share", "pour")  # what a co-op player may not do before the partner has said what they want
+
+
 class Player:
     def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
                  log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
                  watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
-                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO, freezing: bool = False, signs=None,
+                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO, freezing: bool = False, signs=None, waits: bool = False,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.hands, self.mind, self.board = hands, mind, board
         self.ahead, self.pace = ahead or {}, pace or Pace()
@@ -75,6 +78,10 @@ class Player:
         self._pay = (None, -1e9)  # the round and phase last seen, and since when
         self._shared = 0  # the last round after which that was done
         self.held = False  # the person asked for a pause
+        self.waits = waits  # nothing is spent before the partner's first word or emoji (Jack, 2026-12-29)
+        self._catch_up = False  # just restarted: the game may be many rounds further on
+        self._far: tuple[int, int] = (0, 0)  # such a round number, and how often in a row it was seen
+        self._lives_seen = 0
         self._still: int | None = None  # own cash between rounds, when nothing of ours is moving it
         self._more: int | None = None  # a higher reading, to be seen twice
         self.said = ""
@@ -118,10 +125,15 @@ class Player:
         h = s.hud
         phase = "idle" if s.play == "idle" else "running" if s.play in RUNNING else self._phase
         # A number is believed only a little ahead of the last one; OCR can turn 6 into 60.
-        if h.round is not None and (self.round is None or self.round <= h.round <= self.round + 3):
-            self.round = h.round
         if h.rounds:
             self.rounds = h.rounds
+        if h.round is not None and (self.round is None or self.round <= h.round <= self.round + 3):
+            self.round, self._catch_up = h.round, False
+        elif h.round is not None and self._catch_up and self.round < h.round <= (self.rounds or 100):
+            # After a pause of six rounds the count stood still at 68 until round 100 (Infernal, 2026-12-29).
+            self._far = (h.round, self._far[1] + 1 if self._far[0] == h.round else 1)
+            if self._far[1] >= 3:
+                self.round, self._catch_up = h.round, False
         if h.cash is not None:
             self.cash = h.cash
         if h.lives is not None:
@@ -153,9 +165,12 @@ class Player:
 
     def _lives(self, now: int) -> None:
         """A drop counts once two sights agree, so one misread digit is not a disaster."""
-        if self.lives is not None and now > self.lives + 50 and self._maybe_lives != now:
-            self._maybe_lives = now  # 200 read once as 1200 became "Lost 1000 lives" a moment later (2026-12-25)
-            return
+        if self.lives is not None and now > self.lives + (10 if self.lives <= 10 else 50):
+            # 200 read once as 1200 became "Lost 1000 lives" a moment later, and a lone 1 is read as 50 now and then (2026-12-25)
+            self._lives_seen = self._lives_seen + 1 if self._maybe_lives == now else 1
+            self._maybe_lives = now
+            if self._lives_seen < (6 if self.lives <= 10 else 2):
+                return
         if self.lives is None or now >= self.lives:
             self.lives, self._maybe_lives = now, None
             return
@@ -338,6 +353,10 @@ class Player:
             self.log("unclear", {"line": line, "why": str(u)})
             return
         if o is None:
+            return
+        if self.waits and o.verb in SPENDS:
+            self.results.append(f"{o.raw}: not carried out. Your partner has not said yet what they want; spend nothing before that.")
+            self.log("order", {"line": o.raw, "status": "refused", "note": "waiting for the partner's word", "took": 0.0, "evidence": {}})
             return
         self.stats["orders"] += 1
         t0 = self.clock()
@@ -576,6 +595,7 @@ class Player:
                 self.news.append(f"Your partner just showed you an emoji: the bubble above the red P1 sign near ({at[0]}, {at[1]}) in this picture. Read it, "
                                  "note in your plan what it said, and answer it: do what it asks if it asks something, else one emoji back.")
                 self.peeked = s.image  # with the next look, even when that comes after the bubble is gone
+                self._told()
         if self.ride is not None and s.image is not None:
             self.ride.see(s.image, self.board.towers, self.started)
         if self._phase == "idle":
@@ -593,6 +613,7 @@ class Player:
                 self.news = [n for n in self.news if n]
             else:
                 self.said = f"{self.said} {said}".strip()
+                self._told()
         if self.held:  # hands off until the person says go: nothing is asked, bought, fired or moved
             self.todo.clear()
             self.sleep(0.2)
@@ -619,6 +640,14 @@ class Player:
         self._tend()
         self.sleep(0.05)
         return None
+
+    def _told(self) -> None:
+        """The partner has spoken, so money may be spent. What was planned before that is dropped: it did not know."""
+        if self.waits:
+            self.waits, self._idle_asks, self._asked_at, self._ask_id = False, 0, -1e9, -1
+            self.todo.clear()
+            if self.mind.busy:
+                self.mind.interrupt()
 
     def _away(self, s) -> Outcome | None:
         """Not the live game. The end screens finish; anything else is given time, then reported."""
@@ -660,7 +689,7 @@ class Player:
 
     def state(self) -> str:
         return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
-                           "farms": list(self.farms), "share": self.share, "pouring": self.pouring, "role": self.role.name, "auto": list(self.auto), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
+                           "farms": list(self.farms), "share": self.share, "pouring": self.pouring, "role": self.role.name, "auto": list(self.auto), "waits": self.waits, "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
 
     def restore(self, text: str) -> None:
         from .board import Tower
@@ -672,6 +701,8 @@ class Player:
         self.round, self.lives, self.moves = d["round"], d["lives"], d.get("moves", [])
         self.farms, self.share = tuple(d.get("farms", [])), d.get("share")
         self.pouring = d.get("pouring")
+        self.waits = d.get("waits", False)
+        self._catch_up = True
         self.news.append(self._handover("the player was restarted"))
 
     def recount(self) -> list[str]:

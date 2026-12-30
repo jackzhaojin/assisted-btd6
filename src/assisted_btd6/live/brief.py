@@ -13,6 +13,8 @@ from ..memory.semantic import slug
 from .orders import grammar
 from .roles import SOLO, Role
 
+WAIT = ("Your partner decides what this game needs. Until they show you an emoji or tell you something, nothing may be spent: no tower, no hero, no upgrade, no sending. "
+        "Look at the map, write a plan, `say ready` once, and wait.")
 LESSONS = 70  # general, map and tower lessons, the most confirmed first and then the newest
 
 RULES = """\

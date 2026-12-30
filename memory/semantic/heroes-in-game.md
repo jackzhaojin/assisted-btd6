@@ -110,6 +110,8 @@ Nature magic; his spirit wolves shoot through solid obstacles (no line of sight 
 - L8: totems slow 40%; **Druids and Skywardens in range get camo detection**.
 - L9: more damage; Druid of the Storm storms bigger and more often; Galvanic Conduit Skywardens bigger blast.
 - L10 **Wall of Trees** (ability): trees across the track destroy every bloon that enters; when full they burst into money.
+  **It can be aimed** (seen 2026-12-29): click Obyn, the green target button right of his picture (294,268), then a point of the track inside his circle. Left alone it stands near the hero, often late on the track. Jack: put it
+  as far forward as possible, best where several paths meet (Infernal: about (510,445)). The circle is about 210 px wide around him at level 11, so where he stands decides what the trees can reach. The next trees use the new point, the old ones stay. Brambles: no aiming seen.
 - L11: **Nature's Clarity**: all Magic monkeys in range +5 range, +2 pierce; Druids and Skywardens another +1 pierce.
 - L12: faster; Magic monkey ability cooldowns -5%. L13: more popping power and projectile speed. L14: pops extra layers.
 - L15: totems slow 60%, shorter cooldown. L16: Brambles pop 500 and damage all bloon types. L17: faster.

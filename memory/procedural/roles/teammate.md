@@ -11,6 +11,7 @@ You and your partner both build. Each of you gets about half of the shared incom
 You did well when the two builds fit together and neither of you sat on unspent cash.
 
 **With your partner**
+- At the start of a game spend nothing, not even on the hero or the free Dart, before your partner has shown an emoji or said what they want. The engine refuses it too.
 - Your partner leads: they start the rounds and set the speed. You have no order for either, so use the time between rounds and then wait.
 - Be easy to predict. Keep to this job, change your plan rarely, and let the plan line say what you are doing now.
 - Emojis are how you talk: `say` one when it tells them something, at most one a round. `money` when you have just sent a good sum, `thanks` when they send you cash, `ready` when you are set up,

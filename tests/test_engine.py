@@ -529,3 +529,11 @@ def test_a_match_code_is_typed_only_on_its_own_screen_and_never_repeated():
     assert coop.reads_as(typed, "ZQOXIW") and not coop.reads_as(typed, "ZQOXIV") and not coop.reads_as(typed, "ZQOXI")
     with pytest.raises(Blocked):
         coop.enter_code(Eng(frame_with([("play_social.jpg", (0, 0))]), ""), "ABCDEF")
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_the_goals_page_of_a_season_has_a_way_back_and_nothing_else():
+    f = frame_with([("season_goals.jpg", (0, 0))])
+    assert perceive.refused_at(f, 65, 48) is None
+    assert perceive.refused_at(f, 390, 403) and perceive.refused_at(f, 1348, 795)
+    assert not perceive.season_goals(frame_with([("play_social.jpg", (0, 0))]))

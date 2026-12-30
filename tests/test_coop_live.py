@@ -132,3 +132,46 @@ def test_a_window_over_the_game_is_waited_out_and_reported_when_it_stays(monkeyp
     tries = iter([Blocked("Window Server is on top of the game", "covered")])
     r = h._through(act)
     assert r.status == "blocked" and r.evidence["code"] == "covered"
+
+
+def test_nothing_is_spent_before_the_partner_has_said_what_they_want():
+    said = iter([None] * 60 + ["Farm for me: one Dart, then all your money to me."])
+    eager = lambda t: ["place dart 300 300", "pour above 0"]
+    p, mind, _, log = play(w := Trickle(rounds=3, cash=1000), eager, role=BANK, waits=True, coach=lambda: next(said, None))
+    told = next(t for t, k, _ in log if k == "coach")
+    done = [(t, d["line"]) for t, k, d in log if k == "order" and d["status"] == "verified"]
+    refused = [(t, d["line"]) for t, k, d in log if k == "order" and d["status"] == "refused"]
+    assert refused and max(t for t, _ in refused) <= told and done and min(t for t, _ in done) > told
+    assert not p.waits and any("Farm for me" in text for _, text, _ in mind.asked) and w.poured
+
+
+def test_without_a_word_it_waits_the_whole_game():
+    p, _, _, log = play(w := Trickle(rounds=2, cash=1000), lambda t: ["place dart 300 300"], role=BANK, waits=True)
+    assert p.waits and not w.poured and not [c for _, c in w.calls if "dart" in c]
+
+
+def test_an_emoji_counts_as_a_word():
+    class Shown:
+        def see(self, image, now):
+            return (452, 444) if 5 < now < 5.2 else None
+    p, _, _, log = play(Trickle(rounds=2, cash=1000), lambda t: ["pour above 0"], role=BANK, waits=True, signs=Shown())
+    assert not p.waits and p.pouring == 0
+
+
+def test_the_round_is_found_again_after_a_long_pause():
+    from assisted_btd6.engine.perceive import Hud
+    from assisted_btd6.live.hands import Sight
+
+    p, _, _, _ = play(Trickle(rounds=1, cash=0), lambda t: ["wait"], role=BANK)
+    p.round, p.lives, p._playing = 68, 1, 68
+    p.restore(p.state())
+    at = lambda r, lives=1: p._notice(Sight("ingame", "fast", Hud(lives=lives, cash=10, round=r, rounds=100)))
+    at(74), at(74)
+    assert p.round == 68
+    at(74)
+    assert p.round == 74
+    at(90), at(90), at(90), at(90)
+    assert p.round == 74  # once found, a far number is a misreading again
+    for _ in range(4):
+        at(75, lives=50)
+    assert p.lives == 1 and p.round == 75  # a lone 1 read as 50

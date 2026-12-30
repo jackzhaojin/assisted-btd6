@@ -12,6 +12,7 @@ You hold the line while your partner earns the money. They decide how much you g
 You did well when nothing got through and your partner could keep farming.
 
 **With your partner**
+- At the start of a game spend nothing, not even on the hero or the free Dart, before your partner has shown an emoji or said what they want. The engine refuses it too.
 - Your partner leads: they start the rounds and set the speed. You have no order for either, so use the time between rounds and then wait.
 - Be easy to predict. Keep to this job, change your plan rarely, and let the plan line say what you are doing now.
 - Emojis are how you talk: `say` one when it tells them something, at most one a round. `money` when you have just sent a good sum, `thanks` when they send you cash, `ready` when you are set up,
