@@ -70,6 +70,7 @@ class Player:
         self.role = role
         self.freezing = freezing  # the map puts towers to sleep on a schedule (Glacial Trail)
         self.farms: tuple[str, ...] = ()  # farms the mouse rests on, by name
+        self.litter: tuple[tuple[float, float], ...] = ()  # other places where bananas fall
         self._farm_at, self._farm_step = -1e9, 0
         self._idle_since = -1e9
         self.share: int | None = None  # after every round, pass on what is above this
@@ -393,21 +394,27 @@ class Player:
 
     def _collect(self, o: Order) -> Result:
         """Keep the mouse on farms that drop bananas. The player says which; the loop only keeps the mouse moving."""
-        farms = [self.board.get(n) for n in o.text.split()]
-        missing = [n for n, t in zip(o.text.split(), farms) if t is None]
+        names = [w for w in o.text.split() if w[0].isalpha()]
+        xy = [float(w) for w in o.text.split() if not w[0].isalpha()]
+        farms = [self.board.get(n) for n in names]
+        missing = [n for n, t in zip(names, farms) if t is None]
         if missing:
             return Result("failed", f"no tower called {', '.join(missing)}")
         paid = [t.name for t in farms if t.tiers[2] >= 3 or t.tiers[1] >= 3]
         self.farms = tuple(t.name for t in farms if t.name not in paid)
+        self.litter = tuple(zip(xy[::2], xy[1::2]))
         self._farm_at, self._farm_step = -1e9, 0
-        note = f"the mouse rests on {', '.join(self.farms)}" if self.farms else "the mouse is free"
+        where = [*self.farms, *(f"({x:.0f},{y:.0f})" for x, y in self.litter)]
+        note = f"the mouse sweeps {', '.join(where)}" if where else "the mouse is free"
         return Result("verified", note + (f"; {', '.join(paid)} drops no bananas (Marketplace or Bank)" if paid else ""))
 
     def _tend(self) -> None:
         """One small move of the mouse over the farms, the way a person collects."""
-        if not self.farms or self.watch_only or self.clock() - self._farm_at < self.pace.collect:
+        if not (self.farms or self.litter) or self.watch_only or self.clock() - self._farm_at < self.pace.collect:
             return
         spots = [(t.x + dx, t.y + dy) for t in map(self.board.get, self.farms) if t for dx, dy in ((-45, -10), (0, -40), (45, -10), (0, 30))]
+        # Trees that burst throw their bananas wider than a farm does.
+        spots += [(x + dx, y + dy) for x, y in self.litter for dx, dy in ((-60, 0), (0, -45), (60, 0), (0, 45), (0, 0))]
         if spots:
             x, y = spots[self._farm_step % len(spots)]
             r = self.hands.rest(x, y)
@@ -692,7 +699,7 @@ class Player:
 
     def state(self) -> str:
         return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
-                           "farms": list(self.farms), "share": self.share, "pouring": self.pouring, "role": self.role.name, "auto": list(self.auto), "waits": self.waits, "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
+                           "farms": list(self.farms), "litter": [list(p) for p in self.litter], "share": self.share, "pouring": self.pouring, "role": self.role.name, "auto": list(self.auto), "waits": self.waits, "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
 
     def restore(self, text: str) -> None:
         from .board import Tower
@@ -703,6 +710,7 @@ class Player:
         self.plan, self.auto, self.history = d["plan"], tuple(d["auto"]), d["history"]
         self.round, self.lives, self.moves = d["round"], d["lives"], d.get("moves", [])
         self.farms, self.share = tuple(d.get("farms", [])), d.get("share")
+        self.litter = tuple(tuple(p) for p in d.get("litter", []))
         self.pouring = d.get("pouring")
         self.waits = d.get("waits", False)
         self._catch_up = True

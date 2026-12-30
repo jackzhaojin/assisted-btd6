@@ -112,6 +112,7 @@ Nature magic; his spirit wolves shoot through solid obstacles (no line of sight 
 - L10 **Wall of Trees** (ability): trees across the track destroy every bloon that enters; when full they burst into money.
   **It can be aimed** (seen 2026-12-29): click Obyn, the green target button right of his picture (294,268), then a point of the track inside his circle. Left alone it stands near the hero, often late on the track. Jack: put it
   as far forward as possible, best where several paths meet (Infernal: about (510,445)). The circle is about 210 px wide around him at level 11, so where he stands decides what the trees can reach. The next trees use the new point, the old ones stay. Brambles: no aiming seen.
+  **Pick the bananas up** (Jack, 2026-12-29; on Impoppable they were worth $31,086 in one game): when the trees have taken in enough bloons they vanish and leave bananas on the ground, and those rot. The trees are a group of big green firs across the road; the small brown trunk with a face and palm leaves is his totem and drops nothing. Live player: `collect X Y` at the place of the trees, from level 10 to the end, also while pouring money.
 - L11: **Nature's Clarity**: all Magic monkeys in range +5 range, +2 pierce; Druids and Skywardens another +1 pierce.
 - L12: faster; Magic monkey ability cooldowns -5%. L13: more popping power and projectile speed. L14: pops extra layers.
 - L15: totems slow 60%, shorter cooldown. L16: Brambles pop 500 and damage all bloon types. L17: faster.

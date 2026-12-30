@@ -26,7 +26,7 @@ VERBS = {
     "wake": "wake cash N            during a round: ask me again when cash reaches N",
     "plan": "plan TEXT              one line to yourself; it is shown back to you every time and survives a fresh conversation",
     "wait": "wait                   nothing to do now",
-    "collect": "collect NAME NAME      rest the mouse on these farms and keep moving it a little, so their bananas come to you; collect off stops",
+    "collect": "collect NAME X Y       keep sweeping the mouse over these farms and places, so that bananas on the ground come to you (they rot after about 15 s). Obyn's Wall of Trees bursts into bananas when it is full: give the place of the trees. collect off stops",
     "share": "share above CASH       after every round send your partner what you have above CASH, until you write share off",
     "pour": "pour above CASH        keep tapping the send button all the time, also during rounds, down to CASH; it stops by itself when your partner sends you money; pour off stops it",
     "say": "say EMOJI              show your partner one emoji: fine more hi ready well-done good-job thanks sorry slow gg stop yes cool think laugh happy giggle dizzy cry camo lead ceramic moab weapons money farm dj benjamin",
@@ -116,9 +116,10 @@ def _parse(line: str) -> Order | None:
     if v == "collect" and low:
         if low == ["off"]:
             return Order("collect", raw)
-        if all(re.fullmatch(r"farm\d+", p) for p in low):
-            return Order("collect", raw, text=" ".join(dict.fromkeys(low)))
-        raise Unclear("collect needs farms by name, for example collect farm1 farm2, or collect off")
+        m = re.fullmatch(r"((?:farm\d+ ?)*)((?:\d+(?:\.\d+)? \d+(?:\.\d+)? ?)*)", " ".join(low))
+        if m and (m[1] or m[2]):
+            return Order("collect", raw, text=" ".join([*dict.fromkeys(m[1].split()), *m[2].split()]))
+        raise Unclear("collect needs farms by name or places where money lies, for example collect farm1 farm2, collect 830 320, or collect off")
     if v in ("share", "pour"):
         m = re.fullmatch(r"(?:above|over)\s+\$?(\d[\d,]*)|off", " ".join(low))
         if not m:

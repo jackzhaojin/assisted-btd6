@@ -5,16 +5,21 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## coop
 
-- [L317] (fact, coop, +2/-0, seen 2026-12-29, 58.2) Sending cash in co-op with less than $500: one press sends about $100, or everything if you hold less than $100. Three presses emptied a balance of about $250 in round 30, so small sums can go over at once during a round.
+- [L317] (fact, coop, +3/-0, seen 2026-12-29, 58.2) Sending cash in co-op with less than $500: one press sends about $100, or everything if you hold less than $100. Three presses emptied a balance of about $250 in round 30, so small sums can go over at once during a round.
 - [L323] (do, coop, +2/-0, seen 2026-12-29) When the partner sends a large sum late in the game, buy the one big upgrade that answers the next danger at once; $28,000 in round 83 became the MOAB Eliminator a round later.
 - [L321] (do, coop, +1/-0, seen 2026-12-29) As a late teammate on Impoppable (from round 74) the order MOAB Assassin, MOAB Glue, Maim MOAB, MOAB Eliminator, Cripple MOAB, then an Alchemist beside them and a Spike Storm at the exit held rounds 75 to 100 together with a partner's strong centre. The Eliminator alone did 212,971 damage.
 - [L326] (fact, coop, +1/-0, seen 2026-12-29, 58.2) The round number in the text can freeze (it stayed at 68 from round 74 to 100), and so can the list of coming bloons. Read the round from the picture and time warnings and sales by that, acting a round early because several rounds can pass between looks.
+- [L329] (fact, coop, +1/-0, seen 2026-12-29, 58.2) An ability on auto can stand ready without firing (Obyn's first, round 41). If its icon looks full during a round, fire it by hand and set auto again.
 - [L322] (fact, coop, +0/-0, seen 2026-12-25) In co-op with Fast Track a second Benjamin is probably not worth it: from round 29 to 49 he added only about $160 a round for $935 (one game, worked out from the books). A hero with another job, for example Etienne for camo sight on every tower, was there in the game won on the first try.
 - [L325] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When pour stops with "partner seems to have sent you cash", compare your cash with the look before. If it jumped by thousands, the partner wants something bought: do that first. Then use send 12 keep 0 (12 is the most allowed) and check that the cash really fell.
 - [L327] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When the heart in the picture shows 1, a single leak ends the game. Trust the picture over the lives number in the text (it said 541 on Off the Coast), and before each dangerous round ask the partner for defense, even while pouring cash.
-- [L329] (fact, coop, +0/-0, seen 2026-12-29, 58.2) An ability on auto can stand ready without firing (Obyn's first, round 41). If its icon looks full during a round, fire it by hand and set auto again.
 - [L330] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Easy prices seen: Mermonkey $255, Trident Efficiency (1-0-0) $130, Sharper Prongs (0-1-0) $170, both path 2 tiers together $300, Riptide Champion (0-3-0) $1,700, Alluring Melody (0-0-3) $1,700, Arctic Knight (0-4-0) $6,800. Taking a 0-0-2 to 0-3-2 costs $2,000.
 - [L331] (fact, coop, +0/-0, seen 2026-12-29, 58.2) After a restart in the middle of a game, compare the round and cash in the picture with the text first, then send the purchases already named in the plan in the first reply. In this game no order followed the restart and $7,079 stayed unspent.
+- [L333] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Obyn's Wall of Trees is a group of green fir trees across the road. The brown trunk with a face and palm leaves is his totem and drops no bananas, so never move the collect order to it.
+
+## coop:dark-path
+
+- [L332] (fact, coop:dark-path, +0/-0, seen 2026-12-29, 58.2) With Obyn at (750,229), his Wall of Trees stood near (832,320) every time it was seen in rounds 80 to 98. Use collect 832 320; in round 89 bananas also lay lower, around (740,400) to (900,430), so sweep there briefly when they show.
 
 ## coop:infernal
 

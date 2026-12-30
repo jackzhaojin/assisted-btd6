@@ -178,6 +178,8 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
 - One long lane. Pay to clear the $350 middle-side corn patches next to the lane for Boomerang and Bomb spots.
 
 ## Dark Path (advanced)
+- Co-op win on Impoppable, first try, 2026-12-29 ([build](../procedural/builds/coop-teammate-dark-path-impoppable-2026-12-29.md)). The stream comes in at the top right (1190,150), runs left and down through the wide pool in the middle (610,440), and out by the long diagonal to the bottom left (60,840). No water for boats or Subs, so no Energizer. Two heroes fit side by side on the end of the
+  upper loop, (660,260) and (750,229), and see the pool. Obyn's trees stood at (832,320).
 - The track is the dark stream, ending in a diagonal down to the bottom-left exit. The left slope above that diagonal is the key spot (Boomerang, Spike Factory, Bomb).
 
 ## Ship Capture (advanced)

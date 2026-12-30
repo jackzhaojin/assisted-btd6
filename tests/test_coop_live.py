@@ -209,3 +209,30 @@ def test_the_upgrades_page_that_a_locked_upgrade_opens_is_left_again():
             clicks.append((x, y))
     h = hands.EngineHands(Eng())
     assert h.sight().screen == "upgrades" and h.dismiss().ok and clicks == [(65, 48)]
+
+
+def test_bananas_from_obyns_trees_are_swept_up_while_money_is_poured():
+    trees = Role("t", "", ("place", "collect", "pour", "wait"), ("map",), (), "T.")
+    says = iter([["collect 830 320", "pour above 0"]])
+    p, _, _, _ = play(w := Trickle(rounds=2, cash=500), lambda t: next(says, ["wait"]), role=trees)
+    assert p.litter == ((830.0, 320.0),) and len(w.poured) > 3
+    around = [(x, y) for _, x, y in w.rested if abs(x - 830) <= 60 and abs(y - 320) <= 45]
+    assert len(set(around)) == 5 and len(around) >= 10
+    p.restore(p.state())
+    assert p.litter == ((830.0, 320.0),)
+    assert parse("collect farm1 farm1 700 200").text == "farm1 700 200" and parse("collect off").text == ""
+    for bad in ("collect 830", "collect dart1", "collect farm1 830"):
+        with pytest.raises(Unclear):
+            parse(bad)
+
+
+def test_the_partners_name_is_painted_over_in_kept_pictures():
+    from PIL import Image
+
+    from assisted_btd6.live.run import unnamed
+
+    im = Image.open("tests/fixtures/engine/coop_panel.jpg").convert("RGB").resize((1440, 900))
+    out = unnamed(im)
+    name = out.crop((985, 163, 1200, 196))
+    assert len(name.getcolors(10_000)) == 1 and out.crop((0, 0, 980, 900)).tobytes() == im.crop((0, 0, 980, 900)).tobytes()
+    assert unnamed(None) is None

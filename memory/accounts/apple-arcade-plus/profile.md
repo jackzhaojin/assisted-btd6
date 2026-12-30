@@ -248,3 +248,6 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
 - Bloonscrapper: 3,174,482 pops to go; that game gave 325,518. Season stars: 40.
 - Off the Coast on Impoppable the same evening: 45 presents, Mermonkey 2-0-2 (round 100), a gold chest with Mortar 2-0-3 and 3-2-0, 14 of 50 toward the next. Season stars: 160. Bloonscrapper: 2,847,764 pops to go.
 - **Mermonkey: 4 tower XP.** Jack wants her leveled in single player games.
+- Mermonkey leveled the same evening on Another Brick (Easy, co-op): all tier 3 and Abyssal Warrior 4-0-0 open, 1,223 XP left. The unlocking was free (experience).
+- Dark Path on Impoppable: 45 presents, a gold chest with THREE cards (Bomb Shooter 0-2-3, 3-0-1, 3-0-2; `event.py crate` knows two cards only: then click 469, 720 and 971 at y 445 one after the other), 19 of 50 toward the next.
+- Season stars 540, team trophies 260. Rank XP 1,041,987 of 1,350,000. Monkey Money 32,016 before that game.

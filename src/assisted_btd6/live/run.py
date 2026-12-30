@@ -139,8 +139,21 @@ def _scope(scope: str, role: roles.Role) -> str:
     return f"coop:{scope.partition(':')[2]}" if scope.startswith("map:") else "coop"
 
 
+def unnamed(image):
+    """The partner's account name in the open co-op panel is painted over: these pictures go into a public repo."""
+    if not hasattr(image, "save"):
+        return image
+    out = image.convert("RGB").copy()
+    w, h = out.size
+    box = tuple(round(v) for v in (985 * w / 1440, 163 * h / 900, 1200 * w / 1440, 196 * h / 900))
+    out.paste(out.getpixel((round(1210 * w / 1440), round(180 * h / 900))), box)
+    return out
+
+
 def _keepsakes(memory: Memory, episode: Episode, out: Outcome, player: Player, map_name: str, difficulty: str, version: str | None) -> None:
     """The board and the end screen, kept with the episode; and after a win, the build for next time."""
+    if player.role.coop:
+        player.board_view, player.end_view = unnamed(player.board_view), None  # the end screen shows the name in large letters
     for view, caption in ((player.board_view, "The board before the last round"), (player.end_view, out.result.capitalize())):
         if hasattr(view, "save"):
             episode.moment(view, caption, out.round)
