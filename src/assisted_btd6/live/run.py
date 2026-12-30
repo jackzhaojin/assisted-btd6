@@ -151,7 +151,7 @@ def _keepsakes(memory: Memory, episode: Episode, out: Outcome, player: Player, m
 
 
 def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
-             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo") -> Outcome:
+             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None) -> Outcome:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
     part = roles.load(root, role)
@@ -171,7 +171,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
     (diary.dir / "system.md").write_text(system)
     if not resume:
-        heard()  # words left over from an earlier game are not meant for this one
+        heard()  # words left over from an earlier game are not meant for this one. What is meant for it comes as `told`
     empty = tempfile.mkdtemp(prefix="btd6-live-")
     cli = shutil.which("claude")
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
@@ -182,6 +182,9 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         player.restore(json.dumps(saved))
         if not watch_only:
             player.recount()
+    if told:  # what the partner has already said for this game; `btd6 tell` before the start was thrown away (2026-12-29)
+        diary("coach", {"text": told})
+        player.said, player.waits = " ".join(told.split()), False
     if player.waits:
         player.news.append(brief.WAIT)
 

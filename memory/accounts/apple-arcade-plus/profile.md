@@ -244,3 +244,5 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
 - The game then selected the **Bloonscrapper** by itself, 0 of 3,500,000 pops; also locked are Skywarden and Desperado. Which one Jack wants: asked, not answered yet.
 - Level 114 (195,648 of 1,350,000), which gave a Monkey Knowledge point: for Jack to choose. Daily present: Monkey Ace 2-0-0 (new).
 - Infernal on Impoppable: 54 presents and 396 Monkey Money. One silver chest: Beast Handler 0-0-3 and 2-0-3. 15 of 40 presents toward the next.
+- Muddy Puddles on Impoppable the same evening: 54 presents, 396 Monkey Money, and the first gold chest (50 presents): Dartling Gunner 4-2-0 (the purple card is a tier 4) and 0-3-2. 19 of 50 toward the next. Rank XP 484,443 of 1,350,000.
+- Bloonscrapper: 3,174,482 pops to go; that game gave 325,518. Season stars: 40.

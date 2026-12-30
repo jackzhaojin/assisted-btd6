@@ -8,8 +8,8 @@ then read the Perks screen again (Home > the season's button > Perks) and correc
 
 To be earned this season (names from the screen, what they do is not read yet): Range Enhancer, Obstacle Demolition, Faster Cooldowns, Ability Overcharge, Shrapnel Burst, Monkey Star, Scrapaganza!
 
-**This season's goals ask for our own work** (each player's stars go to the team; 40 stars for a first tier). One opens the next, and what is done while a goal is locked does not count for it: 1. pop bloons with any monkey, **4,180 of 5,000 after the co-op win of
-2026-12-29**; 2. win 1 co-op game (that win did not count); 3. use 20 abilities (66 used that evening, still 0 of 20); 4. take the fortification off bloons. The whole world's goal: pop MOAB-class bloons. So in co-op a player that only sends money earns the team nothing: have some towers of your own that pop, and use abilities.
+**This season's goals ask for our own work** (each player's stars go to the team; 40 stars for a first tier). One opens the next, and what is done while a goal is locked does not count for it: 1. pop bloons with any monkey, tier 1 done (40 stars), tier 2: 7,375 of 20,000 (80 stars);
+2. win co-op games: **0 of 1, open now** (two wins on 2026-12-29 came while it was locked); 3. use 20 abilities (locked, 0 of 20); 4. take the fortification off bloons. The whole world's goal: pop MOAB-class bloons. So in co-op a player that only sends money earns the team nothing: have some towers of your own that pop, and use abilities.
 Not counted: Freeplay, advanced challenges, Deflation, Quests, Legends, Races.
 
 Gone with the last season: Land Advantage (any tower around the Hero, on land or water), Cheap Starter (first monkey or hero 25% off), Trick or Treat Rush (the first tier 3 gets an ability with ghosts).

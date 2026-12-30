@@ -52,6 +52,8 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
 Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides-2.md)).
 - Four wavy lanes, all from top to bottom, 200 px apart. **Only one lane is used in each round, going 1-2-3-4-3-2-1-2 from left to right and back:**
   lane 1 in rounds 1, 7, 13, 19, 25, 31, 37; lane 2 in 2, 6, 8, 12, 14, 18, 20, 24, 26, 30, 32, 36, 38; lane 3 in 3, 5, 9, 11, 15, 17, 21, 23, 27, 29, 33, 35, 39; lane 4 in 4, 10, 16, 22, 28, 34, 40.
+  As a rule: divide the round by 6; rest 1 = lane 1, rest 2 or 0 = lane 2, rest 3 or 5 = lane 3, rest 4 = lane 4 (fits all of rounds 1 to 40; past 40 seen in 48, 54, 60, 77 and 86 on 2026-12-29, all as the rule says). So: first BFB (60) lane 2, ceramics (63) lane 3, (76) lane 4, (78) lane 2,
+  ZOMG (80) lane 2, DDTs (90) lane 2, (95) lane 3, (99) lane 3, BAD (100) lane 4. Won in co-op on Impoppable with nearly everything around the centre puddle, between lanes 2 and 3.
 - The lanes at heights y 34, 180, 370, 560, 730, 866: lane 1 x 170, 160, 285, 140, 265, 215; lane 2 x 425, 405, 540, 395, 520, 465; lane 3 x 690, 680, 820, 670, 800, 745; lane 4 x 955, 940, 1075, 930, 1050, 1000.
 - What comes where: first camo (24) lane 2; first lead (28) lane 4; camo rush (33) lane 3; camo regrow (36) lane 2; camo whites and leads (37) lane 1; ceramics (38) lane 2; **the MOAB (40) lane 4, on the far right.**
   Lane 4 sees no camo on Easy; lanes 1, 2 and 3 all do.

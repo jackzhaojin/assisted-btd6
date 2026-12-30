@@ -548,3 +548,29 @@ def test_the_player_is_told_who_freezes_when():
     p, mind, _, _ = play(w, says, freezing=True)
     assert (p.board.get("dart1").since, p.board.get("dart2").since) == (1, 2)  # before round 1, during round 1
     assert any("Frozen solid" in text and "R2 nobody" in text for _, text, _ in mind.asked)
+
+
+def test_words_for_this_game_reach_the_first_look_and_old_ones_do_not(tmp_path, monkeypatch):
+    import shutil
+
+    from assisted_btd6 import config
+    from assisted_btd6.live import run
+
+    monkeypatch.setattr(run, "LIVE", tmp_path / "live")
+    monkeypatch.setattr(run, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(run, "SAY", tmp_path / "say.txt")
+    monkeypatch.setattr(run.Diary, "picture", lambda self, name, image: None)
+    (tmp_path / "memory/semantic").mkdir(parents=True)
+    shutil.copy(TOWERS, tmp_path / "memory/semantic/towers.json")
+    run.tell("words of the last game")
+    w = World(length=2.0, rounds=1)
+
+    class Busy(Script):
+        def poll(self):
+            self.w.t += 0.1
+            return super().poll()
+
+    mind = Busy(w, lambda t: ["done"] if "The game is over" in t else starts_when_idle(t))
+    run.run_live(config.load(), map_name="Test Map", difficulty="easy", model="m", effort="low", hands=w, mind=mind,
+                 memory_root=tmp_path / "memory", show=False, told="No hero, all the gold to me.")
+    assert "No hero, all the gold to me." in mind.asked[0][1] and not any("last game" in text for _, text, _ in mind.asked)
