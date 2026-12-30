@@ -15,7 +15,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import perceive
-from .actions import HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header, released
+from .actions import pick_up, HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header, released
 from .capture import Frame
 from .core import Engine
 from .snug import UNIT, UNITS, Disc, Spot, ground_distance, to_ground, to_screen, tuck
@@ -175,8 +175,8 @@ class Holder:
             if word is None:
                 return Result("failed", "The first shop card is not a hero (list scrolled, or the hero is already placed).")
         else:
-            key, word = TOWERS[self.tower]
-            self.eng.key(key, planned=self.base.game)
+            word = TOWERS[self.tower][1]
+            pick_up(self.eng, self.tower, self.base.game)
         self.eng.hover(gx + 14, gy + 10)
         pause(0.04)
         self.eng.hover(gx, gy)

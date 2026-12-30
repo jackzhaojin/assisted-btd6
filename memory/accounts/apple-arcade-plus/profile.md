@@ -246,3 +246,5 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
 - Infernal on Impoppable: 54 presents and 396 Monkey Money. One silver chest: Beast Handler 0-0-3 and 2-0-3. 15 of 40 presents toward the next.
 - Muddy Puddles on Impoppable the same evening: 54 presents, 396 Monkey Money, and the first gold chest (50 presents): Dartling Gunner 4-2-0 (the purple card is a tier 4) and 0-3-2. 19 of 50 toward the next. Rank XP 484,443 of 1,350,000.
 - Bloonscrapper: 3,174,482 pops to go; that game gave 325,518. Season stars: 40.
+- Off the Coast on Impoppable the same evening: 45 presents, Mermonkey 2-0-2 (round 100), a gold chest with Mortar 2-0-3 and 3-2-0, 14 of 50 toward the next. Season stars: 160. Bloonscrapper: 2,847,764 pops to go.
+- **Mermonkey: 4 tower XP.** Jack wants her leveled in single player games.

@@ -194,6 +194,8 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
             STATE.write_text(json.dumps(json.loads(player.state()) | {"episode": episode.id if episode else None}))
 
     diary.after = keep
+    if not resume:
+        keep()  # else a restart before the first order picks up the game before this one (2026-12-29)
     diary("start", {"map": map_name, "difficulty": difficulty, "model": model, "effort": effort, "role": part.name, "watch": watch_only, "resume": resume})
     # A plain `kill` ends it as cleanly as Ctrl-C. (Ctrl-C itself never reaches a job started with `&`.)
     if threading.current_thread() is threading.main_thread():

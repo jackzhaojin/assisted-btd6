@@ -87,6 +87,13 @@ class Hands:
             pause(self.t.step)
         self.last = (x, y)
 
+    def wheel(self, notches: int) -> None:
+        """Turn the scroll wheel where the cursor is; below zero shows what is further down."""
+        Q = self.Q
+        for _ in range(abs(notches)):
+            self._post(Q.CGEventCreateScrollWheelEvent(self.src, Q.kCGScrollEventUnitLine, 1, 1 if notches > 0 else -1))
+            pause(0.03)
+
     def down(self, x: float, y: float) -> None:
         self._mouse(self.Q.kCGEventLeftMouseDown, x, y)
 

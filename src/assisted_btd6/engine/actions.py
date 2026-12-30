@@ -24,10 +24,13 @@ TOWERS = {
     "dartling": ("m", "DARTLING"), "wizard": ("a", "WIZARD"), "super": ("s", "SUPER"), "ninja": ("d", "NINJA"),
     "alchemist": ("f", "ALCHEMIST"), "druid": ("g", "DRUID"), "farm": ("h", "BANANA"), "spike": ("j", "SPIKE"),
     "village": ("k", "VILLAGE"), "engineer": ("l", "ENGINEER"), "beast": ("i", "BEAST"),
+    "mermonkey": (None, "MERMONKEY"),  # no hotkey: picked from its card in the shop, see CARDS
 }
+CARDS = {"mermonkey": (26, 1288, 533)}  # wheel notches down from the top of the shop, and where the card is then
 HEROES = ("BENJAMIN", "QUINCY", "GWENDOLIN", "STRIKER", "OBYN", "CHURCHILL", "EZILI", "PAT", "ADORA",
           "BRICKELL", "ETIENNE", "SAUDA", "PSI", "GERALDO", "CORVUS", "ROSALIA", "SILAS")
 UPGRADE_KEYS = {1: ",", 2: ".", 3: "/"}
+SHOP = (1335, 450)
 HEADER = (1240, 110, 1432, 152)  # shop header: names the card under the cursor or the tower being held
 
 
@@ -185,6 +188,27 @@ def _close_panel(eng: Engine) -> None:
 # -- actions ----------------------------------------------------------------------------------
 
 
+def pick_up(eng: Engine, tower: str, game=None) -> None:
+    """Take a tower in hand: by its hotkey, or by its card for one that has none. The caller checks what came."""
+    key, word = TOWERS[tower]
+    if key:
+        eng.key(key, planned=game)
+        return
+    down, x, y = CARDS[tower]
+    for scroll in (False, True):  # the shop stays where it was scrolled to, so usually the card is there already
+        if scroll:
+            eng.wheel(*SHOP, 60)
+            pause(0.3)
+            eng.wheel(*SHOP, -down)
+            pause(0.6)
+        eng.click(x, y)
+        pause(0.2)
+        if word in header(eng.look()):
+            return
+        if perceive.red_x(eng.look()):
+            _cancel_hold(eng)
+
+
 def place(eng: Engine, tower: str, gx: float, gy: float) -> Result:
     t = tower.lower()
     f0 = eng.look()
@@ -194,8 +218,8 @@ def place(eng: Engine, tower: str, gx: float, gy: float) -> Result:
     f0 = eng.look()
     cash0 = _cash(f0)
     if t in TOWERS:
-        key, word = TOWERS[t]
-        eng.key(key, planned=f0.game)
+        word = TOWERS[t][1]
+        pick_up(eng, t, f0.game)
     else:
         return Result("failed", f"Unknown tower '{tower}'. Known: {', '.join(sorted(TOWERS))}. Heroes: place_hero.")
     # The ghost appears only once the cursor moves over the map: approach, then settle.

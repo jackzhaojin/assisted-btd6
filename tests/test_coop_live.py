@@ -175,3 +175,22 @@ def test_the_round_is_found_again_after_a_long_pause():
     for _ in range(4):
         at(75, lives=50)
     assert p.lives == 1 and p.round == 75  # a lone 1 read as 50
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_a_coop_notice_over_the_game_is_closed_by_its_ok():
+    from assisted_btd6.engine import perceive
+    from assisted_btd6.live import hands
+
+    clicks, f = [], frame_with([("coop_notice.jpg", (0, 0))])
+    x, y = perceive.notice(f)
+    assert abs(x - 720) < 12 and abs(y - 632) < 12
+    assert perceive.notice(frame_with([("play_social.jpg", (0, 0))])) is None and perceive.notice(frame_with([("coop_panel.jpg", (0, 0))])) is None
+
+    class Eng:
+        def look(self):
+            return f
+        def click(self, x, y, planned=None):
+            clicks.append((round(x), round(y)))
+    h = hands.EngineHands(Eng())
+    assert h.sight().screen == "notice" and h.dismiss().ok and clicks == [(round(x), round(y))]

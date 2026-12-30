@@ -40,6 +40,8 @@ class EngineHands:
         scr = "ingame" if perceive.upgrades_button(f) else perceive.screen(f)
         if scr == "other" and perceive.insta_reveal(f):
             scr = "reward"  # round 100 gives an Insta Monkey, shown before the victory screen (2026-12-25)
+        if scr == "ingame" and perceive.notice(f):
+            scr = "notice"
         if scr != "ingame":
             return Sight(scr, "unknown", Hud(), f.image, f.t)
         return Sight(scr, perceive.play_state(f), perceive.hud(f), f.image, f.t)
@@ -161,6 +163,10 @@ class EngineHands:
         account up (2026-12-22), and nothing on it can be bought."""
         def go() -> Result:
             f = self.eng.look()
+            ok = perceive.notice(f)
+            if ok:
+                self.eng.click(*ok, planned=f.game)
+                return Result("verified", "closed a notice")
             if perceive.screen(f) != "levelup" and not perceive.insta_reveal(f):
                 return Result("failed", "no level-up or reward card on screen")
             self.eng.click(720, 480, planned=f.game)

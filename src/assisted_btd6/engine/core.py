@@ -89,6 +89,13 @@ class Engine:
         self.game = game
         return game
 
+    def wheel(self, gx: float, gy: float, notches: int, planned: Game | None = None) -> Game:
+        """Scroll a list under (gx, gy), for example the shop. Nothing is pressed."""
+        game, _, _ = self._arrive(planned or self.game, gx, gy)
+        self.hands.wheel(notches)
+        self.game = game
+        return game
+
     def presses(self, gx: float, gy: float, times: int, gap: float = 0.1, planned: Game | None = None) -> Game:
         """The same button several times in a row, about as fast as a person taps. The gate looks before each press."""
         game, x, y = self._arrive(planned or self.game, gx, gy)

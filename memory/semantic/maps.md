@@ -48,6 +48,14 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
   Boomerang 4-0-2 below, Spike Factory and Bomb by the gate. The free Dart stood out of reach of the road and did nothing at first. **The early rounds are the danger here:
   put the first attackers right at the merge.**
 
+## Off the Coast (advanced)
+Pixels on the 1440x900 picture; from our co-op win on Impoppable of 2026-12-29 ([build](../procedural/builds/coop-teammate-off-the-coast-impoppable-2026-12-29.md)).
+- One road, an arch over the beach: up out of the water at the left (105,480), (330,320), over the top (620,170), down on the right (880,310), (1120,430) and back into the water. Before and after that bloons swim: green arrows at the lower left (270,700), red ones at the lower right (940,750).
+- The upper third is sand, the lower half water (from about y 480 down) with a wreck in it: the place for Merchantmen, Carriers and Subs. Jack fitted about 20 boats along the shore and lived on them.
+- Heroes: Etienne (893,440) at the water, Obyn (765,345) inside the arch, too far from him for the Energizer by Jack's judgement: closer. Free Dart (62,430) at the left edge beside the road, out of everybody's way.
+- High ground for a Sniper (916,113); Bombs at (1010,230), (1058,259), (1109,235) beside the right arm.
+- **Round 42 (regrow and camo rainbows) ended the first try**: enough popping power with camo sight by then.
+
 ## Muddy Puddles (expert)
 Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides-2.md)).
 - Four wavy lanes, all from top to bottom, 200 px apart. **Only one lane is used in each round, going 1-2-3-4-3-2-1-2 from left to right and back:**

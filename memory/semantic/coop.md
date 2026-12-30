@@ -32,6 +32,13 @@ Sources (retrieved 2026-11-01):
     and both were back on the same map in the same game; the guest only gets a notice "Game restarted" with OK (718,608). So a lost game needs no new lobby. After a victory there is only Home, Review Map and Freeplay: a new game needs a new lobby. The two accounts are friends in the game (sign on the end screen).
 - Community etiquette (Steam 2024): host waits for everyone to pick a hero; avoid powers and Insta Monkeys.
 
+**Tower experience in co-op: one pot per round, shared by the cash of BOTH players** (asked by Jack, 2026-12-29). Every round gives a fixed amount of XP; a tower type gets the part of it that its cash is of all cash both players have in towers, and it goes
+to the account of the player who owns the tower. Source: Blooncyclopedia's Co-op and Experience pages, read through search summaries [medium] (https://www.bloonswiki.com/Co-op_(BTD6), https://www.bloonswiki.com/Experience). Per round r: 20r+20 up to 20, 40(r-20)+420 up to 50,
+90(r-50)+1620 after that; times 1.1, 1.2, 1.3 on Intermediate, Advanced, Expert maps.
+Our own numbers fit [high]: rank XP rose by exactly 288,795 on Muddy Puddles = rounds 29 to 100 by this rule, times 1.3 (each player gets the whole rank XP). One Mermonkey ($360) placed in round 100 on Off the Coast got 4 XP: shared by both players' $765,315 the rule says 3.5, by the
+agent's own $106,430 alone it would be 25.
+**So a new tower levels far better alone:** a solo Easy game (rounds 1 to 40) holds 21,400 XP, 27,820 on an Expert map, and all of it goes to the towers of one player, by cash. In co-op it only pays with a large part of the money of both.
+
 ## Map split
 
 - The map is divided into **per-player territories**; each map has its own boundaries. Usually only the owning player can place towers in an area, though some sections are shared (Steam 2024). Exact boundaries per map are unverified - the agent must read its own zone from the screen (placement is refused outside it).
@@ -81,6 +88,11 @@ Jack plays on the main account; the agent joins from its own. Four ways, from ea
 **In a game to round 100, sell what only makes money by about round 95 or 96** (Jack, 2026-12-25), so that the cash is defense for the last rounds. In our first win the agent sold its four boats in rounds 94 to 96: $17,399.
 
 **The agent spends nothing in a new game before Jack has said what he wants, by emoji or in words** (Jack, 2026-12-29, after a boat he had not asked for): no tower, no hero, no free Dart, no sending. The player gets this at its first look, and the engine refuses it too.
+
+**Jack's Sub Energizer strategy (2026-12-29):** both heroes stand near the water and beside the track with room for a Submarine between them, and later that Sub, 5-0-0 (Energizer), gives both half as much experience again, so both can reach high levels, even 20. It is an expensive
+tower (about $38,000 on Impoppable with the lower tiers), so its place must also be good for the game, not only for the experience. Best on Advanced maps, not Expert ones. Heroes: Etienne (camo sight for every tower on the map) and Obyn (always strong) together.
+Jack places his hero first; the agent waits for it, then goes CLOSE to it.
+**Rule (Jack, 2026-12-29): the two heroes stand close together, at most about 100 px apart; being in the Energizer's reach comes before seeing more track.** On Off the Coast Obyn stood 160 px from Etienne (765,345) and (893,440), and was barely in reach.
 
 **Auto Start stays off on the agent's side in every co-op game** (Jack: so that he can switch his own off when he needs to). Jack starts the rounds.
 

@@ -266,6 +266,30 @@ def perks_help(frame: Frame) -> bool:
     return any("used for the whole season" in t for t in ts) and any("enable up to 3 perks" in t for t in ts)
 
 
+LOOKALIKES = str.maketrans("\u0410\u0412\u0415\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0425\u0423", "ABEKMHOPCTXY")
+
+
+def plain(text: str) -> str:
+    """Upper case, with Cyrillic letters that look like Latin ones turned into those: "OK" was read with a Cyrillic K."""
+    return text.strip().upper().translate(LOOKALIKES)
+
+
+NOTICES = ("SHARE CASH AND HERO XP", "CONTINUED BY ANOTHER PLAYER", "RESTARTED BY ANOTHER PLAYER")
+
+
+def notice(frame: Frame) -> tuple[float, float] | None:
+    """The OK button of a co-op notice that lies over a running game (at the start, after a Continue or a Restart by the
+    partner), else None. The shop beside it stays lit, so it passes for a live game; on 2026-12-29 one hid the partner's hero."""
+    im = frame.image
+    blue = [im.getpixel((x, y))[:3] for x, y in ((420, 440), (1020, 440), (420, 540), (1020, 540))]
+    if not all(80 <= r <= 125 and 120 <= g <= 165 and 190 <= b <= 225 for r, g, b in blue):
+        return None  # looked at first: reading the text takes long
+    ts = texts(frame)
+    up = " ".join(plain(t.text) for t in ts)
+    ok = [t.center for t in ts if plain(t.text) in ("OK", "0K") and 600 < t.center[0] < 840]
+    return ok[0] if ok and any(n in up for n in NOTICES) else None
+
+
 def season_goals(frame: Frame) -> bool:
     """The Goals page of a Social Season. Its "unlock by completing tier 1" lines are no shop; the way back is harmless."""
     up = " ".join(t.text.upper() for t in texts(frame))

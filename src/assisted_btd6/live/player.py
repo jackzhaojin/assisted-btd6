@@ -655,7 +655,7 @@ class Player:
         if self._off_since is None:
             self._off_since = now
         gone = now - self._off_since
-        if s.screen in ("levelup", "reward") and not self.watch_only:
+        if s.screen in ("levelup", "reward", "notice") and not self.watch_only:
             self.log("level_up", {"note": self.hands.dismiss().note})
             self.sleep(1.5)
             return None
