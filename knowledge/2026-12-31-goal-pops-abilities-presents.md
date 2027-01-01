@@ -140,6 +140,32 @@ Estimates for one Hard game, rounds 8-80, with 89 percent of the possible presse
 To reach 250 from 103 we need 147, or 74 in each of the two Hard wins that the pops need anyway. Obyn is enough for that. Jones is for the next tiers.
 Not known: whether the shell may be fired with no bloon near, and whether Jones's level 7 Target Focus (45 s) can be pressed without a Mortar. If so, buy nothing and press it too.
 
+### Added 2027-01-01: which monkey gives the most ability uses for its money
+
+Jack asked before the next co-op games. Prices are the whole tower on Medium and on Impoppable, straight up the middle path, from `towers.json`; cooldowns from the tower guides. The last column is the
+Impoppable price for one use a minute (lower is better).
+
+| Monkey | Medium | Impoppable | Cooldown | Price per use a minute |
+|---|---|---|---|---|
+| Striker Jones (hero, level 3) | $700 | $840 | 16 s, 11 s from level 15 | about $225 |
+| **Tack 0-4-0** | $3,835 | $4,600 | 20 s | **$1,530** |
+| Desperado **0-3-0** (locked on our account) | $3,800 | $4,560 | 30 s | $2,280 |
+| Bomb 0-4-0 | $5,475 | $6,570 | 30 s | $3,290 |
+| Druid 0-4-0 | $6,950 | $8,340 | 30 s | $4,170 |
+| Ice 0-4-0 | $8,400 | $10,080 | 30 s | $5,040 |
+| Boomerang 0-4-0 | $6,190 | $7,430 | 45 s | $5,570 |
+
+- All others cost more per use; the Sniper (90 s) and the Super Monkey are the worst.
+- The Desperado is the one tower with an ability at tier 3 (Take Aim), but it costs as much as a Tack, is slower, and each use needs a click on the tower to be helped, which `auto` does not do.
+- Copies of one monkey share a key, and `auto` presses a key once every 2.5 real seconds, 7.5 s of game time at x3. So about three Tacks or four Bombs fill a key; then build another kind.
+- **Estimate, not measured:** Striker, three Tacks and three Bombs by about round 50 of an Impoppable game cost about $34,000 and give around 400 uses. An Easy game ends before that pays: perhaps 80.
+- **In co-op only our own uses count for us.** The goal stood at 103 after Another Brick (9) and Dark Path (94), and went from 991 to 1,042 with Lotus Island (42) and Cubism (9): each time exactly the
+  agent's own end cards. How many abilities Jack used in those games was not written down.
+- The perk Faster Cooldowns (40,000 team stars) is said to make abilities 15% faster for monkeys and 30% for heroes [a player's site, read through a summarizing tool].
+- Players name mass Tacks or mass Snipers, and buying, firing and selling again [Discord's own summary of a thread, no numbers given].
+
+Sources, read 2027-01-01: https://discord.com/topics/1100125118065279068/1587593663096295489 , https://bloon.games/btd6-wiki/topics/social-season/ , https://bloon.games/btd6-wiki/towers/desperado/
+
 ## 4. Build plan: solo Hard Standard, easy Beginner map
 
 Basis, strongest first: our own Hard win (Monkey Meadow, 2026-11-01, Sauda, 127 lives: Dart, Bomb to MOAB Mauler, Alchemist Berserker Brew, several Snipers up to Maim MOAB;
