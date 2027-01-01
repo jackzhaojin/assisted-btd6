@@ -17,6 +17,13 @@ used these gaps for Druids. In [one Easy Standard win on 2026-12-15](../episodic
 Right of the stump, a Ninja sat inside the adjacent Alchemist's displayed radius.
 The Ninja earned Monkey Star. The result does not measure buff uptime or establish a best spot.
 
+Pixels on the 1440x900 picture, read off our own clean picture on 2027-01-01 (Hard, round 3); the order of the legs is a guess until seen:
+- One lane. In at the top (370,40), down (405,150) and (425,280), round the stump (its back is hidden: (500,300), (690,340), (710,420), (610,520), (465,460)), out at its left (380,375), down and round the **inner ring** (330,500), (370,620), (590,700), (800,650), (890,560)
+  to the turn at the right (960,505), (1020,560), back along the **outer ring** (950,660), (740,770), (590,795), (330,735), (195,530), (210,350), (350,190), **across the entrance leg at (405,150)**, over the top (560,140), (710,180), (880,310), out at the right (1060,460), (1200,470).
+- Where the road comes by more than once: the crossing (405,150); the grass between the rings at the left, x 230 to 300, y 380 to 560, and at the bottom, y about 745; the turn at the right, inside which (930,580) lies.
+- Free grass inside the ring for a Village with its pack: right of the stump (780,300), and below it (640,600). The three logs and the stump take nothing (the stump's sight is blocked for most).
+- **Room for farms outside the road** (not tried): right edge (1080,330), (1150,560), (1080,620); left edge (90,500), (110,620) is narrow; below the logs inside there is little.
+
 ## Middle of the Road (beginner)
 
 Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).

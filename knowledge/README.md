@@ -29,3 +29,4 @@ rather than starting a new one. BTD6 game facts for the agent go in `memory/sema
 - [2027-01-01-luminous-cove.md](2027-01-01-luminous-cove.md) - Luminous Cove: the two routes by odd and even rounds, water, what won there, abilities and income that float
 - [2027-01-01-boss-farming.md](2027-01-01-boss-farming.md) - how boss players farm ($60,000 by round 40), why it is so fast, and what a solo Hard or Impoppable game can take over (Bloon Trap, selling farms to pay for a wall)
 - [2027-01-01-farming-partners.md](2027-01-01-farming-partners.md) - discount Village, Monkey Town, Banks against Marketplaces in a simulation, Benjamin against Striker Jones, Spike Factory as insurance
+- [2027-01-01-farming-video.md](2027-01-01-farming-video.md) - the farming video Jack sent (Dollar $ign, November 2026): Bank and Marketplace openings compared, loans and Monkeyopolis, Jungle's Bounty Druids, and what a solo Hard or Impoppable game can use
