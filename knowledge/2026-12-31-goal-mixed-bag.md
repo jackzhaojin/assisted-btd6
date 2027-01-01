@@ -12,7 +12,7 @@ Marks: **[own]** seen in our own games or screens, **[snippet]** a search engine
 2. Scrapyard is a real Beginner map and is not Scrapyard Derby. Longest track in the game, no water, sight blockers, nothing to remove, one machine (the crusher; no source names a price).
    No source gives tower spots or a Hard win. It does nothing for the obstacle step, but it is fine for the 260,000 pops and the presents of a Hard win.
 3. Monkey Teams: one non-team tower spoils the bonus for good, also if sold. Any difficulty should do. Play Easy.
-4. Golden Bloons: one per ten rounds from round 21, so 2 on Easy, 4 on Medium, 6 on Hard. The two on Easy need camo sight at most, no lead.
+4. Golden Bloons: one per ten rounds from round 21, so 2 on Easy, 4 on Medium, 6 on Hard. The two on Easy need camo sight at most, no lead. One Ice 2-0-2, later 2-0-3, alone where no other tower reaches (section 3).
 5. CHIMPS with tier 3 only: **no published route was found, in seven differently worded searches.** Estimate for the live player: 5% or less per try, and first
    the mode has to be opened by other wins on the same map (two more on Skull Tweak, three elsewhere).
    Leave it for last, or do it with the partner if co-op counts.
@@ -95,48 +95,86 @@ How to play it:
 
 ## 3. Golden Bloons
 
+Updated the same evening from pages read in full, with pictures (sources at the end of this section). Nothing of it was played yet, except where it says [own].
+
+**In one sentence:** one Ice Monkey, upgraded so that it sees camo and freezes again and again, stands **alone** on a part of the road that no other tower can reach; everything else stands far away from it.
+
+### What the Golden Bloon does
+
 | Rule | Trust |
 |---|---|
-| Only on the map with the golden badge, one map per map class | [snippet], [own] |
-| One Golden Bloon at a random round in every block of ten, from round 21 to the last round of the mode | [snippet] |
-| Never in Deflation, CHIMPS or Sandbox | [snippet], also an old developer note |
-| It costs no life when it escapes | [snippet], [own] |
-| Each hit takes exactly 1 health, whatever the damage. After a hit it is untouchable for a moment and jumps to another place | [notes], two sources |
-| Frozen or stunned it does not jump away. Glue slows it, and glue that burns goes on working while it is untouchable | [notes] |
-| Calendar: Friday 08:00 UTC to Monday 08:00 UTC | [snippet], see the conflict above |
+| Only on maps with the golden badge, one per map class. In the map list the balloon button beside the search field should show them | [read], [own] for the badge; the button not tried yet |
+| The badge moves to another map as soon as a game is started on it, popped or not | [read] |
+| One Golden Bloon in every block of ten rounds, from round 21 to the last round of the mode, **always at the start of a round** | [read] |
+| **Missed means missed:** after a restart it does not come back, and leaving and resuming a saved game can skip it or count it wrongly. Our "Restart is free" does not help here: a new try is a new badge map, never `--resume` | [read], two sources |
+| Never in Deflation, CHIMPS or Freeplay. It costs no life when it escapes | [read], [own] |
+| Each hit takes exactly 1 health, whatever the damage. Then it is untouchable for a few seconds and rushes forward or back, 3.5 times as fast as a Red | [read] |
+| Many quick hits make it rush farther. Frozen or stunned it stays where it is | [read], three sources |
+| Glue slows it, and glue that burns goes on hurting it while it is untouchable | [read], four sources |
+| Immune to Mortar stun (3-x-x) and Engineer pins. Spike Factory and Road Spikes: it mostly runs across them | [read], one player disagrees about the 2-x-x Spike Factory |
+| In co-op a pop by either player rewards both with Monkey Money. Whether the season counts it for both is not known | [read] |
+| After a win the rewards page shows a golden card "x N" with the number popped | [read], seen on a picture |
+| Calendar: Friday 08:00 UTC to Monday 08:00 UTC, so **Friday 1 January 03:00 to Monday 4 January 03:00 US Eastern**, then once more before the season ends. It was wrong once (both badges on a Sunday): trust the badge | [read] |
 
-What it is depends on the **round**, not on the difficulty. A harder mode only adds later blocks.
+### What it is made of, by round
+
+It depends on the **round**, not on the difficulty. A harder mode only adds later blocks.
 
 | Rounds | Health | Properties | Easy | Medium | Hard |
 |---|---|---|---|---|---|
 | 21-30 | 8 | none | yes | yes | yes |
 | 31-40 | 10 | camo | yes | yes | yes |
-| 41-50 | 12 | lead | | yes | yes |
+| 41-50 | 12 | lead, no camo | | yes | yes |
 | 51-60 | 14 | camo, lead | | yes | yes |
 | 61-70 | 21 | camo, lead, fortified | | | yes |
-| 71-80 | not read | purple as well | | | yes |
-| 81-100 | up to 27 | zebra as well | | | Impoppable only |
+| 71-80 | 23 | purple as well | | | yes |
+| 81-90, 91-100 | 25, 27 | zebra as well | | | Impoppable only |
 | **Golden Bloons per game** | | | **2** | **4** | **6** |
 
-Regrow is named nowhere. Fortified is worth 5 health and can be stripped (Alchemist 0-2-0, as in the Property Sweeper goal). Version 57 or 58 changes: none found.
+Stripping fortified (Alchemist 0-2-0) saves 5 hits and halves the Monkey Money for it, which does not matter for the goal.
 
-Per minute the difficulties are close (Easy 2 in 8, Medium 4 in 13, Hard 6 in 18 to 20), so the safest one is the best: Easy if the goal wants a few, Medium if it wants many.
+### What the pictures show
 
-Which towers:
+One player's Impoppable game on Lotus Island, photographed from round 14 to 100, all 8 popped [read]:
+- The Ice Monkey stands **by itself near the exit**: nothing else is near it in the pictures of rounds 32, 39 and 53. At round 71 a Village has joined it, for camo and zebra.
+- Hero, free Dart, Bomb, Tack and Wizard stand close together **at the entrance**, and hold the normal bloons there. The player chose the Wizard's place so that its own creatures do not walk as far as the Ice.
+- So only the Golden Bloon ever gets to the Ice. A Spike Factory comes late, after the Ice, as a safety net.
+
+A second picture (Dot Esports, End of the Road) shows a Golden Bloon right beside an Ice Monkey, with four other towers only a little way up the road.
+
+### Where on the road
+
+The sources disagree: three players and the pictured game say near the exit, two others say near the entrance with the defence farther on. What they share is the separation. Our older note "near the start" ([L309]) is one of the two opinions.
+For us the exit fits better [guess]: our defence stands at the entrance anyway. It needs a defence that leaks little, as the Ice does next to no damage.
+
+### Which towers
 
 | Tower | Why | Trust |
 |---|---|---|
-| **What popped ours:** two Boomerangs 4-0-2 in the centre of the map, a Dart 2-0-4, a Bomb 2-4-0 (Underground, Easy, around round 30), and a Boomerang with a hero on Three Mines | many quick hits over much of the road, no Ice at all | [own], 2 pops |
-| Ice 0-2-2, late on the road, with a camo Village beside it | the classic answer: freezes it again and again | [snippet], several sources; our one clear try (Resort, two of them) popped none, and it is not known whether one came |
-| Ice 2-0-3 Cryo Cannon | reliable on all Golden Bloons before round 81 | [snippet], v57.1 |
-| Glue with Bloon Dissolver (3-x-x) and camo sight | slows and burns it | [snippet] |
-| Several Ninjas 0-0-3 with Flash Bomb | stun it for good; Ninjas see camo | [snippet] |
-| Village 0-3-0 (sees camo, pops everything) beside the Ice | needed only from round 41 | [snippet] |
-| No Sniper, no other tower that shoots across the whole map | each hit from far away makes it jump away from the others | [notes] |
+| **Ice 2-0-2, then 2-0-3 Cryo Cannon: the one to test first** | 2-0-0 gives it camo and lead sight of its own, **so no Village is needed**; x-x-2 freezes frozen bloons again; the Cryo Cannon shoots faster than its freeze ends and reaches far. Said to hold every Golden Bloon up to round 80 without help | [read], two sources for 2-0-3, one player for 2-0-2 near the exit; not proven by us |
+| Ice 0-2-2 | the classic, but by our tower sheet it cannot touch the camo one (31-40) without a Village 0-2-0, nor the lead ones without 0-3-0. Our one clear try (Resort, two of them) popped none | [read], [own] |
+| Ice 4-1-0 near the exit | the one in the pictures; two more players say it gets them all | [read] |
+| Glue 2-0-2, later 3-0-2 and 4-0-2, with a camo Village | slows and burns. One player who tried Glue and Ice together on Impoppable got only 3 of 8 | [read] |
+| **What popped ours:** two Boomerangs 4-0-2 in the centre, a Dart 2-0-4, a Bomb 2-4-0 (Underground, Easy, around round 30), and a Boomerang with a hero on Three Mines | many quick hits over much of the road, no Ice at all. So it can also work by luck | [own], 2 pops |
+| Hero: Benjamin | attacks nothing, so he never makes it jump; one player recommends him for this | [read], one source |
 
-Plan for the live player: Easy Standard on the easiest badge map; the normal winning build, but without Snipers; one Ice 0-2-2, later 2-0-3 on a second one, on the last third of the road; a Village 0-2-0 over them by round 30.
-A notice at the start says that Golden Bloons can appear: OK at (718,632). Check the counter after the win, it moves only then.
-Four earlier games (Resort, In The Loop) showed no Golden Bloon at all; perhaps those maps had no badge that day [guess]. By the rules above: no badge, no Golden Bloon.
+**Not in this game:** every tower that reaches the whole map, because it hits the bloon far from the Ice: Sniper, Sub with Intel, Ace, Heli. **For us also the Druid x-3-0 and higher**, which is in most of our builds: its vines go anywhere on the map, and each grab is one hit [notes, our conclusion].
+Towers at the entrance that see no camo are even an advantage in rounds 31 to 40: they leave the camo one alone.
+
+Prices on Medium: Ice 2-0-2 $1,250, 2-0-3 $3,150 (Easy 15% less, Hard 8% more).
+On our account: Ice 0-2-3 was built on 2026-12-31 and 4-2-0 in November, so both paths of 2-0-3 are open. Glue has been seen only up to 0-2-4; look at its top path in MONKEYS first.
+
+### Before the first game
+
+1. The step must be open (Co-op Challenge won), and **how many pops it wants is not known yet**: read it on the Goals page with the fold-out arrow. It decides the mode: 2 come on Easy, 4 on Medium, 6 on Hard, if all are caught.
+2. Find the badge fresh before every game. If two maps have it, take the one with the longer road after the entrance.
+3. First game on Easy to see how the Ice holds it; it costs 8 minutes.
+4. Count on the rewards page and then on the Goals page, which moves only after the game. Four earlier games (Resort, In The Loop) showed no Golden Bloon at all; perhaps those maps had no badge that day [guess].
+
+Sources, all read on 2026-12-31: [Bloons Wiki, Golden Bloon](https://bloons.fandom.com/wiki/Golden_Bloon_(BTD6)); [Glorious Gold guide with the pictures](https://gamepretty.com/bloons-td-6-glorious-gold-achievement-guide/) (2021);
+[Dot Esports](https://dotesports.com/general/news/how-to-pop-golden-bloons-in-btd6) (2024); [Glitch Free Guides](https://glitchfreeguides.com/how-to-pop-golden-bloon-btd6/) (October 2026, no pictures, written very generally);
+[Touch Tap Play](https://www.touchtapplay.com/how-to-pop-the-golden-bloon-in-btd6/) (2022); players on Steam, [2021](https://steamcommunity.com/app/960090/discussions/0/3059618578282476320) and [2023](https://steamcommunity.com/app/960090/discussions/0/4035852333635680158).
+Blooncyclopedia asks for a human check, which was respected. Most of this is older than version 57; no later change to Golden Bloons was found.
 
 ## 4. CHIMPS with nothing above tier 3
 
