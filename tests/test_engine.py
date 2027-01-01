@@ -401,12 +401,17 @@ def test_the_daily_chests_money_card_may_be_clicked_away():
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
-def test_on_the_play_social_screen_only_join_match_may_be_clicked():
+def test_on_the_play_social_screen_only_private_matches_may_be_opened():
     f = frame_with([("play_social.jpg", (0, 0))])
     assert perceive.refused_at(f, 605, 300) is None and perceive.refused_at(f, 65, 48) is None  # and the way back
-    for x, y in ((177, 300), (391, 300), (224, 730), (1210, 300), (890, 300), (390, 460), (605, 440), (1174, 628), (580, 614)):
-        assert perceive.refused_at(f, x, y), (x, y)  # quick match, create, contested territory, custom content, events
-    assert perceive.join_tile(frame_with([("event_choose_insta.jpg", (0, 0))])) is None
+    assert perceive.refused_at(f, 391, 300) is None and perceive.refused_at(f, 430, 480) is None  # create match, the week's Co-op Challenge
+    for x, y in ((177, 300), (250, 365), (300, 300), (224, 730), (1210, 300), (890, 300), (605, 440), (1174, 628), (580, 614)):
+        assert perceive.refused_at(f, x, y), (x, y)  # quick match up to its edge, contested territory, custom content, events
+    other = frame_with([("event_choose_insta.jpg", (0, 0))])
+    assert perceive.join_tile(other) is None and perceive.host_tiles(other) == []
+    week = frame_with([("coop_challenge.jpg", (0, 0))])  # the page behind it, 2026-12-31: create, join, rules, back; no quick match
+    assert all(perceive.refused_at(week, x, y) is None for x, y in ((722, 710), (998, 710), (1328, 250), (65, 48)))
+    assert all(perceive.refused_at(week, x, y) for x, y in ((444, 710), (560, 750), (1228, 705), (720, 400)))
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")

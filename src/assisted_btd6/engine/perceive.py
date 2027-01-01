@@ -262,6 +262,20 @@ def join_tile(frame: Frame) -> tuple[float, float, float, float] | None:
     return x - 90, y - 145, x + 90, y + 8
 
 
+def host_tiles(frame: Frame) -> list[tuple[float, float, float, float]]:
+    """CREATE MATCH and the week's Co-op Challenge on the Play Social screen: hosting a private match for Jack, asked for by him
+    on 2026-12-31. Each box ends before QUICK MATCH begins; public matches stay closed (AGENTS.md rule 4)."""
+    ts = [(t.center, t.text.strip().upper()) for t in texts(frame)]
+    ups = {up for _, up in ts}
+    if {"CREATE MATCH", "JOIN MATCH", "RULES"} <= ups and any(u.endswith("DAILY CHALLENGE") for u in ups):  # the page behind the Co-op Challenge tile
+        return [(28, 12, 102, 84)] + [(x - 85, y - 105, x + 90, y + 12) for (x, y), up in ts if up in ("CREATE MATCH", "JOIN MATCH")] \
+            + [(x - 45, y - 95, x + 45, y + 15) for (x, y), up in ts if up == "RULES"]
+    if join_tile(frame) is None:
+        return []
+    boxes = [(x - 85, y - 145, x + 90, y + 8) for (x, y), up in ts if up == "CREATE MATCH"]
+    return boxes + [(x - 75, y - 70, x + 125, y + 12) for (x, y), up in ts if up == "CO-OP" and 300 < x < 480 and 460 < y < 540]
+
+
 def perks_help(frame: Frame) -> bool:
     """The help page about perks. It says "unlock Perks as rewards", but its only button is OK, which closes it."""
     ts = [t.text.strip().lower() for t in texts(frame)]
@@ -336,6 +350,8 @@ def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
     tile = join_tile(frame)
     if tile is not None and (tile[0] <= gx <= tile[2] and tile[1] <= gy <= tile[3] or (28 <= gx <= 102 and 12 <= gy <= 84)):
         return None  # the tile itself, or the back arrow out of that screen
+    if any(x0 <= gx <= x1 and y0 <= gy <= y1 for x0, y0, x1, y1 in host_tiles(frame)):
+        return None
     return danger(frame)
 
 

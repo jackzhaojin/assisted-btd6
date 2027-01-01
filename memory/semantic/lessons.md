@@ -60,6 +60,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L176] (fact, general, +0/-0, seen 2026-12-22, 58.2) If the same tower is refused at several open spots, suspect the engine's placement reading as well as the map. After two refusals buy something else useful, and do not record the spots as illegal.
 - [L338] (do, general, +0/-0, seen 2026-12-31) Gold for a map obstacle must buy something that helps to win: ground beside much road where you build at once, or a free line of sight (corn and cars block Snipers and most towers). Plots at the edge that stay empty are money lost to farms or defence. Only a season goal that counts removals justifies them, and then late.
 - [L346] (fact, general, +0/-0, seen 2026-12-31, 58.2) The look's round number can run one ahead of the picture (it said 81 of 80 for the last round). Trust the number in the picture when timing the last purchases, and start the round even if the look says the game should be over.
+- [L349] (do, general, +0/-0, seen 2026-12-31) Where to put a tower (Jack): count how much track its circle holds. A bend or bay beats a straight edge, and a place where the track comes by twice (a loop, or between entrance and exit) beats both, because it catches the bloons going forward and again coming back.
 
 ## map:bloody-puddles
 
@@ -199,6 +200,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L284] (do, tower:hero, +4/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Benjamin is the default hero for every game except CHIMPS (Jack, 2026-11-02); Ezili is the weakest. Placed first he makes about $6,986 in an Easy game, and from level 4 (Cyber Security) he gives lives back every round: 71 to 150 on Monkey Meadow Medium, 64 to 124 on Sanctuary Easy.
 - [L285] (avoid, tower:hero, +3/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Do not buy hero levels with cash (Jack, 2026-11-01 and 2026-11-02): towers and tower upgrades first, farms and Marketplaces for the economy. Ezili's level 8 cost $3,613 on The Cabin, her level 10 $14,500 on Three Mines.
 - [L166] (do, tower:hero, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Place Benjamin first in every game: the first paid tower placed gets a discount (Ben cost $665 as the first tower on Infernal and Sanctuary, but $920 on Bloody Puddles after I placed a $115 Sub first). The free Dart does not use up the discount.
+
+## tower:mermonkey
+
+- [L348] (do, tower:mermonkey, +0/-0, seen 2026-12-31) Mermonkeys reach farther in water than on land (+35%), so drop them in the water, and in the crevices: a bay or a bend where one circle holds the most path (Jack, Lotus Island). Measured there by hand: in the water of the bay north of the temple about 600 points of path are in reach, off the straight edge top left about 300; on the beach a quarter less.
 
 ## tower:sniper
 
