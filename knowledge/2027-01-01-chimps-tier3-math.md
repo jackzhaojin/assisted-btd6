@@ -340,6 +340,30 @@ The Knights bring their own camo sight and do not need the radar circle.
 | Towers' experience: all named upgrades are open on our account | told by Jack's task; check 2-3-0 Super, 0-3-2 Boomerang and 3-0-2 Sniper in MONKEYS first |
 | A hero does not break "no higher than tier 3" | see the published note: read the goal's info button |
 
+## 11. After the first real try (Logs, 2027-01-01): what the model got right and what the player got wrong
+
+- **Held 6 to 97 without a leak, lost 98**: 30 Boomerangs 0-3-2, five Bombs 2-3-0, one Glue 0-2-3, four Spike Factories, five Villages, Churchill. What got out was one damaged ceramic (the card says -65, the health of a single super ceramic).
+- **Retry Last Round is real and free.** No price on the button or in its popup, Monkey Money the same before and after ($33,866). It loads the start of the lost round, with the cash and the board of that moment, as often as you like.
+  Three more goes at 98 from $1,831: MOAB Glue saved for in the round was ready after 53 of about 75 seconds (too late), two Subs 2-3-0 in the pond were ready after about 60. Lost at about the same second each time. So a board that is short cannot be saved by what the round itself pays.
+- **The money was the mistake, not the idea.** All 30 Boomerangs cost the full $2,585 (one got a small discount), because no Village 0-0-2 stood there before they were bought. 15% off would have saved about $11,600 on the Boomerangs alone.
+- Same model, towers at 15% off, three radar Villages:
+
+| Board | Towers | 95 | 98 | 99 | 100 |
+|---|---|---|---|---|---|
+| **The board that lost** | $130,300 | 1.26 | **1.35** | 1.30 | 1.46 |
+| The Impoppable win (its Monkey Knowledge and range perk not counted) | $128,900 | 1.21 | 1.26 | | 1.30 |
+| 14 Boomerangs, 3 Robos, 2 Glues, Wizard | $128,800 | 1.63 | 1.51 | 1.41 | 1.30 |
+| 29 Boomerangs, 2 Robos, 2 Glues | $146,200 | 1.51 | 1.63 | 1.63 | 1.51 |
+| 15 Boomerangs, 4 Robos, 2 Glues | $148,300 | 1.90 | 1.76 | 1.69 | 1.51 |
+| **15 Boomerangs, 3 Robos, 1 Dark Knight 2-0-3, 2 Glues** | $147,300 | 2.04 | **1.76** | 2.04 | 1.57 |
+| 11 Boomerangs, 1 Robo, **2 Sun Avatars 3-0-2**, 2 Glues | $147,600 | 1.21 | 1.41 | 1.35 | 1.26 |
+
+- So the model is too kind: **1.35 was a loss.** Aim for 1.7 and more in round 98. It treats every tower as if it stood in the best place, and the last 13 Boomerangs stood in the right block, which the blimps reach late.
+- Sun Avatars (Jack's idea): the third upgrade costs 20,000 on Medium against 7,500 for the Robo, for about the same damage. Good when money is no question, not here.
+- Searched again after the loss: nobody has published a win for this exact rule with towers as the carriers. General advice for 98 is the same as ours: much damage early on the road, because blimps that break open near the exit leave no room for the ceramics, and slows help
+  ([theclick.gg on round 98](https://www.theclick.gg/btd6-round-98-fortified-bfbs-and-zomgs-guide/)). Only as search summaries: cluster bombs (Bomb x-x-3) are too weak for super ceramics ([wiki](https://bloons.fandom.com/wiki/Super_Ceramic_Bloon)), a 3-2-0 Sun Avatar has been used in four-tower CHIMPS wins
+  ([wiki](https://www.bloonswiki.com/Sun_Avatar_(BTD6))). Both wikis refuse automated reading and were left alone.
+
 ## Corrections to section 4 of [2026-12-31-goal-mixed-bag.md](2026-12-31-goal-mixed-bag.md)
 
 - "Two or three brewed Sun Avatars": wrong tower and wrong buff, see section 3.
