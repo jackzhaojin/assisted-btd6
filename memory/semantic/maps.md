@@ -349,3 +349,9 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 - In at the top (715,60) into the upper right circle (centre (775,290)), down its left side (600,300); then around the circles one after the other: upper left (centre (420,290)), lower left (centre (420,610)), lower right (centre (775,610)); up the right side (945,330) and out at the top (845,60). Each circle is about 175 px in radius.
 - **The middle (600,450), between all four circles, sees a piece of every one**; the circles touch at (600,300), (420,450), (775,450) and (600,610). Insides of the lower left and upper right circle are free ground.
 - Water: a half-moon pool in the upper left circle (420,220) and one in the lower right circle (775,690): room for boats, Subs and Mermonkeys.
+
+## Three Mines 'Round (beginner)
+
+- Won on Medium three times and on Easy by hand in November 2026 (Ezili in the ring, Village, Boomerangs); bonus map on 2026-12-31 (6, 9, 16 presents). One lane: in at the top (470,60), down the left side, **three times anticlockwise around the ring** (centre (665,445), about 230 px in radius), out at the bottom (485,840).
+- **Inside the ring everything passes three times**: short range works there, free ground about (600,420) to (800,400) and (620,590). The last stretch below the ring, (510,700) to (485,840), is the place for a Spike Factory. The water on the left, (330,120), (300,470), (330,780), lies behind rocks, far from the ring.
+- **The crystals are mines that pay back** (one source, not tried yet; order `clear X Y`, the engine refuses more than $5,000): the small one below the ring (587,705) costs $435 and pays $870 ten rounds later; the one at the far left (147,485) $3,000 and pays $4,600; inside the ring (803,520) $10,000, the others $25,000 to $100,000: leave those.
