@@ -36,3 +36,12 @@
 7. If a dialog from another app steals focus (frontmost app is not BTD6+), screencapture the full screen, decline the prompt and re-activate the game.
 
 Navigation note (2026-11-02): from the Goals screen, the back arrow (50,60) goes to the event page, then the Team island (Contested Territory is there, never click it), then home. Three backs, one screenshot between each.
+
+## What worked on 2026-12-31 (season "Scrappy New Year!", from 720 to 2,520 stars in three solo games)
+
+1. Read all goals and their tiers first: the small arrows on the right edge fold the tiers out, `btd6e wheel 390 500 -8` scrolls the list, the blue i explains a goal. The end card of a game shows exactly what the season counts (pops, abilities).
+2. Find one game that feeds several goals. Hard Standard on an easy beginner map: 260,416 pops, about 100 abilities, and with Alchemists 0-2-0 at the entrance all five tiers of "remove Fortified" at once.
+3. Monkey Teams: the badge on the map shows the towers, a filter at the top of the map list (the orange badge, next to the balloon and the present) shows every such map. They change at 9 pm, midnight, 3 am and so on, US Eastern. Start the player with `--only "bomb ice mortar"`.
+4. Obstacles: order `clear X Y`, prices in the map notes; see the lesson on what is worth clearing.
+5. Hero for abilities: Striker Jones (shell every 16 s), Obyn for safety.
+6. A "Team goal reached" page may lie over the season page: OK at (719,820). Perks switch themselves on when they are won; look at the Perks page anyway.

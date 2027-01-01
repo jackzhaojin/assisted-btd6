@@ -327,3 +327,11 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 - The crossing at (520,650) is passed twice (into the middle loop and out of it): good to aim a Mortar at, and good for a Bomb or an Ice beside it. The island inside the middle loop, about (498,430), sees both of its legs.
 - Insides of the two top loops, about (335,170) and (985,165), take large towers: a Mortar stood at (985,165). The piles of cars and crates cannot be built on and block sight.
 - The crusher in the middle at the top has a red button at (771,216): said to stun and hurt what passes under it; not tried, the live player has no order for it.
+
+## Cubism (beginner)
+
+- Bonus map of the collection event on 2026-12-31 (6, 9, 16 presents). Open ground without walls, one lane that crosses itself many times. Read off the picture before the first game of the live player:
+- In at the left (0,180), down right through (350,390), (440,445) and (545,515) to the corner (720,625), up to (755,450), back left through (545,515) and (425,550) to (260,605), up to (165,425), right through (350,390), (490,365) and (830,295) to (995,265),
+  down to (985,470), up left through (830,295) to the top (640,85), down through (490,365) and (440,445) to (390,520), (425,550) and on down right to (735,800), up along the grey wall to (1040,620), and through the small triangle (850,575), (1205,515), (1040,605) out at the right (1230,660). The order of the legs is a guess until seen.
+- **The knot around (470,470) is where nearly everything passes two to four times**: crossings at (350,390), (440,445), (490,365), (545,515), (425,550). Short-range towers, a Mortar's target and a buffing Alchemist or Village belong there. The late road by the big pool at the bottom right is for a net (Spike Factory).
+- Water: the triangle at the top (650,260) beside three legs, and the big pool at the bottom right (1000,780).
