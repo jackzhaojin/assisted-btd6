@@ -205,6 +205,22 @@ def test_never_click_guards_the_hero_level_up():
     assert perceive.forbidden_at(f, 995, 690)  # the Monkey Money price above it
 
 
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_only_the_free_retry_of_a_round_opens_beside_the_word_continue():
+    from assisted_btd6.engine.ocr import Text
+
+    f = frame_with([("retry_last_round.jpg", (345, 290))])  # CHIMPS on Logs, round 98, 2027-01-01
+    assert perceive.free_retry(f) and perceive.forbidden_at(f, 865, 607) is None and perceive.danger(f) is None
+    assert perceive.forbidden_at(f, 720, 508) and perceive.forbidden_at(f, 720, 570)  # the question itself, and between the buttons
+    seen = list(perceive.texts(f))
+    for price in ("$100", "100", "Monkey Money"):  # a price anywhere in the popup and it stays shut
+        g = frame_with([])
+        g._texts = [*seen, Text(price, 1.0, 840, 550, 900, 572)]  # type: ignore[attr-defined]
+        assert perceive.free_retry(g) is None and perceive.forbidden_at(g, 865, 607), price
+    g._texts = [t for t in seen if "previous" not in t.text.lower()]  # type: ignore[attr-defined]
+    assert perceive.free_retry(g) is None and perceive.forbidden_at(g, 865, 607)
+
+
 @pytest.mark.parametrize("name, at, want", [
     ("spa_sub_valid.jpg", (620, 480), "valid"),  # Monkey Sub over a pool: grey circle, white outline
     ("spa_dart_invalid.jpg", (455, 420), "invalid"),  # Dart on the cobblestone track: red outline

@@ -251,6 +251,22 @@ def featured_choice(frame: Frame) -> tuple[float, float, float, float] | None:
     return x - 95, y + 45, x + 95, y + 218
 
 
+def free_retry(frame: Frame) -> tuple[float, float, float, float] | None:
+    """The OK button of 'Retry Last Round?' after a defeat, else None. It loads the round before again and costs nothing (CHIMPS has no
+    paid Continue at all; seen 2027-01-01). Its question ends in 'continue?', the word that guards the paid one, so every line of the
+    popup must be there, and a number or a price anywhere inside it keeps it shut."""
+    ts = [(t, t.text.strip().upper()) for t in texts(frame)]
+    title = next((t for t, up in ts if up.startswith("RETRY LAST ROUND?")), None)
+    ok = next((t for t, up in ts if re.fullmatch("[O\u041e0][K\u041a]", up)), None)  # also read with Cyrillic letters
+    if title is None or ok is None or not any(re.fullmatch("CAN[CG]EL", up) for _, up in ts) or not any("LOAD THE PREVIOUS ROUND" in up for _, up in ts):
+        return None
+    inside = [up for t, up in ts if 345 <= t.center[0] <= 1095 and title.y0 <= t.center[1] <= ok.y1 + 20]
+    if any(re.search(r"[\d$]|MONKEY MONEY|TROPH|CONTINUE FOR", up) for up in inside):
+        return None
+    x, y = ok.center
+    return x - 95, y - 28, x + 95, y + 28
+
+
 def join_tile(frame: Frame) -> tuple[float, float, float, float] | None:
     """The JOIN MATCH tile on the Play Social screen, else None. Joining needs a code that someone gave us, so it leads only to
     a private match; Quick Match, Contested Territory and the rest of that screen stay closed (AGENTS.md rule 4)."""
@@ -450,8 +466,12 @@ def forbidden_at(frame: Frame, gx: float, gy: float) -> str | None:
     scr = screen(frame)
     tiles = featured_choice(frame)
     chosen = tiles is not None and tiles[0] <= gx <= tiles[2] and tiles[1] <= gy <= tiles[3]
+    again = free_retry(frame)
+    retry = again is not None and again[0] <= gx <= again[2] and again[1] <= gy <= again[3]
     for t in texts(frame):
         up = t.text.upper()
+        if retry and up.strip() == "WOULD YOU LIKE TO CONTINUE?":
+            continue
         if chosen and up.strip().startswith("CHOOSE FEATURED INSTA"):
             continue
         if any(w in up for w in NEVER_CLICK) or (scr == "defeat" and "CONTINUE" in up):
