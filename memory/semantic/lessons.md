@@ -5,11 +5,12 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## coop
 
-- [L317] (fact, coop, +4/-0, seen 2027-01-01, 58.2) Sending cash in co-op with less than $500: one press sends about $100, or everything if you hold less than $100. Three presses emptied a balance of about $250 in round 30, so small sums can go over at once during a round.
+- [L317] (fact, coop, +5/-0, seen 2027-01-01, 58.2) Sending cash in co-op with less than $500: one press sends about $100, or everything if you hold less than $100. Three presses emptied a balance of about $250 in round 30, so small sums can go over at once during a round.
 - [L323] (do, coop, +2/-0, seen 2026-12-29) When the partner sends a large sum late in the game, buy the one big upgrade that answers the next danger at once; $28,000 in round 83 became the MOAB Eliminator a round later.
 - [L329] (fact, coop, +2/-0, seen 2027-01-01, 58.2) An ability on auto can stand ready without firing (Obyn's first, round 41). If its icon looks full during a round, fire it by hand and set auto again.
 - [L321] (do, coop, +1/-0, seen 2026-12-29) As a late teammate on Impoppable (from round 74) the order MOAB Assassin, MOAB Glue, Maim MOAB, MOAB Eliminator, Cripple MOAB, then an Alchemist beside them and a Spike Storm at the exit held rounds 75 to 100 together with a partner's strong centre. The Eliminator alone did 212,971 damage.
 - [L326] (fact, coop, +1/-0, seen 2026-12-29, 58.2) The round number in the text can freeze (it stayed at 68 from round 74 to 100), and so can the list of coming bloons. Read the round from the picture and time warnings and sales by that, acting a round early because several rounds can pass between looks.
+- [L373] (fact, coop, +1/-0, seen 2027-01-01, 58.2) In a three player game where we only pour cash, read both partners' balances from round 35 on: if one is piling up thousands (P1 went from $592 to $6,239 on #Ouch Easy), remind them with `say weapons` or `say moab` while there are still rounds left to spend it.
 - [L322] (fact, coop, +0/-0, seen 2026-12-25) In co-op with Fast Track a second Benjamin is probably not worth it: from round 29 to 49 he added only about $160 a round for $935 (one game, worked out from the books). A hero with another job, for example Etienne for camo sight on every tower, was there in the game won on the first try.
 - [L325] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When pour stops with "partner seems to have sent you cash", compare your cash with the look before. If it jumped by thousands, the partner wants something bought: do that first. Then use send 12 keep 0 (12 is the most allowed) and check that the cash really fell.
 - [L327] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When the heart in the picture shows 1, a single leak ends the game. Trust the picture over the lives number in the text (it said 541 on Off the Coast), and before each dangerous round ask the partner for defense, even while pouring cash.
@@ -18,7 +19,6 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L333] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Obyn's Wall of Trees is a group of green fir trees across the road. The brown trunk with a face and palm leaves is his totem and drops no bananas, so never move the collect order to it.
 - [L351] (fact, coop, +0/-0, seen 2026-12-31, 58.2) Medium prices seen: base $300, Trident Efficiency $150, Abyss Dweller (3-0-0) $1,800, Abyssal Warrior (4-0-0) $4,200, Alluring Melody (0-0-3) $2,000, Riptide Champion (0-3-0) $2,000, Echosense Precision and Network $200 and $280.
 - [L352] (fact, coop, +0/-0, seen 2026-12-31, 58.2) When a role changes from sending cash to building, several rounds pass before anything useful stands: here the change came at round 31 with $67, and the radar Village was ready only in round 39 of 40. Agree the change and the exact build about ten rounds before the towers are needed.
-- [L373] (fact, coop, +0/-0, seen 2027-01-01, 58.2) In a three player game where we only pour cash, read both partners' balances from round 35 on: if one is piling up thousands (P1 went from $592 to $6,239 on #Ouch Easy), remind them with `say weapons` or `say moab` while there are still rounds left to spend it.
 
 ## coop:cubism
 
