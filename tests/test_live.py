@@ -712,3 +712,31 @@ def test_hero_levels_are_bought_only_where_the_hero_is_the_plan(monkeypatch):
     cash[0], lvl[0] = 9000, 19
     top = actions.level(eng, 1, 1, 3)
     assert top.ok and top.evidence["level"] == 20 and top.evidence["next"] is None
+
+
+def test_a_misread_round_number_is_taken_back():
+    class Blurry(World):
+        """Round 3 is read as 5 on a few sights in a row, as 56 was read as 58."""
+        def sight(self):
+            s = super().sight()
+            if self.round == 3 and 2 < self.t - self.began < 2.6 and s.screen == "ingame":
+                return Sight("ingame", s.play, Hud(s.hud.lives, s.hud.cash, 5, self.rounds), image="picture")
+            return s
+
+    p, mind, out, log = play(Blurry(rounds=7), starts_when_idle)
+    done = [d["round"] for _, k, d in log if k == "round"]
+    assert [k for _, k, _ in log].count("recount") == 1 and out.result == "victory" and p.round == 7
+    assert [h["round"] for h in p.history] == list(range(1, len(p.history) + 1)), done
+
+    class Once(Blurry):
+        seen = 0
+
+        def sight(self):
+            s = World.sight(self)
+            if self.round == 3 and s.play != "idle" and not self.seen and s.screen == "ingame":
+                self.seen = 1
+                return Sight("ingame", s.play, Hud(s.hud.lives, s.hud.cash, 5, self.rounds), image="picture")
+            return s
+
+    p, _, _, log = play(Once(rounds=5), starts_when_idle)  # a single misreading that jumps is not believed in the first place
+    assert not [k for _, k, _ in log if k == "recount"] and [d["round"] for _, k, d in log if k == "round"][:4] == [1, 2, 3, 4]

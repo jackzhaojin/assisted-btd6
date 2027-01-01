@@ -111,6 +111,8 @@ class Player:
         self._maybe_lives: int | None = None
         self._round_start_lives: int | None = None
         self._playing: int | None = None  # the round number seen while it ran
+        self._read_round: int | None = None  # the number last read off the screen, and how often in a row
+        self._again = 0
         self._ask_id = 0
         self._spoke = False
         self._said_start = False
@@ -130,8 +132,12 @@ class Player:
         # A number is believed only a little ahead of the last one; OCR can turn 6 into 60.
         if h.rounds:
             self.rounds = h.rounds
-        if h.round is not None and (self.round is None or self.round <= h.round <= self.round + 3):
+        self._again = self._again + 1 if h.round is not None and h.round == self._read_round else 1 if h.round is not None else self._again
+        self._read_round = h.round if h.round is not None else self._read_round
+        if h.round is not None and (self.round is None or self.round <= h.round <= self.round + 1 or h.round <= self.round + 3 and h.round > self.round and self._again >= 2):
             self.round, self._catch_up = h.round, False
+        elif h.round is not None and h.round < self.round and self._again >= 8 and self.round - h.round <= 4:
+            self._count_back(h.round)
         elif h.round is not None and self._catch_up and self.round < h.round <= (self.rounds or 100):
             # After a pause of six rounds the count stood still at 68 until round 100 (Infernal, 2026-12-29).
             self._far = (h.round, self._far[1] + 1 if self._far[0] == h.round else 1)
@@ -153,6 +159,21 @@ class Player:
                 self._close_round(self._playing)  # Auto Start rolled into the next round without a pause
             self._playing = self.round
             self._round_start_lives = self.lives
+
+    def _count_back(self, n: int) -> None:
+        """One misread 58 for 56 put the count two ahead, and a smaller number was never believed again: victory "at round 83" of 80
+        (Logs, 2027-01-01). Seen eight times in a row, the number on the screen is right, and what the count made up goes."""
+        self.log("recount", {"was": self.round, "is": n})
+        self.round = n
+        if self._playing is not None:
+            self._playing = n
+        done = n - 1 if self._phase == "running" else n  # between rounds the screen still shows the one that is over
+        while self.history and self.history[-1]["round"] > done:
+            last = self.history.pop()
+            if not self.history or self.history[-1]["round"] < done:
+                self.history.append({**last, "round": done})
+                break
+        self.news.append(f"The round number was misread: this is round {n}.")
 
     @property
     def next_round(self) -> int:
