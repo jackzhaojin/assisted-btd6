@@ -330,8 +330,15 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 
 ## Cubism (beginner)
 
-- Bonus map of the collection event on 2026-12-31 (6, 9, 16 presents). Open ground without walls, one lane that crosses itself many times. Read off the picture before the first game of the live player:
+- Bonus map of the collection event on 2026-12-31 (6, 9, 16 presents). Open ground without walls, one lane that crosses itself many times. **Won on Hard first try, 100 of 100 lives** ([build](../procedural/builds/cubism-hard-2026-12-31.md)). The way, read off the picture:
 - In at the left (0,180), down right through (350,390), (440,445) and (545,515) to the corner (720,625), up to (755,450), back left through (545,515) and (425,550) to (260,605), up to (165,425), right through (350,390), (490,365) and (830,295) to (995,265),
   down to (985,470), up left through (830,295) to the top (640,85), down through (490,365) and (440,445) to (390,520), (425,550) and on down right to (735,800), up along the grey wall to (1040,620), and through the small triangle (850,575), (1205,515), (1040,605) out at the right (1230,660). The order of the legs is a guess until seen.
 - **The knot around (470,470) is where nearly everything passes two to four times**: crossings at (350,390), (440,445), (490,365), (545,515), (425,550). Short-range towers, a Mortar's target and a buffing Alchemist or Village belong there. The late road by the big pool at the bottom right is for a net (Spike Factory).
 - Water: the triangle at the top (650,260) beside three legs, and the big pool at the bottom right (1000,780).
+
+## Moon Landing (intermediate)
+
+- Bonus map of the collection event on 2026-12-31 (8, 12, 22 presents). Read off the picture before the first game of the live player; how the bloons turn inside the craters is a guess until seen. One lane, said to be the second longest of the intermediate maps; no water.
+- In at the bottom (870,850), up the trench into the **bottom crater** (600,600), out of it at its right top (740,560), along the trench right and up (880,490), (870,360) into the **right crater** (960,240), out at its left (820,260), through the trench to the left (720,270), (600,240)
+  into the **left crater** (370,250), out at its bottom left (270,350), and down the last trench to the exit at the left (0,470).
+- **The crater walls block sight** (research): a tower on the plain sees little of what is inside a crater. Peek before you buy. Inside a crater a tower should see the whole turn around it; the plain between the three craters, about (650,380) to (780,420), lies near the two trenches. Mortars need no sight, Druid vines and Obyn's spirits ignore walls.

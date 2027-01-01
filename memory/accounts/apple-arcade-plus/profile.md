@@ -251,3 +251,10 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
 - Mermonkey leveled the same evening on Another Brick (Easy, co-op): all tier 3 and Abyssal Warrior 4-0-0 open, 1,223 XP left. The unlocking was free (experience).
 - Dark Path on Impoppable: 45 presents, a gold chest with THREE cards (Bomb Shooter 0-2-3, 3-0-1, 3-0-2; `event.py crate` opens two and three cards since 2026-12-31), 19 of 50 toward the next.
 - Season stars 540, team trophies 260. Rank XP 1,041,987 of 1,350,000. Monkey Money 32,016 before that game.
+
+### 2026-12-31, solo for the season and the event
+
+- Daily present: Buccaneer 1-0-2 (new). Bloonscrapper still selected, 2,450,318 pops to go before the games.
+- Skull Tweak Hard, Cornfield Easy, Scrapyard Easy, Cubism Hard, all won first try: presents 19 to 60, one gold chest with Alchemist 4-1-0 and 0-2-3 (featured Insta chosen: Alchemist; Farm and Super were not offered), 10 of 50 toward the next.
+- First perk of the season: Range Enhancer. Season stars 720 to 2,920.
+- Insta Monkeys used: none (Jack allows them on the retry of a map just lost; no map was lost).
