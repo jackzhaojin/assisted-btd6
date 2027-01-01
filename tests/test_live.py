@@ -140,6 +140,9 @@ class World:
     def sell(self, x, y):
         return self._did("sell")
 
+    def clear(self, x, y):
+        return self._did("clear", 350)
+
     def tower_at(self, x, y):
         return "DRUID"
 
@@ -313,6 +316,14 @@ def test_one_life_count_read_too_high_is_not_believed():
     assert p.lives == 200
     p._lives(260), p._lives(260)  # really more lives, seen twice
     assert p.lives == 260
+
+
+def test_a_thin_one_read_as_a_seven_is_put_right():
+    p, _, _, log = play(World(rounds=1), starts_when_idle)
+    p.lives = 120
+    for n in (720, 720, 721, 121, 722):
+        p._lives(n)
+    assert p.lives == 122 and not any("Lost" in n for n in p.news)
 
 
 def test_no_start_is_asked_for_and_finally_given():

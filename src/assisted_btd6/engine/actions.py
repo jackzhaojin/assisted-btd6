@@ -308,6 +308,44 @@ def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1) -> Res
     return Result("failed", f"The path {path} upgrade on {p['name']} did not go through: not enough cash, or the path is closed. It is {ev['tiers']}.", ev)
 
 
+MOST = 5000  # no obstacle worth removing costs more; Three Mines asks up to $100,000
+
+
+def clear(eng: Engine, gx: float, gy: float) -> Result:
+    """Pay a removable map obstacle away with the game's own cash. The price is read before anything is bought."""
+    f1 = eng.look()
+    bad = perceive.forbidden_at(f1, gx, gy)
+    if bad:
+        return Result("refused", f"'{bad}' is at that spot; the engine never clicks it.")
+    cash0 = _cash(f1)
+    eng.click(gx, gy, planned=f1.game)
+    asked = None
+    for _ in range(3):
+        pause(0.3)
+        f2 = eng.look()
+        asked = perceive.removal(f2)
+        if asked:
+            break
+    if not asked:
+        if panel(f2) is not None:
+            _close_panel(eng)
+        return Result("failed", f"nothing to remove at ({gx:.0f}, {gy:.0f}): no question with a price came up")
+    price, x, y = asked
+    ev = {"price": price, "cash_before": cash0}
+    if price > MOST or cash0 is None or price > cash0:
+        eng.click(x - 92, y + 96, planned=f2.game)
+        why = f"more than the engine ever pays (${MOST:,})" if price > MOST else f"your cash is {'unread' if cash0 is None else f'${cash0:,}'}"
+        return Result("failed", f"removing that costs ${price:,}; {why}. Not bought.", ev)
+    eng.click(x + 88, y + 96, planned=f2.game)
+    pause(0.6)
+    f3 = eng.look()
+    if perceive.removal(f3):
+        eng.click(x - 92, y + 96, planned=f3.game)
+        return Result("failed", f"the ${price:,} question stayed open, so it was closed again", ev)
+    ev["cash_after"] = _cash(f3)
+    return Result("verified", f"removed for ${price:,}; that ground is free now", ev)
+
+
 def sell(eng: Engine, gx: float, gy: float, expect: str | None = None) -> Result:
     f1, p = select(eng, gx, gy)
     if p is None:

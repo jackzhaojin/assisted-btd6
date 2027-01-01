@@ -176,6 +176,10 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
 
 ## Cornfield (advanced)
 - One long lane. Pay to clear the $350 middle-side corn patches next to the lane for Boomerang and Bomb spots.
+- The way, read off the picture 2026-12-31: in at the top left (190,60), down to (190,770), right to (505,770), up to (505,360), right to (720,360), down to (720,590), right to (1050,590), up and out at the top right (1050,60).
+- At the start only the square in the middle (613,455) is free, room for about six small towers, and the lane bends around three sides of it. Thin grass strips between the plots are too narrow.
+- **All 13 corn plots and their prices** (order `clear X Y`; the same on every difficulty): $350 middle left (70,470) and middle right (1170,470); $500 top left (70,300), bottom left (70,690), top right (1170,180), bottom right (1170,700);
+  $700 below the middle square (613,690), (345,650), (345,180); $1,000 the scarecrow (345,430), (620,200), (870,720); $1,500 (890,330). The five cheapest cost $2,200, nine cost $4,900 with the three for $700. The $700 plot at (613,690) is beside the lane on its left.
 
 ## Dark Path (advanced)
 - Co-op win on Impoppable, first try, 2026-12-29 ([build](../procedural/builds/coop-teammate-dark-path-impoppable-2026-12-29.md)). The stream comes in at the top right (1190,150), runs left and down through the wide pool in the middle (610,440), and out by the long diagonal to the bottom left (60,840). No water for boats or Subs, so no Energizer. Two heroes fit side by side on the end of the
@@ -306,7 +310,7 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 
 ## Skull Tweak (beginner)
 
-- First seen 2026-12-31 with the collection event's bonus (presents: Easy 6, Medium 9, Hard 16). A skull with two eyes in the middle, one single lane, long and winding. Read off the picture before the first game; the way through the skull is a guess until seen.
+- First seen 2026-12-31 with the collection event's bonus (presents: Easy 6, Medium 9, Hard 16). A skull with two eyes in the middle, one single lane, long and winding. Won on Hard first try without losing a life the same evening ([build](../procedural/builds/skull-tweak-hard-2026-12-31.md)): Darts 0-2-4 around the flower loop with an Alchemist beside them carried it. The way through the skull is still a guess.
 - The bloons come in at the bottom left (0,722), run right to (405,722), up to (405,585), left to (262,585), up to (262,422), right to (492,422), down to (492,715), right to (790,715), up the bridge (785,660 to 385) into the skull's right eye,
   come out of an eye onto the bridges, cross to the right (965,545), up the right side (1005,540 to 190), left into the skull at (870,185), out on its left at (590,185), to (435,190), down to (435,325), left to (250,325) and up to the exit at the top (250,50).
 - So the left half sees the bloons at the start (both legs of the loop around the flower) and again at the very end: a tower around (340,350) to (560,560) works twice. The black pits at (205,520), (450,620), (480,310) and (950,310) cannot be built on.

@@ -300,6 +300,16 @@ def notice(frame: Frame) -> tuple[float, float] | None:
     return ok[0] if ok and any(n in up for n in NOTICES) else None
 
 
+def removal(frame: Frame) -> tuple[int, float, float] | None:
+    """The question that comes up after a click on a map obstacle: its price in the game's own cash, and where its words stand.
+    The red X is 92 left and 96 below them, the green tick 88 right and 96 below (Cornfield, all 13 plots, 2026-12-31)."""
+    for t in texts(frame):
+        m = re.search(r"REMOVE\s+FOR\s*\$?\s*(\d[\d,.]*)", plain(t.text).upper())
+        if m:
+            return int(re.sub(r"\D", "", m[1])), *t.center
+    return None
+
+
 def season_goals(frame: Frame) -> bool:
     """The Goals page of a Social Season. Its "unlock by completing tier 1" lines are no shop; the way back is harmless."""
     up = " ".join(t.text.upper() for t in texts(frame))

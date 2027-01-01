@@ -51,7 +51,7 @@ class Outcome:
     stats: dict[str, Any] = field(default_factory=dict)
 
 
-SPENDS = ("place", "up", "sell", "send", "share", "pour")  # what a co-op player may not do before the partner has said what they want
+SPENDS = ("place", "up", "sell", "clear", "send", "share", "pour")  # what a co-op player may not do before the partner has said what they want
 
 
 class Player:
@@ -166,6 +166,8 @@ class Player:
 
     def _lives(self, now: int) -> None:
         """A drop counts once two sights agree, so one misread digit is not a disaster."""
+        if self.lives is not None and 700 <= now < 800 and abs(now - 600 - self.lives) <= 10:
+            now -= 600  # the thin 1 of 121 read as a 7, all through the last ten rounds of a Hard game (2026-12-31)
         if self.lives is not None and now > self.lives + (10 if self.lives <= 10 else 50):
             # 200 read once as 1200 became "Lost 1000 lives" a moment later, and a lone 1 is read as 50 now and then (2026-12-25)
             self._lives_seen = self._lives_seen + 1 if self._maybe_lives == now else 1
@@ -370,7 +372,7 @@ class Player:
         if r is None:
             return
         self.stats["failed"] += not r.ok
-        if o.verb in ("place", "up", "sell", "send"):
+        if o.verb in ("place", "up", "sell", "clear", "send"):
             self._still = self._more = None  # our own doing moves the cash; learn it afresh
         self.log("order", {"line": o.raw, "status": r.status, "note": r.note, "took": round(self.clock() - t0, 2), "evidence": r.evidence})
         if o.verb not in ("start", "auto") or not r.ok:
@@ -552,6 +554,13 @@ class Player:
             self.board.remove(t.name)
             self.moves.append({"round": self.next_round, "did": "sell", "tower": t.name})
             return Result("verified", f"sold {t.name}", r.evidence)
+        return r
+
+    def _clear(self, o: Order) -> Result:
+        r = self.hands.clear(o.x, o.y)
+        self.stats["cleared"] = self.stats.get("cleared", 0) + r.ok
+        if r.ok:
+            self.moves.append({"round": self.next_round, "did": "clear", "tower": f"obstacle at ({o.x:.0f},{o.y:.0f})"})
         return r
 
     def _ability(self, o: Order) -> Result:
