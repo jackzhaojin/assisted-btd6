@@ -321,6 +321,20 @@ def test_one_life_count_read_too_high_is_not_believed():
     assert p.lives == 260
 
 
+def test_whole_bonus_lives_prove_that_no_life_was_lost():
+    w = World(rounds=1)
+    p, _, _, _ = play(w, starts_when_idle)
+    p._view, p.shield = "picture", 25
+    w.shield = lambda image: 25
+    for _ in range(12):
+        p._lives(1)
+    assert p.lives == 200
+    w.shield = lambda image: 0
+    for _ in range(12):
+        p._lives(60)
+    assert p.lives == 60
+
+
 def test_half_the_lives_gone_at_once_has_to_stay_gone():
     p, _, _, log = play(World(rounds=1), starts_when_idle)
     for n in (1, 1, 1, 200, 1, 1, 200):

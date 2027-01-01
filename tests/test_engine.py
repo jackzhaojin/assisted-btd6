@@ -288,7 +288,7 @@ def test_glyphs_count_the_drawn_digits_not_the_heart():
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 @pytest.mark.parametrize("name, lives", [("hud_119.png", 119), ("hud_194.png", 194), ("hud_99.png", 99),
-                                         ("hud_panel_125.png", 125), ("hud_holiday_200.png", 200)])
+                                         ("hud_panel_125.png", 125), ("hud_holiday_200.png", 200), ("hud_moon_100.png", 100)])
 def test_hud_reads_lives(name, lives):
     assert perceive.hud(hud_frame(name)).lives == lives
 

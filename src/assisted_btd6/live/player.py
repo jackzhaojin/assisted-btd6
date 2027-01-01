@@ -178,6 +178,8 @@ class Player:
         if self.lives is None or now >= self.lives:
             self.lives, self._maybe_lives, self._lives_low = now, None, 0
             return
+        if now < self.lives / 2 and self.shield and self._read_shield() == self.shield:
+            return  # the blue bonus lives go first; while they are whole, no life was lost and the number is misread
         self._lives_low = self._lives_low + 1 if now < self.lives / 2 else 0
         if 0 < self._lives_low < 6:
             return  # 200 read twice as 1 was "Lost 199 lives" and an alarm in rounds 16 and 17 of Cornfield (2026-12-31); a true crash stays low

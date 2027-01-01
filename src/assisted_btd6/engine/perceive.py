@@ -175,6 +175,8 @@ def _lives(frame: Frame, t: Text, n: int, cash_x: float) -> int | None:
     while hi + 1 < len(runs) and runs[hi + 1][0] - runs[hi][1] <= 0.35 * h:
         hi += 1
     drawn = runs[lo:hi + 1]
+    if 100 <= n <= 250 and 1.8 * h <= t.x1 - t.x0 <= 2.6 * h:
+        return n  # three digits in a box three digits wide: it is the count of the drawn ones that failed, on white ground (Moon Landing: 100 became 1, 2026-12-31)
     if len(drawn) == 1 and n >= 10:  # Impoppable's lone 1 beside the heart came back as 50 (2026-12-25)
         return 1 if drawn[0][1] - drawn[0][0] < 0.5 * h else None
     if len(drawn) <= len(str(n)):
