@@ -18,9 +18,10 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LIST = ["click 1365 265", "expect featured insta"], ["click 1341 790", "wait 2", "expect bonus"]
+LIST = ["click 1341 790", "wait 2", "expect bonus"]
+SLOTS = (382, 265)  # the event's icon on the right of Home slides down when another event (an Odyssey) is on; never try the others: Contested Territory
 CRATE = (["tap COLLECT", "wait 3", "click 594 445", "wait 2.5", "click 845 445", "wait 1.5", "click 845 445", "wait 2.5", "click 720 750", "wait 1.5"],
-         ["tap CONTINUE", "wait 2.5", "expect featured instas", *LIST[1]])
+         ["tap CONTINUE", "wait 2.5", "expect featured insta", *LIST])
 
 
 class Stop(SystemExit):
@@ -58,10 +59,18 @@ def steps(todo: list[str]) -> dict:
 
 
 def to_list() -> dict:
-    look = steps(LIST[0])
+    for y in SLOTS:
+        look = steps([f"click 1365 {y}", "wait 2"])
+        if "featured insta" in words(look).lower():
+            break
+        if "odyssey" in words(look).lower():
+            steps(["click 719 641", "wait 1"])
+        steps(["click 65 48", "wait 1.5", "expect home"])
+    else:
+        raise Stop("STOP: no icon on the right of Home opened the collection event.")
     if "collect" in [t[0].strip().lower() for t in look.get("text", [])]:
         raise Stop("A crate is full. Choose the featured Insta (Banana Farm or Super Monkey, else any), look, then run `crate`.")
-    return steps(LIST[1])
+    return steps(LIST)
 
 
 def main(argv: list[str]) -> int:

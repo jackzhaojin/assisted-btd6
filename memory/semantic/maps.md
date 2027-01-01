@@ -303,3 +303,11 @@ From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-1
 From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-map-guides.md)), not played; no video of an Easy win was found.
 - One tiny corner of road at the top left, under the lives counter: in at (0,217), corner near (225,200), out at the top (234,34). A red bloon crosses it in four seconds.
 - Towers go tight round that corner: inside it (160,134) for a Tack Shooter, (295,267) and (98,300) outside. Spikes on the road early, since nothing gets a second shot.
+
+## Skull Tweak (beginner)
+
+- First seen 2026-12-31 with the collection event's bonus (presents: Easy 6, Medium 9, Hard 16). A skull with two eyes in the middle, one single lane, long and winding. Read off the picture before the first game; the way through the skull is a guess until seen.
+- The bloons come in at the bottom left (0,722), run right to (405,722), up to (405,585), left to (262,585), up to (262,422), right to (492,422), down to (492,715), right to (790,715), up the bridge (785,660 to 385) into the skull's right eye,
+  come out of an eye onto the bridges, cross to the right (965,545), up the right side (1005,540 to 190), left into the skull at (870,185), out on its left at (590,185), to (435,190), down to (435,325), left to (250,325) and up to the exit at the top (250,50).
+- So the left half sees the bloons at the start (both legs of the loop around the flower) and again at the very end: a tower around (340,350) to (560,560) works twice. The black pits at (205,520), (450,620), (480,310) and (950,310) cannot be built on.
+- Water for boats, Subs and Mermonkeys: the pond at the top (650,90) and four pools under the bridges, about (710,490), (880,490), (690,620), (880,620).

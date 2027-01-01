@@ -310,8 +310,8 @@ def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
     """Why a click at this spot is not allowed, or None."""
     if 625 <= gx <= 812 and 715 <= gy <= 778 and perks_help(frame):
         return None
-    if 28 <= gx <= 102 and 12 <= gy <= 84 and season_goals(frame):
-        return None
+    if (28 <= gx <= 102 and 12 <= gy <= 84 or 180 <= gy <= 780 and (662 <= gx <= 712 or 1318 <= gx <= 1368)) and season_goals(frame):
+        return None  # the way back, and the small info and fold-out buttons on the right edge of the two lists
     if (28 <= gx <= 102 and 12 <= gy <= 84 or 370 <= gx <= 1185 and 200 <= gy <= 700 or 80 <= gx <= 338 and 580 <= gy <= 645) and upgrade_tree(frame):
         return None
     near = forbidden_at(frame, gx, gy)

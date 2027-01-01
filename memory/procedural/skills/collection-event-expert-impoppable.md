@@ -8,6 +8,8 @@ played before), Sanctuary, #Ouch and Dark Dungeons twice each, Dark Castle, Quad
 0. First thing in a session: `uv run btd6e startup` (starting-the-game.md). The menu clicks below are in `scripts/event.py`: `bonus`, `open X Y`, `next`, `crate`.
 1. Game in a window at Screen Size 1920 x 1200, not full screen; Auto Start off; Benjamin selected; `btd6e serve` running (engine-control.md).
 2. Home > the event icon on the right > Play: the list shows one Expert map with BONUS REWARDS. **It changes after every win on it** (and a map can come back: Ravine was up twice in four wins), so look again each time.
+   The list shows four bonus maps, one of each class. Check the presents on the difficulty page before you play: 1, 2 and 4 (Jack: "a clear sign") means it is NOT a bonus map. Going back from a map, or from Perks, drops the
+   filter and shows the ordinary maps in the same places: for another bonus map always go Home and in through the event again. Bonus presents for Easy, Medium, Hard, seen on 2026-12-31: beginner 6, 9, 16; expert Easy 12.
 3. Read that map's section in `memory/semantic/maps.md`. New map: research it first (Fandom wiki, videos on Easy; bloonswiki asks for a human check, leave that), open the map,
    and write its lanes and spots into maps.md as pixels off our own picture. That is what the player plays from; 20 minutes of reading won Ravine first try.
 4. Map > Easy > Standard. A saved game or an overwrite question on the map: stop and ask Jack.

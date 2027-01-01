@@ -537,6 +537,9 @@ def test_the_goals_page_of_a_season_has_a_way_back_and_nothing_else():
     assert perceive.refused_at(f, 65, 48) is None
     assert perceive.refused_at(f, 390, 403) and perceive.refused_at(f, 1348, 795)
     assert not perceive.season_goals(frame_with([("play_social.jpg", (0, 0))]))
+    low = frame_with([("season_goals_low.jpg", (0, 0))])
+    assert perceive.refused_at(low, 686, 464) is None and perceive.refused_at(low, 693, 376) is None
+    assert perceive.refused_at(low, 390, 582) and perceive.refused_at(low, 1348, 795)
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")

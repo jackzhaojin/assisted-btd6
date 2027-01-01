@@ -82,6 +82,8 @@ def parser() -> argparse.ArgumentParser:
     p = sub.add_parser("tap"); p.add_argument("label"); p.add_argument("--nth", type=int, default=0); p.add_argument("--contains", action="store_true")
     p = sub.add_parser("click"); p.add_argument("x", type=float); p.add_argument("y", type=float)
     p = sub.add_parser("hover"); p.add_argument("x", type=float); p.add_argument("y", type=float)
+    p = sub.add_parser("wheel", help="scroll a list under x y; below zero shows what is further down. Presses nothing")
+    p.add_argument("x", type=float); p.add_argument("y", type=float); p.add_argument("notches", type=int)
     p = sub.add_parser("key"); p.add_argument("name")
     p.add_argument("--pause", action="store_true", help="allow Escape with nothing held or selected (opens the pause menu)")
     p = sub.add_parser("place"); p.add_argument("tower"); p.add_argument("x", type=float); p.add_argument("y", type=float)
@@ -282,7 +284,7 @@ def run(eng, args) -> dict:
             result["speed"] = now
             if now != args.want:
                 raise Blocked(f"Speed is {now}, not {args.want} (between rounds Space starts the round instead).", "speed")
-        elif args.cmd in ("tap", "click", "hover", "key"):
+        elif args.cmd in ("tap", "click", "hover", "key", "wheel"):
             before = eng.look()
             if args.cmd == "tap":
                 if any(w in args.label.strip().upper() for w in perceive.NEVER_CLICK) or (
@@ -327,6 +329,8 @@ def run(eng, args) -> dict:
                 if bad:
                     raise Blocked(f"'{bad}' is on screen at or near that spot; the engine will not click there.", "denied")
                 eng.click(args.x, args.y, planned=before.game)
+            elif args.cmd == "wheel":
+                eng.wheel(args.x, args.y, max(-40, min(40, args.notches)), planned=before.game)
             elif args.cmd == "hover":
                 eng.hover(args.x, args.y, planned=before.game)
             elif args.cmd == "key":

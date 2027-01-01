@@ -29,7 +29,14 @@ def test_a_full_crate_is_left_for_someone_to_choose(monkeypatch):
     sent = fake(monkeypatch, ("other", ["CHOOSE FEATURED INSTA", "24/20", "COLLECT"]))
     with pytest.raises(event.Stop, match="Choose the featured Insta"):
         event.main(["bonus"])
-    assert sent == ["click 1365 265"]
+    assert sent == ["click 1365 382"]
+
+
+def test_an_odyssey_in_the_way_is_closed_and_the_event_found_one_icon_higher(monkeypatch):
+    sent = fake(monkeypatch, ("other", ["ODYSSEY EVENT", "Welcome!"]), ("other", ["ODYSSEY EVENT"]), ("home", ["PLAY"]), ("home", ["PLAY"]),
+                ("other", ["FEATURED INSTAS", "19/50"]), ("other", ["BONUS REWARDS"]))
+    assert event.main(["bonus"]) == 0
+    assert sent == ["click 1365 382", "click 719 641", "click 65 48", "click 1365 265", "click 1341 790"]
 
 
 def test_a_saved_game_and_a_refused_click_stop_it(monkeypatch):

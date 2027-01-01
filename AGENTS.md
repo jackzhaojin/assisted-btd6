@@ -20,7 +20,8 @@ Botting BTD6 is easy without AI; that is not the point.
    overwritten.
 3. **Never spend account currency.** No Monkey Money, Trophies, Insta Monkeys, powers, real
    money, store purchases, paid Continues or settings changes, by the agent or by code. The
-   prompts say so; keep it that way.
+   prompts say so; keep it that way. One exception (Jack, 2026-12-31): Insta Monkeys earned in
+   events may be used on the retry of a map that was just lost, by a switch that is off by default.
 4. **Stay out of competitive and public modes.** Solo play and private co-op lobbies with
    Jack's own accounts only. No races, boss leaderboards, contested territory or public
    matchmaking. Ninja Kiwi's Terms (5 April 2024) prohibit "autoplaying, botting" without
