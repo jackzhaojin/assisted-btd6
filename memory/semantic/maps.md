@@ -345,7 +345,7 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 
 ## Four Circles (beginner)
 
-- Bonus map of the collection event on 2026-12-31 (6, 9, 16 presents). A running track with four circles in a square, open ground, one lane. Read off the picture before the first game of the live player; the order of the circles is a guess until seen.
+- Bonus map of the collection event on 2026-12-31 (6, 9, 16 presents). A running track with four circles in a square, open ground, one lane. **Won on Hard first try without losing a life** ([build](../procedural/builds/four-circles-hard-2026-12-31.md)): everything in the middle and in the lower left of the upper right circle, a Spike Factory at the exit (887,63). The order of the circles is a guess.
 - In at the top (715,60) into the upper right circle (centre (775,290)), down its left side (600,300); then around the circles one after the other: upper left (centre (420,290)), lower left (centre (420,610)), lower right (centre (775,610)); up the right side (945,330) and out at the top (845,60). Each circle is about 175 px in radius.
 - **The middle (600,450), between all four circles, sees a piece of every one**; the circles touch at (600,300), (420,450), (775,450) and (600,610). Insides of the lower left and upper right circle are free ground.
 - Water: a half-moon pool in the upper left circle (420,220) and one in the lower right circle (775,690): room for boats, Subs and Mermonkeys.

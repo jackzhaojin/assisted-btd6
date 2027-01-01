@@ -30,7 +30,7 @@ class Pace:
     busy: float = 4.0  # seconds between looks in a round when there is cash to use
     calm: float = 9.0  # and when there is not
     spare_cash: int = 200  # less than this buys nothing worth a question
-    auto: float = 6.0  # seconds between presses of the abilities on auto
+    auto: float = 2.5  # seconds between presses of the abilities on auto. At 6 five MOAB Assassins on one key made 85 abilities in a Hard game (2026-12-31)
     collect: float = 2.0  # seconds between two moves of the mouse over farms; bananas rot after about 15
     partner: float = 12.0  # seconds between questions while a partner takes their time before a round
     pour: float = 1.5  # seconds between two bursts on the send button
