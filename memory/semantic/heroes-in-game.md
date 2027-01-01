@@ -120,6 +120,11 @@ Nature magic; his spirit wolves shoot through solid obstacles (no line of sight 
 - L19: pops extra layers. L20: Wall of Trees holds far more bloons, shorter cooldown.
 
 Takeaway: Magic-class support hero (Druids, Skywardens). Not a Military-only pick.
+His wolves are plasma: they pop lead, not purple. Brambles and the Wall of Trees also catch camo bloons he cannot see (round 33), and Brambles pop lead only from level 16 [web summaries of the wikis, 2027-01-01].
+
+**Obyn or Striker Jones?** (asked by Jack, 2027-01-01) For many ability uses: Striker (shell every 16 s, 11 s from level 15; Easy games gave 39 to 51 uses, Obyn 28). For holding the road alone: Obyn (lead, camo through
+his abilities, slowing totem, bananas of the trees; 94 and 105 uses in Impoppable co-op games). Striker's faster Bombs and Mortars (level 4, again 18) have no range limit; his level 8 gift (+25% pierce, +5% range) is only for towers near him.
+In co-op take both, one each. An Energizer (Sub 5-0-0, about $38,500 on Impoppable) makes every ability 20% faster everywhere and gives heroes in its reach half as much XP again; for ability uses alone the same money in Tacks 0-4-0 is better.
 
 ## Dan D'Monke, Courtly Monkey (new hero)
 
