@@ -252,6 +252,10 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 
 **Buffs it wants / buffs it gives**:
 - Wants: flat damage and pierce (Berserker Brew, Primary Training, Embrittlement, Glue Strike/Storm debuff) because every tack gets the bonus [v55.2] [trust: medium]; Gwendolin boosts Ring of Fire/Inferno attack speed and ring size from level 5 [trust: high]; Geraldo's Sharpening Stone and Jar of Pickles for Overdrive/Tack Zone [v52.2]. MK: Hard Tacks (tacks pop frozen, so a Tack can sit next to Ice), Fast Tack Attacks (+8% speed), Poppy Blades [trust: high].
+- **For Blade Maelstroms (0-4-0), asked by Jack 2027-01-01, worked out from these guides and not tried yet:** a Village 4-2-0 ($8,650 Medium, $10,380 Impoppable) in the middle of them: Primary Mentoring cuts
+  the ability cooldowns of all Primary monkeys in reach by 15% (Tack, Bomb, Ice, Boomerang, Glue, Desperado), gives them +5 range and brings the radar Tacks need. A Mermonkey 4-0-2 touching them gives +20% pierce
+  (its reach is short, 28, or 38 in water). Ice beside them is fine: blades are Shatter damage and pop frozen bloons. A Skywarden 1-3-0 marks bloons, and every Sharp or Shatter hit on a marked one, blades too, throws chain
+  lightning (locked on our account). Knowledge: Poppy Blades helps the normal blades only, not the ability.
 - Gives: nothing to others; it is a damage tower.
 
 **Rating** (synthesized, low): Early B+ on bend maps, D on open maps. Mid B (Ring of Fire cleanup). Late C (needs heavy buffs). Bosses B (Overdrive + Embrittlement). CHIMPS B- (3-0-2 spam with Primary Mentoring, Overdrive vs blimps).
