@@ -95,7 +95,7 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: R
         return "LESSONS FROM EARLIER GAMES (after the game you will be asked which of them held)\n" + "\n".join(f"- {l.id} {l.text}" for l in found)
 
     def builds(of: str | None) -> str:
-        won = memory.builds.text(map_name, difficulty, role=of)
+        won = memory.builds.text(map_name, difficulty, role=of) or (memory.builds.text(map_name, "impoppable", limit=1, role=of) if mode == "chimps" else "")  # the same rounds 6 to 100
         return "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, " \
             "fix what leaked, and where the map notes or a lesson say a spot was bad, they win over the build)\n" + won if won else ""
 

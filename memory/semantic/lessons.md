@@ -46,7 +46,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L259] (do, general, +20/-0, seen 2026-12-25, 58.2) The no-leak Easy wins on Expert maps (Workshop 2026-11-08, all 16 of 2026-12-25) shared: Benjamin and the free Dart in round 1 (Quad had no hero), a first Druid x-3-0 between rounds 7 and 16, two to four Druids in the end, camo Darts grown to 0-2-4 or 2-0-4, something finished for the MOAB, cash spent every round. Without Druids Tricky Tracks fell to Dart 2-0-4, Sniper 2-3-0, Boomerang 4-0-2, Bomb 2-4-0, Spike Factory 3-0-2.
 - [L260] (do, general, +19/-0, seen 2027-01-01, 58.2) Name the next upgrade, set wake cash to its exact price and buy it in the middle of the round: that bought every big upgrade from round 31 on (Sanctuary twice, #Ouch). Name it before cash passes about $1,000: on Tree Stump $2,430 lay idle with two Druids unbuilt.
 - [L268] (do, general, +15/-0, seen 2027-01-01, 58.2) Use every ability as soon as it is ready unless you can name what it is saved for (Jack); put safe ones on auto. For the round 40 MOAB order start and then MOAB Assassin in the same reply: it fired at once and nothing leaked (Ravine, Workshop, Infernal, 2026-12-25).
-- [L011] (do, general, +13/-0, seen 2027-01-01, 58.2) The game ends the instant the last bloon of the final round pops: spend everything before starting it, with a legal spot and a listed price ready. $19,884 was left on Monkey Meadow Medium, $3,815 on Infernal, $1,341 on Workshop (2026-12-25). What the last round itself pays ($641 on Quad) cannot be used, so a few hundred left over is normal.
+- [L011] (do, general, +14/-0, seen 2027-01-01, 58.2) The game ends the instant the last bloon of the final round pops: spend everything before starting it, with a legal spot and a listed price ready. $19,884 was left on Monkey Meadow Medium, $3,815 on Infernal, $1,341 on Workshop (2026-12-25). What the last round itself pays ($641 on Quad) cannot be used, so a few hundred left over is normal.
 - [L262] (do, general, +11/-0, seen 2026-12-22, 58.2) Decide by round 30 what late cash will buy: farm early or spend toward a goal (Jack). On Three Mines Medium $13,000 to $45,000 was left because every tower was at its crosspath cap. Good uses: more attackers in the buff circle, a Village 2-2-0 and an Alchemist once cash passes $3,000 without leaks, MOAB damage on every MOAB path.
 - [L258] (do, general, +10/-0, seen 2026-12-31, 58.2) Lead comes in rounds 28 and 30, then 15 and 14 of them in 37 and 38. Round 37 took all 200 lives on Infernal (2026-11-02) because nothing on the lane popped lead in time. Before 28 and 37 check that two towers can: Druid 1-x-x, Bomb, Spike Factory 2-0-0, Sniper 1-0-0. Two Druids 1-3-0, later 2-3-0, were the main answer on all four lanes of Quad.
 - [L261] (fact, general, +7/-0, seen 2026-12-25, 58.2) With Benjamin on Easy each of rounds 35 to 39 brings about $1,200 to $1,700: one $1,745 to $1,870 upgrade a round with some cash carried over. A $1,745 one in round 36 still left time for MOAB Assassin before round 40.
@@ -71,6 +71,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L176] (fact, general, +0/-0, seen 2026-12-22, 58.2) If the same tower is refused at several open spots, suspect the engine's placement reading as well as the map. After two refusals buy something else useful, and do not record the spots as illegal.
 - [L338] (do, general, +0/-0, seen 2026-12-31) Gold for a map obstacle must buy something that helps to win: ground beside much road where you build at once, or a free line of sight (corn and cars block Snipers and most towers). Plots at the edge that stay empty are money lost to farms or defence. Only a season goal that counts removals justifies them, and then late.
 - [L349] (do, general, +0/-0, seen 2026-12-31) Where to put a tower (Jack): count how much track its circle holds. A bend or bay beats a straight edge, and a place where the track comes by twice (a loop, or between entrance and exit) beats both, because it catches the bloons going forward and again coming back.
+- [L356] (fact, general, +0/-0, seen 2027-01-01, 58.2) If a sale is reported as not confirmed, compare cash and picture before selling again: super1 was sold, yet it stayed in the tower list until the end of the game.
 
 ## map:bloody-puddles
 
@@ -110,6 +111,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:logs
 
 - [L354] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) Hard Alternate Bloons Rounds was won without losing a life from a cluster at x 130 to 565, y 260 to 590. Bombs fit at (132,283), (196,261), (191,311), (244,290), (359,388), (421,406) and (383,559), a Buccaneer in the pond at (563,435), a Village at (361,304). No Bomb fits around (245,335).
+- [L355] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) Impoppable with nothing above tier 3 was won with the one life at the first try with about 25 Boomerangs 0-3-2 along columns 1 to 3, Villages with radar at (399,454), (429,198) and (827,472), Spike Factories at (178,606), (111,606), (201,683) and (136,699), and Captain Churchill only at level 8 or so. Nothing leaked (a leak of 5 in round 68 was a misread digit).
 
 ## map:luminous-cove
 
@@ -212,7 +214,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L286] (fact, tower:hero, +9/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Other heroes, when a quest needs one (Jack): Ezili near the front, where bloons enter; Sauda (melee) in a loop or at a crossing with a top-path Alchemist touching her and a Village, or she adds little; Striker Jones at a crossing. Obyn and Quincy: place and forget. Silas at the centre held round 1 on Medium, Ezili alone rounds 1 to 8 on Easy. Corvus has 15 spells to manage.
 - [L284] (do, tower:hero, +4/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Benjamin is the default hero for every game except CHIMPS (Jack, 2026-11-02); Ezili is the weakest. Placed first he makes about $6,986 in an Easy game, and from level 4 (Cyber Security) he gives lives back every round: 71 to 150 on Monkey Meadow Medium, 64 to 124 on Sanctuary Easy.
-- [L285] (avoid, tower:hero, +3/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Do not buy hero levels with cash (Jack, 2026-11-01 and 2026-11-02): towers and tower upgrades first, farms and Marketplaces for the economy. Ezili's level 8 cost $3,613 on The Cabin, her level 10 $14,500 on Three Mines.
+- [L285] (avoid, tower:hero, +4/-0, seen 2027-01-01, BTD6+ Apple Arcade, 2026-11) Do not buy hero levels with cash (Jack, 2026-11-01 and 2026-11-02): towers and tower upgrades first, farms and Marketplaces for the economy. Ezili's level 8 cost $3,613 on The Cabin, her level 10 $14,500 on Three Mines.
 - [L166] (do, tower:hero, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Place Benjamin first in every game: the first paid tower placed gets a discount (Ben cost $665 as the first tower on Infernal and Sanctuary, but $920 on Bloody Puddles after I placed a $115 Sub first). The free Dart does not use up the discount.
 
 ## tower:mermonkey
@@ -227,7 +229,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:spike
 
-- [L282] (do, tower:spike, +7/-0, seen 2026-12-31, 58.2) On maps with a single exit put a Spike Factory (about 3-0-2) right at the end of the track, early, not only at round 87+ (Jack: Workshop would not have been won without it). White Hot (2-0-0, $680 and $510 on Easy) must be there before the leads of 28 and 37: one from round 10 turned a lost Infernal into 200 lives, one placed in round 36 on #Ouch got it only during 37. Spiked Balls $1,955.
+- [L282] (do, tower:spike, +8/-0, seen 2027-01-01, 58.2) On maps with a single exit put a Spike Factory (about 3-0-2) right at the end of the track, early, not only at round 87+ (Jack: Workshop would not have been won without it). White Hot (2-0-0, $680 and $510 on Easy) must be there before the leads of 28 and 37: one from round 10 turned a lost Infernal into 200 lives, one placed in round 36 on #Ouch got it only during 37. Spiked Balls $1,955.
 
 ## tower:sub
 

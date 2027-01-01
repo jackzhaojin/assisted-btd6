@@ -1,0 +1,11 @@
+{
+ "id": "2027-01-01-010035-logs-impoppable",
+ "map": "Logs",
+ "difficulty": "impoppable",
+ "mode": "live",
+ "player": null,
+ "started": "2027-01-01T01:00:35",
+ "result": "victory",
+ "last_round": 100,
+ "ended": "2027-01-01T01:30:05"
+}
