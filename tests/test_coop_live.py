@@ -295,6 +295,11 @@ def test_the_tenth_ability_is_on_the_zero_key():
     assert parse("auto 1 2 10", {"auto"}).keys == (1, 2, 10) and parse("ability 0", {"ability"}).keys == (10,)
 
 
+def test_a_key_with_uses_waiting_is_pressed_more_often():
+    """Six Tacks share one key; pressed once a turn, two to five uses were always waiting (Lotus Island, 2027-01-01)."""
+    assert parse("auto 1 2 3 3 4 4 4", {"auto"}).keys == (1, 2, 3, 4, 3, 4, 4) and parse("auto 1 1 1 1 1", {"auto"}).keys == (1, 1, 1)
+
+
 def test_every_partner_is_unnamed_in_the_pictures():
     """With three players the second name stayed in the picture of a win (2027-01-01, seen before it was published)."""
     from PIL import Image, ImageDraw

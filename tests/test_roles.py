@@ -215,3 +215,20 @@ def test_a_farm_says_what_it_pays_and_what_it_sells_for():
     b.add("dart", 300, 300)
     farm, dart = b.text().splitlines()
     assert "[pays $400 a round by itself; sells for about $4,9" in farm and "pays" not in dart
+
+
+def test_farm_income_is_told_apart_from_the_bloons_money(tmp_path):
+    """One farm was measured to the dollar this way on 2027-01-01: $80, $120 and $160 a round."""
+    import json
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+    import income
+    rounds = json.loads((Path(__file__).parent.parent / "memory/semantic/rounds.json").read_text())
+    pays = {r["round"]: r["cash_earned"] for r in (rounds if isinstance(rounds, list) else rounds["rounds"])}
+    log = [{"kind": "start", "difficulty": "hard", "mode": "standard"}, {"kind": "look", "text": "BETWEEN ROUNDS. Next is round 13 of 80, cash $2,000, lives 100."},
+           {"kind": "order", "note": "placed as farm1 at (385,350)", "evidence": {"cash_before": 2000, "cash_after": 775}},
+           {"kind": "round", "round": 13, "cash": 775 + pays[13] + 80, "lives": 100}, {"kind": "order", "note": "farm1 is now 1-0-0", "evidence": {}},
+           {"kind": "round", "round": 14, "cash": 775 + pays[13] + 80 - 540 + pays[14] + 120, "lives": 100}]
+    (tmp_path / "log.jsonl").write_text("\n".join(map(json.dumps, log)))
+    assert [r["in"] - r["pops"] for r in income.table(tmp_path)] == [80, 120]

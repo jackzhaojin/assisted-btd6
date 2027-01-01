@@ -33,7 +33,7 @@ TOWERS = ROOT / "memory" / "semantic" / "towers.json"
     ("up druid1 3", "up", {"tower": "druid1", "path": 3, "n": 1}),
     ("upgrade sniper2 path 1 x2", "up", {"tower": "sniper2", "path": 1, "n": 2}),
     ("`start`", "start", {}),
-    ("auto 1 2 2 3", "auto", {"keys": (1, 2, 3)}),
+    ("auto 1 2 2 3", "auto", {"keys": (1, 2, 3, 2)}),
     ("auto off", "auto", {"keys": ()}),
     ("wake cash $1,100", "wake", {"n": 1100}),
     ("plan: save for Maim MOAB by R36", "plan", {"text": "save for Maim MOAB by R36"}),

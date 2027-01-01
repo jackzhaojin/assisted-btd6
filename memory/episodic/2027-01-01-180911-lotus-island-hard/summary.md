@@ -1,0 +1,6 @@
+- I only saw rounds 68 to 80 in this conversation; the earlier part I know from the summary (no lives lost by then).
+- What worked: nearly everything packed around one Village 4-2-0 at the right side, beside the entrance, with two Alchemists 4-2-0. In the pictures I saw, blimps and ceramics died at the right edge, and nothing leaked.
+- Selling the five Marketplaces one by one between rounds 71 and 75 paid for an Ice, two Boomerangs, a Glue and a Bomb at 0-4-0 while there were still rounds left to use their abilities.
+- Nothing came close to a leak. Small slips: twice I ordered two upgrades with cash for only one (Turbo Charge $4,535, Glue Strike $6,480), and one Bomb was refused at (1130,370).
+- The Tack and MOAB Assassin icons often showed 2 to 5 charges waiting, so the sixth Tack and fifth Bomb probably added few uses. I have not seen the end card, so I do not know the ability count.
+- Next time here: the same place, but sell the farms a few rounds earlier, since the defense was far stronger than needed and the goal was ability uses.

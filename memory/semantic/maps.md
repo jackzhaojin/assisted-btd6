@@ -346,7 +346,7 @@ Pixels on the 1440x900 picture, read off our own clean picture on 2027-01-01 (Ha
   (790,270), (850,190), round the north-east spit (890,115), (990,150), down (1040,270) and out at the right (1200,365). It is long.
 - **Entrance and exit lie side by side on the right**: the coast there, x 950 to 1130, sees the beginning and the end of the road. The small bay (925,605) is passed early, on both sides of whatever stands at its tip.
 - The three bays are where the road bends round: small bay (925,605), big south bay (570,475), north bay (790,270). Deep water inside and outside the ring takes boats, Subs and Mermonkeys (worked: (597,152), (778,273), (840,231), (985,265), (1109,446); refused: (1165,500)).
-- **The whole inside of the island is free land, far more than attackers need: room for farms** side by side on the grass in the west and around the temple, for example about (400,330) and (420,230) (not tried). The temple, the big stones, the lotus plants and the boat probably take nothing.
+- **The whole inside of the island is free land, far more than attackers need: room for farms** side by side on the grass in the west and around the temple, five Marketplaces stood at (385,350), (385,462), (260,462), (686,455) and (365,640) in the Hard win of 2027-01-01. The temple, the big stones, the lotus plants and the boat probably take nothing.
 - Nothing high stands on the coast, so sight is good; the temple may block some.
 
 ## Moon Landing (intermediate)
