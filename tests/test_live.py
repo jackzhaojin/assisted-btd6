@@ -524,7 +524,7 @@ def test_a_win_keeps_its_build_and_the_next_game_reads_it(tmp_path):
     assert keep().name == "dark-castle-easy-2026-12-25-2.md"  # a second win the same day does not overwrite the first
     told = brief.standing(mem, tmp_path, "Dark Castle", "easy")
     assert "BUILDS THAT WON HERE" in told and "druid1 to 0-3-0" in told
-    assert "BUILDS THAT WON HERE" not in brief.standing(mem, tmp_path, "Dark Castle", "medium")
+    assert "BUILDS THAT WON HERE" not in brief.standing(mem, tmp_path, "Tree Stump", "easy")
 
 
 def test_a_leak_into_the_bonus_shield_is_told():
@@ -778,3 +778,16 @@ def test_the_heros_own_levels_are_seen_and_an_old_price_refuses_nothing():
     plain = Tank(rounds=7)
     play(plain, lambda text: ["place hero 300 300", "start"] if "BETWEEN" in text and not plain.calls else starts_when_idle(text))
     assert plain.looks == 0  # in an ordinary game his panel stays shut
+
+
+def test_a_game_sees_the_nearest_build_when_its_own_difficulty_never_won(tmp_path):
+    """Impoppable on Cubism started without the two Hard wins there (2027-01-01)."""
+    from assisted_btd6.live import brief
+    from assisted_btd6.memory import Memory
+
+    mem = Memory.open(tmp_path)
+    keep = lambda level, board: mem.builds.save(map_name="Cubism", difficulty=level, day="2026-12-31", lives=100, moves=[], history=[], board=board, episode="e")
+    keep("easy", "easy board"), keep("hard", "hard board")
+    assert "hard board" in (text := brief.standing(mem, tmp_path, "Cubism", "impoppable")) and "easy board" not in text
+    keep("impoppable", "own board")
+    assert "own board" in (text := brief.standing(mem, tmp_path, "Cubism", "impoppable")) and "hard board" not in text

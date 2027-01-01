@@ -28,6 +28,21 @@ Prices are Hard / Impoppable. What our own games show stands at the end of this 
 - One Marketplace finished after round 40 and sold at the end adds about $14,800 to a Hard game (15%) and $22,600 to an Impoppable one; after round 50 $10,800 and $18,600. Three of them are half a game's money more.
 - Farm income is not cut after round 50, while bloons pay half from 51 and a fifth from 61 on. So late farms still pay in full.
 
+## Monkey Town: making the pops pay more (Jack, 2027-01-01: "that is worth more than farms")
+- **Village 0-0-3, $13,175 / $14,640 in all: every pop of the towers in its circle pays 50% more.** So it belongs where the popping is done, not beside the farms. A Village can go only one way past tier 2: the Town is a second Village beside the one with Drums and radar.
+- Its first two tiers make towers placed and upgrades up to tier 3 bought inside the circle 10%, then 15% cheaper (farms too, if they stand in it). Buy those early, before the big shopping.
+- The season's range perk makes a Village's circle 15% bigger, so it is easier to place now.
+- What it brings until the end of the game (worked out from the cash table, not tried yet; "70%" = the towers in its circle do 70% of the pops):
+
+| Finished after round | Hard, 100% / 70% | same money in Marketplaces | Impoppable, 100% / 70% | same money in Marketplaces |
+|---|---|---|---|---|
+| 40 | $37,200 / $26,000 | $30,800 | $76,000 / $53,200 | $47,900 |
+| 50 | $27,500 / $19,200 | $22,300 | $66,300 / $46,400 | $39,400 |
+| 60 | $19,900 / $13,900 | $13,700 | $58,600 / $41,100 | $30,800 |
+| 70 | $12,600 / $8,800 | $5,100 | $51,400 / $36,000 | $22,300 |
+
+  Counting what both sell for at the end, the Town wins only if about 80% (Hard) or 55% (Impoppable) of all pops happen in its circle, later in the game less. So: one tight pack of attackers with the Town in the middle, planned from the start. On Cubism in round 72 no spot near the pack was left for it.
+
 ## How to think about it
 - **It grows only if the income goes back in**: at 6% a round, money always put back doubles in about 12 rounds.
 - **The price of farming is the defense you do not have meanwhile.** Before each farm ask: does the defense hold the next 5 rounds without this money? Known walls: 28 (lead), 33 (camo), 38 to 40 (ceramics, the first MOAB),
@@ -39,6 +54,15 @@ Prices are Hard / Impoppable. What our own games show stands at the end of this 
 - **A farm is also the emergency fund**: a Marketplace gives 80% of everything paid for it back at once. Your tower list shows what each farm sells for.
 - **Getting out:** sell when the rounds left times the income are less than what the money can do as defense now. Jack sells what only makes money about 5 rounds before the last one (our co-op wins: in rounds 94 to 96).
   Do it between rounds, a few at a time, with the spot for the new tower already known.
+- **A Spike Factory is the insurance that goes with farming (Jack, 2027-01-01).** On a map with one lane everything has to pass it, so it is super strong there and stops what the rest let through; from the third upgrade of its bottom path (0-0-3) the spikes last for several rounds and pile up.
+  First choice for the one life of Impoppable while money is in farms.
+- **Discount Village (0-0-2):** placing and tiers 1 to 3 bought inside its circle cost 15% less (up to three such Villages add 5% each). It has paid for itself after about $5,000 of shopping in the circle if it is sold later, $16,000 to $17,600 if kept. For farms alone it only breaks even; it must cover attackers too.
+- **Banks (0-3-2):** one earns more than a Marketplace over a whole game ($1,600 to $8,700 more on Hard, $4,700 to $12,700 on Impoppable) where there is room for only four to six farms; the first $7,000 comes after 12 or 13 rounds, so never just before a wall. With Benjamin +5%, from about round 51 +12%.
+- **Bloon Trap (Engineer 0-1-4, $5,745 on Medium), not tried:** what is caught pays double, blimps are not caught. From about round 41 it beats a Marketplace once it catches a fifth of the pop cash. It needs a target point on the road before the attackers.
+- **Benjamin** earns about $5,900 by round 40 and $20,000 to $24,500 by 75 on Hard, $61,700 to $91,800 by 100 on Impoppable; Striker Jones earns nothing, but fights and gives about twice the ability uses.
+- **Spike Factory as insurance:** 2-0-3 ($4,590 / $5,100) keeps its spikes one round longer and stops 2 to 4 ceramics, not a MOAB; 2-0-4 ($8,480 / $9,420) keeps them two rounds longer and stops 2 or 3 MOABs. At the exit.
+- **Boss-style farming** ($60,000 by round 40) lives from spending almost nothing on defense, with 200 lives and Medium prices. Not for us; what carries over: several 2-0-0 first, then Marketplaces one at a time, and selling farms to pay for a wall instead of hoarding cash. Monkey City pays from about 13 Marketplaces on.
+  Sources: [farming partners](../../knowledge/2027-01-01-farming-partners.md), [boss farming](../../knowledge/2027-01-01-boss-farming.md).
 - **Farms do nothing for the defense and are very big.** Put them side by side in a corner that no attacker wants, far from the road.
 - **Water maps:** Merchantmen (Buccaneer 0-0-3, $3,615 / $4,020) pay $200 each ($220 on this account) at the end of every round without the mouse, and still shoot. The second path (0-2-3) adds lead popping, not money.
 - Not in CHIMPS.

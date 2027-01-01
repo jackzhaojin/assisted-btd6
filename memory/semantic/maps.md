@@ -338,6 +338,7 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
   down to (985,470), up left through (830,295) to the top (640,85), down through (490,365) and (440,445) to (390,520), (425,550) and on down right to (735,800), up along the grey wall to (1040,620), and through the small triangle (850,575), (1205,515), (1040,605) out at the right (1230,660). The order of the legs is a guess until seen.
 - **The knot around (470,470) is where nearly everything passes two to four times**: crossings at (350,390), (440,445), (490,365), (545,515), (425,550). Short-range towers, a Mortar's target and a buffing Alchemist or Village belong there. The late road by the big pool at the bottom right is for a net (Spike Factory).
 - Water: the triangle at the top (650,260) beside three legs, and the big pool at the bottom right (1000,780).
+- **Room for farms, far from every leg** (read off the picture, not tried): the right edge, x 1060 to 1180, y 130 to 440, two columns; and the red ground at the lower left, x 120 to 420, y 660 to 800.
 
 ## Lotus Island (beginner)
 Pixels on the 1440x900 picture, read off our own clean picture on 2027-01-01 (Hard, round 3); the co-op win on Medium of 2026-12-31 had everything at the top right.

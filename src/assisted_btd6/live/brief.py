@@ -74,6 +74,9 @@ MODES = {
                               "income, no Monkey Knowledge (no free Dart or Glue, no discounts, no extra lives, abilities and Alchemists as in the plain rules), no season perks, no Powers, no Insta Monkeys, no Continue. "
                               "You start with $650. Prices are those of Hard."),
 }
+# Where no build of this difficulty won yet: whose build comes nearest, by rounds and prices. Its first line says what it was.
+NEAR = {"hard chimps": ("impoppable", "hard"), "impoppable": ("hard", "hard abr", "medium", "easy"), "hard abr": ("hard", "impoppable", "medium", "easy"),
+        "hard": ("impoppable", "hard abr", "medium", "easy"), "medium": ("hard", "easy"), "easy": ("medium", "hard")}
 HERO_PLAN = ("IN THIS GAME THE HERO IS THE PLAN. Put your cash into his levels with the order `level N`; the rule against levelling him with cash does not hold here. "
              "He also earns levels by himself each round, which makes the next one cheaper, so buy when a level changes something or a hard round is near.")
 ACCOUNT = "apple-arcade-plus"  # the account the Mac plays on: its Monkey Knowledge changes some prices, and it has perks
@@ -95,7 +98,9 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: R
         return "LESSONS FROM EARLIER GAMES (after the game you will be asked which of them held)\n" + "\n".join(f"- {l.id} {l.text}" for l in found)
 
     def builds(of: str | None) -> str:
-        won = memory.builds.text(map_name, difficulty, role=of) or (memory.builds.text(map_name, "impoppable", limit=1, role=of) if mode == "chimps" else "")  # the same rounds 6 to 100
+        won = memory.builds.text(map_name, difficulty, role=of)
+        for near in NEAR.get(difficulty, ()):  # an Impoppable game on Cubism did not see its two Hard wins there (2027-01-01)
+            won = won or memory.builds.text(map_name, near, limit=1, role=of)
         return "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, " \
             "fix what leaked, and where the map notes or a lesson say a spot was bad, they win over the build)\n" + won if won else ""
 

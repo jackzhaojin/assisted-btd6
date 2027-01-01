@@ -72,6 +72,7 @@ class Player:
         self.farms: tuple[str, ...] = ()  # farms the mouse rests on, by name
         self.litter: tuple[tuple[float, float], ...] = ()  # other places where bananas fall
         self._farm_at, self._farm_step = -1e9, 0
+        self._resting: tuple[float, float] | None = None  # where the mouse lies still
         self._idle_since = -1e9
         self.share: int | None = None  # after every round, pass on what is above this
         self.pouring: int | None = None  # the same all the time, also during rounds
@@ -409,6 +410,8 @@ class Player:
         if r is None:
             return
         self.stats["failed"] += not r.ok
+        if o.verb not in ("plan", "wait", "wake", "auto", "ability"):
+            self._resting = None  # the mouse was needed elsewhere
         if o.verb in ("place", "up"):
             self._unbought = "" if r.ok else o.raw
         if o.verb in ("place", "up", "level", "sell", "clear", "send"):
@@ -444,7 +447,7 @@ class Player:
         paid = [t.name for t in farms if t.tiers[2] >= 3 or t.tiers[1] >= 3]
         self.farms = tuple(t.name for t in farms if t.name not in paid)
         self.litter = tuple(zip(xy[::2], xy[1::2]))
-        self._farm_at, self._farm_step = -1e9, 0
+        self._farm_at, self._farm_step, self._resting = -1e9, 0, None
         where = [*self.farms, *(f"({x:.0f},{y:.0f})" for x, y in self.litter)]
         note = f"the mouse sweeps {', '.join(where)}" if where else "the mouse is free"
         return Result("verified", note + (f"; {', '.join(paid)} drops no bananas (Marketplace or Bank)" if paid else ""))
@@ -455,14 +458,17 @@ class Player:
         if not (self.farms or self.litter) or self.watch_only or self.clock() - self._farm_at < self.pace.collect:
             return
         farms = [t for t in map(self.board.get, self.farms) if t]
-        side = 18 if self._farm_step // max(1, len(farms)) % 2 else -18  # never quite the same place, or a single farm's mouse would stand still
-        spots = [(t.x + side, t.y) for t in farms]
+        spots = [(t.x, t.y) for t in farms]
         # Trees that burst throw their bananas wider than a farm does.
         spots += [(x + dx, y + dy) for x, y in self.litter for dx, dy in ((-60, 0), (0, -45), (60, 0), (0, 45), (0, 0))]
         if spots:
             x, y = spots[self._farm_step % len(spots)]
+            if len(spots) == 1 and self._resting == (x, y) and self._farm_step % 10:
+                self._farm_step, self._farm_at = self._farm_step + 1, self.clock()
+                return  # one farm: the mouse stays where it is (Jack, 2027-01-01: on a PC it need not move)
             r = self.hands.rest(x, y)
             self._farm_step += 1
+            self._resting = (x, y) if r.ok else None
             if not r.ok:
                 self.log("collect_failed", {"note": r.note})
         self._farm_at = self.clock()

@@ -84,9 +84,9 @@ def test_the_mouse_rests_on_farms_that_drop_bananas_only():
     p, mind, _, _ = play(w := Together(rounds=2, cash=5000), lambda t: next(says, ["wait"]), role=HELPER)
     assert any("no tower called farm9" in text for _, text, _ in mind.asked)
     assert w.rested and all(abs(x - 600) <= 50 and abs(y - 400) <= 50 for _, x, y in w.rested)
-    assert len({(x, y) for _, x, y in w.rested}) == 2  # it keeps moving, as a person would; two stops, so that several farms all get their turn
+    assert {(x, y) for _, x, y in w.rested} == {(600, 400)}  # one farm: the mouse lies on it and is put back only now and then (Jack, 2027-01-01)
     gaps = [b[0] - a[0] for a, b in zip(w.rested, w.rested[1:])]
-    assert min(gaps) >= 0.9
+    assert all(g >= 0.9 for g in gaps)
     p.board.get("farm1").tiers = [2, 0, 3]
     assert "drops no bananas" in p._collect(parse("collect farm1")).note and p.farms == ()
 
