@@ -740,3 +740,41 @@ def test_a_misread_round_number_is_taken_back():
 
     p, _, _, log = play(Once(rounds=5), starts_when_idle)  # a single misreading that jumps is not believed in the first place
     assert not [k for _, k, _ in log if k == "recount"] and [d["round"] for _, k, d in log if k == "round"][:4] == [1, 2, 3, 4]
+
+
+def test_the_heros_own_levels_are_seen_and_an_old_price_refuses_nothing():
+    """He was level 14 with the next level at $773 while the list still said level 8 at $15,080 (CHIMPS on Logs, 2027-01-01)."""
+    import dataclasses
+
+    from assisted_btd6.live import roles
+
+    class Tank(World):
+        looks = 0
+
+        def level(self, x, y, times):
+            self.looks += times == 0
+            mine, price = (14, 773) if self.round >= 4 else (8, 15080)
+            if not times:
+                return Result("verified", "read", {"level": mine, "next": price, "prices": []})
+            if self.cash < price:
+                return Result("failed", "not enough cash", {"level": mine, "next": price, "prices": []})
+            return self._did("level", price, {"level": mine + 1, "next": 21000, "prices": [price]})
+
+    w, texts = Tank(rounds=7, cash=1000), []
+
+    def reply(text):
+        texts.append(text)
+        if "BETWEEN ROUNDS" not in text:
+            return ["wait"]
+        return ["place hero 300 300", "start"] if len([x for x in texts if "BETWEEN" in x]) == 1 else ["level 1", "start"]
+
+    solo = roles.Role()
+    p, _, out, log = play(w, reply, role=dataclasses.replace(solo, orders=(*solo.orders, "level")))
+    notes = [d["note"] for _, k, d in log if k == "order" and d["line"] == "level 1"]
+    assert out.result == "victory" and "level 15" in p.board.text() and ("level" in [c for _, c in w.calls])
+    assert any("level 14, level 15: $773" in x for x in texts)  # seen before it was ordered
+    assert "not enough cash: level 9 costs about $15,080" in notes[0]  # read this very round, so no click is spent on it
+    assert 1 <= w.looks <= 3  # every few rounds, not every round; an order for a level reads the panel too
+    plain = Tank(rounds=7)
+    play(plain, lambda text: ["place hero 300 300", "start"] if "BETWEEN" in text and not plain.calls else starts_when_idle(text))
+    assert plain.looks == 0  # in an ordinary game his panel stays shut

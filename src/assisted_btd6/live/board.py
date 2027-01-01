@@ -22,6 +22,7 @@ class Tower:
     since: int | None = None
     level: int = 0  # of the hero, where his levels are bought
     next_price: int = 0
+    read: int = 0  # the round his panel was last looked at: he levels by himself too, so an old price is wrong
 
     @property
     def code(self) -> str:

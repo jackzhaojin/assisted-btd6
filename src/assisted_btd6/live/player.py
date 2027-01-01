@@ -313,6 +313,8 @@ class Player:
                 self.news.append("The round has not started; write start when you are ready.")
             if self._idle_asks == 1 and self.mind.turns and self.mind.context > self.pace.renew_context:
                 self._renew("the conversation was getting long")
+            if self._idle_asks == 1:
+                self._look_at_hero()
         picture = s.image is not None and (self._new_phase or self.urgent or any("placed" in r or "Refused" in r for r in self.results) or self.stats["looks"] % 3 == 0)
         text = brief.look_text(phase=why, round_no=self.next_round, cash=self.cash, lives=self.lives, board=self.board.text(), results=self.results, news=self.news, ahead=self._coming(),
                                plan=self.plan, auto=self.auto, rounds=self.rounds, unclear=self.unclear, said=self.said,
@@ -590,14 +592,25 @@ class Player:
         t = self.board.get("hero")
         if t is None:
             return Result("failed", "there is no hero on the map yet")
-        if t.next_price and self.cash is not None and self.cash < 0.9 * t.next_price:
+        if t.next_price and t.read == self.next_round and self.cash is not None and self.cash < 0.9 * t.next_price:
             return Result("failed", f"not enough cash: level {t.level + 1} costs about ${t.next_price:,}, you have ${self.cash:,}")
         r = self.hands.level(t.x, t.y, o.n)
         if r.evidence.get("level"):
-            t.level, t.next_price = int(r.evidence["level"]), int(r.evidence.get("next") or 0)
+            t.level, t.next_price, t.read = int(r.evidence["level"]), int(r.evidence.get("next") or 0), self.next_round
         if r.evidence.get("prices"):
             self.moves.append({"round": self.next_round, "did": "level", "tower": "hero", "tiers": f"level {t.level}"})
         return Result(r.status, r.note, r.evidence)
+
+    def _look_at_hero(self) -> None:
+        """His true level and the price of the next one, every few rounds. Level 8 at $15,080, read in round 53, stood in the list up to round 98,
+        where he was level 14 and the next level cost $773; the order for it would have been refused (CHIMPS on Logs, 2027-01-01)."""
+        t = self.board.get("hero") if "level" in self.role.orders and not self.watch_only else None
+        if t is None or t.read and self.next_round - t.read < 3:
+            return
+        r = self.hands.level(t.x, t.y, 0)  # opens his panel, reads it and closes it again
+        t.read = self.next_round
+        if r.evidence.get("level"):
+            t.level, t.next_price = int(r.evidence["level"]), int(r.evidence.get("next") or 0)
 
     def _sell(self, o: Order) -> Result:
         t = self.board.get(o.tower)
