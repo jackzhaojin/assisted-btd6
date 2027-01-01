@@ -369,7 +369,7 @@ The Knights bring their own camo sight and do not need the radar circle.
 - Board: 22 Boomerangs 0-3-2, 8 Bombs 2-3-0, **2 Robos 2-3-0, 2 Glues 0-2-3**, Spike Factories 3-2-0 and 2-3-0, three Villages 0-2-2, Churchill with levels bought only early. 6 to 97 without a leak, 98 lost to one ceramic (-75).
 - It was closer: about $7,300 were earned in round 98 before the leak, $5,700 in try 1 (the whole round pays 9,654). $6,300 of it was unspent: fast speed, and one Boomerang placed among the blimps took 11 seconds.
 - **The model said 1.57, and it was a loss.** Together with 1.35 before, its scale for round 98 is at least a third too kind. For the money of CHIMPS no tower board in it gets above 1.76, so towers alone may not be enough for this player.
-- Still bought at the full price: 16 of the 22 finished Boomerangs, all Bombs, the second Glue.
+- Still bought at the full price: 15 of the 22 finished Boomerangs, all Bombs, the second Glue.
 - **What has really won is the other way** (see the published note): all cash into Captain Churchill, level 20 before round 97 or 98, one or two cheap towers, abilities pressed by hand, and Retry Last Round when a press was late. Our model calls that a loss too, so it is no judge of him.
   In our sandbox (Monkey Knowledge and range perk on) level 20 alone held 95 twice, level 16 did not. Rounds 98, 99 and 100 with level 20 were not tested.
 - Plan for a third try: test level 20 in 98, 99 and 100 in the sandbox first. If he holds, a starter of about $900, Churchill at about round 16, a camo Dart by 22, then every dollar into his levels: 6 by 30, 10 by 53, 13 by 72, 16 by 84, 20 by 97.
