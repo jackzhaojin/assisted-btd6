@@ -223,7 +223,7 @@ Our Easy win of 2026-11-02 (113 lives left), our co-op win on Impoppable of 2026
   The two upper pillars repeat every 8 rounds, the two outer lower ones every 6, the lower middle one every 2. The look before each round says where they step next.
 - **The lower middle pillar always stays beside the two middle exits**, so short-range towers earn most there. The upper pillars come next to the centre vines only in
   some rounds (upper left in rounds 6, 7, 8 of every 8; upper right in 0, 1, 2) and are far out in the corners in others: put towers there that need no short reach.
-- **The stone ring in front of the basin at the top takes a land tower that never moves: (620,230)**, a hero stood there on 2027-01-01 (placed by Jack), right above the merge. So far only this one spot is known.
+- **The round stone ring with the basin at the top takes land towers, a hero for example** (Jack put him there, 2027-01-01, at (620,230) in round 10), right above the merge. It shifts sideways between rounds (x about 500, 620 and 730 in the pictures) but always stays just above the upper vines.
 - Point at the flat top of a pillar. A pillar takes two or three small or medium towers. The dark floor is invalid, and the top basin refused a Sub at all 49 points tried. Jack (2026-12-25): there are two tiny water spots, good for
   military towers; ask him where, we have not found them.
 - **Won 200/200 on 2026-12-25** (the bonus shield lost 3 at round 6, nothing after): a Druid 2-3-0 on each lower pillar (1-3-0 by rounds 15, 20 and 21), a camo Sniper beside the first from round 4, a second

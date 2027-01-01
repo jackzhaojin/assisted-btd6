@@ -142,13 +142,19 @@ def _scope(scope: str, role: roles.Role) -> str:
 
 
 def unnamed(image):
-    """The partner's account name in the open co-op panel is painted over: these pictures go into a public repo."""
+    """The partners' account names in the open co-op panel are painted over: these pictures go into a public repo. With three or four
+    players every partner has a row, 152 px apart; a lower row is only painted where the panel is (2027-01-01)."""
     if not hasattr(image, "save"):
         return image
     out = image.convert("RGB").copy()
     w, h = out.size
-    box = tuple(round(v) for v in (985 * w / 1440, 163 * h / 900, 1200 * w / 1440, 196 * h / 900))
-    out.paste(out.getpixel((round(1210 * w / 1440), round(180 * h / 900))), box)
+    colour = lambda y: out.getpixel((round(1210 * w / 1440), round(y * h / 900)))
+    panel = colour(180)
+    for row in range(3):
+        top = 163 + 152 * row
+        if row and max(abs(a - b) for a, b in zip(colour(top + 17), panel)) > 30:
+            break
+        out.paste(panel, tuple(round(v) for v in (985 * w / 1440, top * h / 900, 1200 * w / 1440, (top + 33) * h / 900)))
     return out
 
 

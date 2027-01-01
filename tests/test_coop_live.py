@@ -293,3 +293,18 @@ def test_a_partner_who_cannot_be_read_does_not_lose_their_share(monkeypatch):
 
 def test_the_tenth_ability_is_on_the_zero_key():
     assert parse("auto 1 2 10", {"auto"}).keys == (1, 2, 10) and parse("ability 0", {"ability"}).keys == (10,)
+
+
+def test_every_partner_is_unnamed_in_the_pictures():
+    """With three players the second name stayed in the picture of a win (2027-01-01, seen before it was published)."""
+    from PIL import Image, ImageDraw
+
+    from assisted_btd6.live.run import unnamed
+    im = Image.new("RGB", (1440, 900), (40, 90, 30))
+    d = ImageDraw.Draw(im)
+    for top in (163, 315):  # two rows of the panel, each with a name on it
+        d.rectangle((925, top - 5, 1229, top + 140), fill=(186, 153, 102))
+        d.rectangle((1010, top + 8, 1160, top + 26), fill=(255, 255, 255))
+    d.rectangle((1000, 480, 1100, 495), fill=(1, 2, 3))  # the map below the panel stays as it is
+    out = unnamed(im)
+    assert out.getpixel((1080, 180)) == out.getpixel((1080, 332)) == (186, 153, 102) and out.getpixel((1050, 488)) == (1, 2, 3)

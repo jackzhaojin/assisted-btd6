@@ -1,0 +1,5 @@
+- Worked: Jack's plan. Striker Jones stood on the top basin, his abilities ran on auto, and all my other cash was poured to P1 and P2, who built the whole defense. Victory with the picture showing 200 lives and the +25 shield at every look.
+- I bought no towers, so the win says little about my own building. The Striker was already down when I first saw him on the map; I never ordered him placed.
+- Nothing came close to leaking in what I saw. The text reported 4 lives lost around rounds 35 to 36, but it also read 2004 and 2005 lives while the picture stayed at 200, so I take it as a misread.
+- Weak point: partner cash sat idle at times (P2 $1,817 in round 18, P1 $2,047 and P2 $1,028 at round 40), and I never reminded them with an emoji.
+- Next time: check the ability icon in every picture, and say `weapons` when a partner passes about $1,500.

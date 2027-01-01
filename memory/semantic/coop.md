@@ -77,7 +77,7 @@ agent's own $106,430 alone it would be 25.
   ($742 and $746 after six rounds). `send` does not work with two partners; use `pour`.
 - Starting cash on Easy with Fast Track (round 10): $900 each. Pops pay each player a third, so about $50 to $90 a round comes in during rounds 10 to 25.
 - Only the red P1 sign is watched for emojis; what P2 shows is not noticed.
-- On Sanctuary a hero can stand on the stone ring in front of the basin at the top, (620,230): it does not move like the pillars (Jack put him there).
+- On Sanctuary a hero can stand on the stone ring in front of the basin at the top, about (620,230); it shifts sideways between rounds, but stays above the merge (Jack put him there).
 - Jack's tip: the abilities are on the keys 1 to 9 and 0, the first ten (`auto 1 2 10` works, 10 is the key 0).
 
 ### Emojis on the agent's account (seen 2026-12-25)

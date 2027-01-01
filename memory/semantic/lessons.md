@@ -7,9 +7,9 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L317] (fact, coop, +4/-0, seen 2027-01-01, 58.2) Sending cash in co-op with less than $500: one press sends about $100, or everything if you hold less than $100. Three presses emptied a balance of about $250 in round 30, so small sums can go over at once during a round.
 - [L323] (do, coop, +2/-0, seen 2026-12-29) When the partner sends a large sum late in the game, buy the one big upgrade that answers the next danger at once; $28,000 in round 83 became the MOAB Eliminator a round later.
+- [L329] (fact, coop, +2/-0, seen 2027-01-01, 58.2) An ability on auto can stand ready without firing (Obyn's first, round 41). If its icon looks full during a round, fire it by hand and set auto again.
 - [L321] (do, coop, +1/-0, seen 2026-12-29) As a late teammate on Impoppable (from round 74) the order MOAB Assassin, MOAB Glue, Maim MOAB, MOAB Eliminator, Cripple MOAB, then an Alchemist beside them and a Spike Storm at the exit held rounds 75 to 100 together with a partner's strong centre. The Eliminator alone did 212,971 damage.
 - [L326] (fact, coop, +1/-0, seen 2026-12-29, 58.2) The round number in the text can freeze (it stayed at 68 from round 74 to 100), and so can the list of coming bloons. Read the round from the picture and time warnings and sales by that, acting a round early because several rounds can pass between looks.
-- [L329] (fact, coop, +1/-0, seen 2026-12-29, 58.2) An ability on auto can stand ready without firing (Obyn's first, round 41). If its icon looks full during a round, fire it by hand and set auto again.
 - [L322] (fact, coop, +0/-0, seen 2026-12-25) In co-op with Fast Track a second Benjamin is probably not worth it: from round 29 to 49 he added only about $160 a round for $935 (one game, worked out from the books). A hero with another job, for example Etienne for camo sight on every tower, was there in the game won on the first try.
 - [L325] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When pour stops with "partner seems to have sent you cash", compare your cash with the look before. If it jumped by thousands, the partner wants something bought: do that first. Then use send 12 keep 0 (12 is the most allowed) and check that the cash really fell.
 - [L327] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When the heart in the picture shows 1, a single leak ends the game. Trust the picture over the lives number in the text (it said 541 on Off the Coast), and before each dangerous round ask the partner for defense, even while pouring cash.
@@ -39,6 +39,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## coop:off-the-coast
 
 - [L328] (fact, coop:off-the-coast, +0/-0, seen 2026-12-29, 58.2) Co-op Impoppable with Fast Track from round 29 and 1 life was lost in round 42 (6 Regrow Rainbows, 5 Camo Rainbows) after rounds 29 to 41 held. The leak itself was not seen. Warn of camo in round 40 and have extra camo-capable damage ready before 42.
+
+## coop:sanctuary
+
+- [L374] (fact, coop:sanctuary, +0/-0, seen 2027-01-01, 58.2) The round top basin in the middle accepts a hero: Striker Jones stood there from round 10 to the end, and partners' towers stood beside him later. It shifts sideways between rounds (about x 500, 620 and 730 in the pictures) but always stays just above the upper vines, so it is a better place than the outer pillars for towers that should cover both entrances. The older note that it refused a Sub does not mean it refuses everything.
 
 ## general
 
