@@ -145,6 +145,22 @@ def test_nothing_is_spent_before_the_partner_has_said_what_they_want():
     assert not p.waits and any("Farm for me" in text for _, text, _ in mind.asked) and w.poured
 
 
+def test_money_stays_when_the_purchase_before_it_failed():
+    class Covered(Trickle):
+        """The first try to place fails, as under a notice: the wallet must not go to the partner in the same breath."""
+        tried = 0
+
+        def place(self, *a, **kw):
+            self.tried += 1
+            return Result("failed", "The hero did not arm") if self.tried == 1 else super().place(*a, **kw)
+
+    says = iter([["place hero 300 300", "pour above 0"], ["place hero 300 300", "pour above 0"]])
+    p, mind, _, log = play(w := Covered(rounds=3, cash=1000), lambda t: next(says, ["wait"]), role=BANK)
+    orders = [(d["line"], d["status"]) for _, k, d in log if k == "order"]
+    assert orders[:4] == [("place hero 300 300", "failed"), ("pour above 0", "refused"), ("place hero 300 300", "verified"), ("pour above 0", "verified")]
+    assert any("Your money is still here" in text for _, text, _ in mind.asked) and w.poured and p.pouring == 0
+
+
 def test_without_a_word_it_waits_the_whole_game():
     p, _, _, log = play(w := Trickle(rounds=2, cash=1000), lambda t: ["place dart 300 300"], role=BANK, waits=True)
     assert p.waits and not w.poured and not [c for _, c in w.calls if "dart" in c]

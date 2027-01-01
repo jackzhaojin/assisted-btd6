@@ -93,6 +93,7 @@ class Player:
         self.plan, self.auto, self.wake = "", (), None
         self.todo: deque[str] = deque()
         self.results: list[str] = []
+        self._unbought = ""  # an order of this answer that should have bought something and did not
         self.news: list[str] = []
         self.unclear: list[str] = []
         self.urgent = False
@@ -305,7 +306,7 @@ class Player:
         self.log("look", {"ask": self._ask_id, "why": why, "picture": bool(picture), "text": text})
         if picture:
             self.on_look(f"{self._ask_id:04d}-r{self.round or 0:03d}-{why.replace(' ', '-')}", image)
-        self.results, self.news, self.unclear, self.said = [], [], [], ""
+        self.results, self.news, self.unclear, self.said, self._unbought = [], [], [], "", ""
         self.urgent = self._new_phase = self._spoke = self._said_start = False
         self._asked_at = self.clock()
 
@@ -369,6 +370,11 @@ class Player:
             self.results.append(f"{o.raw}: not carried out. Your partner has not said yet what they want; spend nothing before that.")
             self.log("order", {"line": o.raw, "status": "refused", "note": "waiting for the partner's word", "took": 0.0, "evidence": {}})
             return
+        if self._unbought and o.verb in ("pour", "send", "share") and o.n:
+            # Twice (2026-12-29 and 2026-12-31) the whole wallet went to the partner in the breath after the hero had not been placed.
+            self.results.append(f"{o.raw}: not carried out, because '{self._unbought}' just before it did not work. Your money is still here: buy that first, or order this again.")
+            self.log("order", {"line": o.raw, "status": "refused", "note": f"'{self._unbought}' had failed", "took": 0.0, "evidence": {}})
+            return
         self.stats["orders"] += 1
         t0 = self.clock()
         if self.pouring is not None and o.verb in ("place", "peek", "up", "sell") and not self.watch_only:
@@ -380,6 +386,8 @@ class Player:
         if r is None:
             return
         self.stats["failed"] += not r.ok
+        if o.verb in ("place", "up"):
+            self._unbought = "" if r.ok else o.raw
         if o.verb in ("place", "up", "sell", "clear", "send"):
             self._still = self._more = None  # our own doing moves the cash; learn it afresh
         self.log("order", {"line": o.raw, "status": r.status, "note": r.note, "took": round(self.clock() - t0, 2), "evidence": r.evidence})

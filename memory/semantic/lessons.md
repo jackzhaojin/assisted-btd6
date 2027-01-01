@@ -16,6 +16,12 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L330] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Easy prices seen: Mermonkey $255, Trident Efficiency (1-0-0) $130, Sharper Prongs (0-1-0) $170, both path 2 tiers together $300, Riptide Champion (0-3-0) $1,700, Alluring Melody (0-0-3) $1,700, Arctic Knight (0-4-0) $6,800. Taking a 0-0-2 to 0-3-2 costs $2,000.
 - [L331] (fact, coop, +0/-0, seen 2026-12-29, 58.2) After a restart in the middle of a game, compare the round and cash in the picture with the text first, then send the purchases already named in the plan in the first reply. In this game no order followed the restart and $7,079 stayed unspent.
 - [L333] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Obyn's Wall of Trees is a group of green fir trees across the road. The brown trunk with a face and palm leaves is his totem and drops no bananas, so never move the collect order to it.
+- [L351] (fact, coop, +0/-0, seen 2026-12-31, 58.2) Medium prices seen: base $300, Trident Efficiency $150, Abyss Dweller (3-0-0) $1,800, Abyssal Warrior (4-0-0) $4,200, Alluring Melody (0-0-3) $2,000, Riptide Champion (0-3-0) $2,000, Echosense Precision and Network $200 and $280.
+- [L352] (fact, coop, +0/-0, seen 2026-12-31, 58.2) When a role changes from sending cash to building, several rounds pass before anything useful stands: here the change came at round 31 with $67, and the radar Village was ready only in round 39 of 40. Agree the change and the exact build about ten rounds before the towers are needed.
+
+## coop:cubism
+
+- [L353] (fact, coop:cubism, +0/-0, seen 2026-12-31, 58.2) Ice Monkeys were accepted at (551,485), (360,479), (891,262), (688,630) and (187,330), and a Village at (607,596). A try at (385,445) was refused.
 
 ## coop:dark-path
 
@@ -24,6 +30,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## coop:infernal
 
 - [L324] (fact, coop:infernal, +0/-0, seen 2026-12-29, 58.2) A Banana Farm was refused at (880,680), (45,590) and (1195,620) late in a co-op game. Farm with Buccaneers on the ponds instead: (931,200) and (373,670) both worked. At 0-0-4 each showed +$572 a round, and selling the two brought roughly $18,000 in round 96.
+
+## coop:lotus-island
+
+- [L350] (fact, coop:lotus-island, +0/-0, seen 2026-12-31, 58.2) Medium co-op was won with no lives lost. Mermonkeys 4-0-2 stood at (597,152), (778,273), (840,231), (985,265) and (1109,446), with a 3-0-2 at (1000,340). (1165,500) was refused for a Mermonkey.
 
 ## coop:off-the-coast
 
@@ -241,8 +251,8 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L310] (fact, ui:goals, +5/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Goals that add up: Generate Cash counts only the end card's Cash Generated (farms, Benjamin, Merchantman), not cash from pops: 34,354 to 38,691 was exactly that game's 4,337. One Medium win made 4,337 to 13,068 with farms, about 6,600 with a Merchantman from round 30. A 60-round win with a Radar Scanner Village adds about 6,000 camo pops. A level 10 hero can be bought in game for a goal (Brickell 10 cost $16,346).
 - [L311] (avoid, ui:goals, +4/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Survive 100 damage in one won game: done once, on Three Mines 'Round Easy (170 damage by round 5, won with 9 lives; stop at about 100 lives, round 3 to 4). Every other try lost: the blue wave of rounds 4 to 5 takes 70 to 97 lives in seconds, and one 45-second wait lost 163 lives in rounds 19 to 21. Defenses go down the moment round 4 starts, with the farm and free towers first. The tier with 250 damage is out of reach. Never leak on purpose otherwise.
 - [L313] (do, ui:goals, +3/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Season goals pay per goal, not per win, so stack several in one game: a hero and army that fit the restriction, an income hero for cash goals. In a Military-only game leave the free tower cards alone: the Dart Monkey and Glue Gunner are Primary. Monkey Teams maps mark the team's cards with an orange badge: check that the team can hold rounds 1 to 10, or skip it. At most 4 monkeys: one locked Dartling 2-4-0 and the hero did it on Spa Pits.
+- [L347] (do, ui:goals, +1/-0, seen 2026-12-31) Golden Bloons: a bunch of Ice Monkeys 0-2-2 over the map, each where the road comes by more than once (Jack); the first stands before round 20, the other towers together at the start of the road. Both golden ones were popped that way on Cubism, Easy, the first in round 29 within about five seconds. 0-2-2 does not see the camo one of rounds 31 to 40: a radar Village over them before round 31, or two Ice 2-0-2. No tower that reaches the whole map (Sniper, Sub with Intel, Ace, Heli, Druid x-3-0). A missed one does not come back after a restart.
 - [L312] (do, ui:goals, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Maps for achievements and team goals (Jack): Resort, Logs and Monkey Meadow, because towers there cover several lanes around a loop. Guides agree on Logs and Resort (long tracks that cross themselves) and name Frozen Over, Candy Falls and Park Path as further easy ones; Middle of the Road and End of the Road are the hardest Beginner maps.
-- [L347] (do, ui:goals, +0/-0, seen 2026-12-31) Golden Bloons, from guides and setup pictures, not played yet: one Ice Monkey with its own camo sight and re-freeze (2-0-2, later 2-0-3 Cryo Cannon) stands alone on a part of the road no other tower reaches, and the defence stands together elsewhere. No tower that reaches the whole map (Sniper, Sub with Intel, Ace, Heli, Druid x-3-0 vines): each hit from far away makes the bloon rush off. A missed one does not come back after a restart or a resumed save.
 
 ## ui:menus
 

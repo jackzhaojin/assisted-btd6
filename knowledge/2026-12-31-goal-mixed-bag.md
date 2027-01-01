@@ -95,7 +95,14 @@ How to play it:
 
 ## 3. Golden Bloons
 
-Updated the same evening from pages read in full, with pictures (sources at the end of this section). Nothing of it was played yet, except where it says [own].
+Updated the same evening from pages read in full, with pictures (sources at the end of this section).
+
+**Played the same night, and it worked: both golden ones popped on Cubism, Easy, in co-op with Jack** ([episode](../memory/episodic/2026-12-31-234642-cubism-easy/summary.md)). The goal wanted **one** pop. What it showed [own]:
+- Jack's way: several Ice Monkeys 0-2-2 spread over the map, each where the road comes by more than once. The first golden one (round 29) was held at the middle crossing and gone in about five seconds.
+- The Ice need not stand alone: the other towers stood together at the start of the road, far from it. That fits "nothing else reaches the bloon there".
+- The badge was up at 23:43 on Thursday, before the calendar's Friday 03:00, and on other maps for the two accounts (here Park Path, Haunted, Pat's Pond, Quad; Jack had Cubism). The balloon button in the map list shows them.
+- The second one came in rounds 31 to 40, unseen; two Ice 2-0-2 and two 0-2-2 with a late radar Village stood by then. Which of them got it is not known.
+- **In co-op the golden pops are shared:** both rewards pages showed x2 (Jack looked at his).
 
 **In one sentence:** one Ice Monkey, upgraded so that it sees camo and freezes again and again, stands **alone** on a part of the road that no other tower can reach; everything else stands far away from it.
 
@@ -103,7 +110,7 @@ Updated the same evening from pages read in full, with pictures (sources at the 
 
 | Rule | Trust |
 |---|---|
-| Only on maps with the golden badge, one per map class. In the map list the balloon button beside the search field should show them | [read], [own] for the badge; the button not tried yet |
+| Only on maps with the golden badge, one per map class. In the map list the balloon button beside the search field shows them | [own] |
 | The badge moves to another map as soon as a game is started on it, popped or not | [read] |
 | One Golden Bloon in every block of ten rounds, from round 21 to the last round of the mode, **always at the start of a round** | [read] |
 | **Missed means missed:** after a restart it does not come back, and leaving and resuming a saved game can skip it or count it wrongly. Our "Restart is free" does not help here: a new try is a new badge map, never `--resume` | [read], two sources |

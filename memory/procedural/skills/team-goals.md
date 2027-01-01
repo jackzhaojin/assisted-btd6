@@ -46,11 +46,14 @@ Navigation note (2026-11-02): from the Goals screen, the back arrow (50,60) goes
 5. Hero for abilities: Striker Jones (shell every 16 s), Obyn for safety.
 6. A "Team goal reached" page may lie over the season page: OK at (719,820). Perks switch themselves on when they are won; look at the Perks page anyway.
 
-## Golden Bloons (from guides and pictures, 2026-12-31, not played yet)
+## Golden Bloons (won with Jack on 2026-12-31: both popped on Cubism, Easy)
+
+**Jack's way, which worked: a bunch of Ice Monkeys 0-2-2 over the map, each where the road comes by more than once**, the first before round 20, the other towers together at the start of the road. For the camo one (rounds 31 to 40) add a radar Village over them before round 31, or make two of them 2-0-2.
+In co-op agree before the game who builds the Ice: changing from sending money to building took eight rounds. What guides say, for the rest:
 
 Details, trust and sources: [section 3 of the research note](../../../knowledge/2026-12-31-goal-mixed-bag.md).
 
-1. The step opens only after the Co-op Challenge. Read on the Goals page how many pops it wants, then choose the mode: 2 appear on Easy, 4 on Medium, 6 on Hard (one in every ten rounds from 21 on).
+1. The step opens only after the Co-op Challenge (done) and wanted one pop (done). For a later season read the number on the Goals page, then choose the mode: 2 appear on Easy, 4 on Medium, 6 on Hard (one in every ten rounds from 21 on).
 2. Find the golden badge fresh before every game (the balloon button at the top of the map list): it moves to another map once a game was started on it.
 3. One try per game: after a restart or a quit and resume the missed one does not come back. So no restart for it and no `--resume`; finish the game and take the next badge map.
 4. The idea to give the player with `--told`: one Ice Monkey that sees camo by itself (2-0-2, later 2-0-3) stands alone on a part of the road that no other tower reaches; the defence stands elsewhere, together.

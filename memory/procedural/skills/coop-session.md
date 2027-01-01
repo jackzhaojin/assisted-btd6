@@ -23,7 +23,8 @@ start the player. **It then waits for Jack's word** (his emoji, or `btd6 tell` w
 2. In the lobby the code stands in the middle (never write it down), the partner joins by himself on the same network. **PUBLIC opens the lobby to strangers: never press it.** READY is at (850,838); the game loads when both are ready.
 3. The challenge sets map, mode, hero and limits for both: read RULES first and give them to the player with `--told` (that week: Lotus Island, Medium, rounds 3 to 60, hero Psi, middle paths only to tier 3, $2,300 each).
 4. Player 1, the host, had the top half there. Close the "share cash" notice, then start the player with `--role teammate` and his words for this game.
-5. The tile said "Complete" before the game although the season's goal stood at 0 of 1.
+5. The tile said "Complete" before the game although the season's goal stood at 0 of 1. **The win counted all the same.**
+6. As the one who joins, no READY button showed: when the host is ready, the game starts by itself. Choose the hero before that (CHANGE HERO, (86,825)).
 
 ## First evening: find these out, in this order, each with a picture
 1. Does the reading still work: lives, cash, round, the green UPGRADES button, play state? Start with `btd6 live --role bank --watch`: it writes orders and carries none out.
