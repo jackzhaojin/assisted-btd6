@@ -258,3 +258,4 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
 - Skull Tweak Hard, Cornfield Easy, Scrapyard Easy, Cubism Hard, all won first try: presents 19 to 60, one gold chest with Alchemist 4-1-0 and 0-2-3 (featured Insta chosen: Alchemist; Farm and Super were not offered), 10 of 50 toward the next.
 - First perk of the season: Range Enhancer. Season stars 720 to 2,920.
 - Insta Monkeys used: none (Jack allows them on the retry of a map just lost; no map was lost).
+- Later the same evening: Moon Landing Hard (22 presents), Four Circles Hard (16), Sanctuary Easy (12), all first try. Second gold chest: Alchemist 0-2-4 and 0-2-3 (featured: Alchemist again), 10 of 50 toward the next. Account level 115 (a Monkey Knowledge point for Jack). Season stars 3,720, second in the team.
