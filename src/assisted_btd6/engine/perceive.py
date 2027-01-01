@@ -306,9 +306,10 @@ def removal(frame: Frame) -> tuple[int, float, float] | None:
     """The question that comes up after a click on a map obstacle: its price in the game's own cash, and where its words stand.
     The red X is 92 left and 96 below them, the green tick 88 right and 96 below (Cornfield, all 13 plots, 2026-12-31)."""
     for t in texts(frame):
-        m = re.search(r"REMOVE\s+FOR\s*\$?\s*(\d[\d,.]*)", plain(t.text).upper())
+        # On Three Mines the question was missed three times live and read well off the saved picture, so the sign before the number may be anything.
+        m = re.search(r"REMOVE\s*FOR\s*[^\d\s]?\s*(\d[\d,.O]*)", plain(t.text).upper())
         if m:
-            return int(re.sub(r"\D", "", m[1])), *t.center
+            return int(re.sub(r"\D", "", m[1].replace("O", "0"))), *t.center
     return None
 
 

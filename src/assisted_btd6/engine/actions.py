@@ -354,18 +354,18 @@ def clear(eng: Engine, gx: float, gy: float) -> Result:
     if not asked:
         if panel(f2) is not None:
             _close_panel(eng)
-        return Result("failed", f"nothing to remove at ({gx:.0f}, {gy:.0f}): no question with a price came up")
+        return Result("failed", f"nothing to remove at ({gx:.0f}, {gy:.0f}): no question with a price came up", {"saw": [t.text for t in perceive.texts(f2) if t.center[0] < 1230][:14]})
     price, x, y = asked
     ev = {"price": price, "cash_before": cash0}
     if price > MOST or cash0 is None or price > cash0:
-        eng.click(x - 92, y + 96, planned=f2.game)
+        eng.click(x - 92, y + 104, planned=f2.game)
         why = f"more than the engine ever pays (${MOST:,})" if price > MOST else f"your cash is {'unread' if cash0 is None else f'${cash0:,}'}"
         return Result("failed", f"removing that costs ${price:,}; {why}. Not bought.", ev)
-    eng.click(x + 88, y + 96, planned=f2.game)
+    eng.click(x + 88, y + 104, planned=f2.game)
     pause(0.6)
     f3 = eng.look()
     if perceive.removal(f3):
-        eng.click(x - 92, y + 96, planned=f3.game)
+        eng.click(x - 92, y + 104, planned=f3.game)
         return Result("failed", f"the ${price:,} question stayed open, so it was closed again", ev)
     ev["cash_after"] = _cash(f3)
     return Result("verified", f"removed for ${price:,}; that ground is free now", ev)
