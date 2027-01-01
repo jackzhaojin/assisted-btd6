@@ -4,7 +4,7 @@ picks a reward, goes through the gated engine (`btd6e serve` must run), and stop
   uv run python scripts/event.py bonus            Home > event page > the list of bonus maps
   uv run python scripts/event.py open X Y         a map of that list, by its place on the picture > Easy > Standard
   uv run python scripts/event.py next             after a win: Next > Home > event page > list (stops when a crate is full)
-  uv run python scripts/event.py crate            a full two-card crate, after the featured Insta was chosen by hand > list
+  uv run python scripts/event.py crate            a full crate (two or three cards), after the featured Insta was chosen by hand > list
   uv run python scripts/event.py do STEP STEP..   single steps: "tap LABEL", "click X Y", "wait S", "expect WORDS"
 
 Every command ends with a look; the picture is .btd6-engine/look.png. Places are game points on the 1440x900 picture (2026-12-25)."""
@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIST = ["click 1341 790", "wait 2", "expect bonus"]
 SLOTS = (382, 265)  # the event's icon on the right of Home slides down when another event (an Odyssey) is on; never try the others: Contested Territory
-CRATE = (["tap COLLECT", "wait 3", "click 594 445", "wait 2.5", "click 845 445", "wait 1.5", "click 845 445", "wait 2.5", "click 720 750", "wait 1.5"],
-         ["tap CONTINUE", "wait 2.5", "expect featured insta", *LIST])
+CARDS = {2: (594, 845), 3: (469, 720, 971)}  # a silver chest has two cards, a gold one three (2026-12-29); all at y 445
+LOOK = ROOT / ".btd6-engine" / "look.png"
 
 
 class Stop(SystemExit):
@@ -73,6 +73,23 @@ def to_list() -> dict:
     return steps(LIST)
 
 
+def cards() -> int:
+    """How many closed cards lie on the dark page: with three, one is in the middle."""
+    from PIL import Image
+
+    im = Image.open(LOOK).convert("RGB")
+    w, h = im.size
+
+    def card(x: int) -> bool:
+        r, g, b = im.getpixel((round((x - 40) * w / 1440), round(480 * h / 900)))
+        return b > 90 and b > r + 30
+
+    n = 3 if card(720) else 2
+    if not all(card(x) for x in CARDS[n]):
+        raise Stop("STOP: the cards of this crate lie somewhere new. Look at the picture and open them by hand.")
+    return n
+
+
 def main(argv: list[str]) -> int:
     what, rest = (argv[0], argv[1:]) if argv else ("", [])
     if what == "bonus":
@@ -91,8 +108,11 @@ def main(argv: list[str]) -> int:
         else:
             raise Stop(f"STOP: expected Home, saw: {words(look)[:300]}")
     elif what == "crate":
-        print("got:", words(steps(CRATE[0])))
-        look = steps(CRATE[1])
+        steps(["tap COLLECT", "wait 3"])
+        for x in CARDS[cards()]:
+            look = steps([f"click {x} 445", "wait 2.3", "click 720 750", "wait 1.3"])
+        print("got:", words(look))
+        look = steps(["tap CONTINUE", "wait 2.5", "expect featured insta", *LIST])
     elif what == "do" and rest:
         look = steps(rest)
     else:
