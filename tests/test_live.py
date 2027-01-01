@@ -369,7 +369,7 @@ def test_the_kept_board_is_from_before_the_last_round():
 def test_a_thin_one_read_as_a_seven_is_put_right():
     p, _, _, log = play(World(rounds=1), starts_when_idle)
     p.lives = 120
-    for n in (720, 720, 721, 121, 722):
+    for n in (720, 720, 721, 121, 2121, 2121, 722):
         p._lives(n)
     assert p.lives == 122 and not any("Lost" in n for n in p.news)
 

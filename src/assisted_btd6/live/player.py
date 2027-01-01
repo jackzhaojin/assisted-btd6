@@ -167,6 +167,8 @@ class Player:
 
     def _lives(self, now: int) -> None:
         """A drop counts once two sights agree, so one misread digit is not a disaster."""
+        if self.lives is not None and now >= 1000 and abs(now % 1000 - self.lives) <= 10:
+            now %= 1000  # an edge of the heart read as a digit in front: 2129 for 129 (Moon Landing, 2026-12-31)
         if self.lives is not None and 700 <= now < 800 and abs(now - 600 - self.lives) <= 10:
             now -= 600  # the thin 1 of 121 read as a 7, all through the last ten rounds of a Hard game (2026-12-31)
         if self.lives is not None and now > self.lives + (10 if self.lives <= 10 else 50):

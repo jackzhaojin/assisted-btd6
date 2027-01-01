@@ -338,7 +338,14 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 
 ## Moon Landing (intermediate)
 
-- Bonus map of the collection event on 2026-12-31 (8, 12, 22 presents). Read off the picture before the first game of the live player; how the bloons turn inside the craters is a guess until seen. One lane, said to be the second longest of the intermediate maps; no water.
+- Bonus map of the collection event on 2026-12-31 (8, 12, 22 presents). **Won on Hard first try without losing a life** ([build](../procedural/builds/moon-landing-hard-2026-12-31.md)). One lane, said to be the second longest of the intermediate maps; no water.
 - In at the bottom (870,850), up the trench into the **bottom crater** (600,600), out of it at its right top (740,560), along the trench right and up (880,490), (870,360) into the **right crater** (960,240), out at its left (820,260), through the trench to the left (720,270), (600,240)
   into the **left crater** (370,250), out at its bottom left (270,350), and down the last trench to the exit at the left (0,470).
-- **The crater walls block sight** (research): a tower on the plain sees little of what is inside a crater. Peek before you buy. Inside a crater a tower should see the whole turn around it; the plain between the three craters, about (650,380) to (780,420), lies near the two trenches. Mortars need no sight, Druid vines and Obyn's spirits ignore walls.
+- **The crater walls block sight** (research): a tower on the plain sees little of what is inside a crater. Peek before you buy. The crater floors cannot be built on (49 spots tried). What worked: everything on the plain between the three craters, (640,370) to (900,500), and right of the first trench, (815,565) to (1000,710); a Spike Factory at the exit (85,404). Mortars need no sight, Druid vines and Obyn's spirits ignore walls.
+
+## Four Circles (beginner)
+
+- Bonus map of the collection event on 2026-12-31 (6, 9, 16 presents). A running track with four circles in a square, open ground, one lane. Read off the picture before the first game of the live player; the order of the circles is a guess until seen.
+- In at the top (715,60) into the upper right circle (centre (775,290)), down its left side (600,300); then around the circles one after the other: upper left (centre (420,290)), lower left (centre (420,610)), lower right (centre (775,610)); up the right side (945,330) and out at the top (845,60). Each circle is about 175 px in radius.
+- **The middle (600,450), between all four circles, sees a piece of every one**; the circles touch at (600,300), (420,450), (775,450) and (600,610). Insides of the lower left and upper right circle are free ground.
+- Water: a half-moon pool in the upper left circle (420,220) and one in the lower right circle (775,690): room for boats, Subs and Mermonkeys.
