@@ -1,0 +1,99 @@
+# Cubism, impoppable: won with 1 lives on 2027-01-01
+
+Lives lost by round: none. Game version 58.2. Episode 2027-01-01-183115-cubism-impoppable.
+
+What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
+- R6: place dart1 at (402,460); place tack1 at (484,506); place boomerang1 at (510,453); tack1 to 0-1-0
+- R7: tack1 to 0-2-0
+- R8: tack1 to 0-2-1
+- R10: tack1 to 0-2-2
+- R12: tack1 to 0-3-2
+- R15: place hero at (348,460)
+- R21: place farm1 at (170,660); dart1 to 0-0-2
+- R23: farm1 to 1-0-0
+- R25: farm1 to 2-0-0; dart1 to 0-1-2
+- R26: dart1 to 0-2-2
+- R27: boomerang1 to 1-1-0
+- R28: place bomb1 at (568,448); bomb1 to 0-1-0
+- R29: dart1 to 0-2-3
+- R30: bomb1 to 0-2-0
+- R31: boomerang1 to 2-1-0
+- R32: place dart2 at (378,499); dart2 to 0-0-3
+- R33: dart2 to 0-2-3
+- R34: boomerang1 to 3-2-0
+- R35: bomb1 to 0-3-0
+- R36: bomb1 to 1-3-0
+- R37: bomb1 to 2-3-0
+- R39: bomb1 to 2-4-0
+- R40: place alchemist1 at (415,405)
+- R41: alchemist1 to 3-0-0
+- R42: farm1 to 2-0-2; alchemist1 to 3-1-0
+- R44: farm1 to 2-0-3
+- R45: dart1 to 0-2-4
+- R47: dart2 to 0-2-4
+- R48: place farm2 at (310,700); tack1 to 0-4-2
+- R49: farm2 to 2-0-3
+- R50: place farm3 at (1120,320); farm3 to 2-0-0
+- R51: farm3 to 2-0-2; place dart3 at (328,504); dart3 to 0-2-3; place spike1 at (1133,599)
+- R52: spike1 to 1-0-1
+- R53: spike1 to 2-0-2
+- R54: farm3 to 2-0-3
+- R55: place bomb2 at (290,470); bomb2 to 0-3-0
+- R56: dart3 to 0-2-4
+- R57: bomb2 to 0-4-0
+- R58: place village1 at (521,579); village1 to 1-2-0
+- R59: village1 to 3-2-0; bomb2 to 2-4-0
+- R61: boomerang1 to 4-2-0; spike1 to 3-0-2
+- R63: alchemist1 to 4-1-0; place bomb3 at (276,519)
+- R64: bomb3 to 0-3-0; place farm4 at (1120,430); farm4 to 0-0-1
+- R65: farm4 to 2-0-3
+- R66: bomb3 to 2-3-0
+- R67: bomb3 to 2-4-0
+- R68: place farm5 at (445,720)
+- R69: farm5 to 2-0-2
+- R70: farm5 to 2-0-3; place bomb4 at (232,465); bomb4 to 2-3-0
+- R71: bomb4 to 2-4-0
+- R72: place ice1 at (416,577); ice1 to 0-2-1
+- R73: ice1 to 0-3-2; place alchemist2 at (199,540)
+- R74: alchemist2 to 3-1-0; place bomb5 at (163,477); bomb5 to 2-3-0
+- R75: bomb5 to 2-4-0
+- R77: alchemist2 to 4-1-0; village1 to 4-2-0
+- R81: dart1 to 0-2-5
+- R82: place village2 at (355,351); village2 to 1-2-0
+- R83: village2 to 2-3-0
+- R89: bomb2 to 2-5-0
+- R90: alchemist2 to 4-2-0
+- R91: ice1 to 0-4-2
+- R94: tack1 to 0-5-2
+- R95: sell farm3; sell farm4; sell farm1; sell farm2; village2 to 2-4-0; sell farm5; spike1 to 4-0-2; alchemist1 to 4-2-0; place bomb6 at (275,225)
+- R96: bomb6 to 2-4-0; place bomb7 at (220,207)
+- R97: bomb7 to 2-4-0
+- R98: place bomb8 at (321,193); bomb8 to 2-4-0
+- R99: place bomb9 at (375,213); bomb9 to 0-3-0
+- R100: place bomb10 at (435,223); bomb10 to 1-3-0
+
+The board at the end:
+- dart1 (402,460) 0-2-5
+- tack1 (484,506) 0-5-2
+- boomerang1 (510,453) 4-2-0
+- hero (348,460)
+- bomb1 (568,448) 2-4-0
+- dart2 (378,499) 0-2-4
+- alchemist1 (415,405) 4-2-0
+- dart3 (328,504) 0-2-4
+- spike1 (1133,599) 4-0-2
+- bomb2 (290,470) 2-5-0
+- village1 (521,579) 4-2-0
+- bomb3 (276,519) 2-4-0
+- bomb4 (232,465) 2-4-0
+- ice1 (416,577) 0-4-2
+- alchemist2 (199,540) 4-2-0
+- bomb5 (163,477) 2-4-0
+- village2 (355,351) 2-4-0
+- bomb6 (275,225) 2-4-0
+- bomb7 (220,207) 2-4-0
+- bomb8 (321,193) 2-4-0
+- bomb9 (375,213) 1-3-0
+- bomb10 (435,223) 1-3-0
+
+Picture: cubism-impoppable-2027-01-01.jpg
