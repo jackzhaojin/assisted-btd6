@@ -177,6 +177,9 @@ Pixels on the 1440x900 picture; from our win and research on 2026-12-25 ([the gu
 ## Cornfield (advanced)
 - One long lane. Pay to clear the $350 middle-side corn patches next to the lane for Boomerang and Bomb spots.
 - The way, read off the picture 2026-12-31: in at the top left (190,60), down to (190,770), right to (505,770), up to (505,360), right to (720,360), down to (720,590), right to (1050,590), up and out at the top right (1050,60).
+- **The corn blocks sight (Jack, 2026-12-31): a Sniper does not reach across this map until the corn between is cleared.** So a cleared plot is worth two things, room to build and a free line of fire. The map can be won without clearing any.
+- **Which plots are worth their money (Jack, 2026-12-31): the middle ones, because much road runs past them: (613,690) and then (345,650), and only when you build there at once.** The far left and right plots touch one piece of road; clearing them without building costs money that farms or defence could use.
+  When a season goal asks for five removals, clear the middle first and the cheap outer ones as late as possible, when the defence for round 40 is paid.
 - At the start only the square in the middle (613,455) is free, room for about six small towers, and the lane bends around three sides of it. Thin grass strips between the plots are too narrow.
 - **All 13 corn plots and their prices** (order `clear X Y`; the same on every difficulty): $350 middle left (70,470) and middle right (1170,470); $500 top left (70,300), bottom left (70,690), top right (1170,180), bottom right (1170,700);
   $700 below the middle square (613,690), (345,650), (345,180); $1,000 the scarecrow (345,430), (620,200), (870,720); $1,500 (890,330). The five cheapest cost $2,200, nine cost $4,900 with the three for $700. The $700 plot at (613,690) is beside the lane on its left.
@@ -315,3 +318,12 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
   come out of an eye onto the bridges, cross to the right (965,545), up the right side (1005,540 to 190), left into the skull at (870,185), out on its left at (590,185), to (435,190), down to (435,325), left to (250,325) and up to the exit at the top (250,50).
 - So the left half sees the bloons at the start (both legs of the loop around the flower) and again at the very end: a tower around (340,350) to (560,560) works twice. The black pits at (205,520), (450,620), (480,310) and (950,310) cannot be built on.
 - Water for boats, Subs and Mermonkeys: the pond at the top (650,90) and four pools under the bridges, about (710,490), (880,490), (690,620), (880,620).
+
+## Scrapyard (beginner)
+
+- Seen 2026-12-31 with the collection event's bonus (6, 9, 16 presents) and Monkey Teams (Bomb Shooter, Ice, Mortar). One lane, said to be the longest track in the game; no water, nothing removable. The order of the loops is a guess until seen: watch round 1.
+- Read off the picture: in at the top left (137,60), down the left side to about (137,600), right along the yard (300,650), a narrow loop in the middle up to (500,310) and back down to (540,620), right (750,690), up the right side of the yard (980,450),
+  around the top right loop about (985,160), left behind the crusher (640,270), around the top left loop about (335,170), back right, down the far right (1095,400), and along the bottom from right to left, out at (30,780).
+- The crossing at (520,650) is passed twice (into the middle loop and out of it): good to aim a Mortar at, and good for a Bomb or an Ice beside it. The island inside the middle loop, about (498,430), sees both of its legs.
+- Insides of the two top loops, about (335,170) and (985,165), take large towers: a Mortar stood at (985,165). The piles of cars and crates cannot be built on and block sight.
+- The crusher in the middle at the top has a red button at (771,216): said to stun and hurt what passes under it; not tried, the live player has no order for it.

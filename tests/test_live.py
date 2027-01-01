@@ -143,6 +143,9 @@ class World:
     def clear(self, x, y):
         return self._did("clear", 350)
 
+    def aim(self, tx, ty, x, y):
+        return self._did(f"aim {tx:.0f},{ty:.0f} at {x:.0f},{y:.0f}")
+
     def tower_at(self, x, y):
         return "DRUID"
 
@@ -316,6 +319,37 @@ def test_one_life_count_read_too_high_is_not_believed():
     assert p.lives == 200
     p._lives(260), p._lives(260)  # really more lives, seen twice
     assert p.lives == 260
+
+
+def test_half_the_lives_gone_at_once_has_to_stay_gone():
+    p, _, _, log = play(World(rounds=1), starts_when_idle)
+    for n in (1, 1, 1, 200, 1, 1, 200):
+        p._lives(n)
+    assert p.lives == 200 and not any("Lost" in n for n in p.news)
+    for n in (90, 84, 80, 80, 80, 80, 80, 80):
+        p._lives(n)
+    assert p.lives == 80 and any("Lost" in n for n in p.news)
+
+
+def test_the_kept_board_is_from_before_the_last_round():
+    class Banner(World):
+        """The last round is over, but the victory screen is read as such only three seconds later."""
+        ended = None
+
+        def sleep(self, s):
+            super().sleep(s)
+            if self.over == "victory" and self.ended is None:
+                self.ended, self.over, self.play, self.finished = self.t, None, "idle", self.round
+            if self.ended and self.t - self.ended > 3:
+                self.over = "victory"
+
+        def sight(self):
+            s = super().sight()
+            s.image = "banner" if self.ended else f"board of round {self.round}"
+            return s
+
+    p, _, out, _ = play(Banner(rounds=2), starts_when_idle)
+    assert out.result == "victory" and p.board_view.startswith("board")
 
 
 def test_a_thin_one_read_as_a_seven_is_put_right():

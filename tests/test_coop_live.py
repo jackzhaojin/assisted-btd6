@@ -178,6 +178,16 @@ def test_the_round_is_found_again_after_a_long_pause():
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
+def test_the_monkey_teams_notice_may_be_closed_and_nothing_else_clicked():
+    from assisted_btd6.engine import perceive
+
+    f = frame_with([("teams_notice.jpg", (0, 0))])
+    x, y = perceive.notice(f)
+    assert abs(x - 720) < 12 and abs(y - 632) < 12 and perceive.refused_at(f, x, y) is None
+    assert perceive.refused_at(f, 700, 480)
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 def test_a_coop_notice_over_the_game_is_closed_by_its_ok():
     from assisted_btd6.engine import perceive
     from assisted_btd6.live import hands

@@ -19,6 +19,7 @@ VERBS = {
     "peek": "peek TOWER X Y         hold a tower there without buying it: your next picture shows its reach, and in red what a wall hides",
     "up": "up NAME PATH           buy the next upgrade on a tower: up druid1 3   (add x2 to buy two: up druid1 2 x2)",
     "sell": "sell NAME",
+    "aim": "aim NAME X Y           set the spot a Mortar fires at: aim mortar1 520 660. Until then it fires at the start of the track. Best on a bend or where the road passes twice",
     "clear": "clear X Y              pay a removable obstacle of the map away (corn, rocks, cars) with this game's cash; the price is read first and nothing above your cash is bought",
     "ability": "ability N              fire ability N now (1 is the leftmost icon)",
     "auto": "auto N N N             keep firing these abilities whenever a round is running; auto off stops",
@@ -103,6 +104,11 @@ def _parse(line: str) -> Order | None:
         return Order("up", raw, tower=ALIASES.get(m[1], m[1]), path=int(m[2]), n=int(m[3] or 1))
     if v == "sell" and len(low) == 1:
         return Order("sell", raw, tower=low[0])
+    if v == "aim":
+        m = re.fullmatch(r"([a-z]+\d*)\s+(?:at\s+)?(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)", " ".join(low))
+        if not m or not (0 <= float(m[2]) <= 1225 and 30 <= float(m[3]) <= 870):
+            raise Unclear(f"'{raw}' should be: aim NAME X Y, for example aim mortar1 520 660")
+        return Order("aim", raw, tower=ALIASES.get(m[1], m[1]), x=float(m[2]), y=float(m[3]))
     if v == "clear":
         m = re.fullmatch(r"(\d+(?:\.\d+)?)[\s,]+(\d+(?:\.\d+)?)", " ".join(low))
         if not m or not (0 <= float(m[1]) <= 1225 and 30 <= float(m[2]) <= 870):

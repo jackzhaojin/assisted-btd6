@@ -21,6 +21,7 @@ from ..engine.pause import pause
 from .player import Outcome, Player
 from .frost import FREEZING
 from .ride import MOVING, Riders
+from .orders import ALIASES, PLACEABLE
 from .signs import Signs
 
 
@@ -163,8 +164,17 @@ def _keepsakes(memory: Memory, episode: Episode, out: Outcome, player: Player, m
                            episode=episode.id, version=version, picture=player.board_view, role=player.role.name if player.role.coop else None)
 
 
+def team(only: str | None) -> tuple[str, ...]:
+    """The towers of a Monkey Teams game, as typed: "bomb ice mortar". A wrong name stops everything before the game starts."""
+    names = [ALIASES.get(w, w) for w in (only or "").lower().replace(",", " ").split()]
+    wrong = [n for n in names if n not in PLACEABLE]
+    if wrong:
+        raise ValueError(f"unknown tower in --only: {', '.join(wrong)}")
+    return tuple(names)
+
+
 def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
-             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None) -> Outcome:
+             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None) -> Outcome:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
     part = roles.load(root, role)
@@ -190,7 +200,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
     board = Board(Prices(root / "semantic" / "towers.json", difficulty, root / "accounts" / brief.ACCOUNT / "prices.json"))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
-                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part, freezing=slug(map_name) in FREEZING, signs=Signs() if part.coop else None, waits=part.coop)
+                    watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part, freezing=slug(map_name) in FREEZING, signs=Signs() if part.coop else None, waits=part.coop, only=team(only))
     if saved:
         player.restore(json.dumps(saved))
         if not watch_only:

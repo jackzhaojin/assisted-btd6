@@ -21,3 +21,4 @@ rather than starting a new one. BTD6 game facts for the agent go in `memory/sema
 - [2026-12-31-goal-remove-fortified.md](2026-12-31-goal-remove-fortified.md) - season goal Property Sweeper: what strips the Fortified armour (Alchemist 0-2-0 first), fortified bloons per round and mode, a plan
 - [2026-12-31-goal-remove-obstacles.md](2026-12-31-goal-remove-obstacles.md) - season goal obstacles: every map with things to pay away, prices, places; Cornfield on Easy first
 - [2026-12-31-goal-pops-abilities-presents.md](2026-12-31-goal-pops-abilities-presents.md) - pops per win by difficulty (Hard about 260,000), presents per win in the collection event, abilities per game, a plan for solo Hard
+- [2026-12-31-goal-mixed-bag.md](2026-12-31-goal-mixed-bag.md) - season goal Mixed Bag: Scrapyard, Monkey Teams rules and timetable, Golden Bloons by round, CHIMPS without tier 4 (no known route)

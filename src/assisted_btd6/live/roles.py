@@ -19,7 +19,7 @@ from pathlib import Path
 
 from .orders import VERBS
 
-SOLO_ORDERS = ("place", "peek", "up", "sell", "clear", "ability", "auto", "collect", "start", "speed", "wake", "plan", "wait")
+SOLO_ORDERS = ("place", "peek", "up", "sell", "aim", "clear", "ability", "auto", "collect", "start", "speed", "wake", "plan", "wait")
 SOLO_READS = ("map", "builds", "past", "lessons", "towers-core")
 
 

@@ -93,6 +93,9 @@ class EngineHands:
     def upgrade(self, x: float, y: float, path: int, times: int) -> Result:
         return self._through(lambda: actions.upgrade(self.eng, x, y, path, times))
 
+    def aim(self, tx: float, ty: float, x: float, y: float) -> Result:
+        return self._through(lambda: actions.aim(self.eng, tx, ty, x, y))
+
     def clear(self, x: float, y: float) -> Result:
         return self._through(lambda: actions.clear(self.eng, x, y))
 

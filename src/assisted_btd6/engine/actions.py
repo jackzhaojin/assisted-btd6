@@ -308,6 +308,31 @@ def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1) -> Res
     return Result("failed", f"The path {path} upgrade on {p['name']} did not go through: not enough cash, or the path is closed. It is {ev['tiers']}.", ev)
 
 
+def aim(eng: Engine, tx: float, ty: float, gx: float, gy: float) -> Result:
+    """Set the spot a Mortar fires at: its panel's SET TARGET button, then the spot (tried on Scrapyard, 2026-12-31)."""
+    f1, p = select(eng, tx, ty)
+    if p is None:
+        return Result("failed", f"No panel opened at ({tx:.0f}, {ty:.0f}): no tower there.")
+    button = next((t.center for t in perceive.texts(f1) if "SET TARGET" in perceive.plain(t.text).upper()), None)
+    if button is None:
+        _close_panel(eng)
+        return Result("failed", f"{p['name']} has no SET TARGET button")
+    eng.click(*button, planned=f1.game)
+    pause(0.35)
+    f2 = eng.look()
+    if panel(f2) is not None:
+        _close_panel(eng)
+        return Result("failed", "the SET TARGET button did not answer")
+    eng.click(gx, gy, planned=f2.game)
+    pause(0.35)
+    f3 = eng.look()
+    if panel(f3) is None and perceive.red_x(f3):
+        _cancel_hold(eng)
+        return Result("failed", f"no target can be set at ({gx:.0f}, {gy:.0f})")
+    _close_panel(eng)
+    return Result("verified", f"{p['name']} fires at ({gx:.0f}, {gy:.0f}) now")
+
+
 MOST = 5000  # no obstacle worth removing costs more; Three Mines asks up to $100,000
 
 

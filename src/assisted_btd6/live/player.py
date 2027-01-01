@@ -58,7 +58,7 @@ class Player:
     def __init__(self, hands, mind: Mind, board: Board, *, ahead: dict[int, str] | None = None, pace: Pace | None = None,
                  log: Callable[[str, dict], None] | None = None, on_look: Callable[[str, Any], None] | None = None,
                  watch_only: bool = False, rounds: int | None = None, stop_after: int | None = None,
-                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO, freezing: bool = False, signs=None, waits: bool = False,
+                 coach: Callable[[], str | None] | None = None, ride=None, role: Role = SOLO, freezing: bool = False, signs=None, waits: bool = False, only: tuple[str, ...] = (),
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         self.hands, self.mind, self.board = hands, mind, board
         self.ahead, self.pace = ahead or {}, pace or Pace()
@@ -79,10 +79,11 @@ class Player:
         self._pay = (None, -1e9)  # the round and phase last seen, and since when
         self._shared = 0  # the last round after which that was done
         self.held = False  # the person asked for a pause
+        self.only = frozenset(only) | {"hero"} if only else frozenset()  # Monkey Teams: no other tower may ever be placed (2026-12-31)
         self.waits = waits  # nothing is spent before the partner's first word or emoji (Jack, 2026-12-29)
         self._catch_up = False  # just restarted: the game may be many rounds further on
         self._far: tuple[int, int] = (0, 0)  # such a round number, and how often in a row it was seen
-        self._lives_seen = 0
+        self._lives_seen = self._lives_low = 0
         self._still: int | None = None  # own cash between rounds, when nothing of ours is moving it
         self._more: int | None = None  # a higher reading, to be seen twice
         self.said = ""
@@ -175,8 +176,11 @@ class Player:
             if self._lives_seen < (6 if self.lives <= 10 else 2):
                 return
         if self.lives is None or now >= self.lives:
-            self.lives, self._maybe_lives = now, None
+            self.lives, self._maybe_lives, self._lives_low = now, None, 0
             return
+        self._lives_low = self._lives_low + 1 if now < self.lives / 2 else 0
+        if 0 < self._lives_low < 6:
+            return  # 200 read twice as 1 was "Lost 199 lives" and an alarm in rounds 16 and 17 of Cornfield (2026-12-31); a true crash stays low
         if self._maybe_lives is None or now > self._maybe_lives:
             self._maybe_lives = now
             return
@@ -497,6 +501,8 @@ class Player:
         # is clearly out of reach is refused here; the game has the last word.
         if price and o.tower != "dart" and self.cash is not None and self.cash < 0.4 * price:
             return Result("failed", f"not enough cash: about ${price:,}, you have ${self.cash:,}")
+        if self.only and o.tower not in self.only:
+            return Result("refused", f"Refused. This game allows only the hero and {', '.join(sorted(self.only - {'hero'}))}; any other tower spoils the team for good")
         if o.tower == "hero" and self.board.get("hero"):
             return Result("failed", "the hero is already placed")
         r = self.hands.place(o.tower, o.x, o.y, self.board.discs(), self.board.unit)
@@ -556,6 +562,12 @@ class Player:
             return Result("verified", f"sold {t.name}", r.evidence)
         return r
 
+    def _aim(self, o: Order) -> Result:
+        t = self.board.get(o.tower)
+        if t is None:
+            return Result("failed", f"no tower called {o.tower}; the list has {', '.join(x.name for x in self.board.towers) or 'none'}")
+        return self.hands.aim(t.x, t.y, o.x, o.y)
+
     def _clear(self, o: Order) -> Result:
         r = self.hands.clear(o.x, o.y)
         self.stats["cleared"] = self.stats.get("cleared", 0) + r.ok
@@ -614,8 +626,8 @@ class Player:
                 self._told()
         if self.ride is not None and s.image is not None:
             self.ride.see(s.image, self.board.towers, self.started)
-        if self._phase == "idle":
-            self.board_view = s.image
+        if self._phase == "idle" and not (self.rounds and self.next_round > self.rounds):
+            self.board_view = s.image  # after the last round the victory banner already lies over it (Cornfield, 2026-12-31)
         if self.stop_after and self.history and self.history[-1]["round"] >= self.stop_after and self._phase == "idle":
             return self._over("stopped")
         self._hear()
@@ -708,7 +720,7 @@ class Player:
 
     def state(self) -> str:
         return json.dumps({"towers": [vars(t) for t in self.board.towers], "count": self.board._count, "unit": self.board.unit, "plan": self.plan,
-                           "farms": list(self.farms), "litter": [list(p) for p in self.litter], "share": self.share, "pouring": self.pouring, "role": self.role.name, "auto": list(self.auto), "waits": self.waits, "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
+                           "farms": list(self.farms), "litter": [list(p) for p in self.litter], "share": self.share, "pouring": self.pouring, "role": self.role.name, "auto": list(self.auto), "waits": self.waits, "only": sorted(self.only), "round": self.round, "lives": self.lives, "history": self.history, "moves": self.moves})
 
     def restore(self, text: str) -> None:
         from .board import Tower
@@ -722,6 +734,7 @@ class Player:
         self.litter = tuple(tuple(p) for p in d.get("litter", []))
         self.pouring = d.get("pouring")
         self.waits = d.get("waits", False)
+        self.only = self.only or frozenset(d.get("only", []))
         self._catch_up = True
         self.news.append(self._handover("the player was restarted"))
 

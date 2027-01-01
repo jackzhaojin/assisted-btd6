@@ -284,14 +284,14 @@ def upgrade_tree(frame: Frame) -> bool:
     return "UNLOCK" not in button or bool(re.search(r"[\d,]+ ?XP", button))
 
 
-NOTICES = ("SHARE CASH AND HERO XP", "CONTINUED BY ANOTHER PLAYER", "RESTARTED BY ANOTHER PLAYER")
+NOTICES = ("SHARE CASH AND HERO XP", "CONTINUED BY ANOTHER PLAYER", "RESTARTED BY ANOTHER PLAYER", "PICK ANY HERO AND USE ONLY")  # the last: Monkey Teams
 
 
 def notice(frame: Frame) -> tuple[float, float] | None:
     """The OK button of a co-op notice that lies over a running game (at the start, after a Continue or a Restart by the
     partner), else None. The shop beside it stays lit, so it passes for a live game; on 2026-12-29 one hid the partner's hero."""
     im = frame.image
-    blue = [im.getpixel((x, y))[:3] for x, y in ((420, 440), (1020, 440), (420, 540), (1020, 540))]
+    blue = [im.getpixel((x, y))[:3] for x, y in ((345, 400), (1090, 400), (345, 560), (1090, 560))]
     if not all(80 <= r <= 125 and 120 <= g <= 165 and 190 <= b <= 225 for r, g, b in blue):
         return None  # looked at first: reading the text takes long
     ts = texts(frame)
@@ -324,6 +324,9 @@ def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
         return None  # the way back, and the small info and fold-out buttons on the right edge of the two lists
     if (28 <= gx <= 102 and 12 <= gy <= 84 or 370 <= gx <= 1185 and 200 <= gy <= 700 or 80 <= gx <= 338 and 580 <= gy <= 645) and upgrade_tree(frame):
         return None
+    ok = notice(frame)
+    if ok and abs(gx - ok[0]) < 70 and abs(gy - ok[1]) < 30:
+        return None  # the Monkey Teams notice names Monkey Money as a reward, not a price (2026-12-31)
     near = forbidden_at(frame, gx, gy)
     if near:
         return near
