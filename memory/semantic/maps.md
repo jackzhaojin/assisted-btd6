@@ -305,6 +305,8 @@ From research on 2026-12-25 (videos and wiki, [the guide](../../knowledge/2026-1
 - Guides call Snipers poor here, but four on the ice floes, (1190,790), (907,845), (957,844) and (856,845), were half of the round-40 answer in our win: two had Deadly Precision.
 - Somebody never fell below 200 lives on Easy with a hero, one Dart and three Ice Monkeys. The usual loss: the whole opening asleep on rounds 10 and 11.
 - Golden Bloons can appear here (a notice opens the game: press OK at (718,632)). They cost no lives when they escape.
+- **Co-op with Fast Track (start at round 10), 2027-01-01, won with 73 lives:** round 30 (nine leads) took us from 200 to 23 lives, because nearly everything had been placed in round 10 and slept together in 30 and 31. So do not place everything at the start:
+  Jack holds the hero back until round 12 (placed while round 11 ran at (1021,604), he sleeps in 21, 22, 31 and 32 and is awake in 33 and 40), and two lead poppers must be awake in round 30.
 
 ## Blons (expert)
 

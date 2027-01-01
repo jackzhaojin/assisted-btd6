@@ -1,0 +1,5 @@
+- Worked: Striker Jones placed at (1021,604) during round 11 and the free Dart beside him, then pouring everything to both partners. The partners' towers did nearly all the defending, and it ended as a win with 73 lives.
+- Nearly lost in round 30: the leads took us from 200 lives to 23. Several partner towers were frozen, and P1 and P2 held $1,595 and $1,785 unspent. The 128 lives booked to round 31 look like a late reading of the same leak, because the picture already showed 23 as round 31 began.
+- My warnings were weak: I sent `lead` in round 26 but did not repeat it in round 29, when both partners were holding over $1,000. I sent `weapons` only once the leads were already leaking, and it showed Benjamin instead.
+- Round 10 cost 14 lives and the shield while I held the hero money, as Jack had asked.
+- Next time here: before round 30, list which towers sleep in 30 and 31, the partners' too, and make sure two lead poppers are awake. Repeat the lead warning in round 29.
