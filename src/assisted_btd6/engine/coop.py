@@ -203,13 +203,50 @@ def presses_for(cash: int, keep: int = 0, most: int = 15) -> int:
     return n
 
 
-def pour(eng: Engine, keep: int = 0) -> Result:
+def split(cash: int, keep: int, given: list[int], most: int = 15) -> list[int]:
+    """Whose button to press, one press after the other, so that everybody has got about the same in the end: the next press goes to
+    the one who has got least so far. `given` is what each had before; it is brought up to date."""
+    order: list[int] = []
+    while len(order) < most and presses_for(cash, keep, 1):
+        one = cash // 5 if cash >= 500 else min(cash, 100)
+        i = given.index(min(given))
+        given[i], cash = given[i] + one, cash - one
+        order.append(i)
+    return order
+
+
+def pour(eng: Engine, keep: int = 0, partner: str | None = None, given: dict[int, int] | None = None) -> Result:
     """Tap the send button until own cash is down to `keep`, and leave the panel open for the next time. Jack, 2026-12-25:
-    spam it like a person, about every 100 ms. Not checked press by press; the next reading of the cash shows what is left."""
+    spam it like a person, about every 100 ms. Not checked press by press; the next reading of the cash shows what is left.
+    With three or four players `partner` says whose button (a part of the name is enough); without it all of them get the same
+    (Jack, 2027-01-01), and `given` remembers from pour to pour what each row of the panel has got."""
     f = open_panel(eng)
     rows, cash = partners(f), _cash(f)
-    if len(rows) != 1 or rows[0].send_at is None:
-        return Result("failed", "The send button could not be read." if len(rows) < 2 else "There are several partners; use send.")
+    for _ in range(4):  # a name or an amount is misread now and then: then the other one got it all (2027-01-01)
+        if len(rows) >= len(given or ()) and all(r.send_at for r in rows):
+            break
+        time.sleep(0.25)
+        f = open_panel(eng)
+        rows, cash = partners(f), _cash(f)
+    if len(rows) < len(given or ()):
+        return Result("failed", f"Only {len(rows)} of {len(given or ())} partners could be read; nothing was sent.")
+    if partner is not None and len(rows) > 1:
+        rows = [r for r in rows if partner.lower() in r.name.lower()][:1]
+    if not rows or any(r.send_at is None for r in rows):
+        return Result("failed", "The send button could not be read.")
+    if len(rows) > 1:
+        if cash is None:  # an explosion behind the number hides it (2027-01-01); the button says a fifth of it, from $500 up
+            one = rows[0].send_amount or rows[-1].send_amount
+            if not one:
+                return Result("failed", "The cash could not be read, so it could not be shared out.")
+            cash = one * 5 if one > 100 else one
+        before = given if given is not None else {}
+        got = [before.get(i, 0) for i in range(len(rows))]
+        order = split(cash, keep, got)
+        for i in order:
+            eng.presses(*rows[i].send_at, times=1, planned=f.game)
+        before.update(enumerate(got))
+        return Result("verified", f"tapped {len(order)} times, shared out to {len(rows)}", {"cash": cash, "presses": len(order), "given": got})
     n = presses_for(cash, keep) if cash is not None else 0 if keep else 3  # unread: a few taps do no harm when all of it goes
     if n:
         eng.presses(*rows[0].send_at, times=n, planned=f.game)

@@ -175,7 +175,7 @@ def team(only: str | None) -> tuple[str, ...]:
 
 
 def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
-             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None, mode: str = "standard", top: int = 5, levels: bool = False) -> Outcome:
+             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None, mode: str = "standard", top: int = 5, levels: bool = False, give_to: str | None = None) -> Outcome:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
     part = roles.load(root, role)
@@ -189,6 +189,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         from .hands import EngineHands
 
         hands = EngineHands()
+        hands.give_to = give_to
     moving = slug(map_name) in MOVING
     first_sight = hands.sight()  # before any record is made: is there a game, and is the screen ours?
     if first_sight.screen != "ingame":

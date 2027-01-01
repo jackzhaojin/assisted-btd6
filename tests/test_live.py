@@ -44,7 +44,7 @@ def test_orders_are_read(line, verb, checks):
 
 
 @pytest.mark.parametrize("line", ["place dragon 100 200", "place druid 1300 300", "place druid", "up druid1 4", "I think we should start",
-                                  "start now please", "ability 0", "ability 12", "buy powers", "sell everything now", "speed 3"])
+                                  "start now please", "ability 11", "ability 12", "buy powers", "sell everything now", "speed 3"])
 def test_anything_else_is_not_an_order(line):
     with pytest.raises(Unclear):
         parse(line)

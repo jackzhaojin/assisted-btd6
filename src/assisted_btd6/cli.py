@@ -194,7 +194,7 @@ def cmd_live(s: Settings, args) -> None:
     from .live.run import run_live
 
     out = run_live(s, map_name=args.map, difficulty=args.difficulty, model=args.model, effort=args.effort,
-                   watch_only=args.watch, resume=args.resume, stop_after=args.rounds, role=args.role, told=args.told, only=args.only, mode=args.mode, top=args.top, levels=args.levels)
+                   watch_only=args.watch, resume=args.resume, stop_after=args.rounds, role=args.role, told=args.told, only=args.only, mode=args.mode, top=args.top, levels=args.levels, give_to=args.give_to)
     print(json.dumps({"result": out.result, "round": out.round, "lives": out.lives, **out.stats}, default=str))
 
 
@@ -263,6 +263,7 @@ def main(argv: list[str] | None = None) -> None:
     lv.add_argument("--watch", action="store_true", help="write orders but carry none of them out")
     lv.add_argument("--resume", action="store_true", help="pick up the game a stopped live player left")
     lv.add_argument("--rounds", type=int, help="stop once this round is over")
+    lv.add_argument("--give-to", help="with three or four players: a part of the name of the partner who gets the cash")
     lv.add_argument("--told", help="what your partner has already said for this game; the first look has it")
     lv.add_argument("--only", help="the towers a Monkey Teams game allows beside the hero, for example \"bomb ice mortar\"; every other one is refused")
     lv.add_argument("--mode", default="standard", choices=["standard", "abr", "chimps"], help="abr: Alternate Bloons Rounds, which has its own rounds; chimps: its rules, prices and no selling")

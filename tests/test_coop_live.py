@@ -1,11 +1,13 @@
 """Pouring money to the partner, and emojis: what the first co-op evening with Jack asked for (2026-12-25)."""
 
 import sys
+from types import SimpleNamespace
 
 import pytest
 
 from assisted_btd6.engine import coop
 from assisted_btd6.engine.actions import Result
+from assisted_btd6.engine.coop import split
 from assisted_btd6.engine.ocr import Text
 from assisted_btd6.live.orders import Unclear, parse
 from assisted_btd6.live.roles import Role
@@ -262,3 +264,32 @@ def test_the_partners_name_is_painted_over_in_kept_pictures():
     name = out.crop((985, 163, 1200, 196))
     assert len(name.getcolors(10_000)) == 1 and out.crop((0, 0, 980, 900)).tobytes() == im.crop((0, 0, 980, 900)).tobytes()
     assert unnamed(None) is None
+
+
+def test_cash_is_shared_out_evenly_between_two_partners():
+    """One press sends a fifth of what is left, so the first press is worth more than the second (Jack, 2027-01-01)."""
+    given = [0, 0]
+    for cash in (900, 73, 58, 365, 3000, 120, 94, 80, 51):
+        split(cash, 0, given)
+    assert sum(given) > 4300 and abs(given[0] - given[1]) <= 100
+    assert split(40, 50, [0, 0]) == [] and split(600, 400, [0, 0]) == [0]
+
+
+def test_a_partner_who_cannot_be_read_does_not_lose_their_share(monkeypatch):
+    """Once only one of two names was read, and that one got the whole round's cash (2027-01-01)."""
+    one, two = coop.Partner("Ann", 100, 20, (1100, 275)), coop.Partner("Bob", 90, 20, (1100, 427))
+    seen = iter([[one], [one, two]])
+    taps = []
+    frame = SimpleNamespace(game=None)
+    eng = SimpleNamespace(presses=lambda x, y, times, planned=None: taps.append(y))
+    monkeypatch.setattr(coop, "open_panel", lambda eng: frame)
+    monkeypatch.setattr(coop, "partners", lambda f: next(seen, [one]))
+    monkeypatch.setattr(coop, "_cash", lambda f: 100)
+    monkeypatch.setattr(coop.time, "sleep", lambda s: None)
+    given = {0: 150, 1: 50}
+    assert coop.pour(eng, 0, None, given).ok and taps == [427] and given == {0: 150, 1: 150}
+    assert not coop.pour(eng, 0, None, given).ok and taps == [427]  # never read both again: nothing is sent
+
+
+def test_the_tenth_ability_is_on_the_zero_key():
+    assert parse("auto 1 2 10", {"auto"}).keys == (1, 2, 10) and parse("ability 0", {"ability"}).keys == (10,)

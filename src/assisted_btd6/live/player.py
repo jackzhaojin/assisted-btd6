@@ -506,7 +506,7 @@ class Player:
         r = self.hands.pour(self.pouring)
         self._poured_at = self.clock()
         self.stats["poured"] = self.stats.get("poured", 0) + int(r.evidence.get("cash") or 0) * r.ok
-        self.log("pour", {"note": r.note, "cash": self.cash})
+        self.log("pour", {"note": r.note, "cash": self.cash} | ({"given": r.evidence["given"]} if "given" in r.evidence else {}))
         self._seen_cash = min(self.cash, self.pouring + 100) if r.ok else self.cash
 
     def _pass_on(self) -> None:

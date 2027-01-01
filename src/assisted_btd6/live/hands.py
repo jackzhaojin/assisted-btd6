@@ -29,8 +29,11 @@ class Sight:
 
 
 class EngineHands:
+    give_to: str | None = None  # whose send button to press when there are several partners: a part of the name on it; None: all get the same
+
     def __init__(self, engine: Engine | None = None, patience: float = 90.0):
         self.eng = engine or Engine()
+        self.given: dict[int, int] = {}  # what each partner has got from `pour`, by their row in the panel
         self.patience = patience  # seconds to wait for a person to finish before giving an order up
 
     def sight(self) -> Sight:
@@ -117,7 +120,7 @@ class EngineHands:
 
     def ability(self, n: int) -> Result:
         def press() -> Result:
-            self.eng.key(str(n))
+            self.eng.key(str(n % 10))  # the tenth is on 0 (Jack, 2027-01-01)
             return Result("verified", f"fired ability {n}")
         return self._through(press)
 
@@ -132,14 +135,14 @@ class EngineHands:
         """Give the co-op partner cash, then close the panel, which covers a corner of the map."""
         def go() -> Result:
             try:
-                return coop.send_cash(self.eng, times, None, keep)
+                return coop.send_cash(self.eng, times, self.give_to, keep)
             finally:
                 coop.close_panel(self.eng)
         return self._through(go)
 
     def pour(self, keep: int) -> Result:
         """Tap the partner's send button; the panel stays open for the next time."""
-        return self._through(lambda: coop.pour(self.eng, keep))
+        return self._through(lambda: coop.pour(self.eng, keep, self.give_to, self.given))
 
     def shut_panel(self) -> Result:
         return self._through(lambda: Result("verified" if coop.close_panel(self.eng) else "failed", "co-op panel closed"))

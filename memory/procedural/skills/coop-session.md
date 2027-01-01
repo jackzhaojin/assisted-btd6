@@ -18,6 +18,10 @@ start the player. **It then waits for Jack's word** (his emoji, or `btd6 tell` w
    The lobby after it: choose Benjamin, ready [not seen]. The engine opens only the Join Match tile on Play Social; Quick Match, Create Match and the events stay refused.
 4. Agree on the role before the first round.
 
+**Quick way, used on 2027-01-01:** Join Match lists his lobby below the code field; its GO! is at (951,537), the upper GO! (951,411) belongs to the code field. Nothing else to click: the game starts when the host is ready.
+Then close the notice (718,632), `btd6e stop`, `btd6 live ... --role teammate`. After the win: Next (718,755), Home (511,692), and the join screen again; his next lobby was listed at once.
+Ask for his plan in every new game ("same plan?"), he answers in chat. He may use the Mac himself at the same time: on that evening he changed the hero and placed him by hand.
+
 ## Hosting, and the week's Co-op Challenge (2026-12-31, worked at the first try)
 1. Home > Play Social. CREATE MATCH makes a private lobby. The small CO-OP tile under it is the week's Co-op Challenge (new ones come Wednesday and Sunday); behind it RULES, CREATE MATCH, JOIN MATCH. QUICK MATCH is public and stays closed in the engine.
 2. In the lobby the code stands in the middle (never write it down), the partner joins by himself on the same network. **PUBLIC opens the lobby to strangers: never press it.** READY is at (850,838); the game loads when both are ready.

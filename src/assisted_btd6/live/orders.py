@@ -22,7 +22,7 @@ VERBS = {
     "level": "level N                buy the hero's next N levels with this game's cash (1 to 9); it stops when the cash is out",
     "aim": "aim NAME X Y           set the spot a Mortar fires at: aim mortar1 520 660. Until then it fires at the start of the track. Best on a bend or where the road passes twice",
     "clear": "clear X Y              pay a removable obstacle of the map away (corn, rocks, cars) with this game's cash; the price is read first and nothing above your cash is bought",
-    "ability": "ability N              fire ability N now (1 is the leftmost icon)",
+    "ability": "ability N              fire ability N now (1 is the leftmost icon, 10 the tenth)",
     "auto": "auto N N N             keep firing these abilities whenever a round is running; auto off stops",
     "start": "start                  start the next round",
     "speed": "speed fast|normal      fast unless you need the time",
@@ -117,13 +117,13 @@ def _parse(line: str) -> Order | None:
         if not m or not (0 <= float(m[1]) <= 1225 and 30 <= float(m[2]) <= 870):
             raise Unclear(f"'{raw}' should be: clear X Y, a place on the map")
         return Order("clear", raw, x=float(m[1]), y=float(m[2]))
-    if v == "ability" and len(low) == 1 and re.fullmatch(r"[1-9]", low[0]):
-        return Order("ability", raw, keys=(int(low[0]),))
+    if v == "ability" and len(low) == 1 and re.fullmatch(r"[1-9]|10|0", low[0]):
+        return Order("ability", raw, keys=(int(low[0]) or 10,))
     if v == "auto" and low:
         if low == ["off"]:
             return Order("auto", raw)
-        if all(re.fullmatch(r"[1-9]", p) for p in low):
-            return Order("auto", raw, keys=tuple(dict.fromkeys(int(p) for p in low)))
+        if all(re.fullmatch(r"[1-9]|10|0", p) for p in low):
+            return Order("auto", raw, keys=tuple(dict.fromkeys(int(p) or 10 for p in low)))
     if v == "speed" and low in (["fast"], ["normal"]):
         return Order("speed", raw, text=low[0])
     if v == "wake" and len(low) == 2 and low[0] == "cash" and re.fullmatch(r"\$?\d[\d,]*", low[1]):
