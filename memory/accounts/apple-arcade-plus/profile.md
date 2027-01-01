@@ -259,3 +259,5 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
 - First perk of the season: Range Enhancer. Season stars 720 to 2,920.
 - Insta Monkeys used: none (Jack allows them on the retry of a map just lost; no map was lost).
 - Later the same evening: Moon Landing Hard (22 presents), Four Circles Hard (16), Sanctuary Easy (12), all first try. Second gold chest: Alchemist 0-2-4 and 0-2-3 (featured: Alchemist again), 10 of 50 toward the next. Account level 115 (a Monkey Knowledge point for Jack). Season stars 3,720, second in the team.
+- Infernal Easy (12 presents) and Three Mines 'Round Hard (16) as the last two of the evening: nine solo wins, nine first tries, no life lost. 38 of 50 presents. Monkey Money 33,011. Rank XP 491,982 of 1,400,000 (level 115).
+- **Open for the next evening (Jack: "maybe we'll do a co-op challenge tomorrow"):** the Co-op Challenge (180 stars, opens Golden Bloons for 400), two more co-op wins (400), and 9 more abilities (400), which any game brings.
