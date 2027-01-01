@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 import shutil
@@ -174,12 +175,16 @@ def team(only: str | None) -> tuple[str, ...]:
 
 
 def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
-             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None, mode: str = "standard") -> Outcome:
+             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None, mode: str = "standard", top: int = 5, levels: bool = False) -> Outcome:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
     part = roles.load(root, role)
+    if mode == "chimps":
+        part = dataclasses.replace(part, orders=tuple(o for o in part.orders if o not in ("sell", "collect")))
+    if levels:
+        part = dataclasses.replace(part, orders=(*part.orders, "level"))
     label = difficulty if mode == "standard" else f"{difficulty} {mode}"  # what the records call it; prices go by the difficulty alone
-    system = brief.standing(memory, root, map_name, label, part, mode)
+    system = brief.standing(memory, root, map_name, label, part, mode, top)
     if hands is None:
         from .hands import EngineHands
 
@@ -199,7 +204,8 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     empty = tempfile.mkdtemp(prefix="btd6-live-")
     cli = shutil.which("claude")
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
-    board = Board(Prices(root / "semantic" / "towers.json", difficulty, root / "accounts" / brief.ACCOUNT / "prices.json"))
+    own = None if mode == "chimps" else root / "accounts" / brief.ACCOUNT / "prices.json"  # no Monkey Knowledge there
+    board = Board(Prices(root / "semantic" / "towers.json", "hard" if mode == "chimps" else difficulty, own, top))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / brief.MODES[mode][0]), log=diary, on_look=diary.picture,
                     watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part, freezing=slug(map_name) in FREEZING, signs=Signs() if part.coop else None, waits=part.coop, only=team(only))
     if saved:

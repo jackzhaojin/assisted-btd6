@@ -90,8 +90,11 @@ class EngineHands:
         r = self._through(go)
         return r, shots[-1] if shots else None
 
-    def upgrade(self, x: float, y: float, path: int, times: int) -> Result:
-        return self._through(lambda: actions.upgrade(self.eng, x, y, path, times))
+    def upgrade(self, x: float, y: float, path: int, times: int, top: int = 5) -> Result:
+        return self._through(lambda: actions.upgrade(self.eng, x, y, path, times, top))
+
+    def level(self, x: float, y: float, times: int) -> Result:
+        return self._through(lambda: actions.level(self.eng, x, y, times))
 
     def aim(self, tx: float, ty: float, x: float, y: float) -> Result:
         return self._through(lambda: actions.aim(self.eng, tx, ty, x, y))

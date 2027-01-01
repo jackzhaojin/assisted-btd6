@@ -19,7 +19,7 @@
   "medium": 1.0,
   "hard": 1.08,
   "impoppable": 1.2,
-  "chimps": 1.2,
+  "chimps": 1.08,
   "rounding": "nearest $5 (Dart 170/200/215/240; Desperado 255/300/325/360)"
  },
  "sell_rate": 0.7,

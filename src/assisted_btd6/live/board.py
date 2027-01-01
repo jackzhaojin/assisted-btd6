@@ -20,6 +20,8 @@ class Tower:
     y: float
     tiers: list[int] = field(default_factory=lambda: [0, 0, 0])
     since: int | None = None
+    level: int = 0  # of the hero, where his levels are bought
+    next_price: int = 0
 
     @property
     def code(self) -> str:
@@ -30,7 +32,8 @@ class Prices:
     """Upgrade prices from towers.json at this difficulty, less what this account's Monkey Knowledge takes off.
     Close, not exact: some discounts depend on what else is on the map, and the price in the game wins."""
 
-    def __init__(self, towers_json: Path, difficulty: str, account_json: Path | None = None):
+    def __init__(self, towers_json: Path, difficulty: str, account_json: Path | None = None, top: int = 5):
+        self.top = top
         self.k = MULTIPLIER.get(difficulty.lower(), 1.0)
         own = json.loads(account_json.read_text()) if account_json and account_json.exists() else {}
         self.off = {name: v["off"] for name, v in own.items() if name != "_meta"}
@@ -52,15 +55,15 @@ class Prices:
             want = list(t.tiers)
             want[p - 1] += 1
             u = ups.get((p, want[p - 1]))
-            if u and u.get("cost_medium") and allowed(want):
+            if u and u.get("cost_medium") and allowed(want, self.top):
                 out[p] = (u["name"], self._at(u["cost_medium"]) - self.off.get(u["name"], 0))
         return out
 
 
-def allowed(tiers: list[int]) -> bool:
-    """The crosspath rule: one path up to 5, a second up to 2, the third at 0."""
+def allowed(tiers: list[int], top: int = 5) -> bool:
+    """The crosspath rule: one path up to 5 (or to the highest tier this game allows), a second up to 2, the third at 0."""
     s = sorted(tiers, reverse=True)
-    return s[0] <= 5 and s[1] <= 2 and s[2] == 0
+    return s[0] <= top and s[1] <= 2 and s[2] == 0
 
 
 class Board:
@@ -98,5 +101,7 @@ class Board:
             if t.kind != "hero":
                 nxt = self.prices.next(t) if self.prices else {}
                 row += f" {t.code}" + "".join(f", {p}: {n} ${c:,}" for p, (n, c) in nxt.items())
+            elif t.level:
+                row += f" level {t.level}" + (f", level {t.level + 1}: ${t.next_price:,}" if t.next_price else "")
             rows.append(row)
         return "\n".join(rows)

@@ -24,7 +24,7 @@ Version context: v56.0 (4 Aug 2026) added the Skywarden tower; v57.0 (5th major 
 | Medium | $650 | 150 | x1.00 | 1-60 | baseline for all prices in these files |
 | Hard | $650 | 100 | x1.08 | 3-80 | starts at round 3; bloons somewhat faster (exact % unverified) |
 | Impoppable | $650 (inferred) | 1 | x1.20 | 6-100 | one leak of any kind = loss |
-| CHIMPS | $650 | 1 | x1.20 | 6-100 | Hard-tier mode with extra restrictions, see below |
+| CHIMPS | $650 | 1 | x1.08 (Hard prices; corrected 2027-01-01, two sites) | 6-100 | Hard-tier mode with extra restrictions, see below |
 
 - Round ranges come from CyberQuincy `rounds.js` (EASY 1-40, MEDIUM 1-60, HARD 3-80, IMPOPPABLE 6-100) and match the wiki/guide text.
 - Prices round to the nearest $5. Confirmed examples: Dart Monkey $170 / $200 / $215 / $240 and Desperado $255 / $300 / $325 / $360 (Easy / Medium / Hard / Impoppable). Monkey Knowledge discounts are not included.

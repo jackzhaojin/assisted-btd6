@@ -5,6 +5,7 @@ different spot: when something fails the agent hears why and decides what to do 
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -276,7 +277,8 @@ def select(eng: Engine, gx: float, gy: float) -> tuple[Frame, dict | None]:
     return f1, panel(f1)
 
 
-def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1) -> Result:
+def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1, top: int = 5) -> Result:
+    """`top`: the highest tier this game allows. It is read off the open panel before every press, because in CHIMPS nothing can be sold again."""
     if path not in UPGRADE_KEYS:
         return Result("failed", "Path must be 1 (top), 2 (middle) or 3 (bottom).")
     f1, p = select(eng, gx, gy)
@@ -288,7 +290,10 @@ def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1) -> Res
     bought: list[int | None] = []
     f = f1
     before = tiers(f, p["side"])
-    for i in range(times):
+    if top < 5 and before[path - 1] >= top:
+        _close_panel(eng)
+        return Result("refused", f"Refused. Path {path} of {p['name']} is at tier {before[path - 1]}, and this game allows nothing above tier {top}.", {"tiers": "-".join(map(str, before))})
+    for i in range(min(times, top - before[path - 1]) if top < 5 else times):
         price = path_price(f, p["side"], path)
         eng.key(UPGRADE_KEYS[path], planned=f.game)
         pause(0.35)
@@ -306,6 +311,47 @@ def upgrade(eng: Engine, gx: float, gy: float, path: int, times: int = 1) -> Res
     if bought:
         return Result("failed", f"Bought {len(bought)} of {times} path {path} upgrades on {p['name']} (now {ev['tiers']}); the next did not go through (cash, or path closed).", ev)
     return Result("failed", f"The path {path} upgrade on {p['name']} did not go through: not enough cash, or the path is closed. It is {ev['tiers']}.", ev)
+
+
+def next_level(frame: Frame, side: str) -> tuple[int, int | None] | None:
+    """What the open hero panel offers: (the next level, its price in the game's cash). None at level 20 or without such a panel."""
+    x0, x1 = (0, 470) if side == "left" else (880, 1232)
+    ts = [t for t in perceive.texts(frame) if x0 <= t.center[0] <= x1]
+    for t in ts:
+        m = re.search(r"LEVEL\s*(\d{1,2})\b", perceive.plain(t.text).replace("O", "0"))
+        if m and "UNL" in perceive.plain(t.text):
+            below = sorted((o for o in ts if o is not t and "$" in o.text and -20 < o.center[1] - t.center[1] < 150), key=lambda o: abs(o.center[1] - t.center[1]))
+            return int(m[1]), perceive._num(below[0].text.strip().lstrip("$ ")) if below else None
+    return None
+
+
+def level(eng: Engine, gx: float, gy: float, times: int = 1) -> Result:
+    """Buy the hero's next levels with the game's own cash. Jack does not want that in ordinary games (towers first), so only a game whose plan is
+    the hero gets this order (`--levels`; CHIMPS with nothing above tier 3, 2027-01-01). It costs no account currency."""
+    f, p = select(eng, gx, gy)
+    if p is None or not p["hero"]:
+        if p is not None:
+            _close_panel(eng)
+        return Result("failed", f"No hero panel opened at ({gx:.0f}, {gy:.0f}).")
+    bought, offer = [], next_level(f, p["side"])
+    for _ in range(times):
+        if offer is None:
+            break
+        eng.key(UPGRADE_KEYS[1], planned=f.game)
+        pause(0.35)
+        f = eng.look()
+        now = next_level(f, p["side"])
+        if now is not None and now[0] <= offer[0] or now is None and offer[0] < 20:
+            offer = now or offer
+            break
+        bought.append(offer[1])
+        offer = now
+    _close_panel(eng)
+    at = offer[0] - 1 if offer else 20 if bought else None
+    ev = {"level": at, "next": offer[1] if offer else None, "prices": bought}
+    if len(bought) == times or bought and offer is None:
+        return Result("verified", f"The hero is now level {at}.", ev)
+    return Result("failed", f"Bought {len(bought)} of {times} levels (the hero is level {at if at is not None else '?'}); the next did not go through: not enough cash, or he is at level 20.", ev)
 
 
 def aim(eng: Engine, tx: float, ty: float, gx: float, gy: float) -> Result:

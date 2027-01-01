@@ -22,3 +22,5 @@ rather than starting a new one. BTD6 game facts for the agent go in `memory/sema
 - [2026-12-31-goal-remove-obstacles.md](2026-12-31-goal-remove-obstacles.md) - season goal obstacles: every map with things to pay away, prices, places; Cornfield on Easy first
 - [2026-12-31-goal-pops-abilities-presents.md](2026-12-31-goal-pops-abilities-presents.md) - pops per win by difficulty (Hard about 260,000), presents per win in the collection event, abilities per game, a plan for solo Hard
 - [2026-12-31-goal-mixed-bag.md](2026-12-31-goal-mixed-bag.md) - season goal Mixed Bag: Scrapyard, Monkey Teams rules and timetable, Golden Bloons (by round, what guides and setup pictures agree on: an Ice 2-0-3 alone), CHIMPS without tier 4 (no known route)
+- [2027-01-01-chimps-tier3-published.md](2027-01-01-chimps-tier3-published.md) - CHIMPS with nothing above tier 3: who has won it (Captain Churchill at level 20 plus one cheap tower, on Logs), rules, Retry Last Round
+- [2027-01-01-chimps-beginner-maps.md](2027-01-01-chimps-beginner-maps.md) - which Beginner map for it: Logs in detail, a tier 3 board with Robo Monkeys from an Impoppable picture, openings, ABR

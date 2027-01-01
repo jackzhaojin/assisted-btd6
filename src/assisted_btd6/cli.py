@@ -194,7 +194,7 @@ def cmd_live(s: Settings, args) -> None:
     from .live.run import run_live
 
     out = run_live(s, map_name=args.map, difficulty=args.difficulty, model=args.model, effort=args.effort,
-                   watch_only=args.watch, resume=args.resume, stop_after=args.rounds, role=args.role, told=args.told, only=args.only, mode=args.mode)
+                   watch_only=args.watch, resume=args.resume, stop_after=args.rounds, role=args.role, told=args.told, only=args.only, mode=args.mode, top=args.top, levels=args.levels)
     print(json.dumps({"result": out.result, "round": out.round, "lives": out.lives, **out.stats}, default=str))
 
 
@@ -265,7 +265,9 @@ def main(argv: list[str] | None = None) -> None:
     lv.add_argument("--rounds", type=int, help="stop once this round is over")
     lv.add_argument("--told", help="what your partner has already said for this game; the first look has it")
     lv.add_argument("--only", help="the towers a Monkey Teams game allows beside the hero, for example \"bomb ice mortar\"; every other one is refused")
-    lv.add_argument("--mode", default="standard", choices=["standard", "abr"], help="abr: Alternate Bloons Rounds, which has its own rounds")
+    lv.add_argument("--mode", default="standard", choices=["standard", "abr", "chimps"], help="abr: Alternate Bloons Rounds, which has its own rounds; chimps: its rules, prices and no selling")
+    lv.add_argument("--levels", action="store_true", help="the hero is the plan of this game: his levels may be bought with the game's cash")
+    lv.add_argument("--top", type=int, default=5, choices=[2, 3, 4, 5], help="the highest tier allowed in this game; the engine refuses more")
     lv.add_argument("--role", default="solo", help="what the player is this time: a file in memory/procedural/roles/ (default: solo)")
     tl = sub.add_parser("tell", help="say something to the live player while it plays")
     tl.add_argument("text", nargs="+")

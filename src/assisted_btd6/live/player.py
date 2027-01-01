@@ -51,7 +51,7 @@ class Outcome:
     stats: dict[str, Any] = field(default_factory=dict)
 
 
-SPENDS = ("place", "up", "sell", "clear", "send", "share", "pour")  # what a co-op player may not do before the partner has said what they want
+SPENDS = ("place", "up", "level", "sell", "clear", "send", "share", "pour")  # what a co-op player may not do before the partner has said what they want
 
 
 class Player:
@@ -377,7 +377,7 @@ class Player:
             return
         self.stats["orders"] += 1
         t0 = self.clock()
-        if self.pouring is not None and o.verb in ("place", "peek", "up", "sell") and not self.watch_only:
+        if self.pouring is not None and o.verb in ("place", "peek", "up", "level", "sell") and not self.watch_only:
             self.hands.shut_panel()  # it covers a corner of the map
         if self.watch_only and o.verb not in ("plan", "wait", "wake", "auto"):
             r = Result("verified", "watch only, not carried out")
@@ -388,7 +388,7 @@ class Player:
         self.stats["failed"] += not r.ok
         if o.verb in ("place", "up"):
             self._unbought = "" if r.ok else o.raw
-        if o.verb in ("place", "up", "sell", "clear", "send"):
+        if o.verb in ("place", "up", "level", "sell", "clear", "send"):
             self._still = self._more = None  # our own doing moves the cash; learn it afresh
         self.log("order", {"line": o.raw, "status": r.status, "note": r.note, "took": round(self.clock() - t0, 2), "evidence": r.evidence})
         if o.verb not in ("start", "auto") or not r.ok:
@@ -550,17 +550,33 @@ class Player:
             return Result("refused", "Refused. The hero levels by itself")
         want = list(t.tiers)
         want[o.path - 1] += 1
-        if not allowed(want):
+        top = self.board.prices.top if self.board.prices else 5
+        if want[o.path - 1] > top:
+            return Result("refused", f"Refused. {t.name} is {t.code}, and this game allows nothing above tier {top}")
+        if not allowed(want, top):
             return Result("failed", f"path {o.path} is closed on {t.name} at {t.code}")
         nxt = (self.board.prices.next(t) if self.board.prices else {}).get(o.path)
         if nxt and self.cash is not None and self.cash < 0.7 * nxt[1]:
             return Result("failed", f"not enough cash: {nxt[0]} is about ${nxt[1]:,}, you have ${self.cash:,}")
-        r = self.hands.upgrade(t.x, t.y, o.path, o.n)
+        r = self.hands.upgrade(t.x, t.y, o.path, min(o.n, top - t.tiers[o.path - 1]), **({"top": top} if top < 5 else {}))
         if r.evidence.get("tiers"):
             t.tiers = [int(v) for v in r.evidence["tiers"].split("-")]
         if r.ok:
             self.moves.append({"round": self.next_round, "did": "up", "tower": t.name, "tiers": t.code})
         return Result(r.status, f"{t.name} is now {t.code}" if r.ok else r.note, r.evidence)
+
+    def _level(self, o: Order) -> Result:
+        t = self.board.get("hero")
+        if t is None:
+            return Result("failed", "there is no hero on the map yet")
+        if t.next_price and self.cash is not None and self.cash < 0.9 * t.next_price:
+            return Result("failed", f"not enough cash: level {t.level + 1} costs about ${t.next_price:,}, you have ${self.cash:,}")
+        r = self.hands.level(t.x, t.y, o.n)
+        if r.evidence.get("level"):
+            t.level, t.next_price = int(r.evidence["level"]), int(r.evidence.get("next") or 0)
+        if r.evidence.get("prices"):
+            self.moves.append({"round": self.next_round, "did": "level", "tower": "hero", "tiers": f"level {t.level}"})
+        return Result(r.status, r.note, r.evidence)
 
     def _sell(self, o: Order) -> Result:
         t = self.board.get(o.tower)

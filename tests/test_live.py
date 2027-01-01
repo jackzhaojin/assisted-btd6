@@ -214,10 +214,10 @@ class Script:
         self.busy, self.context, self.turns = False, 0, 0
 
 
-def play(world, reply, delay=0.8, **kw):
+def play(world, reply, delay=0.8, top=5, **kw):
     mind = Script(world, reply, delay)
     log = []
-    p = Player(world, mind, Board(Prices(TOWERS, "easy")), ahead={n: f"{n} reds" for n in range(1, 41)}, clock=world.clock, sleep=world.sleep,
+    p = Player(world, mind, Board(Prices(TOWERS, "easy", top=top)), ahead={n: f"{n} reds" for n in range(1, 41)}, clock=world.clock, sleep=world.sleep,
                log=lambda k, d: log.append((round(world.t, 1), k, d)), **kw)
     for _ in range(20000):
         out = p.step()
@@ -641,3 +641,74 @@ def test_alternate_bloons_rounds_have_their_own_list():
     assert normal[40] != other[40] and "2 ZOMGs" in other[80]
     told = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "hard abr", mode="abr")
     assert "ALTERNATE BLOONS ROUNDS" in told and "ALTERNATE BLOONS ROUNDS" not in brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "hard")
+
+
+def test_a_tier_cap_holds_in_the_player_and_in_the_engine(monkeypatch):
+    """CHIMPS with nothing above tier 3: one press too many cannot be sold again, so it is refused twice over."""
+    class Capped(World):
+        asked = []
+
+        def upgrade(self, x, y, path, times, top=5):
+            self.asked.append((path, times, top))
+            return self._did(f"upgrade {path}", 200, {"tiers": "0-3-0"})
+
+    says = iter([["place bomb 300 300", "up bomb1 2 x4", "up bomb1 2"]])
+    p, mind, _, log = play(Capped(rounds=2), lambda t: next(says, None) or starts_when_idle(t), top=3)
+    assert Capped.asked == [(2, 3, 3)]  # four wished for, three ordered, and the next one never reaches the game
+    assert any(d["status"] == "refused" and "nothing above tier 3" in d["note"] for _, k, d in log if k == "order")
+    assert 2 not in p.board.prices.next(p.board.get("bomb1")) and not allowed([0, 4, 0], 3) and allowed([0, 4, 0])
+
+    from assisted_btd6.engine import actions
+    pressed, closed, now = [], [], [[2, 3, 0]]
+    look = type("F", (), {"game": None})()
+    eng = type("E", (), {"key": lambda self, k, planned=None: (pressed.append(k), now.append([now[-1][0], now[-1][1] + 1, 0])), "look": lambda self: look})()
+    monkeypatch.setattr(actions, "select", lambda e, x, y: (look, {"side": "left", "name": "BOMB SHOOTER", "hero": False}))
+    monkeypatch.setattr(actions, "tiers", lambda f, side: list(now[-1]))
+    monkeypatch.setattr(actions, "path_price", lambda f, side, path: 100)
+    monkeypatch.setattr(actions, "pause", lambda s: None)
+    monkeypatch.setattr(actions, "_close_panel", lambda e: closed.append(1))
+    assert actions.upgrade(eng, 1, 1, 2, 1, top=3).status == "refused" and not pressed and closed
+    now[:] = [[2, 1, 0]]
+    done = actions.upgrade(eng, 1, 1, 2, 4, top=3)
+    assert len(pressed) == 2 and done.evidence["tiers"] == "2-3-0"
+
+
+def test_chimps_has_its_own_rules_and_prices():
+    told = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "chimps", mode="chimps", top=3)
+    assert "CHIMPS: rounds 6 to 100 with one life" in told and "HIGHEST TIER IN THIS GAME IS 3" in told and "Range Enhancer" not in told
+    assert Prices(TOWERS, "hard").base("dart") == 215
+
+
+def test_hero_levels_are_bought_only_where_the_hero_is_the_plan(monkeypatch):
+    with pytest.raises(Unclear):
+        parse("level 3", {"place", "up"})
+    assert parse("level 3").n == 3 and parse("level up 2").n == 2
+
+    from assisted_btd6.engine import actions
+    from assisted_btd6.engine.ocr import Text
+    cash, lvl, keys = [5000], [2], []
+
+    class Shot:
+        game = None
+
+    def words(f):
+        return [Text("CHURCHILL", 1.0, 100, 60, 300, 90)] + ([Text(f"UNLOCK LEVEL {lvl[0] + 1}", 1.0, 120, 400, 360, 425), Text("$1,500", 1.0, 180, 440, 280, 470)] if lvl[0] < 20 else [])
+
+    def press(self, k, planned=None):
+        keys.append(k)
+        if cash[0] >= 1500 and lvl[0] < 20:
+            cash[0], lvl[0] = cash[0] - 1500, lvl[0] + 1
+
+    eng = type("E", (), {"key": press, "look": lambda self: Shot()})()
+    monkeypatch.setattr(actions.perceive, "texts", words)
+    monkeypatch.setattr(actions, "select", lambda e, x, y: (Shot(), {"side": "left", "name": "CAPTAIN CHURCHILL", "hero": True}))
+    monkeypatch.setattr(actions, "pause", lambda s: None)
+    monkeypatch.setattr(actions, "_close_panel", lambda e: None)
+    assert actions.next_level(Shot(), "left") == (3, 1500)
+    done = actions.level(eng, 1, 1, 2)
+    assert done.ok and done.evidence == {"level": 4, "next": 1500, "prices": [1500, 1500]}
+    short = actions.level(eng, 1, 1, 4)  # cash for one more only
+    assert not short.ok and short.evidence["level"] == 5 and len(keys) == 4
+    cash[0], lvl[0] = 9000, 19
+    top = actions.level(eng, 1, 1, 3)
+    assert top.ok and top.evidence["level"] == 20 and top.evidence["next"] is None

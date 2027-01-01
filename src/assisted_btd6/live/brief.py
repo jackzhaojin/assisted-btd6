@@ -70,7 +70,12 @@ MODES = {
     "abr": ("rounds-abr.json", "ALTERNATE BLOONS ROUNDS: rounds 3 to 80 as on Hard, but every round is different from the ones you know, and harder. Trust only what the looks "
                                "say is coming. Camo comes in round 5, leads in round 10, purples in round 15, camo leads in rounds 24 and 30, a fortified MOAB in round 40, two ZOMGs in round 80. "
                                "Lessons and builds that name a round number (camo by 24, lead by 28, round 63) speak of the normal rounds."),
+    "chimps": ("rounds.json", "CHIMPS: rounds 6 to 100 with one life. One bloon through, and the game is lost. Nothing can be sold, so think before every purchase and every spot. No farms and no other "
+                              "income, no Monkey Knowledge (no free Dart or Glue, no discounts, no extra lives, abilities and Alchemists as in the plain rules), no season perks, no Powers, no Insta Monkeys, no Continue. "
+                              "You start with $650. Prices are those of Hard."),
 }
+HERO_PLAN = ("IN THIS GAME THE HERO IS THE PLAN. Put your cash into his levels with the order `level N`; the rule against levelling him with cash does not hold here. "
+             "He also earns levels by himself each round, which makes the next one cheaper, so buy when a level changes something or a hard round is near.")
 ACCOUNT = "apple-arcade-plus"  # the account the Mac plays on: its Monkey Knowledge changes some prices, and it has perks
 
 
@@ -83,7 +88,7 @@ def _map_notes(memory: Memory, map_name: str) -> str:
     return "\n".join("## " + p.strip() for p in parts[1:] if slug(p.splitlines()[0]).startswith(want))
 
 
-def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard") -> str:
+def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard", top: int = 5) -> str:
     """The system prompt: the rules and orders, then the memory this role reads (AGENTS.md rule 7: tower knowledge before play)."""
     def lessons() -> str:
         found = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS, scopes=role.lessons)
@@ -113,7 +118,9 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: R
         f"THIS GAME: {map_name}, {difficulty}, played on {date.today()}.",
         MODES[mode][1],
         f"YOUR ROLE: {role.name}, {role.about}\n{role.job}" if role.coop else role.job,
-        perks.read_text() if perks.exists() else "",
+        perks.read_text() if perks.exists() and mode != "chimps" else "",
+        f"THE HIGHEST TIER IN THIS GAME IS {top}. The engine refuses every upgrade above it; x-{top}-x means no fourth or fifth tier on any path. Builds and lessons that name higher tiers do not apply." if top < 5 else "",
+        HERO_PLAN if "level" in role.orders else "",
         *(blocks[r]() if r in blocks else memory.semantic.read(r) for r in role.reads),
     ]))
 

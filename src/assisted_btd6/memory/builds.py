@@ -56,6 +56,6 @@ def _by_round(moves: list[dict[str, Any]]) -> list[tuple[int, list[str]]]:
     rounds: dict[int, dict[str, str]] = {}
     for i, m in enumerate(moves):
         here = rounds.setdefault(int(m.get("round") or 0), {})
-        key = f"up {m['tower']}" if m["did"] == "up" else str(i)
-        here[key] = {"place": "place {tower} at ({x:.0f},{y:.0f})", "up": "{tower} to {tiers}", "sell": "sell {tower}", "clear": "remove the {tower}"}[m["did"]].format(**m)
+        key = f"{m['did']} {m['tower']}" if m["did"] in ("up", "level") else str(i)
+        here[key] = {"place": "place {tower} at ({x:.0f},{y:.0f})", "up": "{tower} to {tiers}", "level": "{tower} to {tiers}", "sell": "sell {tower}", "clear": "remove the {tower}"}[m["did"]].format(**m)
     return [(r, list(rounds[r].values())) for r in sorted(rounds)]
