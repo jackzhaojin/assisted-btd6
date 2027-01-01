@@ -1,0 +1,712 @@
+{
+ "purpose": "Alternate Bloons Rounds (Hard, rounds 3 to 80): what comes in each round. The live player reads it instead of rounds.json with --mode abr.",
+ "retrieved": "2027-01-01",
+ "sources": [
+  "https://bloons.fandom.com/wiki/Alternate_Bloons_Rounds (table read in the browser; the page was last edited 2026-08-24 and calls itself under construction)"
+ ],
+ "cash_field_meaning": "cash_earned: pops plus the end-of-round bonus; cumulative_cash counts from round 1 with the page's own start. 'notable' is our own short reading of each row.",
+ "rounds": [
+  {
+   "round": 3,
+   "contents": "15 Reds, 6 Blues, 5 Regrow Blues",
+   "rbe": 37,
+   "cash_earned": 140,
+   "cumulative_cash": 993,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 4,
+   "contents": "10 Reds, 33 Blues",
+   "rbe": 76,
+   "cash_earned": 180,
+   "cumulative_cash": 1173,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 5,
+   "contents": "12 Camo Reds, Camo Regrow Red, 15 Regrow Blues, 3 Greens",
+   "rbe": 52,
+   "cash_earned": 157,
+   "cumulative_cash": 1330,
+   "notable": "First camo: camo sight needed before this round",
+   "danger": true
+  },
+  {
+   "round": 6,
+   "contents": "10 Blues, 8 Greens, 5 Regrow Greens",
+   "rbe": 59,
+   "cash_earned": 165,
+   "cumulative_cash": 1495,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 7,
+   "contents": "15 Camo Blues, 10 Regrow Blues, 6 Greens, 2 Blacks",
+   "rbe": 90,
+   "cash_earned": 197,
+   "cumulative_cash": 1692,
+   "notable": "Camo blues and the first blacks, immune to explosions",
+   "danger": true
+  },
+  {
+   "round": 8,
+   "contents": "10 Yellows, 12 Greens, 3 Regrow Greens",
+   "rbe": 85,
+   "cash_earned": 193,
+   "cumulative_cash": 1885,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 9,
+   "contents": "30 Regrow Greens",
+   "rbe": 90,
+   "cash_earned": 199,
+   "cumulative_cash": 2084,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 10,
+   "contents": "22 Blues, 40 Greens, 2 Leads",
+   "rbe": 210,
+   "cash_earned": 320,
+   "cumulative_cash": 2404,
+   "notable": "First leads",
+   "danger": true
+  },
+  {
+   "round": 11,
+   "contents": "10 Blues, 10 Regrow Blues, 20 Greens, 3 Camo Greens",
+   "rbe": 109,
+   "cash_earned": 220,
+   "cumulative_cash": 2624,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 12,
+   "contents": "20 Blues, 6 Regrow Greens, 3 Pinks",
+   "rbe": 73,
+   "cash_earned": 185,
+   "cumulative_cash": 2809,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 13,
+   "contents": "50 Blues, 18 Yellows",
+   "rbe": 172,
+   "cash_earned": 285,
+   "cumulative_cash": 3094,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 14,
+   "contents": "49 Reds, 10 Regrow Blues, 5 Camo Regrow Greens, 4 Regrow Yellows, 3 Blacks, White",
+   "rbe": 144,
+   "cash_earned": 258,
+   "cumulative_cash": 3352,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 15,
+   "contents": "20 Blues, 15 Greens, 12 Yellows, 10 Pinks, 3 Purples",
+   "rbe": 216,
+   "cash_earned": 331,
+   "cumulative_cash": 3683,
+   "notable": "First purples: immune to magic energy, fire and plasma",
+   "danger": true
+  },
+  {
+   "round": 16,
+   "contents": "15 Greens, 20 Camo Greens, 20 Regrow Greens",
+   "rbe": 165,
+   "cash_earned": 281,
+   "cumulative_cash": 3964,
+   "notable": "20 camo greens",
+   "danger": true
+  },
+  {
+   "round": 17,
+   "contents": "12 Pinks",
+   "rbe": 60,
+   "cash_earned": 177,
+   "cumulative_cash": 4141,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 18,
+   "contents": "30 Greens, 60 Yellows",
+   "rbe": 330,
+   "cash_earned": 448,
+   "cumulative_cash": 4589,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 19,
+   "contents": "10 Blues, 5 Regrow Greens, 15 Pinks, 2 Blacks",
+   "rbe": 132,
+   "cash_earned": 251,
+   "cumulative_cash": 4840,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 20,
+   "contents": "6 Regrow Blacks",
+   "rbe": 66,
+   "cash_earned": 186,
+   "cumulative_cash": 5026,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 21,
+   "contents": "50 Reds, 4 Blues",
+   "rbe": 58,
+   "cash_earned": 179,
+   "cumulative_cash": 5205,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 22,
+   "contents": "16 Purples",
+   "rbe": 176,
+   "cash_earned": 298,
+   "cumulative_cash": 5503,
+   "notable": "Only purples",
+   "danger": true
+  },
+  {
+   "round": 23,
+   "contents": "7 Blacks, 6 Whites, 4 Leads",
+   "rbe": 235,
+   "cash_earned": 358,
+   "cumulative_cash": 5861,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 24,
+   "contents": "Camo Lead",
+   "rbe": 23,
+   "cash_earned": 147,
+   "cumulative_cash": 6008,
+   "notable": "One camo lead",
+   "danger": true
+  },
+  {
+   "round": 25,
+   "contents": "22 Regrow Pinks, 10 Regrow Purples",
+   "rbe": 220,
+   "cash_earned": 345,
+   "cumulative_cash": 6353,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 26,
+   "contents": "15 Blacks, 3 Zebras, 2 Rainbows",
+   "rbe": 328,
+   "cash_earned": 454,
+   "cumulative_cash": 6807,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 27,
+   "contents": "100 Camo Reds, 60 Camo Blues, 45 Camo Greens, 45 Camo Yellows",
+   "rbe": 535,
+   "cash_earned": 662,
+   "cumulative_cash": 7469,
+   "notable": "250 camo bloons in one crowd",
+   "danger": true
+  },
+  {
+   "round": 28,
+   "contents": "6 Regrow Leads",
+   "rbe": 138,
+   "cash_earned": 266,
+   "cumulative_cash": 7735,
+   "notable": "Regrow leads",
+   "danger": true
+  },
+  {
+   "round": 29,
+   "contents": "50 Regrow Pinks, 8 Whites",
+   "rbe": 338,
+   "cash_earned": 467,
+   "cumulative_cash": 8202,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 30,
+   "contents": "9 Camo Leads",
+   "rbe": 207,
+   "cash_earned": 337,
+   "cumulative_cash": 8539,
+   "notable": "Nine camo leads: one tower must see camo and pop lead",
+   "danger": true
+  },
+  {
+   "round": 31,
+   "contents": "8 Regrow Blacks, 8 Camo Whites, 10 Zebras, 3 Regrow Zebras",
+   "rbe": 475,
+   "cash_earned": 606,
+   "cumulative_cash": 9145,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 32,
+   "contents": "10 Purples, 5 Rainbows, 3 Ceramics",
+   "rbe": 657,
+   "cash_earned": 762,
+   "cumulative_cash": 9907,
+   "notable": "First ceramics",
+   "danger": true
+  },
+  {
+   "round": 33,
+   "contents": "20 Camo Reds, 13 Camo Blues",
+   "rbe": 46,
+   "cash_earned": 179,
+   "cumulative_cash": 10086,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 34,
+   "contents": "200 Greens, 6 Rainbows",
+   "rbe": 882,
+   "cash_earned": 1016,
+   "cumulative_cash": 11102,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 35,
+   "contents": "25 Regrow Whites, 3 Ceramics, 25 Purples, 30 Camo Blacks",
+   "rbe": 1192,
+   "cash_earned": 1300,
+   "cumulative_cash": 12402,
+   "notable": "30 camo blacks with purples and ceramics",
+   "danger": true
+  },
+  {
+   "round": 36,
+   "contents": "80 Camo Regrow Yellows, 10 Blacks, 2 Ceramics",
+   "rbe": 638,
+   "cash_earned": 756,
+   "cumulative_cash": 13158,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 37,
+   "contents": "7 Regrow Blacks, 25 Whites, 25 Regrow Whites, 18 Leads, 10 Zebras",
+   "rbe": 1271,
+   "cash_earned": 1408,
+   "cumulative_cash": 14566,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 38,
+   "contents": "42 Purples, 17 Blacks, 14 Leads, 7 Rainbows, Regrow Ceramic",
+   "rbe": 1404,
+   "cash_earned": 1533,
+   "cumulative_cash": 16099,
+   "notable": "Purples, leads and a regrow ceramic together",
+   "danger": true
+  },
+  {
+   "round": 39,
+   "contents": "10 Camo Regrow Whites, 20 Zebras, 15 Rainbows, 2 Camo Rainbows",
+   "rbe": 1369,
+   "cash_earned": 1508,
+   "cumulative_cash": 17607,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 40,
+   "contents": "Fortified MOAB",
+   "rbe": 856,
+   "cash_earned": 521,
+   "cumulative_cash": 18128,
+   "notable": "The first MOAB is already fortified",
+   "danger": true
+  },
+  {
+   "round": 41,
+   "contents": "60 Blacks, 70 Zebras",
+   "rbe": 2270,
+   "cash_earned": 2411,
+   "cumulative_cash": 20539,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 42,
+   "contents": "11 Camo Regrow Rainbows",
+   "rbe": 517,
+   "cash_earned": 659,
+   "cumulative_cash": 21198,
+   "notable": "Camo regrow rainbows",
+   "danger": true
+  },
+  {
+   "round": 43,
+   "contents": "10 Rainbows, 2 MOABs",
+   "rbe": 1702,
+   "cash_earned": 1375,
+   "cumulative_cash": 22573,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 44,
+   "contents": "10 Fortified Leads, 40 Zebras",
+   "rbe": 1180,
+   "cash_earned": 1294,
+   "cumulative_cash": 23867,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 45,
+   "contents": "120 Pinks, 10 Camo Purples, 4 Fortified Leads, 10 Ceramics",
+   "rbe": 1854,
+   "cash_earned": 1897,
+   "cumulative_cash": 25764,
+   "notable": "Ten ceramics behind pinks, camo purples",
+   "danger": true
+  },
+  {
+   "round": 46,
+   "contents": "8 Fortified Ceramics",
+   "rbe": 912,
+   "cash_earned": 906,
+   "cumulative_cash": 26670,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 47,
+   "contents": "70 Camo Regrow Pinks, 3 MOABs",
+   "rbe": 2198,
+   "cash_earned": 1640,
+   "cumulative_cash": 28310,
+   "notable": "Three MOABs",
+   "danger": true
+  },
+  {
+   "round": 48,
+   "contents": "30 Camo Regrow Purples, 80 Regrow Blacks, 15 Regrow Fortified Leads, 3 Fortified Ceramics",
+   "rbe": 1942,
+   "cash_earned": 1988,
+   "cumulative_cash": 30298,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 49,
+   "contents": "300 Regrow Yellows, 10 Camo Zebras, 10 Camo Rainbows, 10 Regrow Rainbows, 14 Regrow Ceramics",
+   "rbe": 3826,
+   "cash_earned": 3849,
+   "cumulative_cash": 34147,
+   "notable": "300 regrow yellows with ceramics",
+   "danger": true
+  },
+  {
+   "round": 50,
+   "contents": "8 Regrow Fortified Leads, 4 MOABs, 2 Fortified MOABs",
+   "rbe": 4384,
+   "cash_earned": 2620,
+   "cumulative_cash": 36767,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 51,
+   "contents": "10 Zebras, 28 Camo Fortified Ceramics",
+   "rbe": 3422,
+   "cash_earned": 1520,
+   "cumulative_cash": 38287,
+   "notable": "28 camo fortified ceramics",
+   "danger": true
+  },
+  {
+   "round": 52,
+   "contents": "35 Rainbows, 5 Regrow Ceramics, 5 Fortified Ceramics, MOAB, Fortified MOAB",
+   "rbe": 4207,
+   "cash_earned": 1754,
+   "cumulative_cash": 40042,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 53,
+   "contents": "120 Camo Pinks, 3 Fortified MOABs",
+   "rbe": 3168,
+   "cash_earned": 948,
+   "cumulative_cash": 40990,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 54,
+   "contents": "35 Regrow Blacks, MOAB, BFB",
+   "rbe": 4165,
+   "cash_earned": 1222,
+   "cumulative_cash": 42212,
+   "notable": "First BFB",
+   "danger": true
+  },
+  {
+   "round": 55,
+   "contents": "20 Ceramics, 25 Camo Ceramics, Fortified MOAB",
+   "rbe": 5536,
+   "cash_earned": 2405,
+   "cumulative_cash": 44618,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 56,
+   "contents": "40 Camo Regrow Purples, 5 MOABs",
+   "rbe": 3520,
+   "cash_earned": 1250,
+   "cumulative_cash": 45868,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 57,
+   "contents": "25 Ceramics, 2 Fortified MOABs, BFB",
+   "rbe": 7476,
+   "cash_earned": 2409,
+   "cumulative_cash": 48278,
+   "notable": "Ceramics, fortified MOABs and a BFB",
+   "danger": true
+  },
+  {
+   "round": 58,
+   "contents": "15 Ceramics, 10 Regrow Fortified Ceramics, 10 MOABs",
+   "rbe": 8860,
+   "cash_earned": 3171,
+   "cumulative_cash": 51449,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 59,
+   "contents": "50 Camo Regrow Leads, 20 Camo Fortified Ceramics, 25 Rainbows",
+   "rbe": 4605,
+   "cash_earned": 2192,
+   "cumulative_cash": 53641,
+   "notable": "50 camo regrow leads and 20 camo fortified ceramics",
+   "danger": true
+  },
+  {
+   "round": 60,
+   "contents": "Fortified BFB",
+   "rbe": 4824,
+   "cash_earned": 842,
+   "cumulative_cash": 54484,
+   "notable": "Fortified BFB",
+   "danger": true
+  },
+  {
+   "round": 61,
+   "contents": "50 Regrow Zebras, 15 Fortified Leads, 15 MOABs",
+   "rbe": 10780,
+   "cash_earned": 1474,
+   "cumulative_cash": 55958,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 62,
+   "contents": "250 Purples, 15 Camo Regrow Fortified Leads, 5 Fortified MOABs, 2 BFBs",
+   "rbe": 13748,
+   "cash_earned": 1642,
+   "cumulative_cash": 57600,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 63,
+   "contents": "40 Ceramics, 30 Fortified Ceramics, 40 Camo Ceramics, 5 MOABs",
+   "rbe": 14820,
+   "cash_earned": 2503,
+   "cumulative_cash": 60104,
+   "notable": "110 ceramics, a third of them camo, and five MOABs",
+   "danger": true
+  },
+  {
+   "round": 64,
+   "contents": "6 Fortified MOABs, 2 BFBs",
+   "rbe": 11464,
+   "cash_earned": 1100,
+   "cumulative_cash": 61204,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 65,
+   "contents": "70 Rainbows, 50 Fortified Ceramics, 3 Fortified MOABs, 3 BFBs",
+   "rbe": 21050,
+   "cash_earned": 2784,
+   "cumulative_cash": 63988,
+   "notable": "Fortified ceramics with three BFBs",
+   "danger": true
+  },
+  {
+   "round": 66,
+   "contents": "6 MOABs, 3 BFBs",
+   "rbe": 13188,
+   "cash_earned": 1405,
+   "cumulative_cash": 65394,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 67,
+   "contents": "20 Camo Regrow Fortified Ceramics, 6 MOABs, 4 Fortified MOABs",
+   "rbe": 9400,
+   "cash_earned": 1175,
+   "cumulative_cash": 66569,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 68,
+   "contents": "4 MOABs, Fortified BFB",
+   "rbe": 7288,
+   "cash_earned": 643,
+   "cumulative_cash": 67213,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 69,
+   "contents": "40 Camo Regrow Blacks, 40 Camo Regrow Purples, 50 Camo Ceramics",
+   "rbe": 6080,
+   "cash_earned": 1159,
+   "cumulative_cash": 68372,
+   "notable": "50 camo ceramics with camo regrow purples",
+   "danger": true
+  },
+  {
+   "round": 70,
+   "contents": "200 Rainbows, 6 Fortified MOABs",
+   "rbe": 14536,
+   "cash_earned": 2371,
+   "cumulative_cash": 70744,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 71,
+   "contents": "30 Regrow Fortified Ceramics, 10 Fortified MOABs",
+   "rbe": 11980,
+   "cash_earned": 1366,
+   "cumulative_cash": 72110,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 72,
+   "contents": "38 Fortified Ceramics, BFB, Fortified BFB",
+   "rbe": 12320,
+   "cash_earned": 1366,
+   "cumulative_cash": 73476,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 73,
+   "contents": "8 Fortified MOABs, 2 Fortified BFBs",
+   "rbe": 16496,
+   "cash_earned": 1254,
+   "cumulative_cash": 74730,
+   "notable": "Two fortified BFBs",
+   "danger": true
+  },
+  {
+   "round": 74,
+   "contents": "100 Regrow Blacks, 25 Camo Regrow Fortified Ceramics, Fortified BFB",
+   "rbe": 8774,
+   "cash_earned": 1034,
+   "cumulative_cash": 75765,
+   "notable": "",
+   "danger": false
+  },
+  {
+   "round": 75,
+   "contents": "50 Leads, 14 Fortified Leads, 4 Fortified MOABs, 6 BFBs, 2 Fortified BFBs",
+   "rbe": 33570,
+   "cash_earned": 3074,
+   "cumulative_cash": 78839,
+   "notable": "Eight BFBs with fortified leads",
+   "danger": true
+  },
+  {
+   "round": 76,
+   "contents": "10 BFBs",
+   "rbe": 31640,
+   "cash_earned": 3085,
+   "cumulative_cash": 81925,
+   "notable": "Ten BFBs",
+   "danger": true
+  },
+  {
+   "round": 77,
+   "contents": "11 Fortified MOABs, 5 Fortified BFBs",
+   "rbe": 33536,
+   "cash_earned": 2398,
+   "cumulative_cash": 84323,
+   "notable": "Five fortified BFBs",
+   "danger": true
+  },
+  {
+   "round": 78,
+   "contents": "80 Purples, 150 Zebras, 60 Fortified Ceramics, 72 Camo Ceramics, Fortified BFB",
+   "rbe": 23482,
+   "cash_earned": 3714,
+   "cumulative_cash": 88038,
+   "notable": "132 ceramics, 72 of them camo",
+   "danger": true
+  },
+  {
+   "round": 79,
+   "contents": "500 Camo Rainbows, 4 Fortified BFBs, ZOMG",
+   "rbe": 59452,
+   "cash_earned": 7176,
+   "cumulative_cash": 95214,
+   "notable": "500 camo rainbows, four fortified BFBs and a ZOMG",
+   "danger": true
+  },
+  {
+   "round": 80,
+   "contents": "2 ZOMGs",
+   "rbe": 33312,
+   "cash_earned": 2476,
+   "cumulative_cash": 97690,
+   "notable": "Two ZOMGs",
+   "danger": true
+  }
+ ]
+}

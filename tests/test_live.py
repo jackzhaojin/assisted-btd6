@@ -633,3 +633,11 @@ def test_words_for_this_game_reach_the_first_look_and_old_ones_do_not(tmp_path, 
     run.run_live(config.load(), map_name="Test Map", difficulty="easy", model="m", effort="low", hands=w, mind=mind,
                  memory_root=tmp_path / "memory", show=False, told="No hero, all the gold to me.")
     assert "No hero, all the gold to me." in mind.asked[0][1] and not any("last game" in text for _, text, _ in mind.asked)
+
+
+def test_alternate_bloons_rounds_have_their_own_list():
+    normal, other = (brief.threats(ROOT / "memory/semantic" / brief.MODES[m][0]) for m in ("standard", "abr"))
+    assert set(range(3, 81)) <= set(other) and "Camo Reds" in other[5] and "[First camo" in other[5] and "Fortified MOAB" in other[40]
+    assert normal[40] != other[40] and "2 ZOMGs" in other[80]
+    told = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "hard abr", mode="abr")
+    assert "ALTERNATE BLOONS ROUNDS" in told and "ALTERNATE BLOONS ROUNDS" not in brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "hard")

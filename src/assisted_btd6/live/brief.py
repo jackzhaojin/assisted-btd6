@@ -64,6 +64,13 @@ def threats(rounds_json: Path) -> dict[int, str]:
     return out
 
 
+# mode -> the file with its rounds, and what the player is told about it
+MODES = {
+    "standard": ("rounds.json", ""),
+    "abr": ("rounds-abr.json", "ALTERNATE BLOONS ROUNDS: rounds 3 to 80 as on Hard, but every round is different from the ones you know, and harder. Trust only what the looks "
+                               "say is coming. Camo comes in round 5, leads in round 10, purples in round 15, camo leads in rounds 24 and 30, a fortified MOAB in round 40, two ZOMGs in round 80. "
+                               "Lessons and builds that name a round number (camo by 24, lead by 28, round 63) speak of the normal rounds."),
+}
 ACCOUNT = "apple-arcade-plus"  # the account the Mac plays on: its Monkey Knowledge changes some prices, and it has perks
 
 
@@ -76,7 +83,7 @@ def _map_notes(memory: Memory, map_name: str) -> str:
     return "\n".join("## " + p.strip() for p in parts[1:] if slug(p.splitlines()[0]).startswith(want))
 
 
-def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO) -> str:
+def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard") -> str:
     """The system prompt: the rules and orders, then the memory this role reads (AGENTS.md rule 7: tower knowledge before play)."""
     def lessons() -> str:
         found = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS, scopes=role.lessons)
@@ -104,6 +111,7 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: R
     return "\n\n".join(filter(None, [
         RULES.format(grammar=grammar(role.orders)),
         f"THIS GAME: {map_name}, {difficulty}, played on {date.today()}.",
+        MODES[mode][1],
         f"YOUR ROLE: {role.name}, {role.about}\n{role.job}" if role.coop else role.job,
         perks.read_text() if perks.exists() else "",
         *(blocks[r]() if r in blocks else memory.semantic.read(r) for r in role.reads),

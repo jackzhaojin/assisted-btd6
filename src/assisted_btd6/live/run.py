@@ -174,11 +174,12 @@ def team(only: str | None) -> tuple[str, ...]:
 
 
 def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
-             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None) -> Outcome:
+             stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None, mode: str = "standard") -> Outcome:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
     part = roles.load(root, role)
-    system = brief.standing(memory, root, map_name, difficulty, part)
+    label = difficulty if mode == "standard" else f"{difficulty} {mode}"  # what the records call it; prices go by the difficulty alone
+    system = brief.standing(memory, root, map_name, label, part, mode)
     if hands is None:
         from .hands import EngineHands
 
@@ -189,7 +190,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         raise SystemExit(f"No game is on screen (it shows '{first_sight.screen}'). Start one, then run this again.")
     saved = json.loads(STATE.read_text()) if resume and STATE.exists() else None
     same = saved and saved.get("episode") and (memory.episodic.dir / saved["episode"] / "game.json").exists()
-    episode = None if watch_only else Episode(memory.episodic.dir / saved["episode"]) if same else Episode.start(memory.episodic.dir, map_name, difficulty, f"live co-op {part.name}" if part.coop else "live")
+    episode = None if watch_only else Episode(memory.episodic.dir / saved["episode"]) if same else Episode.start(memory.episodic.dir, map_name, label, f"live co-op {part.name}" if part.coop else "live")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
     (diary.dir / "system.md").write_text(system)
@@ -199,7 +200,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     cli = shutil.which("claude")
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
     board = Board(Prices(root / "semantic" / "towers.json", difficulty, root / "accounts" / brief.ACCOUNT / "prices.json"))
-    player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / "rounds.json"), log=diary, on_look=diary.picture,
+    player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / brief.MODES[mode][0]), log=diary, on_look=diary.picture,
                     watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part, freezing=slug(map_name) in FREEZING, signs=Signs() if part.coop else None, waits=part.coop, only=team(only))
     if saved:
         player.restore(json.dumps(saved))
@@ -219,7 +220,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     diary.after = keep
     if not resume:
         keep()  # else a restart before the first order picks up the game before this one (2026-12-29)
-    diary("start", {"map": map_name, "difficulty": difficulty, "model": model, "effort": effort, "role": part.name, "watch": watch_only, "resume": resume})
+    diary("start", {"map": map_name, "difficulty": difficulty, "mode": mode, "model": model, "effort": effort, "role": part.name, "watch": watch_only, "resume": resume})
     # A plain `kill` ends it as cleanly as Ctrl-C. (Ctrl-C itself never reaches a job started with `&`.)
     if threading.current_thread() is threading.main_thread():
         signal.signal(signal.SIGTERM, lambda *_: signal.raise_signal(signal.SIGINT))
@@ -235,7 +236,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         if episode is not None:
             episode.finish(out.result, out.round)  # the result is kept whatever happens to the review
             if out.result in ("victory", "defeat"):
-                _keepsakes(memory, episode, out, player, map_name, difficulty, s.game.version or None)
+                _keepsakes(memory, episode, out, player, map_name, label, s.game.version or None)
                 try:
                     story = _review(mind, out, player, memory, episode, map_name, s.game.version or None)
                     episode.finish(out.result, out.round, story or None)
