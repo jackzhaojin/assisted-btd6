@@ -155,6 +155,7 @@ Impoppable price for one use a minute (lower is better).
 | Ice 0-4-0 | $8,400 | $10,080 | 30 s | $5,040 |
 | Boomerang 0-4-0 | $6,190 | $7,430 | 45 s | $5,570 |
 
+- **Jack, 2027-01-01: a condition makes an ability slow to collect.** Tack, Ice, Boomerang and Glue fire whenever the key is pressed; the MOAB Assassin and Monkey Pirates need a blimp, so their row in this table holds only while blimps are on the road.
 - All others cost more per use; the Sniper (90 s) and the Super Monkey are the worst.
 - The Desperado is the one tower with an ability at tier 3 (Take Aim), but it costs as much as a Tack, is slower, and each use needs a click on the tower to be helped, which `auto` does not do.
 - Copies of one monkey share a key, and `auto` presses a key once every 2.5 real seconds, 7.5 s of game time at x3. So about three Tacks or four Bombs fill a key; then build another kind.

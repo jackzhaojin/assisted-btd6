@@ -25,3 +25,5 @@ rather than starting a new one. BTD6 game facts for the agent go in `memory/sema
 - [2027-01-01-chimps-tier3-published.md](2027-01-01-chimps-tier3-published.md) - CHIMPS with nothing above tier 3: who has won it (Captain Churchill at level 20 plus one cheap tower, on Logs), rules, Retry Last Round
 - [2027-01-01-chimps-beginner-maps.md](2027-01-01-chimps-beginner-maps.md) - which Beginner map for it: Logs in detail, a tier 3 board with Robo Monkeys from an Impoppable picture, openings, ABR
 - [2027-01-01-chimps-tier3-math.md](2027-01-01-chimps-tier3-math.md) - the same goal in numbers: cash per round, what the hard rounds demand, damage per dollar at tier 3, the price of Churchill's levels, two full plans with margins
+- [2027-01-01-solo-farming.md](2027-01-01-solo-farming.md) - farming alone on Hard and Impoppable: cash per round without farms, what a farm adds by the round it is bought in, bananas and the mouse, boats, Banks; distilled in `memory/semantic/farming.md`
+- [2027-01-01-luminous-cove.md](2027-01-01-luminous-cove.md) - Luminous Cove: the two routes by odd and even rounds, water, what won there, abilities and income that float

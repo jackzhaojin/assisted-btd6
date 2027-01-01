@@ -205,6 +205,8 @@ Primary Only quick coverage (who can do what inside this category) [trust: high,
 - **v57.0**: frag pierce scaling cut back (frags get a pierce penalty, ability frags 16 -> 8; Really Big Bombs + frags pierce slightly up); Bomb Blitz passive limited to once per round; missiles now launch from a lower point on every crosspath, which NK warns "will cause some differences to how they travel and what they hit" [trust: high].
 - Context: Cluster Bombs has cost $700 since v47.0 (was $800).
 
+**Jack, 2027-01-01:** the MOAB line is super strong, most of all near a Village with the top path (tier 2 to 5: Jungle Drums, Primary Training, Mentoring, Expertise). Right at the entrance blimps die as they spawn: the safest place, but the ability then hardly ever finds a target. Building at the beginning of the track is right most of the time, because rounds end sooner; only when the ability itself is wanted often, build it a little further along the road.
+
 **Agent notes**: land, medium footprint (r7). Put it at a bend or crossing where bloons bunch; always next to a non-explosive tower. The Assassin/Eliminator ability is an activated ability (number key): with Strong targeting it hits the strongest blimp, First for the blimp closest to the exit, Close plus timing for one specific blimp [v54.1]. Check targeting with Tab before relying on the ability. XP to unlock: MOAB Mauler 2,700, MOAB Assassin 10,000, Eliminator 35,000, Recursive Cluster 10,000 [trust: high]; account Bomb XP 103,501.
 
 ## Tack Shooter (Primary, $260, key R, range 23, land)

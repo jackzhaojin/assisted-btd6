@@ -84,9 +84,9 @@ def test_the_mouse_rests_on_farms_that_drop_bananas_only():
     p, mind, _, _ = play(w := Together(rounds=2, cash=5000), lambda t: next(says, ["wait"]), role=HELPER)
     assert any("no tower called farm9" in text for _, text, _ in mind.asked)
     assert w.rested and all(abs(x - 600) <= 50 and abs(y - 400) <= 50 for _, x, y in w.rested)
-    assert len({(x, y) for _, x, y in w.rested}) == 4  # it keeps moving, as a person would
+    assert len({(x, y) for _, x, y in w.rested}) == 2  # it keeps moving, as a person would; two stops, so that several farms all get their turn
     gaps = [b[0] - a[0] for a, b in zip(w.rested, w.rested[1:])]
-    assert min(gaps) >= 1.9
+    assert min(gaps) >= 0.9
     p.board.get("farm1").tiers = [2, 0, 3]
     assert "drops no bananas" in p._collect(parse("collect farm1")).note and p.farms == ()
 
@@ -203,3 +203,15 @@ def test_cash_never_goes_to_a_guessed_partner(monkeypatch):
 def test_share_is_read(line, want):
     o = parse(line)
     assert (o.n, o.keep) == want
+
+
+def test_a_farm_says_what_it_pays_and_what_it_sells_for():
+    """Jack, 2027-01-01: marketplaces and the sell back value. The player saw only the next price of a farm."""
+    from assisted_btd6.live.board import Board, Prices, income
+    assert [income("farm", t)[0] for t in ([0, 0, 0], [2, 0, 0], [0, 0, 3], [2, 0, 3], [4, 2, 0], [2, 0, 4])] == [80, 160, 320, 400, 1875, 1400]
+    assert income("farm", [2, 0, 0])[1] == "if collected" and income("farm", [2, 0, 3])[1] == "by itself" and income("dart", [0, 2, 4]) == (0, "")
+    b = Board(Prices(Path(__file__).parent.parent / "memory" / "semantic" / "towers.json", "hard"))
+    b.add("farm", 100, 700).tiers = [2, 0, 3]
+    b.add("dart", 300, 300)
+    farm, dart = b.text().splitlines()
+    assert "[pays $400 a round by itself; sells for about $4,9" in farm and "pays" not in dart

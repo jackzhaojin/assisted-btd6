@@ -44,6 +44,16 @@ class Prices:
     def _at(self, medium: float) -> int:
         return int(medium * self.k / 5 + 0.5 + 1e-9) * 5  # halves go up, as in the game: $250 is $215 on Easy
 
+    def paid(self, t: Tower) -> int:
+        """What the tower has cost so far, by the list."""
+        ups = {(u["path"], u["tier"]): u for u in self.rows.get(t.kind, {}).get("key_upgrades", [])}
+        have = [ups.get((p + 1, n)) for p in range(3) for n in range(1, t.tiers[p] + 1)]
+        return (self.base(t.kind) or 0) + sum(self._at(u["cost_medium"]) - self.off.get(u["name"], 0) for u in have if u and u.get("cost_medium"))
+
+    def sells(self, t: Tower) -> int:
+        """70% of that, and 80% for a farm with Banana Salvage (x-x-2 and up)."""
+        return round(self.paid(t) * (0.8 if t.kind == "farm" and t.tiers[2] >= 2 else 0.7))
+
     def base(self, kind: str) -> int | None:
         c = self.rows.get(kind, {}).get("base_cost_medium")
         return self._at(c) if c else None
@@ -59,6 +69,23 @@ class Prices:
             if u and u.get("cost_medium") and allowed(want, self.top):
                 out[p] = (u["name"], self._at(u["cost_medium"]) - self.off.get(u["name"], 0))
         return out
+
+
+def income(kind: str, tiers: list[int]) -> tuple[int, str]:
+    """What an income tower pays in a round, and how. Numbers: towers-support.md (Banana Farm) and combos-and-theory.md (Merchantman)."""
+    a, b, c = tiers
+    if kind == "buccaneer" and c >= 3:
+        return 220 if c == 3 else 520 if c == 4 else 820, "by itself"  # $20 of it from Trade Agreements, which this account has
+    if kind != "farm":
+        return 0, ""
+    more = 1.25 if b >= 2 else 1
+    if a >= 4:
+        return round(5 * (300 if a == 4 else 1200) * more), "if collected"
+    if c >= 3:
+        return round((16 + 2 * min(a, 2)) * (20 if c == 3 else 70) * more) + (4000 if c == 5 else 0), "by itself"
+    if b >= 3:
+        return (225, 275, 325)[min(a, 2)], "into its bank" + (", which empties itself when full" if c >= 2 else "")
+    return round((4, 6, 8, 16)[a] * 20 * more), "if collected"
 
 
 def allowed(tiers: list[int], top: int = 5) -> bool:
@@ -102,6 +129,9 @@ class Board:
             if t.kind != "hero":
                 nxt = self.prices.next(t) if self.prices else {}
                 row += f" {t.code}" + "".join(f", {p}: {n} ${c:,}" for p, (n, c) in nxt.items())
+                pays, how = income(t.kind, t.tiers)
+                if pays:
+                    row += f" [pays ${pays:,} a round {how}" + (f"; sells for about ${self.prices.sells(t):,}]" if self.prices else "]")
             elif t.level:
                 row += f" level {t.level}" + (f", level {t.level + 1}: ${t.next_price:,}" if t.next_price else "")
             rows.append(row)

@@ -339,6 +339,16 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 - **The knot around (470,470) is where nearly everything passes two to four times**: crossings at (350,390), (440,445), (490,365), (545,515), (425,550). Short-range towers, a Mortar's target and a buffing Alchemist or Village belong there. The late road by the big pool at the bottom right is for a net (Spike Factory).
 - Water: the triangle at the top (650,260) beside three legs, and the big pool at the bottom right (1000,780).
 
+## Lotus Island (beginner)
+Pixels on the 1440x900 picture, read off our own clean picture on 2027-01-01 (Hard, round 3); the co-op win on Medium of 2026-12-31 had everything at the top right.
+- **The road is the bright ring of shallow water around the whole island, one lane, clockwise from the lower right:** in at the right edge (1230,560), down the coast (1130,580), (1065,700), round the spit (985,765), up into the small bay (925,605), down and round the
+  long spit (830,700), (720,780), (600,760), up into the big south bay (690,590), (570,475), (450,560), round the south-west corner (400,715), (260,690), up the west coast (160,540), (130,420), (200,260), over the top (350,165), (600,125), into the north bay
+  (790,270), (850,190), round the north-east spit (890,115), (990,150), down (1040,270) and out at the right (1200,365). It is long.
+- **Entrance and exit lie side by side on the right**: the coast there, x 950 to 1130, sees the beginning and the end of the road. The small bay (925,605) is passed early, on both sides of whatever stands at its tip.
+- The three bays are where the road bends round: small bay (925,605), big south bay (570,475), north bay (790,270). Deep water inside and outside the ring takes boats, Subs and Mermonkeys (worked: (597,152), (778,273), (840,231), (985,265), (1109,446); refused: (1165,500)).
+- **The whole inside of the island is free land, far more than attackers need: room for farms** side by side on the grass in the west and around the temple, for example about (400,330) and (420,230) (not tried). The temple, the big stones, the lotus plants and the boat probably take nothing.
+- Nothing high stands on the coast, so sight is good; the temple may block some.
+
 ## Moon Landing (intermediate)
 
 - Bonus map of the collection event on 2026-12-31 (8, 12, 22 presents). **Won on Hard first try without losing a life** ([build](../procedural/builds/moon-landing-hard-2026-12-31.md)). One lane, said to be the second longest of the intermediate maps; no water.

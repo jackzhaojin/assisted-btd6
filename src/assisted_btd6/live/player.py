@@ -30,8 +30,8 @@ class Pace:
     busy: float = 4.0  # seconds between looks in a round when there is cash to use
     calm: float = 9.0  # and when there is not
     spare_cash: int = 200  # less than this buys nothing worth a question
-    auto: float = 2.5  # seconds between presses of the abilities on auto. At 6 five MOAB Assassins on one key made 85 abilities in a Hard game (2026-12-31)
-    collect: float = 2.0  # seconds between two moves of the mouse over farms; bananas rot after about 15
+    auto: float = 1.25  # seconds between presses of the abilities on auto; copies of a monkey share a key, one press fires one. At 6 s five Bombs made 85 abilities in a Hard game, at 2.5 s 272 (2026-12-31); 1.25 s serves about five Tacks 0-4-0 on one key at fast forward
+    collect: float = 1.0  # seconds between two moves of the mouse over farms; bananas rot after about 15, at fast forward probably after 5
     partner: float = 12.0  # seconds between questions while a partner takes their time before a round
     pour: float = 1.5  # seconds between two bursts on the send button
     payday: float = 8.0  # after a round ends or starts, cash may still be that round's income
@@ -450,10 +450,13 @@ class Player:
         return Result("verified", note + (f"; {', '.join(paid)} drops no bananas (Marketplace or Bank)" if paid else ""))
 
     def _tend(self) -> None:
-        """One small move of the mouse over the farms, the way a person collects."""
+        """One small move of the mouse over the farms, the way a person collects. Bananas fly in from about 200 px, so one stop
+        per farm is enough; with four stops each the other farms' bananas would rot meanwhile."""
         if not (self.farms or self.litter) or self.watch_only or self.clock() - self._farm_at < self.pace.collect:
             return
-        spots = [(t.x + dx, t.y + dy) for t in map(self.board.get, self.farms) if t for dx, dy in ((-45, -10), (0, -40), (45, -10), (0, 30))]
+        farms = [t for t in map(self.board.get, self.farms) if t]
+        side = 18 if self._farm_step // max(1, len(farms)) % 2 else -18  # never quite the same place, or a single farm's mouse would stand still
+        spots = [(t.x + side, t.y) for t in farms]
         # Trees that burst throw their bananas wider than a farm does.
         spots += [(x + dx, y + dy) for x, y in self.litter for dx, dy in ((-60, 0), (0, -45), (60, 0), (0, 45), (0, 0))]
         if spots:
