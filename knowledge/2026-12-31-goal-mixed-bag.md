@@ -5,6 +5,8 @@ Written for solo play, game version 58.2. Research only: nothing here was played
 Marks: **[own]** seen in our own games or screens, **[snippet]** a search engine's summary of a page that refuses automated reading (that was respected),
 **[read]** page read directly, **[notes]** already in `memory/semantic/` with its own sources, **[guess]** reasoned, no source.
 
+**Outcome: the whole chain was done by 2027-01-01, 03:02.** CHIMPS with nothing above tier 3 was won on Logs in the second game; how, in section 13 of [2027-01-01-chimps-tier3-math.md](2027-01-01-chimps-tier3-math.md).
+
 ## Answer in short
 
 1. The line is a chain, and work done on a locked step does not count [own]: obstacles (40 stars), Monkey Teams (80), Co-op Challenge with the partner (180), Golden Bloons (400), CHIMPS with

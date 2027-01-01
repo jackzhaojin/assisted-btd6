@@ -344,7 +344,7 @@ The Knights bring their own camo sight and do not need the radar circle.
 
 - **Held 6 to 97 without a leak, lost 98**: 30 Boomerangs 0-3-2, five Bombs 2-3-0, one Glue 0-2-3, four Spike Factories, five Villages, Churchill. What got out was one damaged ceramic (the card says -65, the health of a single super ceramic).
 - **Retry Last Round is real and free.** No price on the button or in its popup, Monkey Money the same before and after ($33,866). It loads the start of the lost round, with the cash and the board of that moment, as often as you like.
-  Three more goes at 98 from $1,831: MOAB Glue saved for in the round was ready after 53 of about 75 seconds (too late), two Subs 2-3-0 in the pond were ready after about 60. Lost at about the same second each time. So a board that is short cannot be saved by what the round itself pays.
+  Two more goes at 98 from $1,831: MOAB Glue saved for in the round was ready after 53 of about 75 seconds (too late), two Subs 2-3-0 in the pond were ready after about 60. Lost at about the same second each time. So a board that is short cannot be saved by what the round itself pays.
 - **The money was the mistake, not the idea.** All 30 Boomerangs cost the full $2,585 (one got a small discount), because no Village 0-0-2 stood there before they were bought. 15% off would have saved about $11,600 on the Boomerangs alone.
 - Same model, towers at 15% off, three radar Villages:
 
@@ -373,6 +373,18 @@ The Knights bring their own camo sight and do not need the radar circle.
 - **What has really won is the other way** (see the published note): all cash into Captain Churchill, level 20 before round 97 or 98, one or two cheap towers, abilities pressed by hand, and Retry Last Round when a press was late. Our model calls that a loss too, so it is no judge of him.
   In our sandbox (Monkey Knowledge and range perk on) level 20 alone held 95 twice, level 16 did not. Rounds 98, 99 and 100 with level 20 were not tested.
 - Plan for a third try: test level 20 in 98, 99 and 100 in the sandbox first. If he holds, a starter of about $900, Churchill at about round 16, a camo Dart by 22, then every dollar into his levels: 6 by 30, 10 by 53, 13 by 72, 16 by 84, 20 by 97.
+
+## 13. Won: an Ice Monkey, a cheap hero level, and the money spent in time
+
+- Same game as section 12, round 98 repeated (free), board of try 2. Changed: **Ice Monkey** at (824,591) between rows 2 and 3, 0-1-0 at the start, 0-3-0 after about 40 s, 0-3-2 after 50 s; **Churchill level 15 for $773** (extra damage to Fortified, and the round is 30 fortified BFBs); Boomerang 22 finished; `speed normal` and only upgrades until late.
+  Round 98 held, 99 and 100 held at the first go. The goal page showed "Completed", +800 stars and +80 trophies.
+- **Several things changed at once, so none is proven alone.** What speaks for the Ice: 98 was lost four times in the two games, the three defeat cards that were read all show one single super ceramic, and nothing on the board ever stopped one.
+- Why Ice 0-3-2 [sheet, v53.1]: freezes up to 45 bloons every 1.8 s for 2.2 s, ceramics too (without the third tier only 1.1 s for ceramics), reach 27; the wind slows all but blimps, whites and leads to 60% within 32. A frozen ceramic stays frozen until it is popped. $4,320 at CHIMPS prices, 15% less beside a discount Village.
+  Boomerangs with Red Hot Rangs, Robos, Bombs and white-hot spikes pop frozen bloons; plain sharp shots do not.
+- Where the idea came from: a forum post of 2021 that names weak Ice towers (0-2-2) against super ceramics ([Steam](https://steamcommunity.com/app/960090/discussions/0/4677521348364191435)), and a search summary of the [wiki on Arctic Wind](https://www.bloonswiki.com/Arctic_Wind_(BTD6)) ("perma-stall").
+- **The model never showed it, because freezing was not in it** ("Regrow, knockback and stun are not modelled"). So counting damage only ever asked for more of the same. Read what others do against the thing that leaks before computing again.
+- **Hero levels also come free, and then the next one is cheap for a moment.** The player saw "level 9: $15,080" from round 53 to round 98 while he was level 14 and the next level cost $773. Fixed: his panel is read every few rounds.
+- For a cleaner win next time: the Ice at 0-3-2 by about round 90, a second one before 98, the discount before every Boomerang.
 
 ## Corrections to section 4 of [2026-12-31-goal-mixed-bag.md](2026-12-31-goal-mixed-bag.md)
 

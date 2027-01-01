@@ -1,0 +1,139 @@
+# Logs, hard chimps: won with 1 lives on 2027-01-01
+
+Lives lost by round: none, but round 98 was lost once with this board when it had no Ice Monkey and Churchill stood at level 14; the free Retry Last Round gave it a second go. Game version 58.2. Episode 2027-01-01-025535-logs-hard-chimps.
+
+What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
+- R6: place dart1 at (321,384); place dart2 at (324,486); place dart3 at (473,382)
+- R7: place dart4 at (325,558)
+- R8: dart1 to 0-1-0
+- R9: dart2 to 0-1-0; dart4 to 0-1-0
+- R10: dart1 to 1-1-0; dart2 to 1-1-0
+- R11: dart1 to 1-2-0
+- R13: dart1 to 1-3-0
+- R16: dart2 to 1-2-0
+- R19: dart1 to 2-3-0
+- R23: place hero at (395,561); dart4 to 0-1-1
+- R24: dart4 to 0-1-2
+- R25: dart4 to 0-2-2
+- R27: dart2 to 2-3-0
+- R28: place bomb1 at (244,311)
+- R29: bomb1 to 0-1-0
+- R30: bomb1 to 0-2-0
+- R31: dart4 to 0-2-3
+- R32: dart3 to 0-2-2
+- R34: place boomerang1 at (326,438); boomerang1 to 0-2-2
+- R35: dart3 to 0-2-3
+- R37: boomerang1 to 0-3-2; bomb1 to 1-3-0
+- R38: bomb1 to 2-3-0
+- R39: place village1 at (392,470)
+- R40: village1 to 0-0-2
+- R41: place boomerang2 at (469,428); boomerang2 to 0-3-2
+- R42: village1 to 0-1-2; place dart5 at (463,475); dart5 to 0-1-2
+- R44: village1 to 0-2-2
+- R45: place boomerang3 at (458,558); boomerang3 to 0-3-2; place bomb2 at (192,288)
+- R46: bomb2 to 1-2-0
+- R47: place boomerang4 at (554,559); boomerang4 to 0-2-2
+- R48: boomerang4 to 0-3-2; bomb2 to 2-3-0
+- R49: place alchemist1 at (430,601); alchemist1 to 3-2-0; place bomb3 at (135,300)
+- R50: bomb3 to 2-3-0; dart5 to 0-2-3
+- R51: place spike1 at (177,606); spike1 to 0-1-0
+- R52: spike1 to 2-1-0
+- R53: spike1 to 2-2-0
+- R54: place boomerang5 at (389,314)
+- R55: boomerang5 to 0-3-2; place boomerang6 at (448,314); boomerang6 to 0-3-1
+- R56: boomerang6 to 0-3-2
+- R57: spike1 to 3-2-0; place alchemist2 at (417,274)
+- R58: alchemist2 to 3-0-0
+- R59: place boomerang7 at (331,313); boomerang7 to 0-3-2
+- R60: place glue1 at (362,274); glue1 to 0-1-0
+- R61: glue1 to 0-2-2
+- R62: place boomerang8 at (326,238); boomerang8 to 0-2-0
+- R63: boomerang8 to 0-3-0; place village2 at (396,215); village2 to 0-0-2
+- R64: village2 to 0-1-2; boomerang8 to 0-3-1
+- R65: village2 to 0-2-2; boomerang8 to 0-3-2
+- R67: place boomerang9 at (328,188); boomerang9 to 0-3-2
+- R69: glue1 to 0-2-3
+- R70: place boomerang10 at (273,160); boomerang10 to 0-2-0
+- R71: boomerang10 to 0-3-2; place boomerang11 at (214,160); boomerang11 to 0-2-0
+- R72: boomerang11 to 0-3-2
+- R73: place boomerang12 at (464,187); boomerang12 to 0-3-0
+- R74: boomerang12 to 0-3-2; place bomb4 at (79,285); bomb4 to 0-3-0
+- R75: bomb4 to 2-3-0
+- R76: place boomerang13 at (155,159); boomerang13 to 0-3-2; alchemist2 to 3-1-0
+- R77: place spike2 at (110,606); spike2 to 2-1-0
+- R78: spike2 to 2-2-0; place bomb5 at (244,117)
+- R79: bomb5 to 2-3-0; place bomb6 at (185,116); bomb6 to 2-3-0; place glue2 at (561,316); glue2 to 0-2-2
+- R80: glue2 to 0-2-3
+- R81: place bomb7 at (127,115); bomb7 to 2-3-0
+- R82: place bomb8 at (229,559); bomb8 to 0-3-0; place village3 at (624,582); village3 to 0-0-2
+- R83: place super1 at (569,689); super1 to 0-2-0
+- R84: super1 to 0-3-0
+- R85: super1 to 1-3-0
+- R86: super1 to 2-3-0; village3 to 0-1-2
+- R87: village3 to 0-2-2
+- R88: place super2 at (760,566)
+- R89: super2 to 0-2-0
+- R92: super2 to 1-3-0
+- R93: super2 to 2-3-0
+- R94: place boomerang14 at (644,679); boomerang14 to 0-3-2; spike2 to 2-3-0; place boomerang15 at (630,727)
+- R95: boomerang15 to 0-3-2; place boomerang16 at (748,484); boomerang16 to 0-3-2
+- R96: place boomerang17 at (371,154); boomerang17 to 0-3-2; place boomerang18 at (615,313); boomerang18 to 0-3-2; place boomerang19 at (580,753); boomerang19 to 0-3-0
+- R97: boomerang19 to 0-3-2; place boomerang20 at (748,313); boomerang20 to 0-3-2; place boomerang21 at (748,433); boomerang21 to 0-3-2; place boomerang22 at (804,419); boomerang22 to 0-2-0
+- R98: place ice1 at (824,591); ice1 to 0-3-2; hero to level 15; boomerang22 to 0-3-2; bomb8 to 2-3-0
+- R99: alchemist2 to 3-2-0; place boomerang23 at (302,117); boomerang23 to 0-3-2; place boomerang24 at (429,146); boomerang24 to 0-3-2
+- R100: place boomerang25 at (631,778); boomerang25 to 0-2-2
+
+The board at the end:
+- dart1 (321,384) 2-3-0
+- dart2 (324,486) 2-3-0
+- dart3 (473,382) 0-2-3
+- dart4 (325,558) 0-2-3
+- hero (395,561)
+- bomb1 (244,311) 2-3-0
+- boomerang1 (326,438) 0-3-2
+- village1 (392,470) 0-2-2
+- boomerang2 (469,428) 0-3-2
+- dart5 (463,475) 0-2-3
+- boomerang3 (458,558) 0-3-2
+- bomb2 (192,288) 2-3-0
+- boomerang4 (554,559) 0-3-2
+- alchemist1 (430,601) 3-2-0
+- bomb3 (135,300) 2-3-0
+- spike1 (177,606) 3-2-0
+- boomerang5 (389,314) 0-3-2
+- boomerang6 (448,314) 0-3-2
+- alchemist2 (417,274) 3-2-0
+- boomerang7 (331,313) 0-3-2
+- glue1 (362,274) 0-2-3
+- boomerang8 (326,238) 0-3-2
+- village2 (396,215) 0-2-2
+- boomerang9 (328,188) 0-3-2
+- boomerang10 (273,160) 0-3-2
+- boomerang11 (214,160) 0-3-2
+- boomerang12 (464,187) 0-3-2
+- bomb4 (79,285) 2-3-0
+- boomerang13 (155,159) 0-3-2
+- spike2 (110,606) 2-3-0
+- bomb5 (244,117) 2-3-0
+- bomb6 (185,116) 2-3-0
+- glue2 (561,316) 0-2-3
+- bomb7 (127,115) 2-3-0
+- bomb8 (229,559) 2-3-0
+- village3 (624,582) 0-2-2
+- super1 (569,689) 2-3-0
+- super2 (760,566) 2-3-0
+- boomerang14 (644,679) 0-3-2
+- boomerang15 (630,727) 0-3-2
+- boomerang16 (748,484) 0-3-2
+- boomerang17 (371,154) 0-3-2
+- boomerang18 (615,313) 0-3-2
+- boomerang19 (580,753) 0-3-2
+- boomerang20 (748,313) 0-3-2
+- boomerang21 (748,433) 0-3-2
+- boomerang22 (804,419) 0-3-2
+- ice1 (824,591) 0-3-2
+- boomerang23 (302,117) 0-3-2
+- boomerang24 (429,146) 0-3-2
+- boomerang25 (631,778) 0-2-2
+
+Picture: logs-hard-chimps-2027-01-01.jpg

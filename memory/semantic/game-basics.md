@@ -36,7 +36,7 @@ Version context: v56.0 (4 Aug 2026) added the Skywarden tower; v57.0 (5th major 
 - Hard: Magic Only, Double HP MOABs, Half Cash (halves all income including starting cash), Alternate Bloons Rounds (different round set), Impoppable, CHIMPS.
 
 ### CHIMPS rules
-Letters = what is removed: No Continues, Hearts lost (no life gain), Income (no farms or other bonus income; pop cash and, per CyberQuincy's CHIMPS income math, the end-of-round bonus remain - partially verified), Monkey Knowledge, Powers, Selling. Forcibly removed towers return $0. Completing without leaving to the menu gives the black CHIMPS medal.
+Letters = what is removed: No Continues, Hearts lost (no life gain), Income (no farms or other bonus income; pop cash and, per CyberQuincy's CHIMPS income math, the end-of-round bonus remain - partially verified), Monkey Knowledge, Powers, Selling. Forcibly removed towers return $0. Completing without leaving to the menu gives the black CHIMPS medal. After a defeat **Retry Last Round** is free (no price on the button, Monkey Money unchanged, 2027-01-01): the lost round starts again with the board and cash it began with, as often as wanted; a win after it still counted for a season goal. Leaving to Home keeps the game saved at that round.
 
 ## Economy
 
