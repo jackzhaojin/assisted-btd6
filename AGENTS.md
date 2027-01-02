@@ -46,4 +46,5 @@ Botting a game is easy without AI; that is not the point.
 - `uv run pytest` before committing.
 - Research and decisions go in `knowledge/`, dated, with sources and trust, in the same change as the code they shaped.
 - No em or en dashes in anything written (docs, prompts, memory). Plain hyphens.
+- Git is for text and a few small pictures: no video, no file above 1 MB without a reason. Raw pictures stay in `data/`. Limits and to-dos: [storage](knowledge/2027-01-02-storage.md).
 - Conventional Commits. Commit and push finished work without asking; never force-push. This repository is public: no account names, lobby codes or personal data in files or pictures.

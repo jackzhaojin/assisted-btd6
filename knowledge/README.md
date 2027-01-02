@@ -15,6 +15,7 @@ Dated research about engines, harnesses, agents and benchmarks: what was found, 
 
 **How this project is built**
 - [2027-01-02-design-1.0.md](2027-01-02-design-1.0.md) - what was decided for many games, engines and models, and what was left out
+- [2027-01-02-storage.md](2027-01-02-storage.md) - where everything is stored, how fast it grows, and what to do when a limit comes near
 
 **How others do it**
 - [2026-12-25-game-agent-landscape.md](2026-12-25-game-agent-landscape.md) - open source projects where AI plays games, and what to borrow
