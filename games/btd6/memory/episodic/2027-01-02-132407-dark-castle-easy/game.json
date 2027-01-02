@@ -1,0 +1,25 @@
+{
+ "id": "2027-01-02-132407-dark-castle-easy",
+ "map": "Dark Castle",
+ "difficulty": "easy",
+ "mode": "live",
+ "player": null,
+ "started": "2027-01-02T13:24:07",
+ "result": "victory",
+ "played_by": {
+  "harness": "claude-agent-sdk",
+  "version": "0.2.176",
+  "model": "claude-opus-5-6",
+  "effort": "low",
+  "answering": null
+ },
+ "game_version": "58.2",
+ "app": "1.0.0rc1",
+ "commit": "28fe6bb",
+ "changed": false,
+ "machine": "Darwin arm64",
+ "python": "3.13.7",
+ "memory": "28fe6bb",
+ "last_round": 40,
+ "ended": "2027-01-02T13:32:37"
+}

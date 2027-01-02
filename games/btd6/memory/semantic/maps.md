@@ -52,6 +52,7 @@ Positions are on the 1440x900 picture (live player, Medium, 2026-12-22, v58.2).
 - The grass above the road, about (600,330), and below it, about (600,600), sees the merge and the whole last stretch. Nothing blocks sight there.
 - **The moat is water on both sides of the drawbridge**, about (850,320) above and (850,610) below: a Sub or a Buccaneer there lies right beside the exit.
 - **Won 200/200 with no leak on 2026-12-25** with everything between (500,330) and (700,590), on both sides of the merge; a Sub in the lower moat from round 1.
+- Won 200/200 again on 2027-01-02 without the discount on the first tower: free Dart and Sub first, Benjamin ($920) in round 3, then two Tacks at the merge, (530,373) and (581,540), to 2-4-0 by rounds 14 and 35. 65 ability uses.
 - Won 200/200 on Easy (2026-11-02) after dropping to 134 lives by round 5: Benjamin above the road, two Druids of the Jungle (the second by round 20),
   Boomerang 4-0-2 below, Spike Factory and Bomb by the gate. The free Dart stood out of reach of the road and did nothing at first. **The early rounds are the danger here:
   put the first attackers right at the merge.**

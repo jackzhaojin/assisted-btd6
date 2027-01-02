@@ -10,6 +10,8 @@ played before), Sanctuary, #Ouch and Dark Dungeons twice each, Dark Castle, Quad
 2. Home > the event icon on the right > Play: the list shows one Expert map with BONUS REWARDS. **It changes after every win on it** (and a map can come back: Ravine was up twice in four wins), so look again each time.
    The list shows four bonus maps, one of each class. Check the presents on the difficulty page before you play: 1, 2 and 4 (Jack: "a clear sign") means it is NOT a bonus map. Going back from a map, or from Perks, drops the
    filter and shows the ordinary maps in the same places: for another bonus map always go Home and in through the event again. Bonus presents for Easy, Medium, Hard, seen on 2026-12-31: beginner 6, 9, 16; expert Easy 12.
+   **Only the class you win in gets a new map** (2027-01-02: Dark Castle became Bloody Puddles, the other three stayed), so a map you want to keep stays until you win it. Another difficulty: `open X Y hard`.
+   Jack, 2027-01-02: prefer the longer games on the Beginner and Intermediate bonus maps, Hard first, then Alternate Bloons Rounds, then Impoppable: more presents, more cash, more ability uses for the time.
 3. Read that map's section in `memory/semantic/maps.md`. New map: research it first (Fandom wiki, videos on Easy; bloonswiki asks for a human check, leave that), open the map,
    and write its lanes and spots into maps.md as pixels off our own picture. That is what the player plays from; 20 minutes of reading won Ravine first try.
 4. Map > Easy > Standard. A saved game or an overwrite question on the map: stop and ask Jack.
@@ -47,7 +49,7 @@ build below; results and builds are in memory/episodic/maps-beaten.md.
 - Auto Start off; each round: start at x3, fire abilities, wait for the round to end, look, spend, repeat. One round per step: batching rounds is how lives and the Maim MOAB timing slipped.
 
 ## The build that worked (Easy, Benjamin)
-1. Ben FIRST (the first paid tower is discounted: $665 vs $920), then the free Dart RIGHT NEXT TO the track (Jack: Darts must be close; check the range circle covers lane).
+1. Ben FIRST (that was with last season's discount, $665; since 2026-12-29 he costs $920 on Easy, more than the starting $850, so the free Dart and a cheap tower come first and he follows in round 3), then the free Dart RIGHT NEXT TO the track (Jack: Darts must be close; check the range circle covers lane).
 2. Water map: Sub in the water early (2-0-2 by r8, 2-0-4 by r24-33; Advanced Intel gives camo coverage).
 3. Druid of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 on Easy) by round 7-13, and a SECOND one by round 14-20 (Jack: "build more 1-3 druids"; global vine range, lead with Hard Thorns). Then Heart of Thunder (2-3-0, $725) on each. This carried Dark Castle, Muddy Puddles, Sanctuary and Dark Dungeons.
 4. Camo by round 24 on EVERY lane: Druids cannot hit camo. Use Dart 0-0-2 / 2-0-4 Sharp Shooter, Sniper 0-1-0 / 4-2-0, or Sub Advanced Intel.
