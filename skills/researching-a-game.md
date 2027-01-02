@@ -25,6 +25,12 @@ Not "how do I play X" but what the next game needs: what comes when, what kills 
 One dated file in the game's `knowledge/`: the question, a short answer first, then the details with a source link and a trust mark for each claim: **high** (the game shows it, or we measured it), **medium** (one good source), **low** (a snippet, an old version, an inference). Mark own arithmetic as own.
 Say what was not found. Then move the few sentences a player needs into the game's `memory/`, with a row on its loading page; the file itself is not loaded. What play shows later outranks all of it.
 
+## Out of curiosity, while the next game runs
+
+Losing is one reason to read, wondering is another (Jack, 2027-01-02). After a game ask what made you curious in it: something that worked better than it should, a tower nobody tried, a number that did not fit. Take one or two questions whose answer could change a later game,
+start the next game, and let a helper read meanwhile. It does not disturb the running game. What it finds waits for the game after that as one thing worth trying, with its source, and the review says whether it held. Not in a contest: memory is frozen there.
+How a player is to do this by itself: [the design](../knowledge/2027-01-02-design-1.0.md#next-curiosity-jacks-idea-2027-01-02-designed-not-built).
+
 ## Rules
 
 - Paraphrase. No copied text beyond a short quote, no downloaded videos.
