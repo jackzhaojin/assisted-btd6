@@ -1,0 +1,103 @@
+# Lotus Island, hard abr: won with 165 lives on 2027-01-02
+
+Lives lost by round: none. Game version 58.2. Episode 2027-01-02-140133-lotus-island-hard-abr.
+
+What was bought, by the round it was bought before or in (places are pixels on the 1440x900 picture):
+- R3: place hero at (960,595); place dart1 at (907,586)
+- R4: place tack1 at (978,693); dart1 to 0-0-1
+- R5: tack1 to 0-1-0
+- R7: dart1 to 0-1-2
+- R8: tack1 to 0-2-0
+- R14: dart1 to 0-2-2; place farm1 at (385,350)
+- R15: tack1 to 1-2-0
+- R16: place dart2 at (937,552); dart2 to 0-1-2
+- R18: tack1 to 2-2-0
+- R19: farm1 to 1-0-0
+- R21: farm1 to 2-0-0
+- R22: tack1 to 2-3-0
+- R23: place sniper1 at (865,612); sniper1 to 0-1-0
+- R24: sniper1 to 1-1-0
+- R26: dart1 to 0-2-3
+- R27: dart2 to 0-2-3
+- R29: place farm2 at (385,462)
+- R30: farm2 to 1-0-0
+- R31: farm2 to 2-0-0
+- R32: place bomb1 at (987,639); bomb1 to 0-2-0
+- R35: tack1 to 2-4-0
+- R36: sniper1 to 1-2-0; place dart3 at (808,680)
+- R37: dart3 to 0-0-2; bomb1 to 1-3-0
+- R39: bomb1 to 2-4-0
+- R40: farm1 to 2-0-2
+- R41: farm1 to 2-0-3
+- R42: farm2 to 2-0-2; dart3 to 0-1-3
+- R43: dart3 to 0-2-3
+- R44: farm2 to 2-0-3
+- R45: place village1 at (1007,545); village1 to 0-0-2; place bomb2 at (997,480)
+- R46: bomb2 to 0-3-0
+- R48: village1 to 0-1-3; sell farm2
+- R49: place tack2 at (1024,674); tack2 to 2-3-0; bomb2 to 0-4-0; village1 to 0-2-3
+- R50: bomb2 to 1-4-0; tack2 to 2-4-0
+- R51: place alchemist1 at (949,509); alchemist1 to 3-0-0; place farm3 at (385,462)
+- R52: farm3 to 0-0-2
+- R53: farm3 to 1-0-3; alchemist1 to 3-1-0
+- R54: dart2 to 0-2-4
+- R55: place farm4 at (260,462); farm4 to 2-0-3; farm3 to 2-0-3
+- R56: place boomerang1 at (1053,493); boomerang1 to 0-3-0
+- R57: alchemist1 to 4-1-0
+- R58: boomerang1 to 0-4-0; dart1 to 0-2-4; place tack3 at (1036,448)
+- R59: tack3 to 2-4-0; alchemist1 to 4-2-0
+- R60: place ice1 at (988,433); ice1 to 0-3-0; bomb2 to 2-4-0
+- R61: ice1 to 0-4-0
+- R62: place tack4 at (1004,729); tack4 to 2-4-0
+- R63: place glue1 at (947,459); glue1 to 0-3-0
+- R64: place bomb3 at (1090,454); bomb3 to 0-4-0
+- R65: bomb3 to 2-4-0
+- R66: glue1 to 0-4-0; place bomb4 at (1064,408)
+- R67: bomb4 to 0-4-0
+- R68: dart3 to 0-2-4
+- R69: place boomerang2 at (1009,390); boomerang2 to 0-4-0; sell farm4
+- R70: place ice2 at (955,401); ice2 to 0-4-0; sell farm3; place boomerang3 at (1054,358)
+- R71: boomerang3 to 0-4-0; sell farm1; place tack5 at (1040,632); tack5 to 0-4-0
+- R72: bomb4 to 2-4-0; tack5 to 2-4-0; place tack6 at (861,568); tack6 to 0-3-0
+- R73: tack6 to 0-4-0
+- R74: place bomb5 at (1122,412); bomb5 to 0-3-0
+- R75: bomb5 to 1-4-0
+- R76: bomb5 to 2-4-0; tack6 to 2-4-0; boomerang1 to 1-4-0; place tack7 at (1028,317); tack7 to 0-4-0
+- R77: tack7 to 2-4-0; boomerang1 to 2-4-0; boomerang2 to 2-4-0; boomerang3 to 2-4-0; place tack8 at (991,345); tack8 to 0-3-0
+- R78: tack8 to 2-4-0; ice1 to 2-4-0; ice2 to 2-4-0; glue1 to 2-4-0
+- R79: place dart4 at (891,533); dart4 to 0-2-4; place tack9 at (981,303); tack9 to 0-4-0; place tack10 at (943,331)
+- R80: tack10 to 2-4-0; tack9 to 2-4-0; place dart5 at (841,528); dart5 to 0-2-4
+
+The board at the end:
+- hero (960,595)
+- dart1 (907,586) 0-2-4
+- tack1 (978,693) 2-4-0
+- dart2 (937,552) 0-2-4
+- sniper1 (865,612) 1-2-0
+- bomb1 (987,639) 2-4-0
+- dart3 (808,680) 0-2-4
+- village1 (1007,545) 0-2-3
+- bomb2 (997,480) 2-4-0
+- tack2 (1024,674) 2-4-0
+- alchemist1 (949,509) 4-2-0
+- boomerang1 (1053,493) 2-4-0
+- tack3 (1036,448) 2-4-0
+- ice1 (988,433) 2-4-0
+- tack4 (1004,729) 2-4-0
+- glue1 (947,459) 2-4-0
+- bomb3 (1090,454) 2-4-0
+- bomb4 (1064,408) 2-4-0
+- boomerang2 (1009,390) 2-4-0
+- ice2 (955,401) 2-4-0
+- boomerang3 (1054,358) 2-4-0
+- tack5 (1040,632) 2-4-0
+- tack6 (861,568) 2-4-0
+- bomb5 (1122,412) 2-4-0
+- tack7 (1028,317) 2-4-0
+- tack8 (991,345) 2-4-0
+- dart4 (891,533) 0-2-4
+- tack9 (981,303) 2-4-0
+- tack10 (943,331) 2-4-0
+- dart5 (841,528) 0-2-4
+
+Picture: lotus-island-hard-abr-2027-01-02.jpg

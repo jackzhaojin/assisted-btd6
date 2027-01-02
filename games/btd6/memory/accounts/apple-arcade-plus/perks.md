@@ -10,6 +10,7 @@
 ## About perks
 
 They come from the Social Seasons: play for the team's goals, get perks. Three can be on at once (1 of 3 places used now), in solo and co-op, not in ranked games or CHIMPS. They end when the next season starts, about 2027-01-11 (Jack); then read the Perks screen again (Home > the season's button > Perks) and correct this file.
-To be earned this season (names from the screen, what they do is not read yet): Obstacle Demolition (obstacles cost much less), Faster Cooldowns, Ability Overcharge, Shrapnel Burst, Monkey Star, Scrapaganza!
+**Earned on 2027-01-02, at 20,000 team stars: Obstacle Demolition** (obstacles cost much less; told by its jackhammer icon); whether it is switched on is not checked, and switching it on is Jack's choice.
+Still to be earned this season (names from the screen, what they do is not read yet): Faster Cooldowns, Ability Overcharge, Shrapnel Burst, Monkey Star, Scrapaganza!
 
 **Gone with the last season, so older games and builds are not repeatable in these points:** Cheap Starter (the first monkey or hero 25% off: Benjamin for $665 on Easy, now about $920, more than the starting cash of $850), Land Advantage (any tower around the hero, on land or water), Trick or Treat Rush (the first tier 3 got an ability with ghosts).

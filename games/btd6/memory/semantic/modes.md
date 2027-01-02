@@ -35,7 +35,7 @@ Camo comes in round 5, leads in round 10, purples in round 15, camo leads in rou
 Lessons, builds and cash tables that name a round number (camo by 24, lead by 28, round 63) speak of the normal rounds.
 - **All lives other players lost in four recorded wins were lost before round 35:** camo reds in 5 (camo sight by then), 2 leads in 10, purples and camo greens in 13 to 16, and 24 to 30 (camo leads, 250 camos in 27, regrow leads in 28, nine camo leads in 30): one tower that sees camo **and** pops lead, by 24.
 - Then 40 (fortified MOAB: they had $15,900 to $17,300 in defense by then, nearly all the cash there is), 43 and 47 (MOABs), 50 (six MOABs, two fortified), 54 (first BFB), 59 and 60 (camo fortified ceramics, a fortified BFB), 63 (110 ceramics and five MOABs), 76 to 80 (ten BFBs, fortified blimps, 500 camo rainbows, ZOMGs).
-- **Farms here** (worked out 2027-01-02, not played yet): the first in rounds 19 to 22 if the answer to 24 is paid, a second by 29 or 30, nothing in 34 to 39, Marketplaces in 41 to 46, sold by about 70 to 72. The cash is that of Hard; from round 51 on the bloons are about a third stronger.
+- **Farms here** (held on Lotus Island on 2027-01-02, no life lost): the first in rounds 14 to 22, once camo sight stands and the answer to 24 is nearly paid, a second by 29 or 30, nothing in 34 to 39, Marketplaces in 41 to 46 and 53 to 55, sold by about 70 to 72. The cash is that of Hard; from round 51 on the bloons are about a third stronger.
 
 ## CHIMPS
 

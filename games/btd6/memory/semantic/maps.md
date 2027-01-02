@@ -246,6 +246,7 @@ Our Easy win of 2026-11-02 (113 lives left), our co-op win on Impoppable of 2026
 - Five wavy vertical mud lanes with ground and puddles between them; entrances change round by round, and between rounds green chevrons preview where the next round enters. Plan for every lane, not the first one you see.
 - Won 200/200 on Easy 2026-11-08 (first try): Ben in the centre (700,300), Sub in the centre-left puddle (420,560), Druids of the Jungle at (560,300), (940,426), (274,316), Snipers at (1170,640) and (60,480), Darts by the top-left and right lanes. Lives dipped to 115 by r9 before the Druids; build the first Druid of the Jungle by r7. Episode 2026-11-08-5020.
 - 2nd win 2026-11-08 evening, 200/200 (lowest 169): Ben first, Darts on the two lanes the round-1 chevrons previewed, Druid of the Jungle by r6 and r12, camo Sniper by r14. The leak left is rounds 4-6; add the Sub or a second Druid by round 4. Episode 2026-11-08-5050.
+- 6th win 2027-01-02, 200/200, without water: free Dart (281,425) and Dart (930,440) first, Striker (709,332), a Tack at (613,350) in the centre to 2-4-0, Druids (287,371) and (948,383), Dart (1080,498). The Sniper at (1170,640) was not needed.
 
 ## Ravine (expert)
 
@@ -368,6 +369,7 @@ Pixels on the 1440x900 picture, read off our own clean picture on 2027-01-01 (Ha
 - **The whole inside of the island is free land, far more than attackers need: room for farms** side by side on the grass in the west and around the temple, five Marketplaces stood at (385,350), (385,462), (260,462), (686,455) and (365,640) in the Hard win of 2027-01-01. The big stones, the lotus plants and the boat probably take nothing. The temple is said to take towers and to see over everything (a Sniper); not tried.
 - Nothing high stands on the coast, so sight is good; the temple may block some.
 - **The five lotus plants are a free tool, not tried yet:** an open one with a yellow orb, clicked, stuns everything near it for 3 s (blimps 1 s, the BAD not); ready 3 minutes after the start and 3 minutes after each use. The live player has no order for it.
+- **Won on Alternate Bloons Rounds first try on 2027-01-02, no life lost** ([build](../procedural/builds/lotus-island-hard-abr-2027-01-02.md)): the same right side by the entrance, this time round a Village at (1007,545). New places that worked: Sniper (865,612), Tacks (1024,674), (1036,448), (1004,729), (1028,317), (991,345), Bombs (997,480), (1090,454), (1064,408), (1122,412), Alchemist (949,509). A Dart at (1105,360) was refused.
 
 ## Moon Landing (intermediate)
 

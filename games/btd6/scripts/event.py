@@ -5,6 +5,7 @@ picks a reward, goes through the gated engine (`btd6e serve` must run), and stop
   uv run python games/btd6/scripts/event.py open X Y [hard]  a map of that list, by its place on the picture > Easy (or the one named) > Standard
   uv run python games/btd6/scripts/event.py next             after a win: Next > Home > event page > list (stops when a crate is full)
   uv run python games/btd6/scripts/event.py crate            a full crate (two or three cards), after the featured Insta was chosen by hand > list
+  uv run python games/btd6/scripts/event.py goals            Home > the Social Season > its goals with their counters > Home; stops at a reward that waits
   uv run python games/btd6/scripts/event.py do STEP STEP..   single steps: "tap LABEL", "click X Y", "wait S", "expect WORDS"
 
 Every command ends with a look; the picture is data/btd6/look.png. Places are game points on the 1440x900 picture (2026-12-25)."""
@@ -115,6 +116,9 @@ def main(argv: list[str]) -> int:
             look = steps([f"click {x} 445", "wait 2.3", "click 720 750", "wait 1.3"])
         print("got:", words(look))
         look = steps(["tap CONTINUE", "wait 2.5", "expect featured insta", *LIST])
+    elif what == "goals":
+        look = steps(["expect home", "click 850 60", "wait 2", "expect team stars", "click 720 720", "wait 2", "expect goals phase"])
+        steps(["click 65 48", "wait 1.5", "expect team stars", "click 65 48", "wait 1.5", "expect home"])
     elif what == "do" and rest:
         look = steps(rest)
     else:

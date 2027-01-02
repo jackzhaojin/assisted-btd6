@@ -1,0 +1,8 @@
+- I saw only rounds 66 to 80 in this conversation; the earlier part I know from the summary, which says no lives were lost.
+- What worked: one tight pack on the right side by the entrance around a Village 0-2-3, with an Alchemist 4-2-0. In the pictures I saw, the blimps of 67 to 80 were fought at the right edge, and nothing leaked.
+- Selling the three Marketplaces in rounds 69 to 71 paid for two Boomerangs and an Ice at 0-4-0 and most of a fifth Tack, with about ten rounds left to use them.
+- Nothing came close to a leak in these rounds. Small slips: a Dart at (1105,360) was refused, and its four upgrades failed with it; the last Sniper upgrade came too late to count.
+- The Tack and MOAB Assassin icons often showed 2 to 5 uses waiting, and 8 Tacks in round 79, so Tacks 9 and 10 probably added few uses. I have not seen the ability count.
+- Next time: sell the farms two or three rounds earlier, and buy more different ability towers, such as a second Glue, instead of Tacks 8 to 10.
+- Tried from reading (research of 2027-01-02, in the briefing): the killer rounds of this mode and its farm windows. **Held:** camo sight by round 5, a Sniper 1-1-0 for the camo leads in 24, two farms by 29, no farm from 32 to 39, Marketplaces from 41, sold in 69 to 71; no life lost, where four recorded wins of others lost 14 to 59 before round 35. The first farm stood earlier than advised, in 14.
+- Also tried: "Tacks early for ability uses". **Held in part:** 461 uses against 118 in this mode on Cubism, but the second Tack came only in 50, and with eight to ten Tacks up to 8 uses were left waiting behind one key.

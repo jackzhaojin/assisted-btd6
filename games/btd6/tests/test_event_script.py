@@ -73,3 +73,15 @@ def test_a_crate_is_opened_card_by_card_whether_it_has_two_or_three(monkeypatch,
     Image.new("RGB", (1440, 900)).save(tmp_path / "look.png")
     with pytest.raises(event.Stop, match="by hand"):
         event.main(["crate"])
+
+
+def test_the_goals_are_read_and_a_waiting_reward_is_not_clicked_through(monkeypatch, capsys):
+    """On 2027-01-02 four clicks in a row went blind through "Team goal reached!"."""
+    home, season, goals = ("home", ["PLAY"]), ("other", ["Team Stars Earned"]), ("other", ["TEAM GOALS PHASE 1", "4,242 / 5,000"])
+    sent = fake(monkeypatch, home, season, season, goals, goals, season, home)
+    assert event.main(["goals"]) == 0 and "4,242 / 5,000" in capsys.readouterr().out
+    assert sent == ["click 850 60", "click 720 720", "click 65 48", "click 65 48"]
+    sent = fake(monkeypatch, home, ("other", ["TEAM GOAL REACHED!", "CLAIMED"]))
+    with pytest.raises(event.Stop, match="TEAM GOAL REACHED"):
+        event.main(["goals"])
+    assert sent == ["click 850 60"]

@@ -4,7 +4,7 @@ Each player's own pops, abilities and wins count, exactly the numbers on the end
 
 ## Abilities
 
-**The one open goal: use abilities, about 3,722 of 5,000** (3,284 read on 2027-01-02 at 13:35, 438 since; Jack wants it past 4,219 today). It counts in every mode, CHIMPS too.
+**The one open goal: use abilities, 4,242 of 5,000** (read on 2027-01-02 at 14:35; 1,023 that day in four games, as Jack had asked). It counts in every mode, CHIMPS too.
 - **Put every ability on auto from the moment it exists.** A use is a point even when it pops nothing. Keep back only a strong one for a round that could kill you.
 - **Collect with abilities that need nothing to aim at (Jack): they fire whenever the key is pressed.** What the whole tower costs on Hard, and how often it fires: **Tack 0-4-0 $4,145, every 20 s**; Boomerang 0-4-0 $6,685, 45 s; Ice 0-4-0 $9,070, 30 s; Glue 0-4-0 $9,640, 40 s. For the same money the Tack gives three to five times as many uses.
   The MOAB Assassin ($5,910, 30 s) needs a blimp: build it for the blimps, not for the count.
@@ -14,7 +14,7 @@ Each player's own pops, abilities and wins count, exactly the numbers on the end
 - **The beginning of the track stays the good place for most towers** (Jack): rounds end sooner, and uses per hour count. Only towers whose ability needs a blimp go a bit further back: at the entrance blimps die as they spawn.
 - Beside a Village 4-2-0 all Primary monkeys' abilities are ready 15% sooner. For the count alone that beats one more Tack only from about six Tacks on, and a second such Village adds nothing.
 - Ability towers need rounds to fire in: have them by about ten rounds before the end.
-- Best games: 480 on Tree Stump (Hard, farms and a Monkey Town, ten keys on auto, 23 a minute), 438 on Scrapyard (Hard, farms and a Monkey Town, 21 a minute), 431 on Cubism (Impoppable with farms, 18 a minute), 393 on Lotus Island (Hard with farms, 20 a minute), 272 on Three Mines (Hard, no farms). An Easy game gives 22 to 65.
+- Best games: 461 on Lotus Island (alternate rounds, farms and a Monkey Town, 22 a minute), 480 on Tree Stump (Hard, farms and a Monkey Town, ten keys on auto, 23 a minute), 438 on Scrapyard (Hard, farms and a Monkey Town, 21 a minute), 431 on Cubism (Impoppable with farms, 18 a minute), 393 on Lotus Island (Hard with farms, 20 a minute), 272 on Three Mines (Hard, no farms). An Easy game gives 22 to 65.
 
 ## Mermonkey
 
