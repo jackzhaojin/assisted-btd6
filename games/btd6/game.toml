@@ -4,21 +4,25 @@ what = "The tower defense this project grew up with: towers, heroes, farms, 70 m
 terms = "Ninja Kiwi's terms (5 April 2024) forbid autoplaying and botting without their written consent; the penalty is a flagged or closed account. Private solo games on Jack's own account only, few of them, and never anything ranked."
 pack = "btd6.pack:PACK"
 engines = ["mac"]
-needs = "the game (BTD6+ from Apple Arcade), with the scenario's map open before its first round and Striker Jones chosen"
+needs = "the game (BTD6+ from Apple Arcade), with the scenario's map open before its first round and its hero chosen"
 
-# The rounds of a map are the same in every game, so a scenario is the same task for everybody. It costs 5 to 25 minutes.
+# The rounds of a map are the same in every game, so a scenario is the same task for everybody. It costs 5 to 25 minutes. The hero is part of
+# it: a session chooses him in the menu (Jack: Benjamin everywhere but in CHIMPS).
 [scenarios.ouch-easy]
 title = "#Ouch, Easy"
 map = "#Ouch"
 difficulty = "easy"
+hero = "Benjamin"
 
 [scenarios.tree-stump-hard]
 title = "Tree Stump, Hard"
 map = "Tree Stump"
 difficulty = "hard"
+hero = "Benjamin"
 
 [scenarios.cubism-chimps]
 title = "Cubism, CHIMPS"
 map = "Cubism"
 difficulty = "hard"
 mode = "chimps"
+hero = "Striker Jones"

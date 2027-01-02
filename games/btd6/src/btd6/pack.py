@@ -23,7 +23,7 @@ class Btd6:
         s, x = config.load(), scenario.settings
         if learned == "live":
             raise Void("a contest does not write into the memory; play with `btd6 live` for that")
-        run.know(game_version=s.game.version)
+        run.know(game_version=s.game.version, hero=x["hero"])
 
         def opens(system: str):
             run.prompt(system)

@@ -33,6 +33,6 @@ def test_a_run_for_the_table(tmp_path, monkeypatch, lives_lost, result):
 
     out = PACK.play(games.find("btd6").scenario("ouch-easy"), opens, record, engine="mac", learned="frozen")
     assert out.won == (not lives_lost) and out.share == (1.0 if not lives_lost else share("defeat", w.round, "easy")) and "THIS GAME: #Ouch, easy" in told[0]
-    assert record.record["prompt"] and record.record["game_version"] and {p: p.stat().st_mtime_ns for p in MEMORY.rglob("*") if p.is_file()} == before
+    assert record.record["prompt"] and record.record["hero"] == "Benjamin" and record.record["game_version"] and {p: p.stat().st_mtime_ns for p in MEMORY.rglob("*") if p.is_file()} == before
     with pytest.raises(Void, match="does not write"):
         PACK.play(games.find("btd6").scenario("ouch-easy"), opens, record, engine="mac", learned="live")
