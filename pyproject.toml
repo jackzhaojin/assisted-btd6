@@ -1,6 +1,6 @@
 [project]
 name = "assisted-btd6"
-version = "0.1.0"
+version = "0.2.0"
 description = "An agent that plays Bloons TD 6 like a person: it looks, plans, plays a round, feels the result, and keeps semantic, procedural and episodic memories."
 readme = "README.md"
 requires-python = ">=3.12"
