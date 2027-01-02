@@ -84,9 +84,11 @@ Worked out or seen in videos, never played by us. One of them a game, where the 
 | No farms (worked out), Hard | $17,248 | $38,052 | $54,876 | $71,057 | $97,996 | | 0 | 118 (Cubism, alternate rounds) |
 | Lotus Island, Hard, 5 Marketplaces | $26,228 | $56,774 | $88,193 | $124,147 | $156,768 | | $64,240 | 393 |
 | **Tree Stump, Hard, Monkey Town and 4 Marketplaces** | $24,109 | $58,466 | $98,336 | $138,706 | **$194,890** | | **$92,134** | **480** |
+| Scrapyard, Hard, Monkey Town and 4 Marketplaces | $23,507 | $53,944 | $90,836 | $126,437 | $162,700 | | $67,162 | 438 |
 | Cubism, Impoppable, 5 Marketplaces | $18,094 | $43,828 | $72,608 | $100,305 | $145,720 | $251,047 | $80,520 | 431 |
 
 All won at the first try without a life lost, in 19 to 24 minutes.
+- Scrapyard (2027-01-02): farms in 15, 23 and 30, Town in 46, Marketplaces in 49 to 54, sold in 73 and 77. **The Town brought far less than on Tree Stump**: Bombs, Glue and Spike Factory stood along the bottom, outside its circle, and took many of the pops. Where the pack is split like that, one more Marketplace is worth as much.
 - Lotus Island: first farm in 13, three by 29, Tack 2-4-0 and MOAB Assassin before the MOAB, Marketplaces in 39, 41, 43, 50 and 54, sold from 71 to 75. The defense was far stronger than needed from 56 on.
 - Cubism: first farm in 21, nothing more until the MOAB was beaten, Marketplaces in 44, 49, 54, 65 and 70, sold in 95. The last two came late.
 - Tree Stump: farms in 15, 22 and 27, Village 0-2-2 in the middle of the pack by 41, everything saved for its third tier in 46, Marketplaces in 49 to 53, sold from 75 to 77. The ability towers of 78 and 79 had hardly time to fire.

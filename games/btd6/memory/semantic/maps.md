@@ -336,9 +336,10 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 - Seen 2026-12-31 with the collection event's bonus (6, 9, 16 presents) and Monkey Teams (Bomb Shooter, Ice, Mortar). One lane, said to be the longest track in the game; no water, nothing removable. The order of the loops is a guess until seen: watch round 1.
 - Read off the picture: in at the top left (137,60), down the left side to about (137,600), right along the yard (300,650), a narrow loop in the middle up to (500,310) and back down to (540,620), right (750,690), up the right side of the yard (980,450),
   around the top right loop about (985,160), left behind the crusher (640,270), around the top left loop about (335,170), back right, down the far right (1095,400), and along the bottom from right to left, out at (30,780).
+- **Won on Hard first try on 2027-01-02, no life lost** ([build](../procedural/builds/scrapyard-hard-2027-01-02.md)): the pack in and round the middle loop, x 360 to 600 and y 320 to 560; blimp towers and Glue along the strip at the bottom, y about 740, x 260 to 840; farms in the two top loops (985,165) and (333,170) and at the right (1134,300), (1134,420). Refused: (612,630), (685,625), (462,470).
 - The crossing at (520,650) is passed twice (into the middle loop and out of it): good to aim a Mortar at, and good for a Bomb or an Ice beside it. The island inside the middle loop, about (498,430), sees both of its legs.
-- Insides of the two top loops, about (335,170) and (985,165), take large towers: a Mortar stood at (985,165). The piles of cars and crates cannot be built on and block sight.
-- The crusher in the middle at the top has a red button at (771,216): said to stun and hurt what passes under it; not tried, the live player has no order for it.
+- Insides of the two top loops, about (335,170) and (985,165), take large towers: a Mortar stood at (985,165). The piles of cars cannot be built on and block sight. **The wooden crates do take towers** (one medium or large, or two small), which see over the piles: a Village stood on the one at (601,561) in the Hard game of 2027-01-02.
+- The crusher in the middle at the top has a button at (771,216), blue when ready: 5 damage (10 to ceramics) to all under it, leads too, and 6 s of stun, nothing to blimps; free, every 60 s (read, not tried: the live player has no order for it).
 
 ## Cubism (beginner)
 

@@ -1,0 +1,25 @@
+{
+ "id": "2027-01-02-133935-scrapyard-hard",
+ "map": "Scrapyard",
+ "difficulty": "hard",
+ "mode": "live",
+ "player": null,
+ "started": "2027-01-02T13:39:35",
+ "result": "victory",
+ "played_by": {
+  "harness": "claude-agent-sdk",
+  "version": "0.2.176",
+  "model": "claude-opus-5-6",
+  "effort": "low",
+  "answering": "claude-opus-5-6"
+ },
+ "game_version": "58.2",
+ "app": "1.0.0rc1",
+ "commit": "14ccef6",
+ "changed": true,
+ "machine": "Darwin arm64",
+ "python": "3.13.7",
+ "memory": "28fe6bb",
+ "last_round": 80,
+ "ended": "2027-01-02T14:00:26"
+}
