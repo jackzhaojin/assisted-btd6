@@ -18,7 +18,7 @@ from ..control.actions import Result
 from ..control.snug import UNITS, ground_distance, unit_from_contact
 from . import brief, frost
 from .board import Board, allowed
-from assisted_gaming.minds.claude import Done, Line, Mind
+from assisted_gaming.minds import Done, Line, Mind
 from .orders import Order, Unclear, parse
 from .roles import SOLO, Role
 

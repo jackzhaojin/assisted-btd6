@@ -14,7 +14,7 @@ from btd6.control.perceive import Hud
 from btd6.live import brief
 from btd6.live.board import Board, Prices, Tower, allowed
 from btd6.live.hands import Sight
-from assisted_gaming.minds.claude import Done, Line
+from assisted_gaming.minds import Done, Line
 from btd6.live.orders import Unclear, parse
 from btd6.live.player import Pace, Player
 from btd6.memory import Memory
@@ -498,7 +498,7 @@ def test_a_win_is_recorded_even_when_the_game_ends_mid_answer(tmp_path, monkeypa
         return ["place druid 560 300", "start"] if "no towers yet" in text else starts_when_idle(text)
 
     slow_in_rounds = lambda text: 0.1 if "BETWEEN" in text or "over" in text else 30.0
-    out = run.run_live(config.load(), map_name="Test Map", difficulty="easy", model="m", effort="low", hands=w,
+    out = run.run_live(config.load(), map_name="Test Map", difficulty="easy", hands=w,
                        mind=Busy(w, reply, slow_in_rounds), memory_root=tmp_path / "memory", show=False)
     assert out.result == "victory"
     mem = Memory.open(tmp_path / "memory")
@@ -506,6 +506,38 @@ def test_a_win_is_recorded_even_when_the_game_ends_mid_answer(tmp_path, monkeypa
     assert game["result"] == "victory" and game["last_round"] == 2
     lessons = [l.text for l in mem.semantic.lessons.items]
     assert (lessons == ["Short games are easy."] and "no leaks" in game["summary"]) if review_works else (lessons == [] and game["summary"] is None)
+
+
+@pytest.mark.parametrize("learned", ["frozen", "off"])
+def test_a_contest_leaves_the_memory_as_it_was(tmp_path, monkeypatch, learned):
+    """Another model's games must not rewrite what this player learned, and the record says who played."""
+    import json
+    import shutil
+
+    from btd6 import config
+    from btd6.live import run
+
+    for name, path in (("LIVE", tmp_path / "live"), ("STATE", tmp_path / "live/state.json"), ("SAY", tmp_path / "live/say.txt")):
+        monkeypatch.setattr(run, name, path)
+    monkeypatch.setattr(run.Diary, "picture", lambda self, name, image: None)
+    root = small(tmp_path / "memory")
+    (root / "semantic").mkdir(parents=True)
+    shutil.copy(TOWERS, root / "semantic/towers.json")
+    Memory.open(root).semantic.lessons.add("Druids are good.", "general", "fact")
+    before = {p: p.read_bytes() for p in root.rglob("*") if p.is_file()}
+    w, asked = World(length=2.0, rounds=2), []
+
+    def reply(text):
+        asked.append(text)
+        return ["place druid 560 300", "start"] if "no towers yet" in text else starts_when_idle(text)
+
+    out = run.run_live(config.load(), map_name="Test Map", difficulty="easy", who="terra", learned=learned, hands=w, mind=Script(w, reply), memory_root=root, show=False)
+    assert out.result == "victory" and not any("The game is over" in a for a in asked)
+    assert {p: p.read_bytes() for p in root.rglob("*") if p.is_file()} == before
+    folder = next((tmp_path / "live").glob("2*"))
+    start = next(d for d in map(json.loads, (folder / "log.jsonl").read_text().splitlines()) if d["kind"] == "start")
+    assert start["learned"] == learned and start["player"]["model"] == "terra" and start["commit"]
+    assert ("Druids are good." in (folder / "system.md").read_text()) == (learned == "frozen")
 
 
 # -- winning builds ---------------------------------------------------------------------------------
@@ -634,7 +666,7 @@ def test_words_for_this_game_reach_the_first_look_and_old_ones_do_not(tmp_path, 
             return super().poll()
 
     mind = Busy(w, lambda t: ["done"] if "The game is over" in t else starts_when_idle(t))
-    run.run_live(config.load(), map_name="Test Map", difficulty="easy", model="m", effort="low", hands=w, mind=mind,
+    run.run_live(config.load(), map_name="Test Map", difficulty="easy", hands=w, mind=mind,
                  memory_root=tmp_path / "memory", show=False, told="No hero, all the gold to me.")
     assert "No hero, all the gold to me." in mind.asked[0][1] and not any("last game" in text for _, text, _ in mind.asked)
 

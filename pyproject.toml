@@ -43,5 +43,6 @@ packages = ["src/assisted_gaming", "games/btd6/src/btd6"]
 testpaths = ["tests", "games"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-addopts = "--import-mode=importlib"
+addopts = "--import-mode=importlib -m 'not live'"
+markers = ["live: asks the real models a few words; needs the logins"]
 pythonpath = ["games/btd6/tests"]

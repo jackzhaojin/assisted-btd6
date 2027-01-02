@@ -66,6 +66,7 @@ def threats(rounds_json: Path) -> dict[int, str]:
     return out
 
 
+LEARNED = ("builds", "own builds", "solo builds", "past games", "lessons")  # written by games of our own; the rest is knowledge every player gets
 ROUNDS = {"standard": "rounds.json", "abr": "rounds-abr.json", "chimps": "rounds.json"}  # mode -> the file with its rounds
 # Where no build of this difficulty won yet: whose build comes nearest, by rounds and prices. Its first line says what it was.
 NEAR = {"hard chimps": ("impoppable", "hard"), "impoppable": ("hard", "hard abr", "medium", "easy"), "hard abr": ("hard", "impoppable", "medium", "easy"),
@@ -83,7 +84,7 @@ def _map_notes(memory: Memory, map_name: str) -> str:
     return "\n".join("## " + p.strip() for p in parts[1:] if slug(p.splitlines()[0]).startswith(want))
 
 
-def load(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard", top: int = 5) -> Loaded:
+def load(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard", top: int = 5, learned: bool = True) -> Loaded:
     """The system prompt, and the list of what went into it: the rules and orders, then what memory/loading.md names for this kind of game."""
     page = loading.rules(root)
     true = loading.facts(page, difficulty, mode, role, top)
@@ -119,6 +120,9 @@ def load(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role 
     for row in page.rows:
         if missing := why(row.when):
             out.left.append((row.shelf, row.what, missing))
+            continue
+        if not learned and row.what in LEARNED:
+            out.left.append((row.shelf, row.what, "what play has taught, switched off"))
             continue
         text = own[row.what]() if row.what in own else loading.fetch(root, row.what)
         if text:

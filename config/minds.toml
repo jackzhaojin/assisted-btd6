@@ -1,0 +1,23 @@
+# Who can play. Use a name from here, or write harness:model:effort yourself, for example codex:gpt-6.1-terra:low.
+
+[claude]
+allowed = true  # Claude plan, through the Claude Agent SDK
+
+[codex]
+allowed = true  # ChatGPT plan, through codex app-server, which OpenAI offers for building Codex into your own programs
+
+[antigravity]
+allowed = false
+why = "Google's terms for Antigravity forbid using it as 'a raw model proxy for an external agent loop', and our loop could be read that way; the penalty is losing Antigravity. Jack decides (knowledge/2027-01-02-agent-harnesses.md)."
+
+[names]
+opus = "claude:claude-opus-5-6:low"
+sonnet = "claude:claude-sonnet-5-6:low"
+haiku = "claude:claude-haiku-5-5:low"
+fable = "claude:claude-fable-5-2:low"
+terra = "codex:gpt-6.1-terra:low"
+sol = "codex:gpt-6.2-sol:low"
+astra = "codex:gpt-6.3-astra:low"
+helium = "antigravity:gemini-helium:low"
+hydrogen = "antigravity:gemini-hydrogen:low"
+neon = "antigravity:gemini-neon:low"

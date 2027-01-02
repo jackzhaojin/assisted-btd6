@@ -53,6 +53,10 @@ class Episode:
     def _write_meta(self, meta: dict[str, Any]) -> None:
         (self.dir / "game.json").write_text(json.dumps(meta, indent=1) + "\n")
 
+    def know(self, **facts: Any) -> None:
+        """Add facts to the record of the game: who played it, on which state of the code and the memory."""
+        self._write_meta(self.meta | facts)
+
     def shot(self, name: str, img: Image.Image, width: int = 1280) -> Path:
         path = self.dir / "shots" / f"{name}.jpg"
         shrink(img, width).convert("RGB").save(path, quality=80)

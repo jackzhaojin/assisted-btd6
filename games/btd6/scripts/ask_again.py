@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import tempfile
 import time
 from pathlib import Path
 
@@ -19,7 +18,7 @@ from PIL import Image
 
 from btd6.paths import LIVE
 from btd6.live import brief, roles
-from assisted_gaming.minds.claude import ClaudeMind, Done, Line
+from assisted_gaming.minds import Done, Line, open_mind
 from btd6.live.orders import Unclear, parse
 from btd6.memory import Memory
 
@@ -40,28 +39,27 @@ def moments(game: Path) -> list[tuple[int, str, Path | None]]:
     return out
 
 
-def ask(systems: dict[str, str], questions: list[tuple[str, str, Path | None]], times: int, model: str, effort: str, at_once: int = 6) -> list[dict]:
+def ask(systems: dict[str, str], questions: list[tuple[str, str, Path | None]], times: int, who: str, at_once: int = 6) -> list[dict]:
     """Every question, `times` times, with each set of instructions, a fresh conversation each."""
     todo = [(name, q, n) for q in questions for n in range(times) for name in systems]
     done, running = [], []
-    with tempfile.TemporaryDirectory() as empty:
-        while todo or running:
-            while todo and len(running) < at_once:
-                name, q, _ = todo.pop(0)
-                mind = ClaudeMind(systems[name], model, effort, empty)
-                mind.ask(q[1], Image.open(q[2]).convert("RGB") if q[2] else None)
-                running.append((mind, {"with": name, "about": q[0], "lines": [], "first": None}))
-            for item in list(running):
-                mind, got = item
-                for e in mind.poll():
-                    if isinstance(e, Line):
-                        got["lines"].append(e.text)
-                    elif isinstance(e, Done):
-                        got["first"], got["error"] = e.first, e.error
-                        mind.close()
-                        running.remove(item)
-                        done.append(got)
-            time.sleep(0.02)
+    while todo or running:
+        while todo and len(running) < at_once:
+            name, q, _ = todo.pop(0)
+            mind = open_mind(who, systems[name])
+            mind.ask(q[1], Image.open(q[2]).convert("RGB") if q[2] else None)
+            running.append((mind, {"with": name, "about": q[0], "lines": [], "first": None}))
+        for item in list(running):
+            mind, got = item
+            for e in mind.poll():
+                if isinstance(e, Line):
+                    got["lines"].append(e.text)
+                elif isinstance(e, Done):
+                    got["first"], got["error"] = e.first, e.error
+                    mind.close()
+                    running.remove(item)
+                    done.append(got)
+        time.sleep(0.02)
     return done
 
 
@@ -87,8 +85,7 @@ def main() -> None:
     ap.add_argument("--role", nargs="*", default=["solo"], help="compare roles")
     ap.add_argument("--then", action="store_true", help="also compare with the instructions the game was played with")
     ap.add_argument("--times", type=int, default=2)
-    ap.add_argument("--model", default="claude-opus-5-6")
-    ap.add_argument("--effort", default="low")
+    ap.add_argument("--mind", default="opus", help="who is asked (config/minds.toml)")
     a = ap.parse_args()
     root = ROOT / "memory"
     memory = Memory.open(root)
@@ -105,7 +102,7 @@ def main() -> None:
         systems = {(r if len(parts) > 1 else "now"): brief.standing(memory, root, map_name, difficulty, p, mode, top) for r, p in parts.items()}
         if a.then and game is not None:
             systems = {"then": (game / "system.md").read_text()} | systems
-        got = ask(systems, questions, a.times, a.model, a.effort)
+        got = ask(systems, questions, a.times, a.mind)
         for about in dict.fromkeys(q[0] for q in questions):
             print(f"\n=== {map_name} {difficulty}, {about}")
             for name in systems:

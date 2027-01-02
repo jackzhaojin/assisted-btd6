@@ -1,8 +1,8 @@
-"""The open conversation. One Claude session stays connected for the whole game; each look is one more
-message in it, and orders come back line by line while Claude is still writing.
+"""Claude through the Claude Agent SDK, on the plan you are signed into with Claude Code.
 
-It runs on its own thread because the engine must own the main one (macOS app and capture calls
-belong there) and is often busy for seconds holding a tower. The two sides meet in a queue.
+One session stays connected for the whole game; each look is one more message in it, and orders come back line by line while
+Claude is still writing. It runs on its own thread because the engine must own the main one (macOS app and capture calls belong
+there) and is often busy for seconds holding a tower. The two sides meet in a queue.
 
 Why open: starting a new Claude for every look took about 3 s to the first order, staying
 connected about 0.8 s (knowledge/2026-12-21-real-time-control-skydive-freefall-claude.md).
@@ -11,72 +11,28 @@ connected about 0.8 s (knowledge/2026-12-21-real-time-control-skydive-freefall-c
 from __future__ import annotations
 
 import asyncio
-import queue
+import shutil
 import threading
-import time
-from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any
 
+from .base import Conversation, Done, Line, Mind, MindFailed
 from .claude_sdk import image_block, text_block, use_subscription
 
-
-@dataclass
-class Line:
-    """One finished line of an answer."""
-
-    ask: int
-    text: str
-    after: float  # seconds from the question
+__all__ = ["ClaudeMind", "Done", "Line", "Mind", "MindFailed"]
 
 
-@dataclass
-class Done:
-    """The answer to one question is complete (or was cut off, or failed)."""
+class ClaudeMind(Conversation):
+    harness = "claude-agent-sdk"
 
-    ask: int
-    seconds: float
-    first: float | None
-    interrupted: bool = False
-    error: str | None = None
-    tokens: dict[str, int] = field(default_factory=dict)
-    cost: float = 0.0
-
-
-class Mind(Protocol):
-    """What the player needs from a mind. Tests use a scripted one."""
-
-    def ask(self, text: str, image=None) -> int: ...
-    def poll(self) -> list[Line | Done]: ...
-    @property
-    def busy(self) -> bool: ...
-    @property
-    def waited(self) -> float: ...
-    def interrupt(self) -> None: ...
-    def renew(self, handover: str) -> None: ...
-    def close(self) -> None: ...
-
-
-class MindFailed(RuntimeError):
-    pass
-
-
-class ClaudeMind:
     def __init__(self, system: str, model: str, effort: str, cwd: str, cli_path: str | None = None):
-        use_subscription()  # the plan login, never an API key (AGENTS.md rule 5)
-        self.system, self.model, self.effort, self.cwd, self.cli_path = system, model, effort, cwd, cli_path
-        self._out: queue.Queue[Line | Done] = queue.Queue()
+        super().__init__(system, model, effort)
+        use_subscription()  # the plan login, never an API key
+        self.cwd, self.cli_path = cwd, cli_path or shutil.which("claude")
         self._loop = asyncio.new_event_loop()
         self._thread = threading.Thread(target=self._loop.run_forever, name="live-mind", daemon=True)
         self._thread.start()
         self._client: Any = None
-        self._asks = 0
-        self._current: tuple[int, float] | None = None
-        self._cut = False
-        self.turns = 0  # since this conversation started
-        self.context = 0  # tokens in it at the last answer
-        self.cost = 0.0
         self._cost_before = 0.0
-        self._handover = ""
         self._run(self._connect(), 60)
 
     # -- plumbing -----------------------------------------------------------
@@ -108,54 +64,20 @@ class ClaudeMind:
             finally:
                 self._client = None
 
-    # -- the player's side ----------------------------------------------------
-
-    @property
-    def busy(self) -> bool:
-        return self._current is not None
-
-    @property
-    def waited(self) -> float:
-        return time.monotonic() - self._current[1] if self._current else 0.0
-
-    def ask(self, text: str, image=None) -> int:
-        if self.busy:
-            raise MindFailed("asked while still answering")
-        self._asks += 1
-        self._current, self._cut = (self._asks, time.monotonic()), False
-        if self._handover:
-            text, self._handover = f"{self._handover}\n\n{text}", ""
+    def _send(self, ask: int, text: str, image) -> None:
         blocks = ([image_block(image)] if image is not None else []) + [text_block(text)]
-        asyncio.run_coroutine_threadsafe(self._answer(self._asks, blocks), self._loop)
-        return self._asks
+        asyncio.run_coroutine_threadsafe(self._answer(ask, blocks), self._loop)
 
-    def poll(self) -> list[Line | Done]:
-        out = []
-        while True:
-            try:
-                e = self._out.get_nowait()
-            except queue.Empty:
-                return out
-            if isinstance(e, Done) and self._current and e.ask == self._current[0]:
-                self._current = None
-            out.append(e)
-
-    def interrupt(self) -> None:
-        """Cut the current answer off; its Done arrives through poll as usual."""
-        if self.busy and not self._cut and self._client is not None:
-            self._cut = True
+    def _stop(self) -> None:
+        if self._client is not None:
             asyncio.run_coroutine_threadsafe(self._client.interrupt(), self._loop)
 
-    def renew(self, handover: str) -> None:
-        """Start a fresh conversation that begins with `handover`. Used between rounds when the old
-        one has grown long, and after a failure."""
+    def _restart(self) -> None:
         self._run(self._disconnect(), 20)
-        self.turns = self.context = 0
         self._cost_before = self.cost
-        self._handover = handover
         self._run(self._connect(), 60)
 
-    def close(self) -> None:
+    def _end(self) -> None:
         try:
             self._run(self._disconnect(), 10)
         except Exception:
@@ -163,20 +85,17 @@ class ClaudeMind:
         self._loop.call_soon_threadsafe(self._loop.stop)
         self._thread.join(timeout=5)
 
+    def _version(self) -> str:
+        from importlib.metadata import version
+
+        return version("claude-agent-sdk")
+
     # -- the conversation's side ----------------------------------------------
 
     async def _answer(self, ask: int, blocks: list[dict]) -> None:
         from claude_agent_sdk import ResultMessage, StreamEvent
 
-        start = time.monotonic()
-        buf, first, result = "", None, None
-        error = None
-
-        def emit(text: str) -> None:
-            nonlocal first
-            if text.strip():
-                first = first if first is not None else time.monotonic() - start
-                self._out.put(Line(ask, text.strip(), time.monotonic() - start))
+        result = error = None
 
         async def message():
             yield {"type": "user", "message": {"role": "user", "content": blocks}}
@@ -187,15 +106,9 @@ class ClaudeMind:
                 if isinstance(m, StreamEvent):
                     ev = m.event
                     if ev.get("type") == "content_block_delta" and ev["delta"].get("type") == "text_delta":
-                        buf += ev["delta"]["text"]
-                        while "\n" in buf:
-                            line, buf = buf.split("\n", 1)
-                            if not self._cut:
-                                emit(line)
-                    elif ev.get("type") == "content_block_stop" and buf:
-                        if not self._cut:
-                            emit(buf)
-                        buf = ""
+                        self._heard(ask, ev["delta"]["text"])
+                    elif ev.get("type") == "content_block_stop":
+                        self._flush(ask)
                 elif isinstance(m, ResultMessage):
                     result = m
             if result is None:
@@ -205,10 +118,7 @@ class ClaudeMind:
         except Exception as e:  # the player decides what to do; it must always hear back
             error = f"{type(e).__name__}: {e}"
         u = (result.usage or {}) if result is not None else {}
-        tokens = {"new": u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0), "cached": u.get("cache_read_input_tokens", 0),
-                  "out": u.get("output_tokens", 0)}
         if result is not None:
-            self.turns += 1
-            self.context = tokens["new"] + tokens["cached"] or self.context
             self.cost = self._cost_before + (result.total_cost_usd or 0.0)
-        self._out.put(Done(ask, time.monotonic() - start, first, self._cut, error, tokens, self.cost))
+        self._finish(ask, error, {"new": u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0), "cached": u.get("cache_read_input_tokens", 0),
+                                  "out": u.get("output_tokens", 0)})

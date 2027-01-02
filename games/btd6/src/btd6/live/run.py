@@ -5,9 +5,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import re
-import shutil
 import signal
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -18,7 +16,9 @@ from ..memory import Episode, Memory
 from ..memory.semantic import slug
 from . import brief, loading, roles
 from .board import Board, Prices
-from assisted_gaming.minds.claude import ClaudeMind, Done, Line
+from assisted_gaming import minds
+from assisted_gaming.bench.record import provenance
+from assisted_gaming.minds import Done, Line
 from assisted_gaming.pause import pause
 from .player import Outcome, Player
 from .frost import FREEZING
@@ -180,15 +180,17 @@ def team(only: str | None) -> tuple[str, ...]:
     return tuple(names)
 
 
-def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort: str, watch_only: bool = False, resume: bool = False,
+def run_live(s: Settings, *, map_name: str, difficulty: str, who: str = "opus", learned: str = "live", watch_only: bool = False, resume: bool = False,
              stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None, mode: str = "standard", top: int = 5, levels: bool = False, give_to: str | None = None) -> Outcome:
+    """`who` is the mind that plays (config/minds.toml). `learned` says what it knows from earlier play and whether it may add to
+    it: `live` reads and writes the memory, `frozen` reads it and writes nothing, `off` has only the knowledge every player gets."""
     root = memory_root or MEMORY
     memory = Memory.open(root)
     part = roles.load(root, role)
     if levels:
         part = dataclasses.replace(part, orders=(*part.orders, "level"))
     label = difficulty if mode == "standard" else f"{difficulty} {mode}"  # what the records call it; prices go by the difficulty alone
-    given = brief.load(memory, root, map_name, label, part, mode, top)  # stops here when something it should read is missing
+    given = brief.load(memory, root, map_name, label, part, mode, top, learned=learned != "off")  # stops here when something it should read is missing
     system = given.text
     true = loading.facts(loading.rules(root), label, mode, part, top)
     part = roles.fit(part, true)
@@ -203,15 +205,16 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
         raise SystemExit(f"No game is on screen (it shows '{first_sight.screen}'). Start one, then run this again.")
     saved = json.loads(STATE.read_text()) if resume and STATE.exists() else None
     same = saved and saved.get("episode") and (memory.episodic.dir / saved["episode"] / "game.json").exists()
-    episode = None if watch_only else Episode(memory.episodic.dir / saved["episode"]) if same else Episode.start(memory.episodic.dir, map_name, label, f"live co-op {part.name}" if part.coop else "live")
+    episode = None if watch_only or learned != "live" else Episode(memory.episodic.dir / saved["episode"]) if same else Episode.start(memory.episodic.dir, map_name, label, f"live co-op {part.name}" if part.coop else "live")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     diary = Diary(LIVE / f"{stamp}-{slug(map_name)}{'-watch' if watch_only else ''}", episode, show)
     (diary.dir / "system.md").write_text(system)
     if not resume:
         heard()  # words left over from an earlier game are not meant for this one. What is meant for it comes as `told`
-    empty = tempfile.mkdtemp(prefix="btd6-live-")
-    cli = shutil.which("claude")
-    mind = mind or ClaudeMind(system, model, effort, empty, cli)
+    mind = mind or minds.open_mind(who, system)
+    about = mind.about() if hasattr(mind, "about") else {"harness": "?", "model": who}
+    if episode is not None and not same:
+        episode.know(played_by=about, game_version=s.game.version, **provenance(root))
     own = root / "accounts" / loading.ACCOUNT / "prices.json" if "knowledge" in true else None
     board = Board(Prices(root / "semantic" / "towers.json", "hard" if mode == "chimps" else difficulty, own, top))
     player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / brief.ROUNDS[mode]), log=diary, on_look=diary.picture,
@@ -234,7 +237,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     diary.after = keep
     if not resume:
         keep()  # else a restart before the first order picks up the game before this one (2026-12-29)
-    diary("start", {"map": map_name, "difficulty": difficulty, "mode": mode, "model": model, "effort": effort, "role": part.name, "watch": watch_only, "resume": resume})
+    diary("start", {"map": map_name, "difficulty": difficulty, "mode": mode, "player": about, "learned": learned, **provenance(root), "role": part.name, "watch": watch_only, "resume": resume})
     diary("loaded", {"words": len(system.split()), "read": given.read, "left": given.left, "lessons": given.lessons})
     # A plain `kill` ends it as cleanly as Ctrl-C. (Ctrl-C itself never reaches a job started with `&`.)
     if threading.current_thread() is threading.main_thread():
@@ -257,10 +260,9 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
                     episode.finish(out.result, out.round, story or None)
                 except Exception as e:
                     diary("review_failed", {"why": f"{type(e).__name__}: {e}"})
-            episode.journal(f"{out.result} at round {out.round}, lives {out.lives}. Model {model}, effort {effort}.\n\nTowers at the end:\n{board.text()}\n\nStats: {json.dumps(out.stats, default=str)}")
+            episode.journal(f"{out.result} at round {out.round}, lives {out.lives}. Played by {about.get("model")} ({about.get("harness")}, effort {about.get("effort")}).\n\nTowers at the end:\n{board.text()}\n\nStats: {json.dumps(out.stats, default=str)}")
             out.stats["episode"] = episode.id
         diary("finished", {"result": out.result, "stats": out.stats})
         return out
     finally:
         mind.close()
-        shutil.rmtree(empty, ignore_errors=True)
