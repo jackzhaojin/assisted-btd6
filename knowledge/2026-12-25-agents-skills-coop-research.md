@@ -121,7 +121,7 @@ A study that compares these roles: not found.
 | [CameronLyon/btd6_ai](https://github.com/CameronLyon/btd6_ai) | 0 | 2026-12-25 | learns by reinforcement, screen only |
 | [kLamAHS/Master_Blooning_Device](https://github.com/kLamAHS/Master_Blooning_Device) | 0 | 2026-07-09 | search and learning, offline solo only |
 
-All rows [read]: README, docs or issue list. Earlier notes: [2026-11-01-lessons-from-btd6-bots.md](2026-11-01-lessons-from-btd6-bots.md).
+All rows [read]: README, docs or issue list. Earlier notes: [2026-11-01-lessons-from-btd6-bots.md](../games/btd6/knowledge/2026-11-01-lessons-from-btd6-bots.md).
 
 - **Joining by code** (BetterBTD [read], [remote control doc](https://github.com/ZiyaoZh/BetterBTD/blob/HEAD/docs/developer/robot-control-http-api.md)): one action fills the code field, letters and digits only, and does not submit; a second action presses start. Its "done" means that the field is filled, not that the code is right. One-step create and join actions are still placeholders. Its lobby has a **public** button beside **ready**: anything of ours that clicks in a lobby must never press it (rule 4).
 - **Co-op cash** (BetterBTD [read]): the partner is known by the colored player badge, never by row number; no give button is trusted while a disconnect mark shows; the wallet is read after each press. Our `send_cash` reads names and checks wallets, but **takes the first row when no name is given**, which is wrong with three or four players.

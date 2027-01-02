@@ -39,8 +39,8 @@ thinking. When it loses, it reviews the game, looks things up, restarts and trie
 - **Co-op**: one agent per account and machine, talking through a small coordinator. Cash
   moves in game through the co-op share button; you can join from a browser.
 
-See [memory/README.md](memory/README.md) for the memory layout and
-[knowledge/2026-11-01-design.md](knowledge/2026-11-01-design.md) for the design choices.
+See [memory/README.md](games/btd6/memory/README.md) for the memory layout and
+[knowledge/2026-11-01-design.md](games/btd6/knowledge/2026-11-01-design.md) for the design choices.
 
 ## Run it on the gaming laptop (Windows)
 

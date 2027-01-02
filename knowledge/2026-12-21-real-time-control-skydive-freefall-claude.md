@@ -1,7 +1,7 @@
 # Real-time control: OpenAI Skydive, Freefall, and what Claude can do on a plan
 
 2026-12-21. Research after Jack watched ChatGPT's Skydive win Tree Stump Easy on 2026-12-15
-([episode](../memory/episodic/2026-12-15-tree-stump-easy-skydive/summary.md)). Question: can a Claude
+([episode](../games/btd6/memory/episodic/2026-12-15-tree-stump-easy-skydive/summary.md)). Question: can a Claude
 plan play at that pace? Nothing was installed; the games came the next day.
 
 ## Short answer
@@ -121,7 +121,7 @@ Limits: a 1 to 3 s reaction at x3 is 3 to 9 s of game time. That suits buying, u
 `near` can take 10 s on a hard spot, so after this change the probing would be the slowest step, not Claude.
 
 The Skydive evidence is one Easy game on a beginner map with gaps between checks. The engine had already won the same map
-on Easy ([2026-11-03](../memory/episodic/2026-11-03-4130-tree-stump-easy-engine-fullscreen/summary.md)), so what Skydive showed is pace and
+on Easy ([2026-11-03](../games/btd6/memory/episodic/2026-11-03-4130-tree-stump-easy-engine-fullscreen/summary.md)), so what Skydive showed is pace and
 simplicity, not stronger play.
 
 ## Update 2026-12-22: the live player design, checked

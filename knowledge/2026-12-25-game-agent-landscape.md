@@ -2,7 +2,7 @@
 
 Question: which open source projects let an AI play video games, and what do they do that our live player should copy?
 OpenAI Skydive and the Freefall family are in [the real-time note](2026-12-21-real-time-control-skydive-freefall-claude.md);
-how others read the screen is in [the capture note](2026-11-01-game-state-capture.md); one agent or several, partners for people, and BTD6
+how others read the screen is in [the capture note](../games/btd6/knowledge/2026-11-01-game-state-capture.md); one agent or several, partners for people, and BTD6
 bots are covered in depth in [the co-op note](2026-12-25-agents-skills-coop-research.md) of the same day. None of that is repeated here.
 
 Trust marks: **[S]** read in the source (README, doc or code, fetched raw). **[P]** from the paper, read through a tool that

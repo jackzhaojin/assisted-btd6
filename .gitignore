@@ -4,15 +4,15 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 
-# Per-machine calibration, screenshots, test-mode memory, co-op state
-config/local.toml
+# This machine's own things: pictures, logs, running games, calibration, the STOP file
 data/
+games/*/config/local.toml
 
-# Every screenshot of every round stays local; the moments the agent keeps are committed
-memory/episodic/*/shots/
+# Pictures of our games stay on this machine: they can show account names. (The public moments of November and December 2026
+# were committed before this rule and stay.) A rule for every game and every date: no name of a folder may matter here.
+**/episodic/*/shots/
+**/episodic/*/moments/
+**/episodic/*/moments.md
 
 .playwright-cli/
 .playwright-mcp/
-
-# control engine frames and logs
-.btd6-engine/

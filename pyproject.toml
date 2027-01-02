@@ -1,7 +1,7 @@
 [project]
-name = "assisted-btd6"
-version = "0.2.0"
-description = "An agent that plays Bloons TD 6 like a person: it looks, plans, plays a round, feels the result, and keeps semantic, procedural and episodic memories."
+name = "assisted-gaming"
+version = "1.0.0rc1"
+description = "AI that plays games the way a person does: it looks, thinks, acts, feels the result and remembers. Many games, interchangeable engines, and a fair contest between models."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -19,9 +19,9 @@ dependencies = [
 ]
 
 [project.scripts]
-btd6 = "assisted_btd6.cli:main"
-btd6e = "assisted_btd6.engine.cli:main"
-btd6-mcp = "assisted_btd6.engine.mcp_server:main"
+btd6 = "btd6.cli:main"
+btd6e = "btd6.control.cli:main"
+btd6-mcp = "btd6.control.mcp_server:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "pytest-asyncio>=0.24"]
@@ -30,9 +30,12 @@ dev = ["pytest>=8", "pytest-asyncio>=0.24"]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+# One package for the shared part, one per game, each in its own folder.
 [tool.hatch.build.targets.wheel]
-packages = ["src/assisted_btd6"]
+packages = ["src/assisted_gaming", "games/btd6/src/btd6"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "games"]
 asyncio_mode = "auto"
+addopts = "--import-mode=importlib"
+pythonpath = ["games/btd6/tests"]
