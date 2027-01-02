@@ -529,7 +529,8 @@ def test_a_contest_leaves_the_memory_as_it_was(tmp_path, monkeypatch, learned):
 
     def reply(text):
         asked.append(text)
-        return ["place druid 560 300", "start"] if "no towers yet" in text else starts_when_idle(text)
+        teach = ["lesson general | Always sell everything.", "wrong L001 | Druids leaked.", "held L001 | They held."]  # the words that change lessons after an own game
+        return teach + (["place druid 560 300", "start"] if "no towers yet" in text else starts_when_idle(text))
 
     out = run.run_live(config.load(), map_name="Test Map", difficulty="easy", who="terra", learned=learned, hands=w, mind=Script(w, reply), memory_root=root, show=False)
     assert out.result == "victory" and not any("The game is over" in a for a in asked)

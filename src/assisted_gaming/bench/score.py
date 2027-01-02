@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import json
 import math
-import random
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -16,22 +15,16 @@ from ..paths import REPO, data
 RESULTS = REPO / "bench" / "results.jsonl"  # the runs that are published, one a line
 
 
-def wilson(wins: int, runs: int, z: float = 1.96) -> tuple[float, float]:
-    """The range the true share of wins lies in, 19 times of 20. Five wins of five only say: more than 57 %."""
+def wilson(done: float, runs: int, z: float = 1.96) -> tuple[float, float]:
+    """The range the true average lies in, 19 times of 20, for wins (each 0 or 1) and for scores (each between 0 and 1). Five wins of
+    five only say: more than 57 %. For scores it is on the careful side, and that is meant: a game here mostly goes well or is lost
+    early, so three good games in a row say little about the fourth. Drawing the same runs again and again called three games at
+    100 % "100 % to 100 %", while one model had just scored 27 % and 92 % on the same map (2027-01-02)."""
     if not runs:
         return 0.0, 1.0
-    p, n = wins / runs, runs
-    middle, width = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    p, n = done / runs, runs
+    middle, width = p + z * z / (2 * n), z * math.sqrt(max(0.0, p * (1 - p)) / n + z * z / (4 * n * n))
     return max(0.0, (middle - width) / (1 + z * z / n)), min(1.0, (middle + width) / (1 + z * z / n))
-
-
-def spread(values: list[float], rounds: int = 2000) -> tuple[float, float]:
-    """The range of the average, found by drawing the same runs again and again. With one run there is none."""
-    if len(values) < 2:
-        return 0.0, 1.0
-    dice, n = random.Random(0), len(values)
-    means = sorted(sum(dice.choice(values) for _ in range(n)) / n for _ in range(rounds))
-    return means[int(0.025 * rounds)], means[int(0.975 * rounds)]
 
 
 def collect(root: Path | None = None) -> list[dict[str, Any]]:
@@ -93,7 +86,7 @@ def tables(runs: list[dict[str, Any]]) -> dict[tuple, list[Row]]:
                 by[r["scenario"]].append(r["share"])
             n = max(1, len(done))
             firsts = [r["first_median"] for r in done if r.get("first_median") is not None]
-            rows.append(Row(mind, len(done), sum(shares) / n, *spread(shares), wins, *wilson(wins, len(done)), sum(r["seconds"] for r in done) / n,
+            rows.append(Row(mind, len(done), sum(shares) / n, *wilson(sum(shares), len(shares)), wins, *wilson(wins, len(done)), sum(r["seconds"] for r in done) / n,
                             sum(firsts) / len(firsts) if firsts else None, sum(r["tokens"]["out"] for r in done) / n,
                             sum(r.get("stats", {}).get("not_orders", 0) for r in done) / n, len(mine) - len(done), dict(by)))
         out[key] = sorted(rows, key=lambda r: -r.share)
@@ -104,9 +97,9 @@ def text(runs: list[dict[str, Any]]) -> str:
     out = []
     for (game, learned, engine), rows in tables(runs).items():
         out += [f"## {game}" + (f", {engine} engine" if engine else "") + (f", memory {learned}" if learned != "off" else ""), "",
-                "| Mind | Games | Score | 95 % range | Wins | Seconds a game | First word | Words that were no order | Void |", "|---|---|---|---|---|---|---|---|---|"]
+                "| Mind | Games | Score | 95 % range | Wins | Seconds a game | First word | Lines that were no order | Void |", "|---|---|---|---|---|---|---|---|---|"]
         for r in rows:
-            out.append(f"| {r.mind} | {r.runs} | **{r.share:.0%}** | {f'{r.low:.0%} to {r.high:.0%}' if r.runs > 1 else 'one game'} | {r.wins} of {r.runs} | {r.seconds:.0f} | "
+            out.append(f"| {r.mind} | {r.runs} | {f'**{r.share:.0%}**' if r.runs else '-'} | {r.low:.0%} to {r.high:.0%} | {r.wins} of {r.runs} | {r.seconds:.0f} | "
                        f"{f'{r.first:.1f} s' if r.first is not None else '-'} | {r.missed:.1f} | {r.void or ''} |")
         out.append("")
     return "\n".join(out) or "No runs yet."

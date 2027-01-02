@@ -91,8 +91,8 @@ def test_one_game_on_two_engines(contest, engine):
 
 def test_few_games_prove_little():
     assert [round(v, 2) for v in score.wilson(5, 5)] == [0.57, 1.0] and score.wilson(0, 0) == (0.0, 1.0)
-    low, high = score.spread([0.2, 0.3, 0.9, 0.4])
-    assert low < 0.45 < high and score.spread([0.4]) == (0.0, 1.0)
+    low, high = score.wilson(0.2 + 0.3 + 0.9 + 0.4, 4)
+    assert low < 0.2 and high > 0.7 and score.wilson(3.0, 3)[0] < 0.5  # three perfect games do not promise a fourth
 
 
 def test_every_game_here_can_be_found_and_says_what_it_needs():

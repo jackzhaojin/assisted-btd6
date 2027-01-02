@@ -21,7 +21,7 @@ STYLE = """
 main{max-width:880px;margin:0 auto;padding:40px 24px 64px}h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:44px 0 2px}p{margin:4px 0 12px}.soft{color:var(--soft)}
 svg{width:100%;height:auto;display:block;margin:8px 0 4px;font:13px system-ui,sans-serif}svg text{fill:var(--ink)}svg .soft{fill:var(--soft)}
 .key{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:13px}.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}th{color:var(--soft);font-weight:500}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);padding:6px 10px;border-radius:6px;font-size:13px;max-width:320px;opacity:0;transition:opacity .1s}
 [data-tip]:focus{outline:2px solid var(--soft)}"""
@@ -54,15 +54,17 @@ def chart(rows: list[score.Row], runs: list[dict[str, Any]], floor: float | None
         y, (name, effort) = TOP + ROW * i + ROW / 2, short(r.mind)
         colour = f"var(--s{MAKERS.get(r.mind.split(':')[0], ('', 0))[1]})"
         out.append(f'<text x="0" y="{y - 1}" font-weight="600">{html.escape(name)}</text><text class="soft" x="0" y="{y + 15}">effort {effort}, {r.runs} game{"s" * (r.runs != 1)}</text>')
-        if r.runs > 1:
-            out.append(f'<line x1="{x(r.low)}" x2="{x(r.high)}" y1="{y}" y2="{y}" stroke="{colour}" stroke-width="2" stroke-linecap="round"/>')
+        if not r.runs:
+            out.append(f'<text class="soft" x="{LEFT + WIDTH + 64}" y="{y + 5}" text-anchor="end">only void games</text>')
+            continue
+        out.append(f'<line x1="{x(r.low):.1f}" x2="{x(r.high):.1f}" y1="{y}" y2="{y}" stroke="{colour}" stroke-width="2" stroke-linecap="round"/>')
         mine = [q for q in runs if q["mind"] == r.mind and q["state"] == "done"]
         seen: dict[float, int] = {}
         for q in sorted(mine, key=lambda q: q["share"]):
             n = seen[q["share"]] = seen.get(q["share"], -1) + 1  # games with the same score stand above each other
             tip = html.escape(f"{name} on {q['scenario']}: {q['share']:.0%}. {q['note']} {q['seconds']:.0f} s", quote=True)
             out.append(f'<circle cx="{x(q["share"]):.1f}" cy="{y + 12 - 6 * n if n < 2 else y - 6 * n:.1f}" r="3.5" fill="{colour}" fill-opacity=".45"/><circle data-tip="{tip}" cx="{x(q["share"]):.1f}" cy="{y + 12 - 6 * n if n < 2 else y - 6 * n:.1f}" r="9" fill="transparent"/>')
-        tip = html.escape(f"{name}: {r.share:.0%} on average" + (f", 95 % range {r.low:.0%} to {r.high:.0%}" if r.runs > 1 else "") + f", {r.wins} of {r.runs} won", quote=True)
+        tip = html.escape(f"{name}: {r.share:.0%} on average, 95 % range {r.low:.0%} to {r.high:.0%}, {r.wins} of {r.runs} won", quote=True)
         out.append(f'<circle data-tip="{tip}" tabindex="0" cx="{x(r.share):.1f}" cy="{y}" r="7" fill="{colour}" stroke="var(--surface)" stroke-width="2"/>')
         out.append(f'<text x="{LEFT + WIDTH + 64}" y="{y + 5}" text-anchor="end" font-weight="600">{r.share:.0%}</text>')
     return "".join(out) + "</svg>"
@@ -71,7 +73,7 @@ def chart(rows: list[score.Row], runs: list[dict[str, Any]], floor: float | None
 def table(rows: list[score.Row]) -> str:
     head = "".join(f"<th>{h}</th>" for h in ("Mind", "Games", "Score", "95 % range", "Won", "Seconds a game", "First word", "Written, tokens", "No order", "Void"))
     body = "".join(
-        "<tr>" + "".join(f"<td>{c}</td>" for c in (html.escape(" ".join(short(r.mind))), r.runs, f"{r.share:.0%}", f"{r.low:.0%} to {r.high:.0%}" if r.runs > 1 else "-", f"{r.wins} of {r.runs}",
+        "<tr>" + "".join(f"<td>{c}</td>" for c in (html.escape(" ".join(short(r.mind))), r.runs, f"{r.share:.0%}" if r.runs else "-", f"{r.low:.0%} to {r.high:.0%}", f"{r.wins} of {r.runs}",
                                                     f"{r.seconds:.0f}", f"{r.first:.1f} s" if r.first is not None else "-", f"{r.out_tokens:,.0f}", f"{r.missed:.1f}", r.void)) + "</tr>" for r in rows)
     return f'<div class="wide"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
@@ -83,7 +85,8 @@ def draw(runs: list[dict[str, Any]]) -> str:
         mine = [r for r in runs if score.same(r) == (game, learned, engine)]
         makers = sorted({MAKERS.get(r.mind.split(":")[0], ("Other", 0)) for r in rows}, key=lambda m: m[1])
         key = "".join(f'<span><i style="background:var(--s{n})"></i>{m}</span>' for m, n in makers)
-        about = f"{len(mine)} games on {len({r['scenario'] for r in mine})} scenarios, {engine or 'no'} engine, {'without memory of earlier games' if learned == 'off' else 'memory ' + learned}"
+        maps = len({r["scenario"] for r in mine})
+        about = f"{len(mine)} games on {maps} scenario{'s' * (maps != 1)}, {engine or 'no'} engine, {'without memory of earlier games' if learned == 'off' else 'memory ' + learned}"
         parts.append(f"<h2>{html.escape(g.name if g else game)}</h2><p class=soft>{html.escape(g.what if g else '')}<br>{about}.</p><div class=key>{key}<span>large dot: average; small dots: single games; line: 95 % range</span></div>"
                      + chart(rows, mine, g.floor if g else None) + table(rows))
     return (f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Which model plays best?</title><style>{STYLE}</style><main>"
@@ -99,5 +102,5 @@ def write(runs: list[dict[str, Any]], folder: Path | None = None) -> Path:
     (folder / "README.md").write_text(
         "# Which model plays best?\n\nDrawn by `uv run gaming publish` from [results.jsonl](results.jsonl); [index.html](index.html) has the charts. How a contest is held and what it can and cannot show: "
         "[../skills/running-a-contest.md](../skills/running-a-contest.md).\n\nScore: how much of a game was done, 0 to 100 %. The range is where the true average lies 19 times of 20; where two ranges overlap, nobody has won yet.\n\n"
-        + score.text(runs).replace("95 % range", "95 % range") + "\n")
+        + score.text(runs) + "\n")
     return page

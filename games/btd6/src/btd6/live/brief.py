@@ -66,7 +66,9 @@ def threats(rounds_json: Path) -> dict[int, str]:
     return out
 
 
-LEARNED = ("builds", "own builds", "solo builds", "past games", "lessons")  # written by games of our own; the rest is knowledge every player gets
+# Written by games of our own, so a contest can leave it out; the rest is what guides say and every player gets. The map notes are in
+# here because most of them tell how we won there.
+LEARNED = ("map", "builds", "own builds", "solo builds", "past games", "economy#What our games showed", "lessons")
 ROUNDS = {"standard": "rounds.json", "abr": "rounds-abr.json", "chimps": "rounds.json"}  # mode -> the file with its rounds
 # Where no build of this difficulty won yet: whose build comes nearest, by rounds and prices. Its first line says what it was.
 NEAR = {"hard chimps": ("impoppable", "hard"), "impoppable": ("hard", "hard abr", "medium", "easy"), "hard abr": ("hard", "impoppable", "medium", "easy"),

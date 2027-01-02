@@ -37,8 +37,8 @@ def _git(*args: str) -> str:
 
 
 def provenance(memory: Path | None = None) -> dict[str, Any]:
-    """Which state of this repository plays: its commit, whether files were changed since, and the last commit of the game's memory."""
-    out = {"app": __version__, "commit": _git("rev-parse", "--short", "HEAD"), "changed": bool(_git("status", "--porcelain", "--untracked-files=no")),
+    """Which state of this repository plays: its commit, whether code or settings were changed since, and the last commit of the game's memory."""
+    out = {"app": __version__, "commit": _git("rev-parse", "--short", "HEAD"), "changed": bool(_git("status", "--porcelain", "--untracked-files=no", "--", "src", "games", "config", "pyproject.toml", "uv.lock")),
            "machine": f"{platform.system()} {platform.machine()}", "python": platform.python_version()}
     if memory is not None and memory.exists():
         out["memory"] = _git("log", "-1", "--format=%h", "--", str(memory))
@@ -61,6 +61,8 @@ class Counted:
         for e in out:
             if isinstance(e, Done) and not e.error:
                 self._run.answered(e)
+                if self._run.looks == 1 and hasattr(self._mind, "about"):
+                    self._run.know(player=self._mind.about())  # now it is known which model answers
         return out
 
 

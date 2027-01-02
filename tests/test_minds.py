@@ -95,7 +95,7 @@ def test_trouble_is_told_and_survived(mind):
     _, done = hear(mind, mind.ask("now die"))
     assert "ended" in done.error
     _, done = hear(mind, mind.ask("anybody?"))
-    assert "gone" in done.error
+    assert "gone" in done.error and "/" not in done.error
 
 
 def test_names_and_the_switch():
@@ -115,6 +115,7 @@ def test_the_real_ones_answer(name):
         picture = Image.new("RGB", (640, 400), (200, 20, 20))
         lines, done = hear(mind, mind.ask("Line one: the colour of the picture. Line two: the word done.", picture), until=60)
         print(name, mind.about(), done)
+        assert mind.about()["answering"] == mind.model  # nobody else answers in its name
         assert done.error is None and "red" in lines[0].text.lower() and "done" in lines[-1].text.lower() and done.tokens["out"]
         mind.renew("The password is plum.")
         lines, done = hear(mind, mind.ask("What is the password?"), until=60)

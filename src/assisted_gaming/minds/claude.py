@@ -32,6 +32,7 @@ class ClaudeMind(Conversation):
         self._thread = threading.Thread(target=self._loop.run_forever, name="live-mind", daemon=True)
         self._thread.start()
         self._client: Any = None
+        self.answering: str | None = None  # the model the server names in its answers
         self._cost_before = 0.0
         self._run(self._connect(), 60)
 
@@ -85,6 +86,9 @@ class ClaudeMind(Conversation):
         self._loop.call_soon_threadsafe(self._loop.stop)
         self._thread.join(timeout=5)
 
+    def about(self) -> dict[str, Any]:
+        return super().about() | {"answering": self.answering}
+
     def _version(self) -> str:
         from importlib.metadata import version
 
@@ -105,7 +109,9 @@ class ClaudeMind(Conversation):
             async for m in self._client.receive_response():
                 if isinstance(m, StreamEvent):
                     ev = m.event
-                    if ev.get("type") == "content_block_delta" and ev["delta"].get("type") == "text_delta":
+                    if ev.get("type") == "message_start":
+                        self.answering = ev["message"].get("model")
+                    elif ev.get("type") == "content_block_delta" and ev["delta"].get("type") == "text_delta":
                         self._heard(ask, ev["delta"]["text"])
                     elif ev.get("type") == "content_block_stop":
                         self._flush(ask)

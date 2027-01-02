@@ -103,6 +103,22 @@ def test_a_start_stops_when_something_is_missing(tmp_path):
         brief.load(Memory.open(tmp_path), tmp_path, "Cubism", "medium")
 
 
+GUIDES = {"modes", "perks", "goals", "coop", "economy", "towers-support", "towers-core"}
+
+
+def test_without_memory_nothing_our_games_taught_is_read():
+    """Every row of the real page is either a guide or own play; a new one has to be sorted before a contest can use it."""
+    rows = {r.what for r in loading.rules(MEMORY).rows}
+    own = rows & set(brief.LEARNED)
+    assert own == set(brief.LEARNED) and {r.partition("#")[0] for r in rows - own} == GUIDES
+    memory = Memory.open(MEMORY)
+    for name, level, mode in (("Cubism", "hard", "chimps"), ("Tree Stump", "hard", "standard"), ("#Ouch", "easy", "standard")):
+        given = brief.load(memory, MEMORY, name, level, mode=mode, learned=False)
+        assert not {what for _, what, _ in given.read} & own and not given.lessons and "Every monkey in one line" in given.text
+        for words in ("BUILDS THAT WON HERE", "LESSONS FROM EARLIER", "PAST GAMES HERE", "What our games showed"):
+            assert words not in given.text and (words in brief.load(memory, MEMORY, name, level, mode=mode).text or words == "What our games showed")
+
+
 def test_the_session_has_a_page_too():
     text = brief.session(Memory.open(MEMORY), MEMORY)
     assert "UI safety" in text and "rewards and crates" in text and "LESSONS ABOUT MENUS" in text and "L305" in text and CORE not in text

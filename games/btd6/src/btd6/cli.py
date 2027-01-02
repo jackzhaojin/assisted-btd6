@@ -117,7 +117,7 @@ def cmd_calibrate(s: Settings, args) -> None:
     save_png(frame, out / "frame.png")
     save_png(crop(frame, s.game.play_button), out / "idle-button.png")
     save_png(Grid.for_size(rect.width, rect.height, s.game.grid_rows).overlay(frame), out / "grid-preview.png")
-    path = config_mod.write_local(s, rect.as_tuple() if args.rect else None, "data/calibration/idle-button.png")
+    path = config_mod.write_local(s, rect.as_tuple() if args.rect else None, (out / "idle-button.png").as_posix())
     print(f"Wrote {path}. Check {out / 'idle-button.png'} shows the play button and {out / 'grid-preview.png'} lines up with the map.")
 
 
