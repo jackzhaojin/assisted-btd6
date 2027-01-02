@@ -14,10 +14,12 @@ Botting a game is easy without AI; that is not the point.
 | `games/<id>/` | one game, whole: its code, rules, memory, knowledge, tests. Deleting the folder removes the game |
 | `src/assisted_gaming/engines/` | how a game is seen and touched, with the gate |
 | `src/assisted_gaming/minds/` | who is thinking: one file for each harness |
-| `src/assisted_gaming/memory/`, `bench/` | what more than one game uses: lessons and loading, runs and scores |
-| `skills/` | how-to for any game: researching one, adding one, dreaming, running a contest |
+| `src/assisted_gaming/play/`, `bench/` | the loop for games that wait, the records, scores and the page |
+| `skills/` | how-to for any game: researching one, adding one, an engine or a mind, holding a contest, dreaming ([list](skills/README.md)) |
+| `bench/` | the published results, drawn by `gaming publish` |
 | `knowledge/` | dated research about engines, harnesses and agents. Research about one game lies with the game |
 | `tests/` | the shared parts, end to end |
+| `config/minds.toml` | who can play, and which harness is switched off and why |
 | `data/` | this machine only, never committed: pictures, logs, running games |
 
 ## Non-negotiables

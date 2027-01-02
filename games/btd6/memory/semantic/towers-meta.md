@@ -371,7 +371,7 @@ Patch and mechanics (high):
 - Tower pages (local `$S/web/txt/<Tower>.txt`): Glue durations, Sniper Supply Drop, Skywarden damage types, Ice decamo, Alchemist Perishing Potions, Druid/Engineer/Village regrow
 - https://www.bloonswiki.com/Bloons_TD_6 : "Upcoming features" planned for late 2026 (new Support tower etc.)
 - https://www.bloonswiki.com/Bloons_TD_6%2B : BTD6+ update lag, last listed update v55.1 (page edited 5 Jun 2026)
-- `/home/user/assisted-btd6/memory/semantic/towers.json`: Medium prices for all build totals (match v57.0 cost changes)
+- `towers.json`: Medium prices for all build totals (match v57.0 cost changes)
 
 Strategy (medium):
 - https://www.bloonswiki.com/Strategy:Bloons_TD_6 (edited 14 Oct 2026): stage advice, towers suited for most modes, important rounds

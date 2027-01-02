@@ -289,8 +289,8 @@ Crosspaths rarely matter for a single beast; they buy a second, independent beas
 - https://www.bloonswiki.com/White_Hot_Spikes_(BTD6) (v51.2), https://www.bloonswiki.com/Smart_Spikes_(BTD6) (v52.1, targeting modes), https://www.bloonswiki.com/Sentry_Gun_(BTD6) (v51.2), https://www.bloonswiki.com/Pin_(BTD6) : low-tier strategy.
 - https://www.bloonswiki.com/Horned_Owl, /Adasaurus, /Barracuda, /Gyrfalcon, /Microraptor, /Piranha : Beast Handler low tiers (v50.0 to v54.0).
 - https://www.bloonswiki.com/List_of_attack_cooldown_multipliers_in_BTD6 : buffs multiply.
-- /home/user/assisted-btd6/memory/semantic/towers.json : Medium prices (~v56; all matched the wiki for these five towers), footprints (Farm XXL 30x30, Village r11).
-- /home/user/assisted-btd6/memory/semantic/lessons.md L004 (hover collects on BTD6+), L045 (Marketplace early on Hard).
+- towers.json : Medium prices (~v56; all matched the wiki for these five towers), footprints (Farm XXL 30x30, Village r11).
+- lessons.md L004 (hover collects on BTD6+), L045 (Marketplace early on Hard).
 - https://kiwix.lema.org/wikihow_en_maxi_2023-03/Bloons-TD-6-Strategy (2023) and https://sarahs-btd6-site.onrender.com/docs/towers/village (undated, "under construction") : 2-2-0 as the general village [trust: medium/low].
 - https://steamcommunity.com/app/960090/discussions/0/5796736618332385421 (undated) : Beast Handler "not worth it" opinions [trust: low].
 - https://vintagevinylnews.com/bloons-td-6-tier-list/ ("July 2026", claims v51.2): Spike and Village in S tier; SEO filler [trust: low].
