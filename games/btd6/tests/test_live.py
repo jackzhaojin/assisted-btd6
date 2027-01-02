@@ -689,7 +689,7 @@ def test_hero_levels_are_bought_only_where_the_hero_is_the_plan(monkeypatch):
     assert parse("level 3").n == 3 and parse("level up 2").n == 2
 
     from btd6.control import actions
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.ocr import Text
     cash, lvl, keys = [5000], [2], []
 
     class Shot:

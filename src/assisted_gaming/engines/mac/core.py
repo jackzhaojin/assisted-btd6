@@ -1,157 +1,134 @@
-"""Gated low-level verbs: look, hover, click, drag, key. Every input event is preceded by the
-gate, and the gate runs again after the cursor arrives, right before the button goes down."""
+"""A game in a window on this Mac: window capture for eyes, the real mouse and keyboard for hands.
+
+These hands share the pointer and the focus with whoever sits at the computer. So on top of the gate every engine has, each
+event is preceded by the Mac's own one (gate.py), and it runs again after the cursor arrives, right before the button goes down."""
 
 from __future__ import annotations
 
 import math
 
+from ..contract import Blocked, Engine, Frame, Surface, build
 from . import capture, focus, geometry
-from .capture import Frame
-from .gate import Blocked, Gate
+from .gate import Gate
 from .geometry import Game
-from .inputs import MARKER, Hands, Timing
+from .inputs import MARKER, Mouse, Timing
+from ...pause import pause
 from .presence import KeyGuard, Watcher, save_state
-from .pause import pause
-
-# Keys the engine will press. Shift is never set (Shift+number fires Powers, which cost
-# account currency), and Space is absent: starting rounds goes through its own verb.
-ALLOWED_KEYS = set("qwertyuzxcvbnmasdfghjkli") | {",", ".", "/", "tab", "backspace", "esc", "pageup", "pagedown"} | set("1234567890")
 
 
-class Engine:
-    def __init__(self, gate: Gate | None = None, timing: Timing | None = None):
-        self.gate = gate or Gate()
-        if self.gate.watcher is None:
-            self.gate.watcher = Watcher(MARKER)
-        self.hands = Hands(timing)
-        self.game: Game = geometry.find_game()
-        self.guard = KeyGuard(MARKER, lambda: self.game.pid)
+class Window:
+    """The game's window as last seen. Eyes and hands of one engine share it."""
+
+    def __init__(self, app: geometry.MacApp):
+        self.target = f"mac:{app.bundle}"
+        self.game: Game = geometry.find_game(app)
 
     def refind(self) -> None:
         """Pick the game up again if it was relaunched (new pid or window id)."""
         try:
             self.game = geometry.refresh(self.game)
         except geometry.GameNotFound:
-            self.game = geometry.find_game()
+            self.game = geometry.find_game(self.game.app)
+
+
+class MacEyes:
+    def __init__(self, window: Window):
+        self.window, self.target = window, window.target
+
+    def look(self, fast: bool = False) -> Frame:
+        frame = capture.grab(self.window.game, fast)
+        self.window.game = frame.game
+        return frame
+
+
+class MacHands:
+    def __init__(self, window: Window, gate: Gate | None = None, timing: Timing | None = None):
+        self.window, self.target = window, window.target
+        self.gate = gate or Gate()
+        if self.gate.watcher is None:
+            self.gate.watcher = Watcher(MARKER)
+        self.mouse = Mouse(timing)
+        self.guard = KeyGuard(MARKER, lambda: self.window.game.pid)
 
     def remember(self) -> None:
         """Note when the engine last moved the cursor, so the next process does not mistake
         the system idle timer (reset by the engine's own moves) for a person."""
-        if self.hands.last_wall:
-            save_state(self.hands.last_wall)
-
-    # -- eyes ---------------------------------------------------------------
-
-    def look(self, fast: bool = False) -> Frame:
-        frame = capture.grab(self.game, fast)
-        self.game = frame.game
-        return frame
-
-    # -- focus --------------------------------------------------------------
+        if self.mouse.last_wall:
+            save_state(self.mouse.last_wall)
 
     def front(self) -> str:
-        how = focus.ensure_front(self.gate, self.hands, guard=self.guard)
-        self.game = geometry.refresh(self.game)
+        how = focus.ensure_front(self.window.game, self.gate, self.mouse, guard=self.guard)
+        self.window.game = geometry.refresh(self.window.game)
         return how
 
-    # -- hands --------------------------------------------------------------
+    def rest(self, seconds: float) -> None:
+        pause(seconds)
 
-    def _arrive(self, planned: Game, gx: float, gy: float, dragging: bool = False) -> tuple[Game, float, float]:
-        game = self.gate.all(planned, [(gx, gy)])
+    def health(self) -> str | None:
+        try:
+            self.window.refind()
+        except geometry.GameNotFound as e:
+            return str(e)
+        return None
+
+    def _arrive(self, planned: Game | None, gx: float, gy: float) -> tuple[Game, float, float]:
+        game = self.gate.all(planned or self.window.game, [(gx, gy)])
         x, y = game.to_global(gx, gy)
-        self.hands.path(x, y, dragging=dragging)
-        pause(self.hands.t.settle)
-        cx, cy = self.hands.cursor()
+        self.mouse.path(x, y)
+        pause(self.mouse.t.settle)
+        cx, cy = self.mouse.cursor()
         if math.hypot(cx - x, cy - y) > 1.5:
             raise Blocked("The cursor is not where the engine put it; a person moved it. Stopping.", "person")
         game = self.gate.all(game, [(gx, gy)])
         return game, x, y
 
-    def nudge(self, gx: float, gy: float) -> Game:
-        """A short ghost move for placement probes: one move event, same gate, no glide."""
-        game = self.gate.all(self.game, [(gx, gy)])
-        x, y = game.to_global(gx, gy)
-        self.hands._mouse(self.hands.Q.kCGEventMouseMoved, x, y)
-        self.hands.last = (x, y)
-        self.game = game
-        return game
+    def nudge(self, x: float, y: float) -> None:
+        """One move event, same gate, no glide."""
+        game = self.gate.all(self.window.game, [(x, y)])
+        at = game.to_global(x, y)
+        self.mouse.move(*at)
+        self.window.game = game
 
-    def hover(self, gx: float, gy: float, planned: Game | None = None) -> Game:
-        game, _, _ = self._arrive(planned or self.game, gx, gy)
-        self.game = game
-        return game
+    def hover(self, x: float, y: float, planned: Game | None = None) -> None:
+        self.window.game, _, _ = self._arrive(planned, x, y)
 
-    def click(self, gx: float, gy: float, planned: Game | None = None) -> Game:
-        game, x, y = self._arrive(planned or self.game, gx, gy)
-        self.hands.down(x, y)
-        pause(self.hands.t.click_hold)
-        self.hands.up(x, y)
-        self.game = game
-        return game
-
-    def wheel(self, gx: float, gy: float, notches: int, planned: Game | None = None) -> Game:
-        """Scroll a list under (gx, gy), for example the shop. Nothing is pressed."""
-        game, _, _ = self._arrive(planned or self.game, gx, gy)
-        self.hands.wheel(notches)
-        self.game = game
-        return game
-
-    def presses(self, gx: float, gy: float, times: int, gap: float = 0.1, planned: Game | None = None) -> Game:
-        """The same button several times in a row, about as fast as a person taps. The gate looks before each press."""
-        game, x, y = self._arrive(planned or self.game, gx, gy)
+    def tap(self, x: float, y: float, times: int = 1, gap: float = 0.1, planned: Game | None = None) -> None:
+        """The gate looks before each press."""
+        game, gx, gy = self._arrive(planned, x, y)
         for i in range(times):
             if i:
-                pause(max(0.0, gap - self.hands.t.click_hold))
-                game = self.gate.all(game, [(gx, gy)])
-            self.hands.down(x, y)
-            pause(self.hands.t.click_hold)
-            self.hands.up(x, y)
-        self.game = game
-        return game
+                pause(max(0.0, gap - self.mouse.t.click_hold))
+                game = self.gate.all(game, [(x, y)])
+            self.mouse.down(gx, gy)
+            pause(self.mouse.t.click_hold)
+            self.mouse.up(gx, gy)
+        self.window.game = game
 
-    def drag(self, start: tuple[float, float], end: tuple[float, float], planned: Game | None = None) -> Game:
-        game, x0, y0 = self._arrive(planned or self.game, *start)
+    def scroll(self, x: float, y: float, notches: int, planned: Game | None = None) -> None:
+        game, _, _ = self._arrive(planned, x, y)
+        self.mouse.wheel(notches)
+        self.window.game = game
+
+    def drag(self, start: tuple[float, float], end: tuple[float, float], planned: Game | None = None) -> None:
+        game, x0, y0 = self._arrive(planned, *start)
         self.gate.point(game, *end)
-        self.hands.down(x0, y0)
+        self.mouse.down(x0, y0)
         pause(0.08)
         try:
-            x1, y1 = game.to_global(*end)
-            self.hands.path(x1, y1, dragging=True, max_step=12.0)
-            pause(self.hands.t.settle)
+            self.mouse.path(*game.to_global(*end), dragging=True, max_step=12.0)
+            pause(self.mouse.t.settle)
             self.gate.place(game)
         finally:
-            x1, y1 = self.hands.last or (x0, y0)
-            self.hands.up(x1, y1)
-        self.game = game
-        return game
+            self.mouse.up(*(self.mouse.last or (x0, y0)))
+        self.window.game = game
 
-    def key(self, name: str, planned: Game | None = None) -> Game:
-        if name not in ALLOWED_KEYS:
-            raise Blocked(f"The engine does not press '{name}'.", "key")
-        game = self.gate.all(planned or self.game, keys=True)
-        self.hands.key(name)
-        self.game = game
-        return game
+    def key(self, name: str, planned: Game | None = None) -> None:
+        game = self.gate.all(planned or self.window.game, keys=True)
+        self.mouse.key(name)
+        self.window.game = game
 
-    def type_code(self, text: str, planned: Game | None = None) -> Game:
-        """Letters and digits into a text field. Only for a screen the caller has just recognised as one with a field:
-        in a game the same keys are hotkeys."""
-        if not text.isalnum() or not text.isascii():
-            raise Blocked("Only letters and digits can be typed.", "key")
-        game = planned or self.game
-        for ch in text.lower():
-            game = self.gate.all(game, keys=True)
-            self.hands.key(ch)
-            pause(0.06)
-        self.game = game
-        return game
 
-    def space(self, planned: Game | None = None) -> Game:
-        """Play / fast forward. Separate from key() so it is never sent by accident."""
-        game = self.gate.all(planned or self.game, keys=True)
-        self.hands.key("space")
-        self.game = game
-        return game
-
-    def wait(self, seconds: float) -> None:
-        pause(seconds)
+def open_window(surface: Surface, gate: Gate | None = None, timing: Timing | None = None) -> Engine:
+    """An engine for a game in a window. `surface.app` is its MacApp."""
+    window = Window(surface.app)
+    return build(surface, MacEyes(window), MacHands(window, gate, timing))

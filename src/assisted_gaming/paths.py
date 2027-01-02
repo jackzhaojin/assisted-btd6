@@ -19,5 +19,5 @@ STOP_FILE = DATA / "STOP"  # while this file exists, no engine sends any input
 
 
 def data(*parts: str) -> Path:
-    """A folder for what a run leaves behind, for example data("btd6", "live")."""
+    """A folder for what a run leaves behind, for example data("<game>", "live")."""
     return DATA.joinpath(*parts)

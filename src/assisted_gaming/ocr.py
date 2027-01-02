@@ -1,6 +1,6 @@
 """Local text reading with Apple Vision. No model call, tens of milliseconds.
 
-Vision's confidence never flags a misread on BTD6's fonts, so callers check readings against
+Vision's confidence never flags a misread on the fonts of games, so callers check readings against
 what is plausible (cash cannot jump by an unexplained amount, prices come from a known table).
 """
 

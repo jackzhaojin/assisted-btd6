@@ -30,7 +30,7 @@ from pathlib import Path
 
 from ..paths import RUNTIME
 from . import perceive
-from assisted_gaming.engines.mac.gate import Blocked
+from assisted_gaming.engines import Blocked
 
 OUT = RUNTIME
 SOCK = OUT / "engine.sock"
@@ -123,7 +123,7 @@ def run(eng, args) -> dict:
 
     result: dict = {"cmd": args.cmd}
     try:
-        eng.refind()
+        eng.hands.window.refind()
         if args.cmd == "look":
             result.update(describe(eng.look(), text=not args.quiet))
             result["ok"] = True
@@ -221,10 +221,10 @@ def run(eng, args) -> dict:
             result["after"] = describe(eng.look(), text=not args.quiet)
             return result
         if args.cmd == "status":
-            w = eng.gate.watcher
-            result.update(ok=True, presence={"tap": bool(w and w.alive), "person_idle_s": round(eng.gate.person_idle(), 1)},
-                          key_guard={"active_tap": eng.guard.alive, "armed": eng.guard.armed, "dropped": eng.guard.dropped,
-                                     "gives_back_to": eng.guard.give_back_to})
+            w = eng.hands.gate.watcher
+            result.update(ok=True, presence={"tap": bool(w and w.alive), "person_idle_s": round(eng.hands.gate.person_idle(), 1)},
+                          key_guard={"active_tap": eng.hands.guard.alive, "armed": eng.hands.guard.armed, "dropped": eng.hands.guard.dropped,
+                                     "gives_back_to": eng.hands.guard.give_back_to})
             return result
         if args.cmd == "front":
             result["how"] = eng.front()
@@ -262,14 +262,14 @@ def run(eng, args) -> dict:
                 raise Blocked(f"Not in a game (screen: {perceive.screen(f)}).", "screen")
             state = perceive.play_state(f)
             if state == "idle":
-                eng.space(planned=f.game)
+                eng.key("space", planned=f.game, deliberately=True)
                 time.sleep(0.6)
                 f = eng.look()
                 state = perceive.play_state(f)
                 if state == "idle":
                     raise Blocked("Pressed Space but the round did not start.", "start")
             if args.fast and state == "normal":
-                eng.space(planned=f.game)
+                eng.key("space", planned=f.game, deliberately=True)
                 time.sleep(0.5)
                 state = perceive.play_state(eng.look())
             result["play"] = state
@@ -279,7 +279,7 @@ def run(eng, args) -> dict:
                 raise Blocked("Between rounds Space starts the round; use start --fast.", "speed")
             now = perceive.speed(f)
             if now != args.want:
-                eng.space(planned=f.game)
+                eng.key("space", planned=f.game, deliberately=True)
                 time.sleep(0.5)
                 now = perceive.speed(eng.look())
             result["speed"] = now
@@ -351,17 +351,17 @@ def run(eng, args) -> dict:
     except Exception as e:  # never let one command take the server down
         result.update(ok=False, blocked="error", reason=f"{type(e).__name__}: {e}", trace=traceback.format_exc(limit=4))
     finally:
-        eng.remember()
+        eng.hands.remember()
     return result
 
 
 def serve() -> int:
-    from assisted_gaming.engines.mac.core import Engine
+    from .surface import open_engine
 
     OUT.mkdir(parents=True, exist_ok=True)
     if SOCK.exists():
         SOCK.unlink()
-    eng = Engine()
+    eng = open_engine()
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     srv.bind(str(SOCK))
     srv.listen(4)
@@ -426,9 +426,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "stop":
             out = {"cmd": "stop", "ok": True, "note": "no server running"}
         else:
-            from assisted_gaming.engines.mac.core import Engine
+            from .surface import open_engine
 
-            out = run(Engine(), args)
+            out = run(open_engine(), args)
     print(json.dumps(out))
     return 0 if out.get("ok") else 2
 

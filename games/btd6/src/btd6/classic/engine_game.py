@@ -15,16 +15,16 @@ from .game import FREE_KEYS, ActionResult, Btd6, RoundWatch
 from .grid import Grid
 from .models import Action, Hud
 from ..control import actions, perceive, placement
-from assisted_gaming.engines.mac.core import Engine
-from assisted_gaming.engines.mac.gate import Blocked
+from ..control.surface import open_engine
+from assisted_gaming.engines import Blocked, Engine
 
 
 class EngineGame(Btd6):
     def __init__(self, settings: Settings, engine: Engine | None = None):
         # Btd6.__init__ wants a screen and controls; the engine is both, so set up by hand.
         self.s = settings
-        self.eng = engine or Engine()
-        w, h = self.eng.game.size
+        self.eng = engine or open_engine()
+        w, h = self.eng.surface.size
         self.aspect = w / h
         self.grid = Grid.for_size(w, h, settings.game.grid_rows)
         self.idle_template = None
@@ -48,7 +48,7 @@ class EngineGame(Btd6):
     # -- hands --------------------------------------------------------------
 
     def _pt(self, x: float, y: float) -> tuple[float, float]:
-        w, h = self.eng.game.size
+        w, h = self.eng.surface.size
         return x * w, y * h
 
     def _cell(self, cell: str, dx: float = 0.0, dy: float = 0.0) -> tuple[float, float]:
@@ -71,7 +71,7 @@ class EngineGame(Btd6):
         action = Action("place", cell=cell, tower=tower, dx=dx, dy=dy)
         x, y = self._cell(cell, dx, dy)
         # Within about one cell of the asked one: the nearest pixel the game accepts.
-        w, _ = self.eng.game.size
+        w, _ = self.eng.surface.size
         r = max(24.0, w / self.grid.cols)
         return self._guarded(action, lambda: placement.place_near(self.eng, tower, x, y, max_r=r))
 
@@ -147,7 +147,7 @@ class EngineGame(Btd6):
     def start_round(self) -> None:
         f = self.eng.look()
         if perceive.screen(f) == "ingame" and perceive.play_state(f) == "idle":
-            self.eng.space(planned=f.game)
+            self.eng.key("space", planned=f.game, deliberately=True)
 
     def wait_round(self) -> RoundWatch:
         t = self.s.timing

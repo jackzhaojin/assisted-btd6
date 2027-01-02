@@ -10,11 +10,11 @@ from PIL import Image
 
 from ..control import actions, coop, perceive, placement
 from ..control.actions import Result
-from assisted_gaming.engines.mac.core import Engine
-from assisted_gaming.engines.mac.gate import Blocked
+from assisted_gaming.engines import Blocked, Engine
 from ..control.perceive import Hud
 from ..control.snug import UNIT, Disc
-from assisted_gaming.engines.mac.pause import pause
+from ..control.surface import open_engine
+from assisted_gaming.pause import pause
 
 YIELD = {"person", "focus", "modifier"}  # blocks that pass once the person is done
 
@@ -32,7 +32,7 @@ class EngineHands:
     give_to: str | None = None  # whose send button to press when there are several partners: a part of the name on it; None: all get the same
 
     def __init__(self, engine: Engine | None = None, patience: float = 90.0):
-        self.eng = engine or Engine()
+        self.eng = engine or open_engine()
         self.given: dict[int, int] = {}  # what each partner has got from `pour`, by their row in the panel
         self.patience = patience  # seconds to wait for a person to finish before giving an order up
 
@@ -160,14 +160,14 @@ class EngineHands:
         def go() -> Result:
             f = self.eng.look()
             if perceive.play_state(f) == "idle":
-                self.eng.space(planned=f.game)
+                self.eng.key("space", planned=f.game, deliberately=True)
                 pause(0.5)
                 f = self.eng.look()
             state = perceive.play_state(f)
             if state == "idle":
                 return Result("failed", "pressed Space but the round did not start")
             if state == "normal":
-                self.eng.space(planned=f.game)
+                self.eng.key("space", planned=f.game, deliberately=True)
                 pause(0.3)
             return Result("verified", "round started")
         return self._through(go)
@@ -197,6 +197,6 @@ class EngineHands:
             if now == "idle":
                 return Result("failed", "no round is running")
             if now != want:
-                self.eng.space(planned=f.game)
+                self.eng.key("space", planned=f.game, deliberately=True)
             return Result("verified", f"speed {want}")
         return self._through(go)

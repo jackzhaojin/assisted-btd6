@@ -16,10 +16,9 @@ import numpy as np
 
 from . import perceive
 from .actions import pick_up, HEROES, TOWERS, Result, _cancel_hold, _cash, _ingame, header, released
-from assisted_gaming.engines.mac.capture import Frame
-from assisted_gaming.engines.mac.core import Engine
+from assisted_gaming.engines import Engine, Frame
 from .snug import UNIT, UNITS, Disc, Spot, ground_distance, to_ground, to_screen, tuck
-from assisted_gaming.engines.mac.pause import pause
+from assisted_gaming.pause import pause
 
 PLAY = (10, 42, 1222, 860)
 HERO_CARD = (1288, 212)  # first shop card when the list is scrolled to the top  # the map area on the 1440x900 layout (shop column and borders excluded)

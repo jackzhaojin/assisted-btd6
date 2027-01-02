@@ -62,9 +62,9 @@ def test_lessons_come_only_where_they_hold():
 
 def test_a_lesson_leaves_only_with_a_reason():
     """Compare with what is committed: a number never vanishes and never changes its meaning unnoticed."""
-    git = subprocess.run(["git", "show", "HEAD:memory/semantic/lessons.jsonl"], cwd=MEMORY.parent, capture_output=True, text=True)
+    git = subprocess.run(["git", "show", "HEAD:games/btd6/memory/semantic/lessons.jsonl"], cwd=MEMORY.parent, capture_output=True, text=True)
     if git.returncode:
-        pytest.skip("no git history here")
+        pytest.skip("no git history here: " + git.stderr.strip())
     now = {l.id: l for l in Memory.open(MEMORY).semantic.lessons.items}
     for was in (json.loads(x) for x in git.stdout.splitlines() if x.strip()):
         l = now[was["id"]]

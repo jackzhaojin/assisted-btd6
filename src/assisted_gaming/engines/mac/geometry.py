@@ -9,12 +9,19 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-BUNDLE_ID = "com.ninjakiwi.bloonstd6plus"
-WINDOW_TITLE = "BloonsTD6+"
-# Game points: a fixed 1440x900 frame for the game area, whatever size the window really is
-# (windowed at the 1440 setting it is exactly this; fullscreen on the laptop it is 1800x1130).
-# Every measured position in the engine is in this frame; inputs are scaled at send time.
-REF_W, REF_H = 1440, 900
+
+@dataclass(frozen=True)
+class MacApp:
+    """How a game is found on a Mac. `frame` is the fixed size every point of the game is given in, whatever size the window
+    really is; inputs are scaled when they are sent."""
+
+    bundle: str  # the application's bundle id
+    title: str  # the title of its game window
+    frame: tuple[int, int] = (1440, 900)
+
+    @property
+    def aspect(self) -> float:
+        return self.frame[0] / self.frame[1]
 
 
 @dataclass(frozen=True)
@@ -61,6 +68,7 @@ class Game:
     window: Box
     content: Box
     layout: Layout
+    app: MacApp
 
     @property
     def title_bar(self) -> float:
@@ -68,8 +76,8 @@ class Game:
 
     @property
     def size(self) -> tuple[int, int]:
-        """The game-point frame (always 1440x900)."""
-        return REF_W, REF_H
+        """The frame of game points, always the same."""
+        return self.app.frame
 
     @property
     def real_size(self) -> tuple[int, int]:
@@ -78,10 +86,10 @@ class Game:
 
     def to_global(self, gx: float, gy: float) -> tuple[float, float]:
         """Game point to CG global point, scaled to the game area's real size."""
-        return self.content.x + gx * self.content.w / REF_W, self.content.y + gy * self.content.h / REF_H
+        return self.content.x + gx * self.content.w / self.size[0], self.content.y + gy * self.content.h / self.size[1]
 
     def to_game(self, x: float, y: float) -> tuple[float, float]:
-        return (x - self.content.x) * REF_W / self.content.w, (y - self.content.y) * REF_H / self.content.h
+        return (x - self.content.x) * self.size[0] / self.content.w, (y - self.content.y) * self.size[1] / self.content.h
 
     def same_place(self, other: Game) -> bool:
         return (
@@ -112,10 +120,10 @@ def read_layout() -> Layout:
     return Layout(tuple(out))
 
 
-def game_pid() -> int | None:
+def game_pid(app: MacApp) -> int | None:
     from AppKit import NSRunningApplication
 
-    apps = NSRunningApplication.runningApplicationsWithBundleIdentifier_(BUNDLE_ID)
+    apps = NSRunningApplication.runningApplicationsWithBundleIdentifier_(app.bundle)
     return int(apps[0].processIdentifier()) if apps and len(apps) else None
 
 
@@ -136,10 +144,9 @@ def _box(w: dict) -> Box:
 
 
 TITLE_BAR = 32.0  # points, macOS 26
-ASPECT = 16 / 10  # the 1440x900 game; full screen on this laptop gives 1.593
 
 
-def content_box(window: Box, layout: Layout) -> Box:
+def content_box(window: Box, layout: Layout, aspect: float = 16 / 10) -> Box:
     """The window minus its title bar. Fullscreen windows (covering a display, or filling it
     under the menu bar, where the title bar is a separate strip that slides in) have none: the
     window's own shape already matches the game's aspect.
@@ -149,32 +156,32 @@ def content_box(window: Box, layout: Layout) -> Box:
     for d in layout.displays:
         if d.bounds == window:
             return window
-    if abs(window.h - window.w / ASPECT) < 12:
+    if abs(window.h - window.w / aspect) < 12:
         return window
-    if abs(window.w / (window.h - TITLE_BAR) - ASPECT) < 0.015:
+    if abs(window.w / (window.h - TITLE_BAR) - aspect) < 0.015:
         return Box(window.x, window.y + TITLE_BAR, window.w, window.h - TITLE_BAR)
-    for aspect in (ASPECT, 16 / 9):
-        bar = window.h - window.w / aspect
+    for shape in (aspect, 16 / 9):
+        bar = window.h - window.w / shape
         if 16 <= bar <= 60:
             return Box(window.x, window.y + bar, window.w, window.h - bar)
     return Box(window.x, window.y + TITLE_BAR, window.w, window.h - TITLE_BAR)
 
 
-def find_game() -> Game:
+def find_game(app: MacApp) -> Game:
     """Locate the game by bundle id, then its titled layer-0 window. Never by title alone:
-    an editor window called assisted-btd6 must never match."""
-    pid = game_pid()
+    an editor window that happens to name the game must never match."""
+    pid = game_pid(app)
     if pid is None:
-        raise GameNotFound("BloonsTD6+ is not running.")
+        raise GameNotFound(f"{app.title} is not running.")
     infos = _window_infos(pid)
-    titled = [w for w in infos if w.get("kCGWindowName") == WINDOW_TITLE]
+    titled = [w for w in infos if w.get("kCGWindowName") == app.title]
     pool = titled or [w for w in infos if _box(w).h > 300]
     if not pool:
-        raise GameNotFound("BloonsTD6+ is running but has no visible window (minimized, hidden, or on another Space).")
+        raise GameNotFound(f"{app.title} is running but has no visible window (minimized, hidden, or on another Space).")
     w = max(pool, key=lambda i: _box(i).w * _box(i).h)
     layout = read_layout()
     window = _box(w)
-    return Game(pid, int(w["kCGWindowNumber"]), window, content_box(window, layout), layout)
+    return Game(pid, int(w["kCGWindowNumber"]), window, content_box(window, layout, app.aspect), layout, app)
 
 
 def refresh(game: Game) -> Game:
@@ -183,10 +190,10 @@ def refresh(game: Game) -> Game:
 
     infos = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionIncludingWindow, game.wid) or []
     if not infos or not infos[0].get("kCGWindowIsOnscreen", False):
-        return find_game()
+        return find_game(game.app)
     layout = read_layout()
     window = _box(infos[0])
-    return Game(game.pid, game.wid, window, content_box(window, layout), layout)
+    return Game(game.pid, game.wid, window, content_box(window, layout, game.app.aspect), layout, game.app)
 
 
 def window_at(x: float, y: float) -> dict | None:

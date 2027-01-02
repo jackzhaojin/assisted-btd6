@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-from assisted_gaming.engines.mac.core import Engine
+from assisted_gaming.engines import Engine
 from ..paths import RUNTIME
 from .placement import PLAY
 

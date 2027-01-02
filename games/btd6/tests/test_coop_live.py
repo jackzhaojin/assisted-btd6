@@ -10,7 +10,7 @@ import pytest
 from btd6.control import coop
 from btd6.control.actions import Result
 from btd6.control.coop import split
-from assisted_gaming.engines.mac.ocr import Text
+from assisted_gaming.ocr import Text
 from btd6.live.orders import Unclear, parse
 from btd6.live.roles import Role
 
@@ -117,7 +117,7 @@ def test_the_partners_emoji_is_noticed_once_while_it_shows():
 
 
 def test_a_window_over_the_game_is_waited_out_and_reported_when_it_stays(monkeypatch):
-    from assisted_gaming.engines.mac.gate import Blocked
+    from assisted_gaming.engines import Blocked
     from btd6.live import hands
 
     waits = []

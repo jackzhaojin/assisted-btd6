@@ -11,10 +11,8 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import perceive
-from assisted_gaming.engines.mac.capture import Frame
-from assisted_gaming.engines.mac.core import Engine
-from assisted_gaming.engines.mac.gate import Blocked
-from assisted_gaming.engines.mac.pause import pause
+from assisted_gaming.engines import Blocked, Engine, Frame
+from assisted_gaming.pause import pause
 
 # Default BTD6 hotkeys. The hero key (U) only selects a hero that is already placed, so an
 # unplaced hero is placed from its card instead.
@@ -53,7 +51,7 @@ class Result:
 
 
 def header(frame: Frame) -> str:
-    from assisted_gaming.engines.mac import ocr
+    from assisted_gaming import ocr
 
     x0, y0, x1, y1 = HEADER
     img = frame.crop(x0, y0, x1, y1, hires=True)

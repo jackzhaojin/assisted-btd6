@@ -14,8 +14,10 @@ from PIL import Image
 from assisted_gaming.engines.mac import geometry
 
 from btd6.control import perceive
-from assisted_gaming.engines.mac.capture import Frame
+from assisted_gaming.engines import Frame
 from assisted_gaming.engines.mac.geometry import Box, Display, Game, Layout
+
+from btd6.control.surface import app
 
 FIX = Path(__file__).parent / "fixtures" / "engine"
 
@@ -27,7 +29,7 @@ LAYOUT = Layout((DELL, LAPTOP))
 
 def game_at(x: float, y: float, layout: Layout = LAYOUT) -> Game:
     window = Box(x, y, 1440, 932)
-    return Game(pid=111, wid=222, window=window, content=geometry.content_box(window, layout), layout=layout)
+    return Game(pid=111, wid=222, window=window, content=geometry.content_box(window, layout), layout=layout, app=app())
 
 
 def frame_with(pieces: list[tuple[str, tuple[int, int]]], game: Game | None = None) -> Frame:
@@ -78,7 +80,7 @@ def test_a_pause_ends_on_time_even_when_sleep_does_not(monkeypatch):
     """A napping app's sleeps come back 80 ms late (2026-12-25). The first late one is noticed; the rest are not left to it."""
     import time
 
-    from assisted_gaming.engines.mac import pause
+    from assisted_gaming import pause
 
     real, slept = time.sleep, []
 
@@ -107,7 +109,7 @@ def gate(monkeypatch):
 
 
 def test_gate_refuses_points_outside_the_game(gate):
-    from assisted_gaming.engines.mac.gate import Blocked
+    from assisted_gaming.engines import Blocked
 
     g = game_at(195, 1479)
     with pytest.raises(Blocked) as e:
@@ -118,7 +120,7 @@ def test_gate_refuses_points_outside_the_game(gate):
 
 
 def test_gate_refuses_when_something_covers_the_point(gate, monkeypatch):
-    from assisted_gaming.engines.mac.gate import Blocked
+    from assisted_gaming.engines import Blocked
 
     g = game_at(195, 1479)
     monkeypatch.setattr(geometry, "window_at", lambda x, y: {"kCGWindowNumber": 9, "kCGWindowOwnerName": "Control Center"})
@@ -128,7 +130,7 @@ def test_gate_refuses_when_something_covers_the_point(gate, monkeypatch):
 
 
 def test_gate_refuses_when_another_app_owns_the_spot(gate, monkeypatch):
-    from assisted_gaming.engines.mac.gate import Blocked
+    from assisted_gaming.engines import Blocked
 
     g = game_at(195, 1479)
     monkeypatch.setattr(geometry, "window_at", lambda x, y: {"kCGWindowNumber": 222})
@@ -141,7 +143,7 @@ def test_gate_refuses_when_another_app_owns_the_spot(gate, monkeypatch):
 
 
 def test_gate_waits_for_a_person(gate):
-    from assisted_gaming.engines.mac.gate import Blocked
+    from assisted_gaming.engines import Blocked
 
     class Watching:
         alive = True
@@ -157,7 +159,7 @@ def test_gate_waits_for_a_person(gate):
 
 
 def test_gate_refuses_after_a_move(gate, monkeypatch):
-    from assisted_gaming.engines.mac.gate import Blocked
+    from assisted_gaming.engines import Blocked
 
     planned = game_at(195, 1479)
     monkeypatch.setattr(geometry, "refresh", lambda g: game_at(195, 30))
@@ -197,7 +199,7 @@ def test_red_ring_means_invalid_spot():
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 def test_never_click_guards_the_hero_level_up():
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.ocr import Text
 
     f = frame_with([])
     f._texts = [Text("UnLOCK LeveL 4", 1.0, 990, 525, 1140, 548), Text("$1,179", 1.0, 990, 575, 1050, 598)]  # type: ignore[attr-defined]
@@ -209,7 +211,7 @@ def test_never_click_guards_the_hero_level_up():
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 def test_only_the_free_retry_of_a_round_opens_beside_the_word_continue():
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.ocr import Text
 
     f = frame_with([("retry_last_round.jpg", (345, 290))])  # CHIMPS on Logs, round 98, 2027-01-01
     assert perceive.free_retry(f) and perceive.forbidden_at(f, 865, 607) is None and perceive.danger(f) is None
@@ -244,7 +246,7 @@ def test_ghost_outline_on_water_and_stone(name, at, want):
     (["EASY", "MEDIUM", "HARD", "REWARDS:"], "difficulty"),
 ])
 def test_screen_from_text(words, want):
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.ocr import Text
 
     f = frame_with([])
     f._texts = [Text(w, 1.0, 0, 0, 10, 10) for w in words]  # type: ignore[attr-defined]
@@ -275,7 +277,7 @@ def test_fullscreen_fill_has_no_title_bar_and_scales_game_points(monkeypatch):
     # The game's Window > Fullscreen on the laptop: 1800x1130 under the menu bar, no title bar
     # (the 32 pt strip is a separate window that slides in). Game points stay 1440x900.
     window = Box(0, 1479, 1800, 1130)
-    g = Game(pid=111, wid=222, window=window, content=geometry.content_box(window, LAYOUT), layout=LAYOUT)
+    g = Game(pid=111, wid=222, window=window, content=geometry.content_box(window, LAYOUT), layout=LAYOUT, app=app())
     assert g.content == window
     assert g.size == (1440, 900) and g.real_size == (1800, 1130)
     assert g.to_global(720, 450) == (900, 1479 + 565)
@@ -318,7 +320,7 @@ def test_lives_recover_a_dropped_leading_one(monkeypatch, shift):
     # 1, its box either starting at the next digit (shift) or still covering all three (0).
     from dataclasses import replace
 
-    from assisted_gaming.engines.mac import ocr
+    from assisted_gaming import ocr
 
     real = ocr.read
 
@@ -336,7 +338,7 @@ def test_lives_recover_a_dropped_leading_one(monkeypatch, shift):
 def test_lives_unread_when_the_digits_do_not_match(monkeypatch):
     from dataclasses import replace
 
-    from assisted_gaming.engines.mac import ocr
+    from assisted_gaming import ocr
 
     real = ocr.read
     monkeypatch.setattr(ocr, "read", lambda img, offset=(0, 0), scale=1.0: [
@@ -405,7 +407,7 @@ def test_insta_reward_card_is_not_a_danger_screen():
 
 
 def test_the_daily_chests_money_card_may_be_clicked_away():
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.ocr import Text
 
     f = frame_with([("daily_chest_money.jpg", (0, 0))])  # 2026-12-25; the words as they were read off the sharper live picture
     f._texts = [Text("165", 1.0, 665, 490, 775, 545), Text("Monkey Money", 1.0, 590, 615, 850, 650)]  # type: ignore[attr-defined]
@@ -456,7 +458,7 @@ def test_only_the_tiles_of_a_free_crate_may_be_clicked_among_insta_labels():
         assert perceive.forbidden_at(f, x, y) is None, (x, y)
     assert perceive.forbidden_at(f, 1167, 253)  # the label itself
     assert perceive.forbidden_at(f, 1010, 300)  # beside the tiles
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.ocr import Text
 
     words = [t for t in perceive.texts(f) if t.text.strip().upper() != "COLLECT"]
     g = frame_with([])
@@ -523,8 +525,8 @@ def test_the_bonus_shield_is_read():
 @pytest.mark.skipif(sys.platform != "darwin", reason="Apple Vision OCR")
 def test_a_match_code_is_typed_only_on_its_own_screen_and_never_repeated():
     from btd6.control import coop
-    from assisted_gaming.engines.mac.gate import Blocked
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.engines import Blocked
+    from assisted_gaming.ocr import Text
 
     class Eng:
         def __init__(self, frame, shows):
@@ -571,7 +573,7 @@ def test_an_upgrade_may_be_unlocked_with_earned_experience_only():
     for x, y in ((207, 612), (440, 455), (440, 635), (65, 48)):
         assert perceive.refused_at(f, x, y) is None, (x, y)
     assert perceive.refused_at(f, 720, 830) and perceive.refused_at(f, 1150, 50)
-    from assisted_gaming.engines.mac.ocr import Text
+    from assisted_gaming.ocr import Text
 
     money = frame_with([("upgrade_tree.jpg", (0, 0))])
     money._texts = [*perceive.texts(f), Text("$500", 1.0, 180, 640, 240, 660)]  # type: ignore[attr-defined]

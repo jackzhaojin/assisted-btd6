@@ -1,4 +1,4 @@
-"""Mouse and keyboard as real HID-level events, shaped the way BTD6+ (Unity) reads them.
+"""Mouse and keyboard as real HID-level events, shaped the way a Unity game reads them.
 
 Every event comes from one private event source stamped with MARKER, so the engine can tell its
 own input from a person's (a person's events carry no source pid and no marker). A private
@@ -13,9 +13,9 @@ import math
 import time
 from dataclasses import dataclass
 
-from .pause import pause
+from ...pause import pause
 
-MARKER = 0x62746436  # "btd6"
+MARKER = 0x62746436  # any fixed number: it only has to be ours
 
 KEYCODES = {
     "a": 0, "s": 1, "d": 2, "f": 3, "h": 4, "g": 5, "z": 6, "x": 7, "c": 8, "v": 9, "b": 11, "q": 12,
@@ -34,8 +34,8 @@ class Timing:
     settle: float = 0.05  # after arriving, before pressing
 
 
-class Hands:
-    """Raw input. Callers must pass every event through the gate first (see actions.py)."""
+class Mouse:
+    """The mouse and the keyboard, raw. Only core.MacHands uses it, and passes every event through the gate first."""
 
     def __init__(self, timing: Timing | None = None):
         import Quartz
@@ -45,7 +45,7 @@ class Hands:
         # timers then fire about 100 ms late (sleep(0.05) took 140 ms, captures 3x slower;
         # measured 2026-11-03). Declaring latency-critical user activity first prevents it.
         self._activity = NSProcessInfo.processInfo().beginActivityWithOptions_reason_(
-            0x00FFFFFF | 0xFF00000000, "btd6 engine: real-time game control")  # UserInitiated | LatencyCritical
+            0x00FFFFFF | 0xFF00000000, "assisted-gaming: real-time game control")  # UserInitiated | LatencyCritical
         self.Q = Quartz
         self.t = timing or Timing()
         src = Quartz.CGEventSourceCreate(Quartz.kCGEventSourceStatePrivate)
@@ -85,6 +85,11 @@ class Hands:
             k = k * k * (3 - 2 * k)  # ease in and out
             self._mouse(kind, sx + (x - sx) * k, sy + (y - sy) * k)
             pause(self.t.step)
+        self.last = (x, y)
+
+    def move(self, x: float, y: float) -> None:
+        """One step, no glide."""
+        self._mouse(self.Q.kCGEventMouseMoved, x, y)
         self.last = (x, y)
 
     def wheel(self, notches: int) -> None:

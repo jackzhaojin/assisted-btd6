@@ -4,9 +4,8 @@ import pytest
 from PIL import Image
 
 from btd6.control import perceive, startup
-from assisted_gaming.engines.mac.capture import Frame
-from assisted_gaming.engines.mac.gate import Blocked
-from assisted_gaming.engines.mac.ocr import Text
+from assisted_gaming.engines import Blocked, Frame
+from assisted_gaming.ocr import Text
 
 HOME = [("PLAY", 718, 865), ("HEROES", 361, 876), ("MONKEYS", 190, 876), ("KNOWLEDGE", 1250, 876), ("POWERS", 1078, 876)]
 SCREENS = {

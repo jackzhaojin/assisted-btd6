@@ -13,9 +13,9 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageDraw
 
-from assisted_gaming.engines.mac import ocr
-from assisted_gaming.engines.mac.capture import Frame
-from assisted_gaming.engines.mac.ocr import Text
+from assisted_gaming import ocr
+from assisted_gaming.engines import Frame
+from assisted_gaming.ocr import Text
 
 # Words that mean a screen can spend account currency or enter a competitive or public mode.
 # Clicking by label is refused on these screens, and these labels are never clicked.

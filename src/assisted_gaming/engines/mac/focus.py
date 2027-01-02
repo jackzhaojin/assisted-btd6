@@ -12,8 +12,9 @@ import subprocess
 import time
 
 from . import geometry
-from .gate import Blocked, Gate
-from .pause import pause
+from ..contract import Blocked
+from .gate import Gate
+from ...pause import pause
 
 ACTIVATE_QUIET = 5.0  # seconds with no human input before the engine may take the focus
 
@@ -34,12 +35,12 @@ def frontmost_bundle() -> str | None:
     return str(app.bundleIdentifier()) if app is not None and app.bundleIdentifier() else None
 
 
-def ensure_front(gate: Gate | None = None, hands=None, allow_click: bool = True, guard=None) -> str:
+def ensure_front(game: geometry.Game, gate: Gate | None = None, hands=None, allow_click: bool = True, guard=None) -> str:
     """Make the game frontmost. Returns the method that worked; raises Blocked if none did.
     When the engine takes the focus itself, `guard` (a KeyGuard) is armed so a person's typing
     meant for the app they were in cannot land in the game."""
     gate = gate or Gate()
-    game = geometry.find_game()
+    game = geometry.find_game(game.app)
     if gate.frontmost_pid() == game.pid:
         return "already"
     previous = frontmost_bundle()
@@ -50,10 +51,10 @@ def ensure_front(gate: Gate | None = None, hands=None, allow_click: bool = True,
     if gate.person_idle() < ACTIVATE_QUIET:
         raise Blocked(f"A person used the computer in the last {ACTIVATE_QUIET:.0f}s; not taking the focus from them.", "person")
     # LaunchServices open: the same path as clicking the app in the Dock.
-    subprocess.run(["open", "-b", geometry.BUNDLE_ID], capture_output=True, timeout=5)
+    subprocess.run(["open", "-b", game.app.bundle], capture_output=True, timeout=5)
     if _wait_front(gate, game.pid, 1.5):
         return "open"
-    subprocess.run(["osascript", "-e", f'tell application id "{geometry.BUNDLE_ID}" to activate'], capture_output=True, timeout=5)
+    subprocess.run(["osascript", "-e", f'tell application id "{game.app.bundle}" to activate'], capture_output=True, timeout=5)
     if _wait_front(gate, game.pid, 1.5):
         return "osascript"
     if allow_click and hands is not None:

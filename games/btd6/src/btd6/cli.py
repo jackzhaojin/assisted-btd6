@@ -75,8 +75,10 @@ def cmd_doctor(s: Settings, args) -> None:
     if sys.platform == "darwin":
         from assisted_gaming.engines.mac import geometry
 
+        from .control.surface import app
+
         try:
-            g = geometry.find_game()
+            g = geometry.find_game(app())
             line(g.size == (1440, 900), f"BTD6 window (engine): content {g.size} at {g.content.x:.0f},{g.content.y:.0f}"
                  + ("" if g.size == (1440, 900) else "; set the game's resolution to 1440 so the engine's layout holds"))
         except geometry.GameNotFound as e:

@@ -11,8 +11,9 @@ from typing import Any
 from assisted_gaming.engines.mac import geometry
 
 from . import perceive
-from assisted_gaming.engines.mac.gate import Blocked
-from assisted_gaming.engines.mac.pause import pause
+from .surface import app
+from assisted_gaming.engines import Blocked
+from assisted_gaming.pause import pause
 
 # Home, in game points on the 1440x900 picture. The holidays wrap both as presents; the places stay the same.
 DAILY = (400, 540)  # left: the daily chest, free once a day
@@ -25,14 +26,14 @@ MIDDLE = (720, 450)
 def launch(wait: float = 60.0) -> bool:
     """Open the game if it is not running. True when it had to be opened."""
     try:
-        geometry.find_game()
+        geometry.find_game(app())
         return False
     except geometry.GameNotFound:
-        subprocess.run(["open", "-b", geometry.BUNDLE_ID], capture_output=True, timeout=10)
+        subprocess.run(["open", "-b", app().bundle], capture_output=True, timeout=10)
     for _ in range(int(wait)):
         pause(1.0)
         try:
-            geometry.find_game()
+            geometry.find_game(app())
             return True
         except geometry.GameNotFound:
             continue

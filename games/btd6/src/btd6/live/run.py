@@ -19,7 +19,7 @@ from ..memory.semantic import slug
 from . import brief, loading, roles
 from .board import Board, Prices
 from assisted_gaming.minds.claude import ClaudeMind, Done, Line
-from assisted_gaming.engines.mac.pause import pause
+from assisted_gaming.pause import pause
 from .player import Outcome, Player
 from .frost import FREEZING
 from .ride import MOVING, Riders

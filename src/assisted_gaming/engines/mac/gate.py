@@ -1,30 +1,23 @@
 """Checks run immediately before every input event. Any failure stops the input (fail closed).
 
-These are the checks whose absence caused the misclicks of 2026-11-01 and 2026-11-02: input
-sent after the window or the monitors moved, clicks that landed on the menu bar, the desktop
-or another app, input while a person was using the mouse, and keys typed into the wrong app.
+On top of what every engine checks (contract.py), these are the ones that hands sharing a person's mouse and keyboard need.
+Their absence caused the misclicks of 2026-11-01 and 2026-11-02: input sent after the window or the monitors moved, clicks
+that landed on the menu bar, the desktop or another app, input while a person was using the mouse, and keys typed into the
+wrong app.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ...paths import STOP_FILE
+from ... import paths
+from ..contract import Blocked
 from . import geometry, presence
 from .geometry import Game
 
 IDLE_NEEDED = 1.5  # seconds a person must have left the input alone before the engine acts
 MODIFIERS = 0x00020000 | 0x00040000 | 0x00080000 | 0x00100000 | 0x00010000  # shift ctrl alt cmd capslock
 EDGE = 3.0  # points kept clear of the content edge
-
-
-class Blocked(RuntimeError):
-    """Input was withheld. `reason` says why in words the agent can act on."""
-
-    def __init__(self, reason: str, code: str):
-        super().__init__(reason)
-        self.reason = reason
-        self.code = code
 
 
 @dataclass
@@ -53,8 +46,8 @@ class Gate:
         return presence.idle_seconds()
 
     def stopped(self) -> None:
-        if STOP_FILE.exists():
-            raise Blocked(f"Stopped by {STOP_FILE.name} file. Delete it to let the engine act again.", "stopped")
+        if paths.STOP_FILE.exists():
+            raise Blocked(f"Stopped by {paths.STOP_FILE.name} file. Delete it to let the engine act again.", "stopped")
 
     def modifiers(self) -> None:
         """A key the engine presses while a person holds Shift becomes Shift+key: Shift+number

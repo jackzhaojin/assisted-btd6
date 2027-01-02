@@ -7,39 +7,14 @@ CGWindowListCreateImage is obsoleted in the macOS 15 SDK but still works at runt
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 from ...paths import data
+from ..contract import Frame
 from .geometry import Game, refresh
-
-
-@dataclass
-class Frame:
-    """One look at the game. `image` is the content area at 1 px per game point; `hires` is
-    the same area at the display's full pixel density (2x on Retina), for zooms and fine checks."""
-
-    game: Game
-    image: Image.Image
-    hires: Image.Image
-    t: float = field(default_factory=time.monotonic)
-    source: str = "cg"  # which capture path produced it: cg (fast) or screencapture (fallback)
-
-    @property
-    def rgb(self) -> np.ndarray:
-        return np.asarray(self.image)
-
-    def age(self) -> float:
-        return time.monotonic() - self.t
-
-    def crop(self, x0: float, y0: float, x1: float, y1: float, hires: bool = False) -> Image.Image:
-        if not hires:
-            return self.image.crop((round(x0), round(y0), round(x1), round(y1)))
-        k = self.hires.width / self.image.width
-        return self.hires.crop((round(x0 * k), round(y0 * k), round(x1 * k), round(y1 * k)))
 
 
 class CaptureFailed(RuntimeError):
@@ -69,7 +44,7 @@ def own_capture() -> None:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         os.close(fd)
-        raise CaptureBusy("Another engine process (usually `btd6e serve`) owns capture. Send commands through it.")
+        raise CaptureBusy("Another engine process (usually the engine server) owns capture. Send commands through it.")
     os.ftruncate(fd, 0)
     os.write(fd, str(os.getpid()).encode())
     _lock_fd = fd
@@ -198,8 +173,8 @@ def grab(game: Game, fast: bool = False) -> Frame:
     `fast` skips the Retina-resolution image (for probes that only need 1 px per point)."""
     own_capture()
     g = refresh(game)
-    # Ask ScreenCaptureKit for the game area at the engine's own scale (2x the 1440x900 game-point
-    # frame, or 1x for probes), whatever the window's real size: perception then costs the same
+    # Ask ScreenCaptureKit for the game area at the engine's own scale (2x the frame of game
+    # points, or 1x for probes), whatever the window's real size: perception then costs the same
     # windowed or fullscreen (a native fullscreen capture is 3600x2260 and took 400 ms).
     # The legacy call is fastest here (18-25 ms; ScreenCaptureKit 40-110 ms); its one failure, two
     # processes capturing at once, is ruled out by the capture lock. ScreenCaptureKit is kept as

@@ -8,7 +8,7 @@ import io
 import numpy as np
 from PIL import Image
 
-from btd6.config import Region
+Region = tuple[float, float, float, float]  # left, top, right, bottom as shares of the picture
 
 
 def crop(img: Image.Image, region: Region) -> Image.Image:

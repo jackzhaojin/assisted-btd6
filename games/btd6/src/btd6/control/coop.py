@@ -16,9 +16,7 @@ from dataclasses import dataclass
 
 from . import perceive
 from .actions import Result, _cash, _ingame
-from assisted_gaming.engines.mac.capture import Frame
-from assisted_gaming.engines.mac.core import Engine
-from assisted_gaming.engines.mac.gate import Blocked
+from assisted_gaming.engines import Blocked, Engine, Frame
 
 COOP_BUTTON = (1173, 198)
 PANEL_X = (900, 1235)
