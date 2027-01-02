@@ -30,6 +30,7 @@ SCREENS = [
     ("coop_notice.jpg", None, []),
     ("retry_last_round.jpg", (865, 607), [(720, 508)]),  # free; the paid Continue
     ("event_choose_insta.jpg", (1219, 337), [(1010, 300)]),
+    ("hero_page.jpg", (852, 514), [(1330, 160), (1330, 280), (852, 578), (1252, 828)]),  # the button of the chosen hero; his skins, 2,500 each
 ]
 
 
@@ -59,3 +60,15 @@ def test_the_engine_refuses_purchases_and_lets_the_players_through(name, free, c
             eng.click(x, y)
         assert e.value.code == "forbidden"
     assert len(screen.pressed) == 1
+
+
+def test_the_hero_page_is_no_running_game(monkeypatch, tmp_path):
+    """It counts heroes ("20/51") and Benjamin's first line ends in "every round", so it passed for one until 2027-01-02. Skins stand
+    there with a price and no word for money: on 2026-11-01 one was bought by accident."""
+    monkeypatch.setattr(paths, "STOP_FILE", tmp_path / "STOP")
+    screen = Screen("hero_page.jpg")
+    eng = open_sim(replace(surface(), app=None), screen)
+    assert perceive.screen(eng.look()) == "heroes"
+    for spot in ((65, 48), (212, 500)):  # the way back, another hero
+        eng.click(*spot)
+    assert len(screen.pressed) == 2

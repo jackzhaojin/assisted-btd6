@@ -50,6 +50,14 @@ def test_a_saved_game_and_a_refused_click_stop_it(monkeypatch):
     assert sent == ["tap COLLECT"]
 
 
+def test_a_map_is_opened_on_easy_unless_another_difficulty_is_named(monkeypatch):
+    for named, tapped in (([], "EASY"), (["hard"], "HARD")):
+        sent = fake(monkeypatch, ("difficulty", ["EASY"]), ("difficulty", ["EASY"]), ("mode", ["STANDARD"]), ("ingame", ["ROUND"]))
+        assert event.main(["open", "367", "530", *named]) == 0
+        assert sent == ["click 367 530", f"tap {tapped}", "tap STANDARD"]
+    assert event.main(["open", "367", "530", "chimps"]) == 2
+
+
 @pytest.mark.parametrize("centres", [(594, 845), (469, 720, 971)])
 def test_a_crate_is_opened_card_by_card_whether_it_has_two_or_three(monkeypatch, tmp_path, centres):
     from PIL import Image, ImageDraw

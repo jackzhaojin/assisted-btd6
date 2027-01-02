@@ -2,7 +2,7 @@
 picks a reward, goes through the gated engine (`btd6e serve` must run), and stops at the first thing it did not expect.
 
   uv run python games/btd6/scripts/event.py bonus            Home > event page > the list of bonus maps
-  uv run python games/btd6/scripts/event.py open X Y         a map of that list, by its place on the picture > Easy > Standard
+  uv run python games/btd6/scripts/event.py open X Y [hard]  a map of that list, by its place on the picture > Easy (or the one named) > Standard
   uv run python games/btd6/scripts/event.py next             after a win: Next > Home > event page > list (stops when a crate is full)
   uv run python games/btd6/scripts/event.py crate            a full crate (two or three cards), after the featured Insta was chosen by hand > list
   uv run python games/btd6/scripts/event.py do STEP STEP..   single steps: "tap LABEL", "click X Y", "wait S", "expect WORDS"
@@ -96,11 +96,11 @@ def main(argv: list[str]) -> int:
     what, rest = (argv[0], argv[1:]) if argv else ("", [])
     if what == "bonus":
         look = to_list()
-    elif what == "open" and len(rest) == 2:
+    elif what == "open" and len(rest) in (2, 3) and (rest[2:] or ["easy"])[0].lower() in ("easy", "medium", "hard"):
         look = steps([f"click {rest[0]} {rest[1]}", "expect difficulty", "wait 1"])
         if "saved game" in words(look).lower():
             raise Stop("STOP: there is a saved game on this map. Ask Jack.")
-        look = steps(["tap EASY", "expect mode", "tap STANDARD", "wait 4", "expect ingame"])
+        look = steps([f"tap {(rest[2:] or ['easy'])[0].upper()}", "expect mode", "tap STANDARD", "wait 4", "expect ingame"])
     elif what == "next":
         look = steps(["tap NEXT", "expect freeplay", "click 518 703", "wait 4"])
         if look.get("screen") == "home":

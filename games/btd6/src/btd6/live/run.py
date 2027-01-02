@@ -158,10 +158,22 @@ def unnamed(image):
     return out
 
 
+def unnamed_card(image):
+    """The end card with the account's name painted over; it stands above the medal's ribbon. Seen 2027-01-02, before it was published."""
+    if not hasattr(image, "save"):
+        return image
+    out = image.convert("RGB").copy()
+    w, h = out.size
+    out.paste((60, 60, 60), tuple(round(v) for v in (600 * w / 1440, 322 * h / 900, 850 * w / 1440, 357 * h / 900)))
+    return out
+
+
 def _keepsakes(memory: Memory, episode: Episode, out: Outcome, player: Player, map_name: str, difficulty: str, version: str | None) -> None:
     """The board and the end screen, kept with the episode; and after a win, the build for next time."""
     if player.role.coop:
         player.board_view, player.end_view = unnamed(player.board_view), None  # the end screen shows the name in large letters
+    elif out.result == "victory":
+        player.end_view = unnamed_card(player.end_view)
     for view, caption in ((player.board_view, "The board before the last round"), (player.end_view, out.result.capitalize())):
         if hasattr(view, "save"):
             episode.moment(view, caption, out.round)
@@ -251,7 +263,9 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, who: str = "opus", 
         first = sorted(out.stats.get("first") or [0])
         out.stats["first"] = {"n": len(first), "median": first[len(first) // 2], "p90": first[int(0.9 * (len(first) - 1))], "max": first[-1]}
         out.stats["list_price_usd"] = round(getattr(mind, "cost", 0.0), 2)
+        about = mind.about() if hasattr(mind, "about") else about  # now it is known which model answered
         if episode is not None:
+            episode.know(played_by=about)
             episode.finish(out.result, out.round)  # the result is kept whatever happens to the review
             if out.result in ("victory", "defeat"):
                 _keepsakes(memory, episode, out, player, map_name, label, s.game.version or None)
@@ -260,9 +274,9 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, who: str = "opus", 
                     episode.finish(out.result, out.round, story or None)
                 except Exception as e:
                     diary("review_failed", {"why": f"{type(e).__name__}: {e}"})
-            episode.journal(f"{out.result} at round {out.round}, lives {out.lives}. Played by {about.get("model")} ({about.get("harness")}, effort {about.get("effort")}).\n\nTowers at the end:\n{board.text()}\n\nStats: {json.dumps(out.stats, default=str)}")
+            episode.journal(f"{out.result} at round {out.round}, lives {out.lives}. Played by {about.get("model")} ({about.get("harness")}, effort {about.get("effort")}; the server says {about.get("answering") or "nothing about who answered"}).\n\nTowers at the end:\n{board.text()}\n\nStats: {json.dumps(out.stats, default=str)}")
             out.stats["episode"] = episode.id
-        diary("finished", {"result": out.result, "stats": out.stats})
+        diary("finished", {"result": out.result, "player": about, "stats": out.stats})
         return out
     finally:
         mind.close()

@@ -343,6 +343,22 @@ def removal(frame: Frame) -> tuple[int, float, float] | None:
     return None
 
 
+def hero_page(frame: Frame) -> bool:
+    """The page where the hero is chosen: a price in the game's cash, the count of heroes and skins at the upper left, no XP.
+    Until 2027-01-02 it passed for a running game, because "20/51" stood there and "every round" in Benjamin's first line.
+    This is how BTD6 draws it; another game brings its own list of pages where a press can cost something (Jack)."""
+    ts = [(t.center, plain(t.text)) for t in texts(frame)]
+    return any("INGAME COST" in up or up in ("SELECT", "SELECTED") for _, up in ts) and any(x < 420 and y < 110 and re.fullmatch(r"\d+ ?/ ?\d+", up) for (x, y), up in ts)
+
+
+def hero_choice(frame: Frame, gx: float, gy: float) -> bool:
+    """Whether a press on the hero page is free: the way back, a hero in the column on the left, or the button while it says
+    SELECT. The skins on the right and the button under a skin show a price without a word for money, so all else is refused."""
+    if 28 <= gx <= 102 and 12 <= gy <= 84 or 20 <= gx <= 405 and 105 <= gy <= 890:
+        return True
+    return any(plain(t.text) in ("SELECT", "SELECTED") and abs(gx - t.center[0]) < 90 and abs(gy - t.center[1]) < 35 for t in texts(frame))
+
+
 def season_goals(frame: Frame) -> bool:
     """The Goals page of a Social Season. Its "unlock by completing tier 1" lines are no shop; the way back is harmless."""
     up = " ".join(t.text.upper() for t in texts(frame))
@@ -351,6 +367,8 @@ def season_goals(frame: Frame) -> bool:
 
 def refused_at(frame: Frame, gx: float, gy: float) -> str | None:
     """Why a click at this spot is not allowed, or None."""
+    if hero_page(frame):
+        return forbidden_at(frame, gx, gy) or (None if hero_choice(frame, gx, gy) else "a skin or an unlock on the hero page")
     if 625 <= gx <= 812 and 715 <= gy <= 778 and perks_help(frame):
         return None
     if (28 <= gx <= 102 and 12 <= gy <= 84 or 180 <= gy <= 780 and (662 <= gx <= 712 or 1318 <= gx <= 1368)) and season_goals(frame):
@@ -403,6 +421,8 @@ def screen(frame: Frame) -> str:
         return "defeat"
     if "PAUSE" in up or ("HOME" in up and "CONTINUE" in up and "RESTART" in up):
         return "paused"
+    if hero_page(frame):
+        return "heroes"
     if upgrades_button(frame) or (re.search(r"\b\d+\s*/\s*\d+\b", joined) and ("UPGRADES" in up or "ROUND" in joined)):
         return "ingame"
     if "PLAY" in up and "MONKEYS" in up and "HEROES" in up:

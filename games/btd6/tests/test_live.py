@@ -490,6 +490,9 @@ def test_a_win_is_recorded_even_when_the_game_ends_mid_answer(tmp_path, monkeypa
             self.w.t += 0.1  # time also passes while only the mind is waited on
             return super().poll()
 
+        def about(self):  # as with Claude: nobody knows who answers before the first answer
+            return {"model": "m", "answering": "m" if self.w.t > 0.1 else None}
+
     def reply(text):
         if "The game is over" in text:
             if not review_works:
@@ -504,8 +507,21 @@ def test_a_win_is_recorded_even_when_the_game_ends_mid_answer(tmp_path, monkeypa
     mem = Memory.open(tmp_path / "memory")
     game = mem.episodic.games("Test Map")[0]
     assert game["result"] == "victory" and game["last_round"] == 2
+    assert game["played_by"]["answering"] == "m"  # it stayed empty in the first real games of 1.0, because it was written down at the start
     lessons = [l.text for l in mem.semantic.lessons.items]
     assert (lessons == ["Short games are easy."] and "no leaks" in game["summary"]) if review_works else (lessons == [] and game["summary"] is None)
+
+
+def test_the_account_has_no_name_on_a_kept_end_card():
+    from PIL import Image, ImageDraw
+
+    from btd6.live.run import unnamed_card
+
+    im = Image.new("RGB", (1440, 900), (250, 200, 50))
+    ImageDraw.Draw(im).rectangle((640, 326, 810, 354), fill=(255, 255, 255))  # where the name stands
+    out = unnamed_card(im)
+    assert (255, 255, 255) not in [c for _, c in out.getcolors()] and out.getpixel((725, 400)) == (250, 200, 50)
+    assert unnamed_card(None) is None
 
 
 @pytest.mark.parametrize("learned", ["frozen", "off"])
