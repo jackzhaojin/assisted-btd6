@@ -1,0 +1,28 @@
+[game]
+name = "Tiny Towers"
+what = "A small tower defense of our own: a road, twenty waves, five towers, one purse. It plans, pays and punishes like its big relatives, and no model has read about it."
+terms = "Ours. Anybody and anything may play it, as often as they like."
+pack = "tinytowers.pack:PACK"
+engines = ["sim"]
+random_play = 0.14  # twelve seeds, six random orders before every wave (2027-01-02)
+
+# The same seed is the same game for everybody.
+[scenarios.hill]
+title = "Hill"
+seed = 1
+
+[scenarios.marsh]
+title = "Marsh"
+seed = 2
+
+[scenarios.pass]
+title = "Pass"
+seed = 3
+
+[scenarios.ford]
+title = "Ford"
+seed = 4
+
+[scenarios.moor]
+title = "Moor"
+seed = 5

@@ -19,6 +19,7 @@ dependencies = [
 ]
 
 [project.scripts]
+gaming = "assisted_gaming.cli:main"
 btd6 = "btd6.cli:main"
 btd6e = "btd6.control.cli:main"
 btd6-mcp = "btd6.control.mcp_server:main"
@@ -37,7 +38,7 @@ build-backend = "hatchling.build"
 
 # One package for the shared part, one per game, each in its own folder.
 [tool.hatch.build.targets.wheel]
-packages = ["src/assisted_gaming", "games/btd6/src/btd6"]
+packages = ["src/assisted_gaming", "games/btd6/src/btd6", "games/tinytowers/src/tinytowers", "games/twenty48/src/twenty48"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "games"]

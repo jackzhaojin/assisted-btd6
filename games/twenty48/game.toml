@@ -1,0 +1,15 @@
+[game]
+name = "2048"
+what = "The sliding tiles. Here because it is played through an engine, pictures in and keys out: in this program or in a browser page, with nothing else changed."
+terms = "Our own page and our own code; the game's idea is free (Gabriele Cirulli published it under the MIT licence in 2014)."
+pack = "twenty48.pack:PACK"
+engines = ["sim", "browser"]
+random_play = 0.22  # sixty boards, up to 600 random moves (2027-01-02)
+
+[scenarios.one]
+title = "First board"
+seed = 1
+
+[scenarios.two]
+title = "Second board"
+seed = 2

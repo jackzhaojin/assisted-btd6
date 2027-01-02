@@ -45,6 +45,25 @@ def provenance(memory: Path | None = None) -> dict[str, Any]:
     return out
 
 
+class Counted:
+    """A mind whose answers are added up in the record of a run. Everything else goes straight through."""
+
+    def __init__(self, mind, run: Run):
+        self._mind, self._run = mind, run
+
+    def __getattr__(self, name):
+        return getattr(self._mind, name)
+
+    def poll(self):
+        from ..minds import Done
+
+        out = self._mind.poll()
+        for e in out:
+            if isinstance(e, Done) and not e.error:
+                self._run.answered(e)
+        return out
+
+
 class Run:
     """One game played by one mind, on disk: run.json and steps.jsonl in data/bench/<id>/."""
 

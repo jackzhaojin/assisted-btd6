@@ -1,0 +1,24 @@
+[game]
+name = "Bloons TD 6"
+what = "The tower defense this project grew up with: towers, heroes, farms, 70 maps, real time. Played live in its own window."
+terms = "Ninja Kiwi's terms (5 April 2024) forbid autoplaying and botting without their written consent; the penalty is a flagged or closed account. Private solo games on Jack's own account only, few of them, and never anything ranked."
+pack = "btd6.pack:PACK"
+engines = ["mac"]
+needs = "the game (BTD6+ from Apple Arcade), with the scenario's map open before its first round and Striker Jones chosen"
+
+# The rounds of a map are the same in every game, so a scenario is the same task for everybody. It costs 5 to 25 minutes.
+[scenarios.ouch-easy]
+title = "#Ouch, Easy"
+map = "#Ouch"
+difficulty = "easy"
+
+[scenarios.tree-stump-hard]
+title = "Tree Stump, Hard"
+map = "Tree Stump"
+difficulty = "hard"
+
+[scenarios.cubism-chimps]
+title = "Cubism, CHIMPS"
+map = "Cubism"
+difficulty = "hard"
+mode = "chimps"

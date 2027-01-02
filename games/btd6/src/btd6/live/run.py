@@ -180,7 +180,7 @@ def team(only: str | None) -> tuple[str, ...]:
     return tuple(names)
 
 
-def run_live(s: Settings, *, map_name: str, difficulty: str, who: str = "opus", learned: str = "live", watch_only: bool = False, resume: bool = False,
+def run_live(s: Settings, *, map_name: str, difficulty: str, who: str = "opus", learned: str = "live", opens=None, watch_only: bool = False, resume: bool = False,
              stop_after: int | None = None, hands=None, mind=None, memory_root: Path | None = None, show: bool = True, role: str = "solo", told: str | None = None, only: str | None = None, mode: str = "standard", top: int = 5, levels: bool = False, give_to: str | None = None) -> Outcome:
     """`who` is the mind that plays (config/minds.toml). `learned` says what it knows from earlier play and whether it may add to
     it: `live` reads and writes the memory, `frozen` reads it and writes nothing, `off` has only the knowledge every player gets."""
@@ -211,7 +211,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, who: str = "opus", 
     (diary.dir / "system.md").write_text(system)
     if not resume:
         heard()  # words left over from an earlier game are not meant for this one. What is meant for it comes as `told`
-    mind = mind or minds.open_mind(who, system)
+    mind = mind or (opens(system) if opens else minds.open_mind(who, system))  # `opens`: a contest brings its own way to start the mind
     about = mind.about() if hasattr(mind, "about") else {"harness": "?", "model": who}
     if episode is not None and not same:
         episode.know(played_by=about, game_version=s.game.version, **provenance(root))
