@@ -341,6 +341,13 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 - Insides of the two top loops, about (335,170) and (985,165), take large towers: a Mortar stood at (985,165). The piles of cars cannot be built on and block sight. **The wooden crates do take towers** (one medium or large, or two small), which see over the piles: a Village stood on the one at (601,561) in the Hard game of 2027-01-02.
 - The crusher in the middle at the top has a button at (771,216), blue when ready: 5 damage (10 to ceramics) to all under it, leads too, and 6 s of stun, nothing to blimps; free, every 60 s (read, not tried: the live player has no order for it).
 
+## Quiet Street (intermediate)
+From research on 2027-01-02 only ([sources and trust](../../knowledge/2027-01-02-maps-quiet-street-scrapyard.md)); never played by us, so no places yet: read them off the first picture.
+- A ring of street round a middle island with a tree; the snow is its normal look. **Normal bloons come on two lanes at once, side by side, both in from the left; blimps have a wider road of their own, in at the bottom left.** Small bloons take the sidewalks. Three exits, so one Spike Factory is no full insurance.
+- It is short, half of Scrapyard, and a short-range tower sees one lane: the early rounds are the hard ones. Camo and lead answers have to reach both lanes, and the answer to the first MOAB (round 40) has to reach the blimps' road.
+- Two frozen ponds, $500 each to open for boats and Subs; five parked cars, $250 each, in the way of building. Bushes on the right and walls on the left near the entrances block sight.
+- What won there on Impoppable and CHIMPS (2021 and 2023): Ninja 4-0-2 with an Alchemist early, then towers with long reach (Carrier, Ace, Heli, Dartling), farms on the land around the street once cars were gone.
+
 ## Cubism (beginner)
 
 - Bonus map of the collection event on 2026-12-31 (6, 9, 16 presents). Open ground without walls, one lane that crosses itself many times. **Won on Hard first try, 100 of 100 lives** ([build](../procedural/builds/cubism-hard-2026-12-31.md)). The way, read off the picture:
@@ -355,11 +362,12 @@ From research on 2026-12-25 ([the guide](../../knowledge/2026-12-25-expert-easy-
 Pixels on the 1440x900 picture, read off our own clean picture on 2027-01-01 (Hard, round 3); the co-op win on Medium of 2026-12-31 had everything at the top right.
 - **The road is the bright ring of shallow water around the whole island, one lane, clockwise from the lower right:** in at the right edge (1230,560), down the coast (1130,580), (1065,700), round the spit (985,765), up into the small bay (925,605), down and round the
   long spit (830,700), (720,780), (600,760), up into the big south bay (690,590), (570,475), (450,560), round the south-west corner (400,715), (260,690), up the west coast (160,540), (130,420), (200,260), over the top (350,165), (600,125), into the north bay
-  (790,270), (850,190), round the north-east spit (890,115), (990,150), down (1040,270) and out at the right (1200,365). It is long.
+  (790,270), (850,190), round the north-east spit (890,115), (990,150), down (1040,270) and out at the right (1200,365). It looks long, but wikis count it among the short Beginner maps, second hardest after The Cabin: every tower gets one pass.
 - **Entrance and exit lie side by side on the right**: the coast there, x 950 to 1130, sees the beginning and the end of the road. The small bay (925,605) is passed early, on both sides of whatever stands at its tip.
 - The three bays are where the road bends round: small bay (925,605), big south bay (570,475), north bay (790,270). Deep water inside and outside the ring takes boats, Subs and Mermonkeys (worked: (597,152), (778,273), (840,231), (985,265), (1109,446); refused: (1165,500)).
-- **The whole inside of the island is free land, far more than attackers need: room for farms** side by side on the grass in the west and around the temple, five Marketplaces stood at (385,350), (385,462), (260,462), (686,455) and (365,640) in the Hard win of 2027-01-01. The temple, the big stones, the lotus plants and the boat probably take nothing.
+- **The whole inside of the island is free land, far more than attackers need: room for farms** side by side on the grass in the west and around the temple, five Marketplaces stood at (385,350), (385,462), (260,462), (686,455) and (365,640) in the Hard win of 2027-01-01. The big stones, the lotus plants and the boat probably take nothing. The temple is said to take towers and to see over everything (a Sniper); not tried.
 - Nothing high stands on the coast, so sight is good; the temple may block some.
+- **The five lotus plants are a free tool, not tried yet:** an open one with a yellow orb, clicked, stuns everything near it for 3 s (blimps 1 s, the BAD not); ready 3 minutes after the start and 3 minutes after each use. The live player has no order for it.
 
 ## Moon Landing (intermediate)
 
