@@ -268,3 +268,11 @@ Workshop, Bloody Puddles, Sanctuary, Infernal, Dark Dungeons, all Easy Standard,
 - **Bloonscrapper is unlocked** (1,400,000 pops). The game went on to the Skywarden by itself (0 of 3,500,000); the other one left is the Desperado, also at 0. **Jack chose the Skywarden (2027-01-01)**, for the range it gives to others. By our notes its first upgrade (1-0-0, about $345 with the tower on Medium) gives +3 range, up to three times, to heroes and to towers up to tier 2; for a tier 3 tower it must be 2-0-0. Not seen in a game yet.
 - Rank XP 1,370,662 of 1,400,000 (level 115): the next game brings level 116.
 - Open now: co-op wins 6 of 10 (800), abilities 1,688 of 5,000 (800), and phase 2 of the goals in about four days.
+
+## 2027-01-01, the day of the farms
+
+- Co-op with Jack and a friend, three players, Expert maps on Easy with Fast Track: #Ouch, Sanctuary, Dark Castle, Glacial Trail, all won; the season's co-op goal is done (10 of 10). The crate after them was opened by Jack.
+- Alone, all first try with Striker Jones: Cubism Alternate Bloons Rounds (118 abilities), Lotus Island Hard (393), Cubism Impoppable (431), Tree Stump Hard (480). Ability goal 3,219 of 5,000; Jack asked to stop at about 3,000. 6,700 stars, 660 trophies.
+- Presents: a gold chest with Tack Shooters 2-0-4, 2-3-0 and 0-3-1 (featured: Tack; Farm and Super were not offered), 7 of 50 toward the next.
+- Open now: CHIMPS on Cubism, Alternate Bloons Rounds on Lotus Island and Tree Stump. Skywarden still selected for unlocking.
+

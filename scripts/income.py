@@ -3,7 +3,8 @@
   uv run python scripts/income.py [FOLDER]     a game of the live player (.btd6-engine/live/<time>-<map>); the newest one without a name
 
 Income of a stretch = the cash at its end, less the cash at its start, plus what was spent and less what was sold in between, read off the log (upgrades by the price list).
-Single rounds wobble, because a round's bonus lands a moment after its end; stretches of ten are good to a few percent."""
+Single rounds wobble, because a round's bonus lands a moment after its end; stretches of ten are good to a few percent.
+Upgrades are counted at the list price: beside a discount Village (0-0-1, 0-0-2) they cost up to 15% less, and that shows up here as income."""
 
 from __future__ import annotations
 

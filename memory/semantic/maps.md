@@ -22,7 +22,8 @@ Pixels on the 1440x900 picture, read off our own clean picture on 2027-01-01 (Ha
   to the turn at the right (960,505), (1020,560), back along the **outer ring** (950,660), (740,770), (590,795), (330,735), (195,530), (210,350), (350,190), **across the entrance leg at (405,150)**, over the top (560,140), (710,180), (880,310), out at the right (1060,460), (1200,470).
 - Where the road comes by more than once: the crossing (405,150); the grass between the rings at the left, x 230 to 300, y 380 to 560, and at the bottom, y about 745; the turn at the right, inside which (930,580) lies.
 - Free grass inside the ring for a Village with its pack: right of the stump (780,300), and below it (640,600). The three logs and the stump take nothing (the stump's sight is blocked for most).
-- **Room for farms outside the road** (not tried): right edge (1080,330), (1150,560), (1080,620); left edge (90,500), (110,620) is narrow; below the logs inside there is little.
+- **Farms stood at (1098,559), (1110,680), (1150,336) outside the road and (770,296) inside, above the pack** (Hard win of 2027-01-01). The left edge (90,500) is narrow and not tried.
+- **The pack of that win:** Village (745,599) in the middle; Striker (820,590), Dart (876,686), Tacks (820,718), (914,598), (770,490), (721,499), (679,523), (814,469), Bombs (769,736), (670,600), (741,398), Alchemist (721,714), Boomerangs (645,646), (768,443), Glue (595,666), Ice (845,548). It sees the inner ring and the turn at the right; nothing ever leaked.
 
 ## Middle of the Road (beginner)
 
