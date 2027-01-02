@@ -413,8 +413,18 @@ def _client(argv: list[str]) -> dict | None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from assisted_gaming.engines.mac.geometry import GameNotFound, ScreenLocked
+
     argv = list(sys.argv[1:] if argv is None else argv)
     args = parser().parse_args(argv)
+    try:
+        return _main(argv, args)
+    except GameNotFound as e:  # nothing to look at: say why, in the form every other refusal has
+        print(json.dumps({"cmd": args.cmd, "ok": False, "blocked": "locked" if isinstance(e, ScreenLocked) else "no_game", "reason": str(e)}))
+        return 2
+
+
+def _main(argv: list[str], args) -> int:
     if args.cmd == "serve":
         return serve()
     if args.cmd == "startup":

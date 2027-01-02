@@ -78,3 +78,17 @@ def test_it_never_clicks_on_a_screen_it_does_not_know(game):
     with pytest.raises(Blocked):
         startup.prepare(game)
     assert not [c for c in game.clicks if c[0] == "shop"]
+
+
+def test_a_locked_screen_opens_nothing_and_says_so(monkeypatch, capsys):
+    import json
+
+    from assisted_gaming.engines.mac import geometry
+    from btd6.control import cli
+
+    opened = []
+    monkeypatch.setattr(geometry, "screen_locked", lambda: True)
+    monkeypatch.setattr(startup.subprocess, "run", lambda *a, **k: opened.append(a))
+    assert cli.main(["startup"]) == 2
+    said = json.loads(capsys.readouterr().out)
+    assert said["blocked"] == "locked" and "password or Touch ID" in said["reason"] and not opened

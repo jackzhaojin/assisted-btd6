@@ -49,6 +49,10 @@ class Gate:
         if paths.STOP_FILE.exists():
             raise Blocked(f"Stopped by {paths.STOP_FILE.name} file. Delete it to let the engine act again.", "stopped")
 
+    def unlocked(self) -> None:
+        if geometry.screen_locked():
+            raise Blocked(str(geometry.ScreenLocked()), "locked")
+
     def modifiers(self) -> None:
         """A key the engine presses while a person holds Shift becomes Shift+key: Shift+number
         fires Powers (account currency). So no key goes out while any modifier is held."""
@@ -98,6 +102,7 @@ class Gate:
 
     def all(self, planned: Game, points: list[tuple[float, float]] = (), keys: bool = False) -> Game:
         self.stopped()
+        self.unlocked()
         self.person()
         if keys:
             self.modifiers()

@@ -57,6 +57,7 @@ class MacHands:
             save_state(self.mouse.last_wall)
 
     def front(self) -> str:
+        self.gate.unlocked()
         how = focus.ensure_front(self.window.game, self.gate, self.mouse, guard=self.guard)
         self.window.game = geometry.refresh(self.window.game)
         return how

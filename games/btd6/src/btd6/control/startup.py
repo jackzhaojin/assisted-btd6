@@ -28,6 +28,8 @@ def launch(wait: float = 60.0) -> bool:
     try:
         geometry.find_game(app())
         return False
+    except geometry.ScreenLocked:
+        raise  # do not open a game nobody can see
     except geometry.GameNotFound:
         subprocess.run(["open", "-b", app().bundle], capture_output=True, timeout=10)
     for _ in range(int(wait)):

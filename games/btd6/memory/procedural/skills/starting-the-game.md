@@ -13,6 +13,8 @@ Jack, 2026-12-25: every time we start, open the daily present and make sure a mo
 Read the answer:
 - `selected: false`: no monkey is being unlocked. Pick one on that screen (the one with the most progress; if all are at zero, ask Jack), look, and check that it says SELECTED.
 - `blocked`: a screen it does not know, for example news, an update or a new kind of gift. It has clicked nothing there. Look at the picture and decide.
+- `locked`: the Mac's screen is locked. Nothing can be seen or pressed behind it, and only a person opens it, so the routine does not even open the game (met 2027-01-02, when Jack asked for a game from a phone).
+  For games while Jack is away the screen has to stay on and unlocked from the start, and that is Jack's decision each time.
 
 **While a Social Season runs, read its goals too, every time** (Jack, 2026-12-29: "always look for objectives, how you can accomplish"): Home > the season's banner (850,60) > GOALS (720,720), back by the arrow (65,48); PERKS at (1331,805).
 Write the open goals with their counters into the account's goals.md, which every player that builds reads, and choose map, role and towers so that the next goal gets done. A goal opens only after tier 1 of the one before,

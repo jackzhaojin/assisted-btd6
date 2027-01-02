@@ -79,6 +79,7 @@ def mac(tmp_path, monkeypatch):
     place = Game(7, 70, Box(100, 50, 800, 632), Box(100, 82, 800, 600), layout, app)  # shown at twice the size of the surface
     device, log = Recorder(), []
     monkeypatch.setattr(geometry, "find_game", lambda a: place)
+    monkeypatch.setattr(geometry, "screen_locked", lambda: False)
     monkeypatch.setattr(geometry, "refresh", lambda g: place)
     monkeypatch.setattr(geometry, "window_at", lambda x, y: {"kCGWindowNumber": 70})
     monkeypatch.setattr(geometry, "ax_owner", lambda x, y: 7)
@@ -157,6 +158,23 @@ def test_nothing_passes_the_gate_that_may_not(device, tmp_path):
     eng.look()  # looking stays possible
     (tmp_path / "STOP").unlink()
     assert log() == []
+    eng.click(120, 80)
+    assert log() == [["down", 120, 80], ["up", 120, 80]]
+
+
+def test_nothing_is_pressed_behind_a_locked_screen(tmp_path, monkeypatch):
+    """2027-01-02: Jack asked for a game from his phone and the Mac was locked. The engine did not know that word."""
+    eng, log = mac(tmp_path, monkeypatch)
+    monkeypatch.setattr(paths, "STOP_FILE", tmp_path / "STOP")
+    from assisted_gaming.engines.mac import geometry
+
+    monkeypatch.setattr(geometry, "screen_locked", lambda: True)
+    for act in (lambda: eng.click(120, 80), lambda: eng.key("a"), lambda: eng.hover(5, 5), eng.front):
+        with pytest.raises(Blocked) as e:
+            act()
+        assert e.value.code == "locked" and "Only a person can unlock it" in e.value.reason
+    assert log() == []
+    monkeypatch.setattr(geometry, "screen_locked", lambda: False)
     eng.click(120, 80)
     assert log() == [["down", 120, 80], ["up", 120, 80]]
 

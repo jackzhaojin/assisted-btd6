@@ -107,6 +107,20 @@ class GameNotFound(RuntimeError):
     pass
 
 
+class ScreenLocked(GameNotFound):
+    """Behind the lock screen nothing can be seen or pressed, and only a person opens it."""
+
+    def __init__(self):
+        super().__init__("The Mac's screen is locked. Only a person can unlock it, with their password or Touch ID.")
+
+
+def screen_locked() -> bool:
+    """macOS's own word for it (0.1 ms). A game opened behind the lock has no window an engine can use (2027-01-02)."""
+    import Quartz
+
+    return bool((Quartz.CGSessionCopyCurrentDictionary() or {}).get("CGSSessionScreenIsLocked", False))
+
+
 def read_layout() -> Layout:
     import Quartz
 
@@ -170,6 +184,8 @@ def content_box(window: Box, layout: Layout, aspect: float = 16 / 10) -> Box:
 def find_game(app: MacApp) -> Game:
     """Locate the game by bundle id, then its titled layer-0 window. Never by title alone:
     an editor window that happens to name the game must never match."""
+    if screen_locked():
+        raise ScreenLocked
     pid = game_pid(app)
     if pid is None:
         raise GameNotFound(f"{app.title} is not running.")

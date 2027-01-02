@@ -83,7 +83,7 @@ instead of computer-use clicks. Design and evidence: knowledge/2026-11-03-contro
 - `refused` means the game would not take it (red circle) or a safety rule said no; the tower was dropped.
 - `failed` usually means not enough cash or a closed path. Decide what to do next; the engine never retries on its own.
 - `blocked` comes with a reason: a person is using the mouse (wait), the window moved (look again), something covers the game,
-  the screen is not a game, or a never-click label (Unlock Level, paid Continue?, Buy, Quick Match) is at that spot.
+  the screen is not a game, the Mac is locked, or a never-click label (Unlock Level, paid Continue?, Buy, Quick Match) is at that spot.
 - On a block, stop and read the reason. Do not work around the gate.
 
 ## The key guard

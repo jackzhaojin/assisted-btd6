@@ -419,7 +419,7 @@ class Player:
         self.log("order", {"line": o.raw, "status": r.status, "note": r.note, "took": round(self.clock() - t0, 2), "evidence": r.evidence})
         if o.verb not in ("start", "auto") or not r.ok:
             self.results.append(f"{o.raw}: {r.note}")
-        if r.status == "blocked" and r.evidence.get("code") in ("covered", "stopped", "moved", "no_game"):
+        if r.status == "blocked" and r.evidence.get("code") in ("covered", "stopped", "moved", "no_game", "locked"):
             raise Blockade(r.note)
 
     def _plan(self, o: Order) -> None:
