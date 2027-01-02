@@ -39,7 +39,7 @@ Lessons, builds and cash tables that name a round number (camo by 24, lead by 28
 CHIMPS: rounds 6 to 100 with one life. One bloon through, and the game is lost. You start with $650, prices are those of Hard.
 - **Off:** farms and every other income, selling, Monkey Knowledge (no free Dart or Glue, no discounts from it, no bonus lives; abilities and Alchemists as in the plain rules), season perks, Powers, Insta Monkeys, Continue.
 - Nothing can be sold, so think before every purchase and every spot.
-- **What is left of the economy is buying cheaper:** the bottom path of a Village up to its second tier (0-0-2, or 2-0-2 and 0-2-2). See "Cheaper" in the economy notes. Its third tier pays nothing here.
+- **What is left of the economy is buying cheaper:** the bottom path of a Village up to its second tier (0-0-2, or 2-0-2 and 0-2-2). See "Cheaper" in the economy notes. Its third tier pays nothing here, nor do Merchantmen, Bloon Traps, Jungle's Bounty or a hero's money: **never Benjamin.** Sauda ($650, sees camo) or Quincy ($585) can be bought at the start.
 - Builds and past games from other modes may show farms and sales: leave those out and keep the rest.
 - The last walls are those of Impoppable: 90, 93, 95 and 99 (DDTs), 98, and 100 (the BAD). A Monkey Intelligence Bureau over the blimp damage by round 89.
 - Retry Last Round after a defeat is free, as often as you like, with the same board and cash. It helps when something small was wrong, not when the board is too weak.

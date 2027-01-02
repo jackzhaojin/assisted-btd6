@@ -18,10 +18,13 @@ Everything popped, no farms, the starting cash included:
 
 ## Cheaper
 
-A Village with the bottom path makes what is bought inside its circle cheaper: **0-0-1 10%, 0-0-2 15%.** It counts for placing towers and for their upgrades up to tier 3, not for tier 4 and 5 and not for hero levels. Works in every mode, CHIMPS too.
-- **Only what is bought after it counts, so it comes early**: before the third or fourth dear tower of the pack, in a calm stretch, and with the pack planned around it. In CHIMPS on Logs 30 Boomerangs were bought at full price because the Villages had other paths: about $20,000 lost, and round 98 with it.
-- The same Village can have radar (**0-2-2**: camo and 15%) or the faster attacks (**2-0-2**: Drums and 15%). Jack (2027-01-01): 0-0-2, 2-0-2 and 0-2-2 are super good in CHIMPS. A 2-0-2 beside a 0-2-2 gives the same pack Drums, camo and 20% off; a third one 25%, the most there is.
-- Check before buying that the new tower's place lies inside the circle.
+A Village with the bottom path makes what is bought inside its circle cheaper: **0-0-1 10%, 0-0-2 15%** (measured in our CHIMPS games: Boomerang 0-3-2 $2,195 instead of $2,585). It counts for placing towers and for their upgrades up to tier 3, not for tier 4 and 5, not for hero levels, and not for the Village itself. Works in every mode, CHIMPS too.
+- **Best as the side path of a Village that is wanted anyway: 0-2-2 (camo) or 2-0-2 (Drums).** Then the two tiers cost $1,080 on Hard and are earned back after $6,120 spent in the circle: finished after round 40 that is round 45 to 54. Jack (2027-01-01): 0-0-2, 2-0-2 and 0-2-2 are super good in CHIMPS.
+  A Village only for the discount ($2,375) needs $13,458 of shopping where nothing can be sold.
+- **Only what is bought after it and inside its circle counts:** before the first dear tier 3 of the pack, but after the answer to the MOAB of round 40 is paid for, and with the pack planned around it. Check that the new tower's place lies inside. In CHIMPS on Logs 30 Boomerangs were bought at full price because the Villages had other paths: about $20,000 lost, and round 98 with it.
+- A second one belongs mostly on fresh ground: where two circles overlap it adds only 5% (20%, a third 25%; read, not measured). The usual pair is a 2-0-2 and a 0-2-2, because one Village cannot have Drums, radar and discount.
+- It pays for boards of many towers up to tier 3, little for a game built on a few tier 5s.
+- Prices on Hard: 0-0-2 $2,375, 2-0-2 $4,425, 0-2-2 $4,805. Research: [money in CHIMPS](../../knowledge/2027-01-01-chimps-economy.md).
 
 ## Farms
 

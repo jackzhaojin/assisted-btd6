@@ -234,7 +234,7 @@ Abilities pressed the moment they are ready, worst of three timings.
 | 28, 33 | his levels 5 and 6 | $1,506, $1,509 | machine gun, camo |
 | **36** | **Bomb 2-3-0** | $3,155 | the MOAB in 40 |
 | 39 | Boomerang 0-3-2 | $2,585 | second answer for 40 |
-| 40, 42 | Village 0-0-2, then 2-0-2 | $2,375, $1,740 | discount first, then speed. Everything later goes into its circle |
+| 40, 42 | Village 0-0-2, then 2-0-2 | $2,375, $2,050 | discount first, then speed. Everything later goes into its circle (corrected 2027-01-01: a Village does not discount itself, so not $1,740) |
 | 44 | Bomb 3-2-0 | $2,775 | crowds |
 | **46** | Village 0-2-0 | $3,165 | camo leads in 59, camo purples in 48 |
 | 48, 49 | 2 Boomerangs 0-3-2 | $2,195 each | 49 |
