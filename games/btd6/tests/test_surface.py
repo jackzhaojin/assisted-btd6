@@ -31,6 +31,7 @@ SCREENS = [
     ("retry_last_round.jpg", (865, 607), [(720, 508)]),  # free; the paid Continue
     ("event_choose_insta.jpg", (1219, 337), [(1010, 300)]),
     ("hero_page.jpg", (852, 514), [(1330, 160), (1330, 280), (852, 578), (1252, 828)]),  # the button of the chosen hero; his skins, 2,500 each
+    ("hero_page_select.jpg", (850, 513), [(1330, 400), (1114, 520)]),  # SELECT, read as SELEGT; a skin for money, a scroll nobody knows
 ]
 
 

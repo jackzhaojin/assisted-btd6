@@ -343,12 +343,15 @@ def removal(frame: Frame) -> tuple[int, float, float] | None:
     return None
 
 
+SELECT = re.compile("SELE[CG]T(ED)?")  # read as SELEGT on Striker Jones's page (2027-01-02)
+
+
 def hero_page(frame: Frame) -> bool:
     """The page where the hero is chosen: a price in the game's cash, the count of heroes and skins at the upper left, no XP.
     Until 2027-01-02 it passed for a running game, because "20/51" stood there and "every round" in Benjamin's first line.
     This is how BTD6 draws it; another game brings its own list of pages where a press can cost something (Jack)."""
     ts = [(t.center, plain(t.text)) for t in texts(frame)]
-    return any("INGAME COST" in up or up in ("SELECT", "SELECTED") for _, up in ts) and any(x < 420 and y < 110 and re.fullmatch(r"\d+ ?/ ?\d+", up) for (x, y), up in ts)
+    return any("INGAME COST" in up or SELECT.fullmatch(up) for _, up in ts) and any(x < 420 and y < 110 and re.fullmatch(r"\d+ ?/ ?\d+", up) for (x, y), up in ts)
 
 
 def hero_choice(frame: Frame, gx: float, gy: float) -> bool:
@@ -356,7 +359,7 @@ def hero_choice(frame: Frame, gx: float, gy: float) -> bool:
     SELECT. The skins on the right and the button under a skin show a price without a word for money, so all else is refused."""
     if 28 <= gx <= 102 and 12 <= gy <= 84 or 20 <= gx <= 405 and 105 <= gy <= 890:
         return True
-    return any(plain(t.text) in ("SELECT", "SELECTED") and abs(gx - t.center[0]) < 90 and abs(gy - t.center[1]) < 35 for t in texts(frame))
+    return any(SELECT.fullmatch(plain(t.text)) and abs(gx - t.center[0]) < 90 and abs(gy - t.center[1]) < 35 for t in texts(frame))
 
 
 def season_goals(frame: Frame) -> bool:
