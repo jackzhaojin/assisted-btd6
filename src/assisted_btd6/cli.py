@@ -232,6 +232,30 @@ def cmd_coop_server(s: Settings, args) -> None:
         pass
 
 
+def cmd_brief(s, args) -> None:
+    """What a game would read before it starts, by memory/loading.md, and what is left out and why."""
+    from .live import brief, roles
+    from .memory import Memory
+
+    root = config_mod.ROOT / "memory"
+    memory = Memory.open(root)
+    if args.role == "session":
+        print(brief.session(memory, root))
+        return
+    if not args.map:
+        raise SystemExit("Name the map: btd6 brief --map Cubism --difficulty hard --mode chimps")
+    label = args.difficulty if args.mode == "standard" else f"{args.difficulty} {args.mode}"
+    given = brief.load(memory, root, args.map, label, roles.load(root, args.role), args.mode, args.top)
+    print(given.text if args.text else f"{args.map}, {label}, {args.role}\n{given.table()}\nLESSONS: {len(given.lessons)}")
+
+
+def cmd_dream(s, args) -> None:
+    """The state of the memory, for putting it in order (memory/procedural/skills/dreaming.md)."""
+    from .memory import dream
+
+    print(dream.report(config_mod.ROOT / "memory"))
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="btd6", description="An agent that plays BTD6 like a person and learns from it.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -275,6 +299,14 @@ def main(argv: list[str] | None = None) -> None:
     mm = sub.add_parser("memory", help="what the agent remembers")
     mm.add_argument("--map")
     mm.add_argument("--difficulty", default="medium")
+    bf = sub.add_parser("brief", help="show what a game reads before it starts, and what is left out and why")
+    bf.add_argument("--map")
+    bf.add_argument("--difficulty", default="hard")
+    bf.add_argument("--mode", default="standard", choices=["standard", "abr", "chimps"])
+    bf.add_argument("--role", default="solo", help="a role, or `session` for what Claude reads at the menus")
+    bf.add_argument("--top", type=int, default=5, choices=[2, 3, 4, 5])
+    bf.add_argument("--text", action="store_true", help="every word instead of the list")
+    sub.add_parser("dream", help="check the memory: what nobody reads, what repeats itself, what each kind of game gets")
     cs = sub.add_parser("coop-server", help="host the co-op coordinator")
     cs.add_argument("--host", default="0.0.0.0")
     cs.add_argument("--port", type=int, default=8765)
@@ -290,6 +322,8 @@ def main(argv: list[str] | None = None) -> None:
         "live": cmd_live,
         "tell": cmd_tell,
         "memory": cmd_memory,
+        "brief": cmd_brief,
+        "dream": cmd_dream,
         "coop-server": cmd_coop_server,
     }[args.cmd](s, args)
 

@@ -63,7 +63,7 @@ class Trickle(Together):
         return Result("verified", "")
 
 
-BANK = Role("bank", "earns", ("place", "pour", "send", "plan", "wait", "wake"), ("map",), (), "Bank.")
+BANK = Role("bank", "earns", ("place", "pour", "send", "plan", "wait", "wake"), (), "Bank.")
 
 
 def test_money_goes_over_all_the_time_also_during_rounds():
@@ -240,7 +240,7 @@ def test_the_upgrades_page_that_a_locked_upgrade_opens_is_left_again():
 
 
 def test_bananas_from_obyns_trees_are_swept_up_while_money_is_poured():
-    trees = Role("t", "", ("place", "collect", "pour", "wait"), ("map",), (), "T.")
+    trees = Role("t", "", ("place", "collect", "pour", "wait"), (), "T.")
     says = iter([["collect 830 320", "pour above 0"]])
     p, _, _, _ = play(w := Trickle(rounds=2, cash=500), lambda t: next(says, ["wait"]), role=trees)
     assert p.litter == ((830.0, 320.0),) and len(w.poured) > 3

@@ -5,41 +5,16 @@ account shows v57.0 features, so v57.x). The game was at v58.2 on 2026-12-22: v5
 Prices are Medium totals (tower plus every upgrade). Jack's coaching outranks the research, your own confirmed lessons outrank the guides, and the
 upgrade panel's live price beats any number here. For depth `recall` a tower by name ("recall Sniper") or `recall towers-meta`.
 
-## Jack's rules (his coaching, 2026-11-02 unless another date is given)
+## Jack's rules (his coaching; where a lesson says more, the lesson counts)
 
-- **Pops inside a Monkey Town, Monkey City or Monkeyopolis pay more** (2026-12-25): when there is such a Village (bottom path 3 or higher), yours or a partner's, put the towers that do the damage inside its circle.
-- **Every dollar has a purpose.** Farm early, or spend toward a named goal: the next tier of the carry, the next gap (camo, lead, ceramics, MOAB), a new
-  tower inside a buff circle. Never carry more than about 5,000 unspent into rounds 25+: idle cash was common to every early loss, and Medium wins ended with
-  $19k to $36k because every tower was at its crosspath cap. Decide by round 30 what late cash will buy (more towers in the hex, a second Village, a
-  Marketplace early). Hard and Impoppable punish cash without a goal.
-- **If you might lose and hold cash you can place**, turn Auto Start off right away (Escape, toggle, Continue), place, upgrade, check ghosts and circles,
-  then turn it back on. Pausing to place or upgrade mid-round is fine too.
-- **Abilities**, hero and tower: use each one as soon as it is ready, every round (keys 1-6), unless you know what you are saving it for: a named danger round,
-  or an ability that does harm. Hoarding one for ten rounds is a mistake; a 60-round Medium win used 0.
-- **Benjamin is the default hero** in every non-CHIMPS game. Ezili is the weakest; stop picking her. Almost never buy hero levels with cash.
-- **Crosspath:** only ONE path past tier 2 (5-2-0, 4-2-0, 3-2-0 and the like; never 3-3-x). Plan a main path plus one cheap side path to tier 2; Path Closed
-  with a padlock is closed for good. Buy tier 2 of a chosen path or nothing; skip lone first tiers.
-- **Buffs reach only what stands in the circle.** Look at the circle of a Village or Alchemist first, then pack carriers into it in a hex (skill
-  placing-towers); never put a buffer where it buffs nothing. Buffed towers show small icons beside them.
-- **A top-path Alchemist (Berserker Brew) is overpowered**, almost always worth buying beside the strongest carrier or hero: a default in every game.
-- **Village camo sight comes only at the SECOND middle tier** (Radar Scanner, 0-2-0; the first, Grow Blocker, is weak): look for the radar dish. Have it by
-  round 18, before camo at 24. The top path is very good for primaries (Dart, Boomerang, Bomb, Tack, Ice, Glue): Bigger Radius, Jungle Drums, Primary Training.
-  Order that worked: Jungle Drums, Radar Scanner, Primary Training. Monkey Intelligence Bureau only for CHIMPS and Impoppable.
-- **Druid of the Jungle, 1-3-0** (middle tier 3, $895 on Easy): one of the strongest early-mid towers. Its vines have global range, the fix for line-of-sight
-  maps (Midnight Mansion); Hard Thorns, the 1, lets them grab lead. Use several, anywhere. They never touch MOAB-class blimps (2026-12-22; the stat sheet
-  agrees) or camo: solve those with other towers. This overrides the research that called Druid situational.
-- **Boats:** water makes a map easier (2026-12-22; many expert maps have none), so where there is some, build boats early. A Buccaneer is very strong in the middle of a pond
-  with track on both sides (The Cabin: the pond beside the bridge). 3-2-0 and 4-2-0 are both good; read its section in towers-military.md first (also 1-4-0,
-  0-2-3), all three paths can be fun.
-- **Farms:** Marketplace (0-0-3) pays by itself and is the key; aim for 2-0-3 or 0-2-3 and buy farm and upgrades together: before that it earns nothing you keep
-  unless you collect. One 0-0-3 made 4,337 in 60 Medium rounds: 3 or more by round 15 for the 50,000 Generate Cash goal. On harder maps and modes farming is a
-  gamble: only when the defense already holds the early rounds.
-- **Collecting by mouse** (2026-12-25; solo and co-op): rest the pointer on a farm that drops bananas and move it a little now and then (live player: `collect
-  farm1`). They fly in within about 50 range units (75 with EZ Collect) and rot after about 15 seconds. A Marketplace needs none of this.
-- **Placing** is hard: go slowly, pixel by pixel, never click blind. Map obstacles offer a Remove for in-game cash; $50,000 for a crystal: never, press the red X.
-- **Collection event and expert Impoppable:** follow the skill collection-event-expert-impoppable (BTD6 Fenix video, Benjamin on every expert map):
-  copy its base towers exactly, then spend extra cash on safety and new paths. Keep Benjamin in sight of the track. After any Village, check
-  fortified-lead defense.
+- **Every dollar has a purpose:** the next tier of the carry, the next gap (camo, lead, ceramics, MOAB) or a new tower inside a buff circle. Idle cash was common to every early loss; Medium wins ended with $19k to $36k because every tower was at its crosspath cap.
+- **Crosspath:** only one path past tier 2. Plan a main path plus one cheap side path to tier 2, and skip a lone first tier unless it has a job (the 1 in Druid 1-3-0 pops lead).
+- **Buffs reach only what stands in the circle.** Look at the circle of a Village or Alchemist first, then pack carriers into it in a hex. Buffed towers show small icons beside them.
+- **Village:** camo sight comes only at the second middle tier (Radar Scanner, 0-2-0: look for the dish), by round 21. The top path is very good for primaries (Dart, Boomerang, Bomb, Tack, Ice, Glue): Jungle Drums, then Primary Training. The bottom path makes things cheaper (0-0-2), and with its third tier pops pay more where income is allowed.
+  Monkey Intelligence Bureau only for CHIMPS and Impoppable. After any Village, check who pops fortified lead.
+- **Druid 1-3-0** overrides the research that called Druid situational: his vines reach the whole map.
+- **Boats** early where there is water, in the middle of a pond with track on both sides: 3-2-0 and 4-2-0 are both good, also 1-4-0 and 0-2-3.
+- $50,000 for a map's crystal: never.
 
 ## How players think about towers
 
@@ -54,9 +29,7 @@ upgrade panel's live price beats any number here. For depth `recall` a tower by 
   damage tower; every serious tier list agrees, and rates MOAB Glue highly too.
 - Place by range. Short-range towers (Tack, Ninja, Ice) go on the inside of bends and crossings; global towers
   (Sniper, Mortar, Dartling, Ace) take leftover spots. A Spike Factory near the exit catches leaks.
-- Selling refunds 70%, so a temporary fix bought for one danger round costs only 30%.
-- Farm only while the defense holds the next few rounds. A farm bought later than about R27 on Easy, R44 on
-  Medium or R64 on Hard cannot pay itself back. Marketplace (0-0-3) pays without any clicking.
+- Selling refunds 70% (not in CHIMPS), so a temporary fix bought for one danger round costs only 30%.
 
 ## Every monkey in one line
 
@@ -126,11 +99,6 @@ Name the job, take the path that does it, and `recall` the tower's section befor
 - Skywarden 0-2-0 is plasma (v57.0): lead yes, purple no.
 - Tack (v56.0): 2-0-0 cheaper and Hot Shots hit harder.
 
-## Gotchas when playing through screenshots and hotkeys
+## Tower experience
 
-- Placing by hand: small steps, release only on a non-red ghost, then take a screenshot: the tower exists and the cash dropped (skill placing-towers). The engine does this itself.
-- Aim: Mortar needs a target point (re-aim after the defense moves); Dartling and Heli follow the mouse unless locked (Heli: or on Pursuit); Ace flies a set pattern.
-- Each tier needs tower XP: an upgrade can be greyed out even with the cash. Desperado, Mermonkey and Skywarden have no hotkey, so `place_tower` cannot
-  pick them even once unlocked; dragging the card works. Never bind keys or change settings yourself.
-- Menus: one screenshot per screen change, never batch clicks across screens. Back out of Goals with three single clicks; stay off Contested Territory.
-- Compare the boards at round 10, round 30 and the win between games, and change one thing per game.
+Each tier needs tower experience once: an upgrade can be greyed out even with the cash. Desperado and Skywarden are still locked on this account.

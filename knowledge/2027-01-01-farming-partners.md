@@ -279,7 +279,7 @@ Stock = what lies there at the start of a round if nothing touched it, after rou
 
 - S1: game data 56.3, https://github.com/KyleDerZweite/btd6-atlas (Towers/MonkeyVillage, BananaFarm, SpikeFactory, Benjamin, StrikerJones; Upgrades; Knowledge; Bloons; Rounds/DefaultRoundSet;
   textTable), read 2027-01-01
-- S2: our own `memory/semantic/towers-support.md`, `heroes.md`, `heroes-in-game.md`, `farming.md`, `lessons.md` (L282, L284, L339, L342, L364), `rounds.json`, and the account profile
+- S2: our own `memory/semantic/towers-support.md`, `heroes.md`, `heroes-in-game.md`, `economy.md`, `lessons.md` (L282, L284, L339, L342, L364), `rounds.json`, and the account profile
 - S3: hero XP formula, https://github.com/hemisemidemipresent/cyberquincy/blob/master/helpers/heroes.ts and `jsons/heroes.json`, read 2027-01-01
 - S4: https://www.bloonswiki.com/Benjamin_(BTD6) (search summary, v50.2)
 - S5: a Steam discussion on Benjamin, seen only in a search summary that did not say which thread

@@ -10,8 +10,10 @@ from pathlib import Path
 from ..engine.actions import TOWERS
 from ..memory import Memory
 from ..memory.semantic import slug
+from . import loading
+from .loading import Loaded
 from .orders import grammar
-from .roles import SOLO, Role
+from .roles import SOLO, Role, fit
 
 WAIT = ("Your partner decides what this game needs. Until they show you an emoji or tell you something, nothing may be spent: no tower, no hero, no upgrade, no sending. "
         "Look at the map, write a plan, `say ready` once, and wait.")
@@ -64,22 +66,12 @@ def threats(rounds_json: Path) -> dict[int, str]:
     return out
 
 
-# mode -> the file with its rounds, and what the player is told about it
-MODES = {
-    "standard": ("rounds.json", ""),
-    "abr": ("rounds-abr.json", "ALTERNATE BLOONS ROUNDS: rounds 3 to 80 as on Hard, but every round is different from the ones you know, and harder. Trust only what the looks "
-                               "say is coming. Camo comes in round 5, leads in round 10, purples in round 15, camo leads in rounds 24 and 30, a fortified MOAB in round 40, two ZOMGs in round 80. "
-                               "Lessons and builds that name a round number (camo by 24, lead by 28, round 63) speak of the normal rounds."),
-    "chimps": ("rounds.json", "CHIMPS: rounds 6 to 100 with one life. One bloon through, and the game is lost. Nothing can be sold, so think before every purchase and every spot. No farms and no other "
-                              "income, no Monkey Knowledge (no free Dart or Glue, no discounts, no extra lives, abilities and Alchemists as in the plain rules), no season perks, no Powers, no Insta Monkeys, no Continue. "
-                              "You start with $650. Prices are those of Hard."),
-}
+ROUNDS = {"standard": "rounds.json", "abr": "rounds-abr.json", "chimps": "rounds.json"}  # mode -> the file with its rounds
 # Where no build of this difficulty won yet: whose build comes nearest, by rounds and prices. Its first line says what it was.
 NEAR = {"hard chimps": ("impoppable", "hard"), "impoppable": ("hard", "hard abr", "medium", "easy"), "hard abr": ("hard", "impoppable", "medium", "easy"),
         "hard": ("impoppable", "hard abr", "medium", "easy"), "medium": ("hard", "easy"), "easy": ("medium", "hard")}
 HERO_PLAN = ("IN THIS GAME THE HERO IS THE PLAN. Put your cash into his levels with the order `level N`; the rule against levelling him with cash does not hold here. "
              "He also earns levels by himself each round, which makes the next one cheaper, so buy when a level changes something or a hard round is near.")
-ACCOUNT = "apple-arcade-plus"  # the account the Mac plays on: its Monkey Knowledge changes some prices, and it has perks
 
 
 def _map_notes(memory: Memory, map_name: str) -> str:
@@ -91,11 +83,18 @@ def _map_notes(memory: Memory, map_name: str) -> str:
     return "\n".join("## " + p.strip() for p in parts[1:] if slug(p.splitlines()[0]).startswith(want))
 
 
-def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard", top: int = 5) -> str:
-    """The system prompt: the rules and orders, then the memory this role reads (AGENTS.md rule 7: tower knowledge before play)."""
+def load(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard", top: int = 5) -> Loaded:
+    """The system prompt, and the list of what went into it: the rules and orders, then what memory/loading.md names for this kind of game."""
+    page = loading.rules(root)
+    true = loading.facts(page, difficulty, mode, role, top)
+    why = lambda when: loading.unmet(when, true, page.words)
+    role = fit(role, true)
+    out = Loaded()
+
     def lessons() -> str:
-        found = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS, scopes=role.lessons)
-        return "LESSONS FROM EARLIER GAMES (after the game you will be asked which of them held)\n" + "\n".join(f"- {l.id} {l.text}" for l in found)
+        found = memory.semantic.lessons.relevant(slug(map_name), None, set(TOWERS) | {"hero"}, limit=LESSONS, scopes=role.lessons, holds=lambda l: not why(l.when))
+        out.lessons = [l.id for l in found]
+        return "LESSONS FROM EARLIER GAMES (after the game you will be asked which of them held)\n" + "\n".join(f"- {l.id} {l.text}" for l in found) if found else ""
 
     def builds(of: str | None) -> str:
         won = memory.builds.text(map_name, difficulty, role=of)
@@ -104,30 +103,42 @@ def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: R
         return "BUILDS THAT WON HERE (your memory of those games, not orders: check that the bloons run the same way, use what fits, " \
             "fix what leaked, and where the map notes or a lesson say a spot was bad, they win over the build)\n" + won if won else ""
 
-    def towers() -> str:
-        core = root / "semantic" / "towers-core.md"
-        return "TOWER KNOWLEDGE\n" + (core.read_text() if core.exists() else "")
+    def past() -> str:
+        games = memory.episodic.recollection(map_name, limit=3, coop=role.coop)
+        return "PAST GAMES HERE (picture coordinates; the same map can route bloons differently)\n" + games if games else ""
 
-    blocks = {
-        "map": lambda: _map_notes(memory, map_name),
-        "builds": lambda: builds(role.name if role.coop else None),
-        "solo-builds": lambda: builds(None),
-        "past": lambda: "PAST GAMES HERE (picture coordinates; the same map can route bloons differently)\n"
-                        + memory.episodic.recollection(map_name, limit=3, coop=role.coop),
-        "lessons": lessons,
-        "towers-core": towers,
-    }
-    perks = root / "accounts" / ACCOUNT / "perks.md"
-    return "\n\n".join(filter(None, [
+    own = {"map": lambda: _map_notes(memory, map_name), "builds": lambda: builds(None), "solo builds": lambda: builds(None),
+           "own builds": lambda: builds(role.name), "past games": past, "lessons": lessons}
+    blocks = [
         RULES.format(grammar=grammar(role.orders)),
         f"THIS GAME: {map_name}, {difficulty}, played on {date.today()}.",
-        MODES[mode][1],
         f"YOUR ROLE: {role.name}, {role.about}\n{role.job}" if role.coop else role.job,
-        perks.read_text() if perks.exists() and mode != "chimps" else "",
         f"THE HIGHEST TIER IN THIS GAME IS {top}. The engine refuses every upgrade above it; x-{top}-x means no fourth or fifth tier on any path. Builds and lessons that name higher tiers do not apply." if top < 5 else "",
         HERO_PLAN if "level" in role.orders else "",
-        *(blocks[r]() if r in blocks else memory.semantic.read(r) for r in role.reads),
-    ]))
+    ]
+    for row in page.rows:
+        if missing := why(row.when):
+            out.left.append((row.shelf, row.what, missing))
+            continue
+        text = own[row.what]() if row.what in own else loading.fetch(root, row.what)
+        if text:
+            blocks.append(text)
+            out.read.append((row.shelf, row.what, len(text.split())))
+        else:
+            out.left.append((row.shelf, row.what, "nothing known yet"))
+    out.text = "\n\n".join(filter(None, blocks))
+    return out
+
+
+def standing(memory: Memory, root: Path, map_name: str, difficulty: str, role: Role = SOLO, mode: str = "standard", top: int = 5) -> str:
+    return load(memory, root, map_name, difficulty, role, mode, top).text
+
+
+def session(memory: Memory, root: Path) -> str:
+    """What Claude reads at the menus, outside a game: the skills for it, and the lessons about menus, goals and events."""
+    page = loading.rules(root)
+    menus = [l for l in memory.semantic.lessons.items if l.scope.startswith("ui") and not l.retired]
+    return "\n\n".join([*(loading.fetch(root, r.what) for r in page.session), "LESSONS ABOUT MENUS, GOALS AND EVENTS\n" + "\n".join(f"- {l.id} {l.text}" for l in menus)])
 
 
 def look_text(*, phase: str, round_no: int, cash: int | None, lives: int | None, board: str, results: list[str], news: list[str], ahead: dict[int, str], plan: str, auto: tuple[int, ...],

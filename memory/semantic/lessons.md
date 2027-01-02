@@ -10,14 +10,12 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L329] (fact, coop, +2/-0, seen 2027-01-01, 58.2) An ability on auto can stand ready without firing (Obyn's first, round 41). If its icon looks full during a round, fire it by hand and set auto again.
 - [L373] (fact, coop, +2/-0, seen 2027-01-01, 58.2) In a three player game where we only pour cash, read both partners' balances from round 35 on: if one is piling up thousands (P1 went from $592 to $6,239 on #Ouch Easy), remind them with `say weapons` or `say moab` while there are still rounds left to spend it.
 - [L321] (do, coop, +1/-0, seen 2026-12-29) As a late teammate on Impoppable (from round 74) the order MOAB Assassin, MOAB Glue, Maim MOAB, MOAB Eliminator, Cripple MOAB, then an Alchemist beside them and a Spike Storm at the exit held rounds 75 to 100 together with a partner's strong centre. The Eliminator alone did 212,971 damage.
-- [L326] (fact, coop, +1/-0, seen 2026-12-29, 58.2) The round number in the text can freeze (it stayed at 68 from round 74 to 100), and so can the list of coming bloons. Read the round from the picture and time warnings and sales by that, acting a round early because several rounds can pass between looks.
 - [L322] (fact, coop, +0/-0, seen 2026-12-25) In co-op with Fast Track a second Benjamin is probably not worth it: from round 29 to 49 he added only about $160 a round for $935 (one game, worked out from the books). A hero with another job, for example Etienne for camo sight on every tower, was there in the game won on the first try.
 - [L325] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When pour stops with "partner seems to have sent you cash", compare your cash with the look before. If it jumped by thousands, the partner wants something bought: do that first. Then use send 12 keep 0 (12 is the most allowed) and check that the cash really fell.
-- [L327] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When the heart in the picture shows 1, a single leak ends the game. Trust the picture over the lives number in the text (it said 541 on Off the Coast), and before each dangerous round ask the partner for defense, even while pouring cash.
-- [L330] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Easy prices seen: Mermonkey $255, Trident Efficiency (1-0-0) $130, Sharper Prongs (0-1-0) $170, both path 2 tiers together $300, Riptide Champion (0-3-0) $1,700, Alluring Melody (0-0-3) $1,700, Arctic Knight (0-4-0) $6,800. Taking a 0-0-2 to 0-3-2 costs $2,000.
+- [L327] (fact, coop, +0/-0, seen 2026-12-29, 58.2) When the heart in the picture shows 1, a single leak ends the game: before each dangerous round ask the partner for defense, even while pouring cash.
+- [L330] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Mermonkey prices seen. Easy: base $255, 1-0-0 $130, 0-1-0 $170, both path 2 tiers $300, Riptide Champion (0-3-0) $1,700, Alluring Melody (0-0-3) $1,700, Arctic Knight (0-4-0) $6,800. Medium: base $300, 1-0-0 $150, Abyss Dweller (3-0-0) $1,800, Abyssal Warrior (4-0-0) $4,200, 0-0-3 and 0-3-0 $2,000 each, 0-0-1 and 0-0-2 $200 and $280.
 - [L331] (fact, coop, +0/-0, seen 2026-12-29, 58.2) After a restart in the middle of a game, compare the round and cash in the picture with the text first, then send the purchases already named in the plan in the first reply. In this game no order followed the restart and $7,079 stayed unspent.
 - [L333] (fact, coop, +0/-0, seen 2026-12-29, 58.2) Obyn's Wall of Trees is a group of green fir trees across the road. The brown trunk with a face and palm leaves is his totem and drops no bananas, so never move the collect order to it.
-- [L351] (fact, coop, +0/-0, seen 2026-12-31, 58.2) Medium prices seen: base $300, Trident Efficiency $150, Abyss Dweller (3-0-0) $1,800, Abyssal Warrior (4-0-0) $4,200, Alluring Melody (0-0-3) $2,000, Riptide Champion (0-3-0) $2,000, Echosense Precision and Network $200 and $280.
 - [L352] (fact, coop, +0/-0, seen 2026-12-31, 58.2) When a role changes from sending cash to building, several rounds pass before anything useful stands: here the change came at round 31 with $67, and the radar Village was ready only in round 39 of 40. Agree the change and the exact build about ten rounds before the towers are needed.
 - [L375] (fact, coop, +0/-0, seen 2027-01-01, 58.2) `say weapons` showed a Benjamin picture in the bubble twice (rounds 30 and 31), so partners cannot read it as a call to build. Check the bubble in the next picture after an emoji, and use `lead`, `camo` or `moab` only once their pictures have been checked too.
 
@@ -52,42 +50,29 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## general
 
 - [L257] (do, general, +29/-0, seen 2027-01-01, 58.2) Without camo sight camo walks past every tower and looks like a weak build (Jack). Every lane or side needs it: one source by round 24, a second by 33; rounds 33, 36 and 37 are the real test. All 16 Easy wins of 2026-12-25 had that, no leaks. A side without it cost 118 lives on Dark Dungeons, 82 on Muddy Puddles, 42 on Sanctuary, 16 on Infernal (November). Druids do not count; Dart 0-0-2, Sniper 0-1-0, Ninja and Village 0-2-0 do.
-- [L256] (fact, general, +25/-0, seen 2026-12-31, 58.2) Round 40 on Easy is one MOAB. It died without a leak in all 16 Easy wins of 2026-12-25 against finished damage where it passes: MOAB Assassin (6 games), a Bomb 0-3-0 or 0-3-1 with Darts 0-2-4 (4), or no Bomb but Darts 0-2-4 and a Sniper 3-2-0 or 2-3-0 (6: Bloody Puddles, Sanctuary, #Ouch). With nothing finished on its path Workshop ended at 28 lives, $15,936 unspent (2026-11-03).
+- [L256] (fact, general, +25/-0, seen 2026-12-31, 58.2; only: easy or medium) Round 40 on Easy is one MOAB. It died without a leak in all 16 Easy wins of 2026-12-25 against finished damage where it passes: MOAB Assassin (6 games), a Bomb 0-3-0 or 0-3-1 with Darts 0-2-4 (4), or no Bomb but Darts 0-2-4 and a Sniper 3-2-0 or 2-3-0 (6: Bloody Puddles, Sanctuary, #Ouch). With nothing finished on its path Workshop ended at 28 lives, $15,936 unspent (2026-11-03).
 - [L260] (do, general, +25/-0, seen 2027-01-01, 58.2) Name the next upgrade, set wake cash to its exact price and buy it in the middle of the round: that bought every big upgrade from round 31 on (Sanctuary twice, #Ouch). Name it before cash passes about $1,000: on Tree Stump $2,430 lay idle with two Druids unbuilt.
-- [L259] (do, general, +20/-0, seen 2026-12-25, 58.2) The no-leak Easy wins on Expert maps (Workshop 2026-11-08, all 16 of 2026-12-25) shared: Benjamin and the free Dart in round 1 (Quad had no hero), a first Druid x-3-0 between rounds 7 and 16, two to four Druids in the end, camo Darts grown to 0-2-4 or 2-0-4, something finished for the MOAB, cash spent every round. Without Druids Tricky Tracks fell to Dart 2-0-4, Sniper 2-3-0, Boomerang 4-0-2, Bomb 2-4-0, Spike Factory 3-0-2.
+- [L259] (do, general, +20/-0, seen 2026-12-25, 58.2; only: easy) The no-leak Easy wins on Expert maps (Workshop 2026-11-08, all 16 of 2026-12-25) shared: Benjamin and the free Dart in round 1 (Quad had no hero; he cost $665 then, now about $920, so he comes a few rounds later), a first Druid x-3-0 between rounds 7 and 16, two to four Druids in the end, camo Darts grown to 0-2-4 or 2-0-4, something finished for the MOAB, cash spent every round. Without Druids Tricky Tracks fell to Dart 2-0-4, Sniper 2-3-0, Boomerang 4-0-2, Bomb 2-4-0, Spike Factory 3-0-2.
 - [L011] (do, general, +18/-0, seen 2027-01-01, 58.2) The game ends the instant the last bloon of the final round pops: spend everything before starting it, with a legal spot and a listed price ready. $19,884 was left on Monkey Meadow Medium, $3,815 on Infernal, $1,341 on Workshop (2026-12-25). What the last round itself pays ($641 on Quad) cannot be used, so a few hundred left over is normal.
 - [L268] (do, general, +16/-0, seen 2027-01-01, 58.2) Use every ability as soon as it is ready unless you can name what it is saved for (Jack); put safe ones on auto. For the round 40 MOAB order start and then MOAB Assassin in the same reply: it fired at once and nothing leaked (Ravine, Workshop, Infernal, 2026-12-25).
-- [L262] (do, general, +11/-0, seen 2026-12-22, 58.2) Decide by round 30 what late cash will buy: farm early or spend toward a goal (Jack). On Three Mines Medium $13,000 to $45,000 was left because every tower was at its crosspath cap. Good uses: more attackers in the buff circle, a Village 2-2-0 and an Alchemist once cash passes $3,000 without leaks, MOAB damage on every MOAB path.
+- [L262] (do, general, +11/-0, seen 2026-12-22, 58.2) Decide by round 30 what late cash will buy, and never let it pile up (Jack). On Three Mines Medium $13,000 to $45,000 was left because every tower was at its crosspath cap; Cargo Medium was lost in round 59 at full lives with $9,465 unspent, to one MOAB-class bloon on a short lane only blimps take. Good uses: more attackers in the buff circle, a Village 2-2-0 and an Alchemist, blimp damage on every path a blimp can take; where income is allowed and the game is long, a farm.
 - [L258] (do, general, +10/-0, seen 2026-12-31, 58.2) Lead comes in rounds 28 and 30, then 15 and 14 of them in 37 and 38. Round 37 took all 200 lives on Infernal (2026-11-02) because nothing on the lane popped lead in time. Before 28 and 37 check that two towers can: Druid 1-x-x, Bomb, Spike Factory 2-0-0, Sniper 1-0-0. Two Druids 1-3-0, later 2-3-0, were the main answer on all four lanes of Quad.
-- [L261] (fact, general, +7/-0, seen 2026-12-25, 58.2) With Benjamin on Easy each of rounds 35 to 39 brings about $1,200 to $1,700: one $1,745 to $1,870 upgrade a round with some cash carried over. A $1,745 one in round 36 still left time for MOAB Assassin before round 40.
-- [L266] (do, general, +7/-0, seen 2026-12-31, BTD6+ Apple Arcade, 2026-11) Place for the most road in reach (Jack): a crossing, the inside of a loop, or hard against a long straight. Dart, Tack and Boomerang go right beside the road, a Tack where road lies on several sides; straight shooters (Dart, Bomb) so that the shot runs down the lane. Of two equal towers upgrade the one that covers more road. Check that the circle reaches it: a Dart on Dark Castle popped nothing, far placements cost 58 lives on Workshop.
-- [L264] (do, general, +6/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) While the defense is thin play one round, look, spend, start the next. Jack: Auto Start on by default; off as soon as placements fail, lives fall or cash piles up, place calmly, then on again; on hard modes start every round yourself. Three rounds in one go cost 65 lives on Bloody Puddles; thinking while the game ran took Sanctuary from 189 to 64 (2026-11-08).
+- [L340] (fact, general, +10/-0, seen 2026-12-31, 58.2) The picture outranks the numbers in the text. Lives can read 1 for rounds, or a leak of 140 that never was; the round number can run one ahead (81 of 80) or stand still for many rounds, and the list of coming bloons with it; a sale reported as not confirmed may have gone through. Compare with the picture before an emergency purchase, a sale or saying an order again, time the last purchases by the picture, and start the round even if the text says the game should be over.
+- [L266] (do, general, +9/-0, seen 2026-12-31, BTD6+ Apple Arcade, 2026-11) Place for the most road in reach (Jack): count how much track the circle holds. A bend or bay beats a straight edge, and a place where the road comes by twice (a loop, a crossing, between entrance and exit) beats both, because it catches the bloons going forward and again coming back. Dart, Tack and Boomerang go right beside the road, a Tack where road lies on several sides; straight shooters (Dart, Bomb) so that the shot runs down the lane. Of two equal towers upgrade the one that covers more road. Check that the circle reaches it: a Dart on Dark Castle popped nothing, far placements cost 58 lives on Workshop.
+- [L261] (fact, general, +7/-0, seen 2026-12-25, 58.2; only: easy) With Benjamin on Easy each of rounds 35 to 39 brings about $1,200 to $1,700: one $1,745 to $1,870 upgrade a round with some cash carried over. A $1,745 one in round 36 still left time for MOAB Assassin before round 40.
+- [L264] (do, general, +6/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) While the defense is thin play one round, look, spend, start the next. Three rounds in one go cost 65 lives on Bloody Puddles, and thinking while the game ran took Sanctuary from 189 to 64 (2026-11-08): think between the rounds, not in them.
 - [L265] (do, general, +5/-0, seen 2026-12-25, 58.2) Read the arrows before each start and watch where the bloons really run, also on a map you know. Building from a remembered route cost 134 and 22 lives on Infernal (2026-11-08) and missed the first lane on Bloody Puddles; reading them every round won Infernal twice with no leak (2026-12-25).
-- [L272] (do, general, +5/-0, seen 2026-12-31, BTD6+ Apple Arcade, 2026-11) Only one path of a tower goes past tier 2 (5-2-0, 4-2-0, 3-2-0), the others close for good: name main and side path before buying (Jack). Take tier 2 of the chosen path or nothing, a lone first tier is wasted gold (Jack). His own Druid 1-3-0 has one because that 1 has a job: it pops lead.
-- [L346] (fact, general, +5/-0, seen 2027-01-01, 58.2) The look's round number can run one ahead of the picture (it said 81 of 80 for the last round). Trust the number in the picture when timing the last purchases, and start the round even if the look says the game should be over.
-- [L215] (fact, general, +4/-0, seen 2026-12-25, 58.2) The blue number under the heart is a shield of 25 bonus lives on this account: it takes the first leaks and fills up again, so lives can read 200 while bloons get through. A falling blue number is the first warning. Every loss written down on 2026-12-25 came in rounds 4 to 7 (up to 15 at once): the opening is the thin part.
+- [L215] (fact, general, +4/-0, seen 2026-12-25, 58.2; only: knowledge) The blue number under the heart is a shield of 25 bonus lives on this account: it takes the first leaks and fills up again, so lives can read 200 while bloons get through. A falling blue number is the first warning. Every loss written down on 2026-12-25 came in rounds 4 to 7 (up to 15 at once): the opening is the thin part.
 - [L251] (fact, general, +4/-0, seen 2027-01-01, 58.2) Add up the listed prices of all orders in one reply before sending, the purchase that matters most first: a small upgrade ahead of it left too little for a Druid on Infernal, and a guessed total failed for a MOAB Mauler on Ravine (2026-12-25).
-- [L263] (avoid, general, +4/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Damage wins, not support or income. Sauda, two Boomerangs, Ice, Glue, Village and Alchemist lost all 200 lives in ten seconds of round 39 on In The Loop Easy, $11,000 unspent: have real damage towers by round 30. On Three Mines Medium a farm at 2-0-3 by round 22 brought cash but no more lives, and no farm won too. On Medium the leaks come in rounds 49 to 57.
-- [L270] (fact, general, +4/-0, seen 2026-12-25, 58.2) Monkey Knowledge on this account changes prices, so trust the panel over any list. The first Military tower of a game costs a third less (Easy: Sniper $200 instead of $300, Sub $185 instead of $275), so make it the dearest one you want early. Maim MOAB is $1,000 off: $4,355 on Easy, not $5,355.
-- [L341] (do, general, +4/-0, seen 2027-01-01) On Hard, do not save ten rounds or more for a Crossbow Master ($23,220) or another tier 5 between rounds 50 and 75: buy something every round instead (Sharp Shooters beside an Alchemist, MOAB Assassin Bombs, a second Alchemist, Spike Factory by 63). Twice the plan to save was dropped on advice, on Cubism in round 51 and on Moon Landing in round 62, and both games ended without a life lost.
-- [L227] (fact, general, +3/-0, seen 2026-12-31, 58.2) If a look reports a huge life loss but the life counter has not changed, treat it as a misread and keep to the plan.
+- [L263] (avoid, general, +4/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11; only: short) In short games damage wins, not support or income. Sauda, two Boomerangs, Ice, Glue, Village and Alchemist lost all 200 lives in ten seconds of round 39 on In The Loop Easy, $11,000 unspent: have real damage towers by round 30. On Three Mines Medium a farm at 2-0-3 by round 22 brought cash but no more lives, and no farm won too. On Medium the leaks come in rounds 49 to 57.
+- [L270] (fact, general, +4/-0, seen 2026-12-25, 58.2; only: knowledge) Monkey Knowledge on this account changes prices, so trust the panel over any list. The first Military tower of a game costs a third less (Easy: Sniper $200 instead of $300, Sub $185 instead of $275), so make it the dearest one you want early. Maim MOAB is $1,000 off: $4,355 on Easy, not $5,355.
+- [L341] (do, general, +4/-0, seen 2027-01-01; only: long) Without farms, do not save ten rounds or more for a tier 5 between rounds 50 and 75: buy something every round instead (Sharp Shooters beside an Alchemist, MOAB Assassin Bombs, a second Alchemist, a Spike Factory by 63). Twice the plan to save was dropped on advice, on Cubism in round 51 and on Moon Landing in round 62, and both games ended without a life lost. With four or five farms or a Monkey Town a tier 5 came every five to ten rounds from about 63 on, beside the rest (Tree Stump and Cubism, 2027-01-01).
 - [L267] (do, general, +3/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) A buff reaches only what stands inside the buffer's circle (Jack): see the circle first, place the buffer in the middle of the first attackers and pack more around it like a hex, each still reaching the road and in as many buffs as possible. A Village that reached one monkey was wasted.
-- [L186] (fact, general, +2/-0, seen 2026-12-25, 58.2) Line of sight holds for every monkey, not only Snipers: a Dart Monkey cannot throw over a building. Hold a tower (peek) and read the red area before dropping it. Wizard 1-0-0 Guided Magic and Etienne's drones do go over buildings.
-- [L349] (do, general, +2/-0, seen 2027-01-01) Where to put a tower (Jack): count how much track its circle holds. A bend or bay beats a straight edge, and a place where the track comes by twice (a loop, or between entrance and exit) beats both, because it catches the bloons going forward and again coming back.
-- [L359] (fact, general, +2/-0, seen 2027-01-01, 58.2) When blimps or ceramics get clearly farther down the road than in earlier rounds, treat it as a warning even if nothing leaks, and compare the next big blimp round with it before choosing what to buy.
-- [L269] (do, general, +1/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Play fast (x3) almost always (Jack, 2026-11-01 and 2026-11-02); slow down only when struggling. To think, use the time between rounds instead of a slower game.
-- [L271] (do, general, +1/-0, seen 2026-12-22, 58.2) Water makes a map easier and many expert maps have none, so where there is some, use it (Jack). Sub and Buccaneer stand only in water, an Ice Monkey on land too; a Mermonkey on both, with longer range in water, once unlocked.
-- [L273] (fact, general, +1/-0, seen 2026-11-01, BTD6+ Apple Arcade, 2026-11) Hard: 80 rounds, 100 lives (+25), starts at round 3, prices about 8% above Medium; a Hard Standard win unlocks Alternate Bloons Rounds on that map. Monkey Meadow Hard was held at 127 lives by Sauda with a top-path Alchemist, Snipers with camo, lead and MOAB upgrades and Bombs at the crossing; a farm at round 48 came too late.
-- [L340] (fact, general, +1/-0, seen 2026-12-31, 58.2) The lives number in the text can read 1 for several rounds and even report a leak of 140 or 150 while the picture shows full lives. Compare it with the picture before any emergency purchase or sale, and do not count such losses in the game's record.
-- [L365] (do, general, +1/-0, seen 2027-01-01, 58.2) During a late blimp round an upgrade takes about 2 seconds, but placing a tower among the blimps took 14 to 15. Place what you want before the round and only upgrade while it runs; `speed normal` gives three times as long to spend what the round pays.
-- [L366] (fact, general, +1/-0, seen 2027-01-01, 58.2) CHIMPS has Retry Last Round after a defeat: free, as often as you like, back to the start of the lost round with the same board and cash. It helps when something small was wrong, not when the board is too weak.
-- [L377] (fact, general, +1/-0, seen 2027-01-01, 58.2) When collecting ability uses, look at the small number on each ability icon: if it stays at 2 or more during rounds, that key already has more charges than auto fires, so buy a tower with a different ability instead of another of the same kind. On Lotus Island Hard the Tack icon showed 2 to 5 and the MOAB Assassin icon 2 to 5 in most pictures of rounds 68 to 80.
-- [L134] (avoid, general, +0/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Cargo Medium was lost at round 59 at full 150 lives with $9,465 unspent: one MOAB-class bloon on the short MOAB-only lane leaked for 184. Before rounds 55-60 on Medium, spend the bank on MOAB damage on every MOAB path (second MOAB Assassin, Sniper, Glaive Lord) and pause Auto Start to check. Never sit on more than about $3k after round 50.
+- [L359] (fact, general, +2/-0, seen 2027-01-01, 58.2; only: long) When blimps or ceramics get clearly farther down the road than in earlier rounds, treat it as a warning even if nothing leaks, and compare the next big blimp round with it before choosing what to buy.
+- [L365] (do, general, +1/-0, seen 2027-01-01, 58.2; only: long) During a late blimp round an upgrade takes about 2 seconds, but placing a tower among the blimps took 14 to 15. Place what you want before the round and only upgrade while it runs; `speed normal` gives three times as long to spend what the round pays.
 - [L176] (fact, general, +0/-0, seen 2026-12-22, 58.2) If the same tower is refused at several open spots, suspect the engine's placement reading as well as the map. After two refusals buy something else useful, and do not record the spots as illegal.
 - [L338] (do, general, +0/-0, seen 2026-12-31) Gold for a map obstacle must buy something that helps to win: ground beside much road where you build at once, or a free line of sight (corn and cars block Snipers and most towers). Plots at the edge that stay empty are money lost to farms or defence. Only a season goal that counts removals justifies them, and then late.
-- [L356] (fact, general, +0/-0, seen 2027-01-01, 58.2) If a sale is reported as not confirmed, compare cash and picture before selling again: super1 was sold, yet it stayed in the tower list until the end of the game.
-- [L371] (fact, general, +0/-0, seen 2027-01-01, 58.2) When a late round is lost to single ceramics that run out at the end, do not add more of the same damage: put a tower there that stops them. Ice 0-3-2 (Arctic Wind) where the road passes twice and the damage is strong, ready by about round 90. CHIMPS on Logs was lost in round 98 four times without one and won the first time with one (Churchill's level 15 came at the same moment, so the share of each is not proven).
-- [L372] (do, general, +0/-0, seen 2027-01-01, 58.2) When the same round is lost twice, stop changing numbers and read up what other players do against exactly the bloon that leaked. A night of damage arithmetic missed the Ice Monkey, one forum post named it (Jack: research between the tries, 'it may not be what you're trying').
+- [L371] (fact, general, +0/-0, seen 2027-01-01, 58.2; only: to 100) When a late round is lost to single ceramics that run out at the end, do not add more of the same damage: put a tower there that stops them. Ice 0-3-2 (Arctic Wind) where the road passes twice and the damage is strong, ready by about round 90. CHIMPS on Logs was lost in round 98 four times without one and won the first time with one (Churchill's level 15 came at the same moment, so the share of each is not proven).
 
 ## map:bloody-puddles
 
@@ -97,10 +82,6 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## map:cornfield
 
 - [L335] (fact, map:cornfield, +0/-0, seen 2026-12-31, 58.2) For the five-obstacle quest on Easy, the plots (345,650), (70,470), (1170,470), (70,690) and (70,300) cost $2,200 together. With two Druids 1-3-0 and two Darts 0-2-3 standing, the last four were paid in rounds 29 to 32 and there was still cash for a MOAB Assassin before round 39. Jack: clear ground where you will build, best (613,690) at $700 with road on both sides; the far left and right plots help nobody.
-
-## map:cubism
-
-- [L379] (fact, map:cubism, +0/-0, seen 2027-01-01, 58.2) Impoppable was won with no life lost by this final board: Bombs 2-5-0, seven 2-4-0 and two 1-3-0, Darts 0-2-5 and two 0-2-4, Tack 0-5-2, Boomerang 4-2-0, Ice 0-4-2, two Alchemists 4-2-0, Villages 4-2-0 at (521,579) and 2-4-0 at (355,351), all around the knot and entrance leg, plus a Spike Factory 4-0-2 at the exit (1133,599). All farms were sold before the last rounds.
 
 ## map:dark-castle
 
@@ -130,18 +111,11 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## map:logs
 
-- [L357] (fact, map:logs, +3/-0, seen 2027-01-01, 58.2) CHIMPS with nothing above tier 3 was lost in round 98 (8 ZOMGs, 30 Fortified BFBs) with 30 Boomerangs 0-3-2, 5 Bombs 2-3-0, one Glue 0-2-3, 4 Spike Factories and Churchill (levels bought only to 7), after holding 6 to 97 without a leak. One damaged ceramic got out. Two more goes at the round with $1,831 failed too. Build for round 98 from round 60 on: discount first, Robo Monkeys, a second MOAB Glue.
-- [L363] (fact, map:logs, +1/-0, seen 2027-01-01, 58.2) The pond took three Subs, at (560,435), (619,435) and (598,480), all accepted at the first order.
+- [L357] (fact, map:logs, +3/-0, seen 2027-01-01, 58.2; only: capped) CHIMPS with nothing above tier 3: round 98 (8 ZOMGs, 30 Fortified BFBs) is the wall. Boards of 22 to 30 Boomerangs 0-3-2 with 5 to 8 Bombs, one or two MOAB Glues and Spike Factories held 6 to 97 without a leak and lost it five times, each time to single ceramics at the end; buying during the round ($1,831 to $6,300: Subs, a second Glue, more of the same) never saved it. It was won with an Ice Monkey 0-3-2 at (824,591) between rows 2 and 3 and Churchill at level 15 (both new at once, so the share of each is not proven). Build for 98 from round 60 on: discount Village first, then Ice and MOAB Glues finished before the round.
 - [L354] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) Hard Alternate Bloons Rounds was won without losing a life from a cluster at x 130 to 565, y 260 to 590. Bombs fit at (132,283), (196,261), (191,311), (244,290), (359,388), (421,406) and (383,559), a Buccaneer in the pond at (563,435), a Village at (361,304). No Bomb fits around (245,335).
-- [L358] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) Boomerangs were refused near (143,88), (585,262), (668,562), (748,480) with a Village at (791,438), and (245,430). They fit at (97,109), (580,753), (239,603), (748,386), (852,388), (866,437), (805,312), (863,312), (806,556) and (865,555).
-- [L360] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) In CHIMPS with nothing above tier 3, a second Glue at (775,272), prepared at 0-2-2 and raised to 0-2-3 about $3,900 into round 98, did not save the round. Have it finished before round 98 starts; from $1,831 at the start of the round it comes too late.
-- [L361] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) A Glue ordered near (668,312) was put at (775,272), over 100 px away in the right block. Peek first if it has to cover columns 2 and 3.
-- [L362] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) In CHIMPS with nothing above tier 3, two Subs 2-3-0 in the pond, placed before round 98 and finished during it from $1,831 plus round income, did not save the round with 30 Boomerangs 0-3-2 and one MOAB Glue. Have them finished before round 98 starts, together with more blimp damage.
-- [L367] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) CHIMPS with nothing above tier 3 was lost in round 98 even with 22 Boomerangs 0-3-2, 8 Bombs x-3-0, 2 Robo Monkeys 2-3-0, 2 MOAB Glues finished before the round, 2 Spike Factories and 3 radar Villages with the discount. It popped about a quarter more in that round than the board of 30 Boomerangs ($7,300 earned in it against $5,700), and $6,300 lay unspent when one ceramic got out.
-- [L368] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) The hero levels by himself too, and just before a level the next one is nearly free: in CHIMPS Churchill's level 15 cost $773 in round 98 (extra damage to Fortified, Camo and Lead) while the list still showed level 9 at $15,080 from round 53. Look at his real price before a hard round.
-- [L369] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) CHIMPS with nothing above tier 3 was won on a retry of round 98 with the try 2 board plus an Ice Monkey at (824,591), between rows 2 and 3, and Churchill level 15. Ice was 0-1-0 at the start and went to 0-3-2 during the round for about $3,600. Several things changed at once, so the Ice's own share is not proven. Rounds 99 and 100 then held with two more Boomerangs 0-3-2 and one 0-2-2.
-- [L370] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) Boomerangs also fit at (302,117), (429,146) and (631,778). An Ice was refused near (480,610).
-- [L355] (fact, map:logs, +0/-1, seen 2027-01-01, 58.2) Impoppable with nothing above tier 3 was won with the one life at the first try with about 25 Boomerangs 0-3-2 along columns 1 to 3, Villages with radar at (399,454), (429,198) and (827,472), Spike Factories at (178,606), (111,606), (201,683) and (136,699), and Captain Churchill only at level 8 or so. Nothing leaked (a leak of 5 in round 68 was a misread digit).
+- [L358] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2) Spots on Logs. Boomerangs fit at (97,109), (302,117), (429,146), (239,603), (580,753), (631,778), (748,386), (852,388), (866,437), (805,312), (863,312), (806,556), (865,555); refused near (143,88), (245,430), (585,262), (668,562), (748,480). Three Subs fit in the pond: (560,435), (619,435), (598,480). A Glue ordered near (668,312) landed at (775,272), 100 px away, so peek first. An Ice was refused near (480,610).
+- [L368] (fact, map:logs, +0/-0, seen 2027-01-01, 58.2; only: chimps or capped) The hero levels by himself too, and just before a level the next one is nearly free: in CHIMPS on Logs Churchill's level 15 cost $773 in round 98 (extra damage to Fortified, Camo and Lead) while the list still showed level 9 at $15,080 from round 53. Look at his real price before a hard round.
+- [L355] (fact, map:logs, +0/-1, seen 2027-01-01, 58.2; only: capped) Impoppable with nothing above tier 3 was won with the one life at the first try with about 25 Boomerangs 0-3-2 along columns 1 to 3, Villages with radar at (399,454), (429,198) and (827,472), Spike Factories at (178,606), (111,606), (201,683) and (136,699), and Captain Churchill only at level 8 or so. Nothing leaked (a leak of 5 in round 68 was a misread digit).
 
 ## map:lotus-island
 
@@ -219,7 +193,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 ## tower:bomb
 
-- [L274] (fact, tower:bomb, +13/-0, seen 2026-12-31, 58.2) Easy prices: Bomb Shooter $320, Faster Reload $215, Missile Launcher $340, MOAB Mauler $850 (0-3-0 is $1,725 in all), MOAB Assassin $2,930, Bigger and Heavy Bombs $215 and $555. A Mauler can be the last purchase: three games built one from nothing in round 39. With a Mauler by rounds 32 to 35, saving from round 36 bought the Assassin in 37 or 38.
+- [L274] (fact, tower:bomb, +13/-0, seen 2026-12-31, 58.2; only: easy) Easy prices: Bomb Shooter $320, Faster Reload $215, Missile Launcher $340, MOAB Mauler $850 (0-3-0 is $1,725 in all), MOAB Assassin $2,930, Bigger and Heavy Bombs $215 and $555. A Mauler can be the last purchase: three games built one from nothing in round 39. With a Mauler by rounds 32 to 35, saving from round 36 bought the Assassin in 37 or 38.
 - [L275] (avoid, tower:bomb, +4/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Bombs cannot pop black or zebra and see no camo. With only a hero and an Ice they lost In The Loop four times (2026-11-02, rounds 31 to 38, three of them after leaking on purpose), mostly to zebras and blacks. Two upgraded Bombs with Sauda, two Boomerangs and an Ice kept all 200 lives there. Add a second damage type and camo by round 20 to 24, along the lane, not stacked at its start.
 
 ## tower:buccaneer
@@ -238,18 +212,16 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L142] (do, tower:druid, +32/-0, seen 2026-12-31, 58.2) Druid of the Jungle 1-3-0 is super strong (Jack, confirmed 2026-11-08: '1-3-0 druid is good; the 1 gives it lead popping'): Hard Thorns (top tier 1) lets the thorns and vines pop lead, and the middle tier 3 vine grab has GLOBAL range, so it reaches every lane even on line-of-sight maps. Build several, early; they can stand anywhere, no line of sight needed. The vines never touch MOAB-class blimps or camo (Jack, 2026-12-22), so other towers must handle those. $1,950 in all on Easy; two to four stood in every win of 2026-12-25.
 - [L276] (do, tower:druid, +16/-0, seen 2026-12-31, 58.2) Heart of Thunder (2-3-0, $725 on Easy) is the cheap next step for a Druid of the Jungle. A 2-3-0 Druid was top tower in ten wins on seven maps; on Dark Dungeons all three got it before the Bomb had Missile Launcher, and nothing leaked. Not alone, though: two of them and a Sub fell from 200 to 20 lives on Spa Pits in rounds 32 to 39 (2026-11-03).
-- [L183] (fact, tower:druid, +1/-0, seen 2026-12-31, 58.2) Taking the Druid on to 2-4-0 paid off: one was top tower with 27,464 of 56,656 pops. Lives also rose by 1 per round after the first 2-4-0 and by 2 per round after the second, so the tier 4 seems to give a life each round.
+- [L183] (fact, tower:druid, +1/-0, seen 2026-12-31, 58.2; only: not chimps) Taking the Druid on to 2-4-0 paid off: one was top tower with 27,464 of 56,656 pops. Lives also rose by 1 per round after the first 2-4-0 and by 2 per round after the second, so the tier 4 seems to give a life each round.
 
 ## tower:farm
 
-- [L287] (do, tower:farm, +7/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Marketplace (0-0-3) is the key to a farm (Jack): $320 a round by itself, $400 at 2-0-3. Buy the farm and its 2-0-3 or 0-2-3 together, before round 20; until then it earns only what a mouse resting on it collects (Supply Drop crates too). On harder maps farming is a gamble: defense first (Jack). 60 Medium rounds paid $4,337 with one farm, $9,408 with two, $12,075 with one at 2-0-3 by round 22.
+- [L287] (do, tower:farm, +7/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11; only: medium or farmer, income) Marketplace (0-0-3) is the key to a farm in a short game (Jack): $320 a round by itself, $400 at 2-0-3. On Medium buy the farm and its 2-0-3 or 0-2-3 together, before round 20; until then it earns only what a mouse resting on it collects. 60 Medium rounds paid $4,337 with one farm, $9,408 with two, $12,075 with one at 2-0-3 by round 22. On harder maps farming is a gamble: defense first (Jack).
 
 ## tower:hero
 
 - [L286] (fact, tower:hero, +9/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Other heroes, when a quest needs one (Jack): Ezili near the front, where bloons enter; Sauda (melee) in a loop or at a crossing with a top-path Alchemist touching her and a Village, or she adds little; Striker Jones at a crossing. Obyn and Quincy: place and forget. Silas at the centre held round 1 on Medium, Ezili alone rounds 1 to 8 on Easy. Corvus has 15 spells to manage.
-- [L284] (do, tower:hero, +4/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11) Benjamin is the default hero for every game except CHIMPS (Jack, 2026-11-02); Ezili is the weakest. Placed first he makes about $6,986 in an Easy game, and from level 4 (Cyber Security) he gives lives back every round: 71 to 150 on Monkey Meadow Medium, 64 to 124 on Sanctuary Easy.
-- [L285] (avoid, tower:hero, +4/-0, seen 2027-01-01, BTD6+ Apple Arcade, 2026-11) Do not buy hero levels with cash (Jack, 2026-11-01 and 2026-11-02): towers and tower upgrades first, farms and Marketplaces for the economy. Ezili's level 8 cost $3,613 on The Cabin, her level 10 $14,500 on Three Mines.
-- [L166] (do, tower:hero, +2/-0, seen 2026-11-08, BTD6+ Apple Arcade 57.4) Place Benjamin first in every game: the first paid tower placed gets a discount (Ben cost $665 as the first tower on Infernal and Sanctuary, but $920 on Bloody Puddles after I placed a $115 Sub first). The free Dart does not use up the discount.
+- [L284] (do, tower:hero, +4/-0, seen 2026-11-08, BTD6+ Apple Arcade, 2026-11; only: not chimps) Hero (Jack): Benjamin where his money decides, Easy and Medium and the bank in co-op; he makes about $6,986 in an Easy game and gives lives back from level 4. On Easy he costs about $920 now that last season's discount is gone, more than the $850 at the start, so the free Dart and a cheap tower hold the first rounds and he comes right after. Striker Jones while the season asks for abilities, on Hard and above: he fights, and his shell is ready every 16 s. Ezili is the weakest.
 
 ## tower:mermonkey
 
@@ -258,7 +230,7 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 ## tower:sniper
 
 - [L277] (do, tower:sniper, +7/-0, seen 2026-12-25, 58.2) Night Vision (0-1-0) early gives camo long before round 24 and leads to Bouncing Bullet (0-3-0), which triples the damage on groups (Jack). The top path to Maim MOAB stuns MOABs (Jack): one 4-0-2 handled every MOAB on Medium up to round 60. On Easy a 3-2-0 will do: five games of 2026-12-25 beat round 40 without Maim MOAB.
-- [L278] (fact, tower:sniper, +4/-0, seen 2026-12-31, 58.2) Easy prices: Sniper $300 ($200 as the first Military tower), Full Metal Jacket $300, Large Caliber $1,105, Deadly Precision $1,870 (3-0-0 is $3,575 in all), Night Vision $215, Shrapnel $385, Bouncing Bullet $1,785. One bought before round 28 was 3-2-0 before round 37 with four Druid upgrades in between.
+- [L278] (fact, tower:sniper, +4/-0, seen 2026-12-31, 58.2; only: easy) Easy prices: Sniper $300 ($200 as the first Military tower), Full Metal Jacket $300, Large Caliber $1,105, Deadly Precision $1,870 (3-0-0 is $3,575 in all), Night Vision $215, Shrapnel $385, Bouncing Bullet $1,785. One bought before round 28 was 3-2-0 before round 37 with four Druid upgrades in between.
 - [L188] (fact, tower:sniper, +1/-0, seen 2026-12-22, 58.2) Put a Sniper on the highest spot there is (Jack). On Middle of the Road the top of the round water tower (1014,227) shows no red at all, while behind a building most of the map is red. Look at the red before dropping or upgrading one (Jack): on Workshop the machines hid most of the view.
 
 ## tower:spike
@@ -269,14 +241,10 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 
 - [L279] (do, tower:sub, +7/-0, seen 2026-12-25, 58.2) Sub 2-0-x (Advanced Intel) hits bloons inside the range circles of your other towers; 2-0-3 and 2-0-4 are very strong (Jack). Things in the way still block it like a Sniper, even at 2-x-x (Jack, 2026-12-25, the truck on Bloody Puddles): peek, and moor it at the edge of the water with the clearest view. In the open pond of #Ouch it carried three wins. Whether a Sniper lends it the whole map is untested (the pair won In The Loop).
 
-## tower:tack
-
-- [L343] (fact, tower:tack, +0/-0, seen 2026-12-31, 58.2) Blade Maelstrom (0-4-0) costs $2,295 on Easy after 0-3-0. On Sanctuary's lower middle pillar its blades flew across most of the map in the pictures, and on auto it adds one more ability toward the ability goal. Bought in round 32, no leaks after it.
-
 ## tower:village
 
-- [L283] (do, tower:village, +6/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Village (Jack): camo sight comes only with the second middle tier, Radar Scanner ($2,250 after placing on Medium; look for the radar dish); the top path (Jungle Drums, Primary Training) is super good for primaries; Monkey Intelligence Bureau only for CHIMPS or Impoppable. Have it by round 21: on Three Mines it came after the camo of 24 again and again.
-- [L364] (do, tower:village, +0/-0, seen 2027-01-01, 58.2) In long games the discount comes first: a Village 0-0-2 takes 15% off every tower of tier 0 to 3 and every upgrade bought inside its circle, but only for what is bought after it. In CHIMPS on Logs 30 Boomerangs were bought at the full $2,585 each because the Villages had the speed or radar path only: about $20,000 lost over the game, and round 98 with it. Place it before the third or fourth expensive tower, and check that the spot is inside the circle.
+- [L283] (do, tower:village, +6/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Village (Jack): camo sight comes only with the second middle tier, Radar Scanner ($2,250 after placing on Medium; look for the radar dish). Have it by round 21: on Three Mines it came after the camo of 24 again and again. The top path (Jungle Drums, Primary Training) is super good for primaries; Monkey Intelligence Bureau only for CHIMPS or Impoppable, over the blimp damage before the DDTs of round 90.
+- [L364] (do, tower:village, +0/-0, seen 2027-01-01, 58.2; only: long) In long games the discount comes first: a Village 0-0-2 takes 15% off every tower of tier 0 to 3 and every upgrade bought inside its circle, but only for what is bought after it. In CHIMPS on Logs 30 Boomerangs were bought at the full $2,585 each because the Villages had the speed or radar path only: about $20,000 lost over the game, and round 98 with it. Place it before the third or fourth expensive tower, and check that the spot is inside the circle.
 
 ## ui:defeat
 
@@ -305,247 +273,278 @@ Format: [id] (kind, scope, +confirmed/-contradicted) lesson.
 - [L304] (fact, ui:placement, +3/-0, seen 2026-11-02, BTD6+ Apple Arcade, 2026-11) Removable obstacles cost in-game cash, not Monkey Money, so clearing them is allowed: click, read 'Remove for $X', confirm with the green tick. Cheap ones pay off (Cornfield's two $350 middle patches beside the lane, Midnight Mansion's $250 drawers). Never the $50,000 crystal on Three Mines 'Round: press the red X. Aim clicks at the tower, not at scenery.
 - [L303] (do, ui:placement, +2/-0, seen 2026-11-03, BTD6+ Apple Arcade 57.4) Placing by hand, without the engine (Jack's coaching, 2026-11-02): drag slowly, a few pixels at a time, look, never click blind. A white outline means the game accepts the spot, red means refused (track, water, ledge, prop, another tower); the circle's colour misleads over water. After the drop check that the cash fell. The engine and the live player do all of this themselves.
 
+## ui:research
+
+- [L372] (do, ui:research, +0/-0, seen 2027-01-01, 58.2) When the same round is lost twice, stop changing numbers and read up what other players do against exactly the bloon that leaked. A night of damage arithmetic missed the Ice Monkey, one forum post named it (Jack: research between the tries, 'it may not be what you're trying').
+
 ## Retired
 
-- [L001] Monkey Meadow Medium with only Military monkeys: Silas at the center plus Snipers won with no leaks. Sniper A went 0-1-0, 0-2-0, 0-3-0 by R16, 1-3-0 by R18, 2-3-0 by R25, 2-4-0 by R45 and 2-5-0 by R54; Sniper B 4-0-2 Maim MOAB by R41. (retired: merged into L289)
-- [L002] Buy Sniper Night Vision (0-1-0) early: it covers camo long before round 24 and leads into Shrapnel and Bouncing Bullet, the Sniper's crowd path. (retired: merged into L277)
-- [L003] A Sniper 4-0-2 (Maim MOAB) stuns and shreds MOABs; one was enough for every MOAB on Medium up to round 60. (retired: merged into L277)
-- [L004] Supply Drop crates and farm bananas are collected by hovering the mouse over them, and they vanish after a few seconds. Hover them right after they land. (retired: merged into L287)
-- [L005] Activated abilities fire with number keys 1-9 or the bottom-bar icons, but only while the game window is frontmost. (retired: merged into L268)
-- [L006] Read the name label of the tower you picked up before placing it. The tower panel shifts (discounts, free towers, scrolling) and the wrong icon places the wrong monkey. (retired: tool lesson from before the engine; engine-control.md: towers are picked by name and every placement is verified)
-- [L007] In a Military-only game, do not click the free tower icons. Monkey Knowledge gives a free Dart Monkey and Glue Gunner; both are Primary and break the rule. (retired: merged into L313)
-- [L008] Monkey Knowledge changes the economy: starting cash, shield lives, discounts and free towers differ by account. Read cash and prices from the screen each game instead of trusting wiki numbers. (retired: merged into L270)
-- [L009] Trust in-game round tips over the wiki round tables. At HUD round 41/60 the game said the first MOAB comes next round, while the wiki data says round 40. Recheck how the HUD counts rounds. (retired: contradicted: the first MOAB came in round 40 in every Easy game since (16 on 2026-12-25), as the round table says)
-- [L010] Silas, the ice hero, alone at the map center held round 1 on Medium, and his freeze briefly stopped even a MOAB. (retired: merged into L286)
-- [L012] A Monkey Sub with Advanced Intel (2-0-x) shoots any bloon another tower can see, so next to an infinite-range Sniper even a Sub in a tiny pond covers the whole map. Sub 2-0-4 plus Sniper 4-2-0 and Brickell won In The Loop Easy with no leaks. (retired: merged into L279)
-- [L014] The first Military tower placed in a game is discounted (Sniper $200, Sub $185 on Easy); once one is placed, the others go back to full price (Sub $275). Place the most expensive Military tower first to get the most from it. (retired: merged into L270)
-- [L015] While holding a tower, a red range circle usually means the spot is refused (Brickell at In The Loop's pond edge did not place). Once a red circle still placed, so after clicking check that cash dropped rather than trusting the colour. (retired: merged into L303)
-- [L016] A red ghost or red range circle when placing means the spot is refused: not water for naval towers, a raised ledge or prop, too close to another tower, or the track. Move the mouse first (two small moves), check the colour, then click. A placed tower shows cash dropping, and sometimes needs a second click to select it. (retired: merged into L303)
-- [L017] Side pools on Luminous Cove are valid water: Buccaneers placed there sit beside the bloon lanes and work. The lagoon's inner ledge refuses placement; the lagoon holds Brickell plus one Buccaneer. (retired: merged into L290)
-- [L018] Buccaneer build that won Luminous Cove Medium with no leaks: Grape Shot then Hot Shot (lead), Crow's Nest (camo) on some, Cannon Ship, Monkey Pirates (MOAB harpoon) on the rest, one with Merchantman for income, plus Admiral Brickell. (retired: merged into L290)
-- [L019] Heroes can be levelled with in-game cash from the hero panel (Admiral Brickell L10 cost 16,346, L11 21,008). Useful for a level-10 hero goal when natural XP is slow. (retired: merged into L310)
-- [L020] Merchantman (Buccaneer 0-2-3) income counts toward the Generate Cash social-season goal: about 6,600 cash generated across a Medium game with one Merchantman from R30. (retired: merged into L310)
-- [L021] Fire activated abilities as soon as they are ready, especially early while learning; Jack wants them spammed. Number keys work while the game is frontmost. (retired: merged into L268)
-- [L022] Dartling Gunners fire toward the mouse cursor in Normal targeting. Park the cursor on the lane every monkey must pass (the exit lane worked) and do not move it; every Dartling then fires along that line. (retired: merged into L281)
-- [L023] Benjamin L4 Cyber Security restores lives each round (71 to 150 over about 25 rounds on Medium). Deliberate early leaks are safe with him, and it fills the 'generate lives' team goal. (retired: merged into L284)
-- [L024] In the in-game Hotkeys page: Space = play/fast forward, backquote = pause, 1-0 = activated abilities 1-10, M = Dartling, C = Buccaneer, U = heroes. Escape with nothing selected opens the pause menu. The ghost shows only after the mouse moves. (retired: tool lesson from before the engine; engine-control.md: the engine presses the keys; the hotkey list is in skills/placing-towers.md)
-- [L025] Social-season goals pay only through individual goals, not per win. Stack several in one game: pick a hero and army that fit the army-restriction goal, leak on purpose for the damage goal, and use an income hero for cash goals. (retired: merged into L313)
-- [L026] Place short-range towers (Dart Monkey, Tack, Boomerang) right beside the road, close enough that the range circle covers a long straight stretch of track; they shoot in a line and darts pierce, so a lane-adjacent spot kills far more than a spot across the grass. A Dart Monkey placed hard against the road on Monkey Meadow did more than my far-corner placements. (retired: merged into L266)
-- [L027] Hover a tower ghost over a candidate spot and only click when it is green; if red, nudge toward the road or onto grass. Red usually means on the track or too close to another tower. Check the range circle covers track before clicking. (retired: merged into L266)
-- [L028] Put Ezili (and other short-range heroes) near the FRONT of the track (where bloons enter), not at the exit, so her curses and abilities hit bloons early and often. (retired: merged into L286)
-- [L029] Do not leak past round 3 on purpose. A blue wave at R4 or R5 can take 70+ lives in seconds; at 34 lives with 11 blues about to leak the game ended in defeat at round 5 (the $100 Continue is paid and off limits). Place defenses the moment round 4 starts. (retired: merged into L311)
-- [L030] Do not use Dartling Gunners until the agent is better at mouse control: they aim at the cursor and every mistake leaks. Prefer Snipers (unlimited range), Dart Monkeys beside the road, Subs and Buccaneers on water. (retired: merged into L281)
-- [L031] Fast forward is the normal speed to play at (press Space twice); drop to normal speed only when struggling. (retired: merged into L269)
-- [L032] Never buy hero level-ups with in-game cash (Jack's rule). Spend cash on upgrades for Snipers and other towers instead, and consider Banana Farms then Marketplaces for the economy unless saving for a big upgrade; do not sit on cash. (retired: merged into L285)
-- [L033] A good default defense on Monkey Meadow Medium: the free Dart Monkey on the upper loop's inside corner, a Tack Shooter in the left loop, a hero at the lane entrance, and two Snipers in the open ground right of the lane with camo, lead, Bouncing Bullet and Maim MOAB; held 150/150 lives with two different heroes. (retired: merged into L289)
-- [L034] Clicking a hero card while another tower is held only cancels it; click the card a second time to get the ghost, move the mouse, then click the map. Escape right after placing opens the pause menu (nothing is selected), so skip it. (retired: tool lesson from before the engine; engine-control.md: the hero is placed from its card by the engine)
-- [L035] Corvus has a 15-spell Spellbook (button on his panel) and an 800 mana pool; Spirit Walk asks for a target (cancel with its X). Simple heroes (Obyn, Quincy, Benjamin) are better while learning; use Corvus only when a quest needs him. (retired: merged into L286)
-- [L036] On any store, skin, hero-unlock or purchase screen, take a screenshot after every single click and use exactly one deliberate Back press. Batched back-out clicks bought the Biker Bones skin (2,500 Monkey Money) by accident on 2026-11-01. Never batch clicks while a price or Unlock button is on screen. (retired: merged into L305)
-- [L037] Track coverage is the main placement rule: pick the spot whose range circle covers the MOST track (a crossing, or an inside corner where the lane passes on several sides), not the first free green spot. Jack placed Striker Jones at the crossing near the top of Monkey Meadow and it covered much more lane than my spot at the lane entrance. (retired: merged into L266)
-- [L038] Heroes and towers that shoot straight lines (Striker Jones' shells, Bomb Shooters, Dart Monkeys) hit more bloons when the lane runs along or through the line of fire; a crossing lets the same shot hit bloons on two legs. (retired: merged into L266)
-- [L039] The free Dart Monkey card must be clicked, then the mouse moved, before the ghost shows; the card is at the second slot of the top row of the tower panel. Place it on grass inside a loop where track surrounds it. (retired: tool lesson from before the engine; engine-control.md: the engine arms the ghost itself; where the free Dart goes is in the placement lesson)
-- [L040] Straight-line shooters (Dart Monkey, Bomb Shooter, Striker Jones) should be placed so their shot travels DOWN a lane, along a straight stretch, so each projectile pierces several bloons. Radial towers like the Tack Shooter can go anywhere with lane on many sides, e.g. an inside corner or crossing. (retired: merged into L266)
-- [L041] Sauda is a melee hero: put her in a loop or at a crossing where the lane passes on several sides. A top-path Alchemist (Berserker Brew, 1,190) within range buffs her damage and speed; the Alchemist's top path is what makes it worthwhile. (retired: merged into L286)
-- [L042] When two towers of the same kind are placed, upgrade the one that covers more track and leave the other; compare range circles over the lane before spending. Jack's Bomb Shooter beside the hero covered much more track than mine in a side loop. (retired: merged into L266)
-- [L043] Map unlock costs: research found Intermediate needs 5 unique map wins, Advanced 12, Expert 20, with no Monkey Money price named (search snippets, unverified); do not click Click-to-unlock tiles without checking the cost. (retired: merged into L306)
-- [L044] A Hard-mode win on a map is what unlocks Alternate Bloons Rounds (and other Hard variants) on that map; Hard is 80 rounds, 100 lives +25, prices about 8% higher. Sauda, Sniper-heavy towers, an Alchemist top path and bombs held it at 127 lives. (retired: merged into L273)
-- [L045] Marketplace (Banana Farm 0-0-3) pays $320 per round ($400 at 2-0-3) automatically with no collecting; build it early on Hard (before round 20) because income compounds, instead of banking 20k+ by round 70. (retired: merged into L287)
-- [L046] After a win, the Next button leads to a Victory popup with Home/Review Map/Freeplay; my batched clicks wandered into the Candy Collection event page, which has no back button and only a Collect button that spends 20 candy. Click one button per call after a win and check the screen. (retired: merged into L305)
-- [L047] Event crates and candy collections are free to open (Jack: always collect). Choose the Banana Farm or Super Monkey as the featured Insta. Click each face-down card one at a time and wait about 3 seconds per reveal; Collect spends event candy, not Monkey Money. (retired: merged into L308)
-- [L048] Procedural skills (how to operate the game safely and judge placements) now live in memory/procedural/skills/; read its README at the start of a session. (retired: only a pointer; AGENTS.md and memory/README.md say where the skills are)
-- [L049] Hard and Alternate Bloons Rounds on this account start at round 3 and prices are about 8% above Medium (Sauda 585, Alchemist 595, Ninja and Druid 430, Ice 430). A buff tower must sit inside the hero's range: put the Alchemist right beside Sauda, not across the loop, or Berserker Brew does not reach her. (retired: merged into L286 and L273)
-- [L050] For hard modes turn Auto Start off in the pause menu (Settings), then start each round yourself with Space; this gives time to spend cash and think between rounds, and Jack says it is the better way to learn. The pause menu title shows the mode, so check it says Alternate Bloons Rounds before playing. (retired: merged into L264 and L273)
-- [L051] Tower hotkeys stop working when a tower card is already selected; click the panel's X (top right of the panel, about 948,155) first, then press the hotkey or click the card. The tower panel scrolls with the mouse wheel; the Alchemist, Druid and Ninja cards sit further down and must be identified by the name in the panel header after selecting. (retired: tool lesson from before the engine; engine-control.md: the engine closes panels and arms towers itself)
-- [L052] Unlocking Beginner maps is free: clicking a Click-to-unlock tile reveals it with no price and no Monkey Money change (24,963 before and after). All 24 Beginner maps on this account are now open. (retired: merged into L306)
-- [L053] Golden Bloons (standard games, once per 10 rounds from round 21 per search snippets): every hit does 1 damage and the bloon warps to a random spot after each hit; Ice freezes it so it cannot warp, Glue slows it; 0-2-2 Ice is the common answer with camo support by round 30; avoid Snipers and rapid-fire towers. Needs verification in play. (retired: merged into L309)
-- [L055] Before placing, take a quick map overview: find where the lane enters (arrow chevrons, green and orange for two entrances) and where it loops, then pick spots with lane on several sides. A map that did not match the tile I clicked (Resort instead of Monkey Meadow) means the map list had paged; read the map name in the first screenshot of every game. (retired: merged into L265)
-- [L056] Do not buy a Sniper when the plan is a Golden Bloon pop: it is the one tower the guides and Jack say not to use against them. Read the research note for the quest before the first purchase. (retired: merged into L309)
-- [L057] An Easy 40-round game did not produce a Golden Bloon pop even with two Ice Monkeys 0-2-2; yellow bloons did appear in rounds 28 to 31 but the goal stayed 0/1. Golden Bloons may need Medium or Hard, a later round, or a different tower; check the round tips and the Goals screen right after the round they appear. (retired: merged into L309)
-- [L058] Golden Bloon plan from research (unconfirmed in play): spawns one per 10-round block from round 21, so only aim for round 21+. Ice Monkey 0-1-2 to 0-2-2 near the track start with a camo village (x-2-x) beside it, plus a top-path Glue Gunner. No global-range towers (Sniper, Sub with Intel, Heli): they make the bloon jump past the defense. Camo support by round 30, Lead by 40. (retired: merged into L309)
-- [L059] When mouse clicks stop landing but keyboard works (Escape backs out), stop retrying: ask Jack to restore full screen on one monitor. See skills/ui-safety.md. (retired: tool lesson from before the engine; the cause (an overlay swallowing clicks) and the cure are in skills/ui-safety.md)
-- [L060] Easy In The Loop at fast forward: a thin defense (Sauda, 2 Boomerangs, free Dart, Ice 0-2-2, Glue, Village, Alchemist) held until round 38 then lost all 200 lives in about 10 seconds at round 39 to a zebra/rainbow/ceramic wave. Cash piled up to 11,000 unspent. Spend cash every round; real damage towers must exist by round 30, not support pieces only. (retired: merged into L263)
-- [L061] Golden Bloon plan check: even with Ice 0-2-2 and a camo village at round 22-38 the Goals screen was not checked mid-run, so it is unknown whether a pop happened. After each round 21 to 40 look for the Pop Golden Bloons counter, and slow the game to normal speed around the rounds where a gold bloon is expected. (retired: merged into L309)
-- [L062] The Python click loop (capture, read, click) works: pyautogui clicks need a tower card click, then two small mouse moves over the spot, then a click to place. Window rect factor f = 1440/1100 when screenshots are downscaled to 1100 wide. (retired: tool lesson from before the engine; engine-control.md: replaced by btd6e and the live player)
-- [L063] Two Bomb Shooters (4-0-2 and 2-0-3) beside the lower lane plus an Ice 0-2-2 won In The Loop Easy at 200 lives where the support-heavy build died at round 39. Buy Bomb Shooters by round 10 and upgrade each round. (retired: merged into L275)
-- [L064] Generate Cash team goal does not count cash from popping; the victory card showed Cash Generated 0 and the goal stayed 30,103. It needs income-type cash (Banana Farms, Benjamin, Merchantman). (retired: merged into L310)
-- [L065] Easy rounds 21 to 39 showed no distinct Golden Bloon (yellow bloons are ordinary). Pop Golden Bloons stayed 0/1 after two Easy games; try Medium or Hard, and watch for a gold-coloured bloon with a sparkle. (retired: merged into L309)
-- [L066] Click a tower to see its range circle before relying on it. Sauda's melee range is short and only touches part of one lane, so she needs buffs (Monkey Village for range, a top-path Alchemist next to her) or she contributes little. A tower that is buffed shows small buff icons beside it. (retired: merged into L286)
-- [L067] Primary monkeys (Dart, Boomerang, Bomb Shooter, Tack, Ice, Glue) are all buffed by a Monkey Village: Bigger Radius, Jungle Drums, Radar Scanner (camo) and Primary Training. Place the Village so its circle covers the main towers and the hero; if the ghost is red you are on a tower or the track, so nudge a few pixels at a time. (retired: merged into L283)
-- [L068] Placement must be done by dragging slowly: pick the card, move the mouse a few pixels at a time, screenshot, and only click when the ghost is not red. Never click blindly. (retired: merged into L303)
-- [L069] When cash is over about 5,000 stop: press Escape to pause, turn Auto Start off in the pause menu, make a spending plan, spend it all, turn Auto Start back on and press Continue. Unspent cash in the late rounds is how both Easy and Medium runs nearly died. (retired: merged into L264)
-- [L070] Real drag and drop works for placing towers: mouse down on the card, 30 small mouse moves (0.03s each) to the spot, short pause, mouse up. It beat click, hover, click and avoids stuck red ghosts. (retired: merged into L303)
-- [L071] Pack towers in a hex (one in the middle, up to six touching around it) inside the range circle of a Village, Alchemist or hero, because every buff is range-based. Place pixel by pixel with slow drag and drop. (retired: merged into L267)
-- [L072] Drag and drop research (unverified, fan sources): Nudge mode keeps the tower where it was if you release on an invalid spot; to fine-tune press away from the tower and drag in tiny steps. Hotkey placement: hover, press the tower key, then click; Shift may keep the tower selected for more. (retired: merged into L303)
-- [L073] Ezili placed in the middle of In The Loop Easy cleared the first 8 rounds with no towers and no leaks, so she cannot be used to take damage on Easy. For Survive 100 damage use Hard or a hero-free opening and leak on purpose, then recover with Benjamin. (retired: merged into L286)
-- [L074] Three Easy games and one Medium game (rounds 21 to 60) showed no Golden Bloon at all, so Pop Golden Bloons may not appear in standard modes on this build; try Hard, Alternate Bloons Rounds, or ask Jack what the goal's (i) info button says. (retired: merged into L309)
-- [L075] Survive 100 damage with a deliberate leak on Easy In The Loop (no towers): 200 lives to 155 by round 4, then the round 5 blue wave took 97 lives in seconds and the game ended in defeat at round 6 (a second time the leak plan failed). Place Ezili ($420) the moment lives read about 130, and only monitor with a 1 second screenshot burst; the round 5 blue wave is the killer. (retired: merged into L311)
-- [L076] Second leak attempt on Easy In The Loop: leaked to 76 lives by round 5 (over 100 damage taken), stabilised at 65 with Ezili, 2-3 Bomb Shooters and an Ice Monkey, but the round 31 wave (33 black, 46 zebra, 8 yellow) leaked 87 lives at once and lost. Damage does not count unless you win. After taking the damage, rebuild fast: about 6 upgraded Bomb Shooters by round 25 and keep cash for upgrades each round. (retired: merged into L275)
-- [L077] Pausing quirk: the top-right gear and the tower panel's close X share a position; clicking there with no panel open pauses the game. Deselect by clicking empty ground (about 600,130 in 1100-wide screenshot coordinates). (retired: tool lesson from before the engine; engine-control.md: the engine closes panels itself and refuses a bare Escape)
-- [L078] Third leak attempt (Ezili, 4 Bomb Shooters with one Recursive Cluster, Ice 0-2-x) held 84 lives to round 35 then lost at round 37 to zebra (23) and black (33) bloons in a few seconds. Bomb Shooters stacked at one spot near the lane start only cover that lane; black and zebra need coverage along the whole lane plus Ice slows. Next time: Jack-style hex pack inside a Village, camo/lead capable damage near the loop where the lane doubles back, and never rely on a few towers at the lane entrance. (retired: merged into L275)
-- [L079] The tower panel opens on the LEFT when the tower is in the right half of the map and on the RIGHT when it is in the left half. Upgrade buttons then sit at x about 190 (left panel) or 880 (right panel) in 1100-wide coordinates, y about 345/440/535. In the last three Easy runs my upgrade clicks assumed the right panel and silently bought nothing for a tower in the middle. Always screenshot after selecting a tower and read which side the panel is on before clicking upgrades, and verify the cash dropped. (retired: tool lesson from before the engine; engine-control.md: upgrade finds the panel and verifies the tier pips)
-- [L080] Waiting with no spending to farm leak damage on Easy In The Loop (Ezili plus one Bomb Shooter) worked to round 18 (163 lives) but a round 19 to 21 wave then removed all 163 lives inside one 45-second wait and the game was lost at round 22 with 4,598 cash unspent. At fast forward a deliberate leak cannot be paced with sleeps: use 5 second screenshots, and start spending the moment lives drop under about 130. (retired: merged into L311)
-- [L081] Medium In The Loop with Ezili, 3 Bomb Shooters, 1 Ice and no Village was lost at round 37 (22 zebra and 30 lead-class leaks) with 6,355 cash unspent. A long blind script of clicks and waits let rounds 28 to 37 pass unwatched. Never run more than about 30 seconds of fast forward without a screenshot, spend all cash each round, and add a Village plus a hex of 6+ upgraded towers before round 25. (retired: merged into L275 and L264)
-- [L082] Always have camo detection before the first camo bloons arrive (about round 24 on Easy/Medium standard). Without it, camo bloons walk past every tower unseen and leak even when cash is unspent, which looks like a weak build but is really a missing detector. Cheap sources: a Monkey Village with Radar Scanner (x-2-x) near the main towers, Ice Monkey/Bomb Shooters inside a Radar Scanner village, Sniper Night Vision, Ninja, or a hero with camo sight. Check the next-round camo icon each round from 20 on. (retired: merged into L257)
-- [L083] Jack's map pick for achievements and team goals: the easiest Beginner maps are Resort, Logs and Monkey Meadow, because their layouts let towers be placed in rotation around a loop and cover several lanes. Prefer these over In The Loop. Unverified by research until knowledge/2026-11-02-easiest-beginner-maps.md lands. (retired: merged into L312)
-- [L084] Map research check of Jack's pick: Logs and Resort are supported as the easiest Beginner maps (long tracks that cross themselves, water, bloons passing the same corner repeatedly). Monkey Meadow is weakly supported (one guide ranks it last of 10 easy maps); Frozen Over, Candy Falls and Park Path are better third picks. The hardest Beginner maps are Middle of the Road and End of the Road. 'Rotational' is Jack's word; the sourced reason is track length and overlap. Sources are one fetched page plus wiki snippets. (retired: merged into L312)
-- [L085] Why the Bomb Shooter builds lost at R37-38: per towers-core, Bomb cannot pop black, zebra or DDT bloons and has no camo; I leaked 22 zebra and 33 black each time. A bomb-heavy build needs a second damage type (Sniper 1-0-0, Wizard, Ninja, Boomerang) plus camo (Village Radar Scanner or Sniper 0-1-0) before R20-24. Read memory/semantic/towers-core.md gaps list (blacks R20, whites R22, camo R24, lead R28, ceramics R38) at the start of every game. (retired: merged into L275)
-- [L086] Golden Bloons DO appear on Easy: a won Easy game on Three Mines 'Round (Boomerang plus a hero and others, no Sniper) popped one and completed Pop Golden Bloons tier 1 (tier 2 needs 2 pops in total). Goal progress counters in the Goals screen only update after the game ends and you return to the event, so check them then. (retired: merged into L309)
-- [L087] Generate Cash goal counts total in-game cash earned across completed (won) games, including cash from pops: it rose 30,103 to 34,354 after two wins. Long games on Medium/Hard give the most. (retired: merged into L310)
-- [L088] The tower list scrolls, and the card order shifts when the list is scrolled. I dragged what I thought was the Village and placed a $1,000 Spike Factory. Before dragging an unfamiliar card, click it once (the panel header names the tower) or read the icon: Village is a hut with a wide ring, Spike Factory is a grey machine with a spiral; Banana Farm is a palm tree. (retired: tool lesson from before the engine; engine-control.md: towers are picked by name, not by a place in the scrolled list)
-- [L089] Cash safety: when you might lose and you have cash to place, turn Auto Start off (pause menu) until you finish placing and upgrading, then turn it back on. Pause-place-upgrade mid round is fine. Also in towers-core.md as core memory. (retired: merged into L264)
-- [L090] Jack: check the range circle of buffs (Village, Alchemist) before placing carriers, and treat a top-path Alchemist (Berserker Brew) as almost always worth buying: it is overpowered. Default to one Alchemist top path beside the strongest carrier or hero in every game. (retired: merged into L288)
-- [L091] Use abilities whenever they are ready: saving an ability for ten rounds is a mistake (Jack). Hotkeys 1-0 fire abilities in tray order. The Three Mines 'Round Medium win used 0 abilities, wasting Ezili's and Sauda-style cooldown power. (retired: merged into L268)
-- [L092] Three Mines 'Round Medium win (60/60, 150 lives, no leak): Ezili middle of the ring, Village 2-2-0 plus Primary Training (Mentoring), Boomerang 4-2-4 and a second built to M.O.A.R. glaives, Spike Factory 4-0-4, Ice 2-2-0, Dart 0-2-3 and spent 38,365. Camo came from the Village Radar Scanner, damage from boomerangs and spikes. Cash still reached 16,969 at the end. (retired: merged into L291)
-- [L093] Correction: Generate Cash counts cash the end card calls Cash Generated (farm, Benjamin, Merchantman income), not pop cash. My wins showed Cash Generated 0 and the goal did not move. Build a Banana Farm 0-0-3 Marketplace or use Benjamin to fill it. (retired: merged into L310)
-- [L094] Camo pops are earned fastest in long games: one Medium 60-round win with a Radar Scanner Village added about 6,000 camo pops. Prefer Medium or Hard wins when a camo tier is close. (retired: merged into L310)
-- [L095] Winning recipe, Three Mines 'Round Medium (twice, 150 then 120 lives): Ezili in the middle of the ring, Village by round 22 with Jungle Drums and Radar Scanner, two Boomerangs upgraded to Bionic and Turbo Charge, a Bomb Shooter 4-2-0 outside the ring on the right, Ice 4-2-0 near the Village. Use the abilities with number keys 1 to 6 every 15 seconds from round 36. A 60-round win adds about 6,000 camo pops. (retired: merged into L291)
-- [L096] Tower panel upgrade buttons: with the panel on the left they are at x about 190, y 345/440/535 (top path may be locked: check for a padlock and use the next row). With the panel on the right use x about 880. Verify the cash dropped after every upgrade click. (retired: tool lesson from before the engine; engine-control.md: upgrade finds the panel and verifies the tier pips)
-- [L097] Monkey Village camo detection (Radar Scanner) only arrives at the second tier of the middle path; the first middle tier is weak. Buy the middle path twice and look for the radar dish on the village. (retired: merged into L283)
-- [L098] Village top path is also super good for primary monkeys (Jungle Drums, Primary Training). In the last run I forgot the middle path until round 50 and had no camo sight for most of the game; buy Radar Scanner (middle path tier 2, $2,000 here) before round 24. (retired: merged into L283)
-- [L099] Crosspath rule: a tower may go past tier 2 on only one path (5-2-0, 4-2-0, 3-2-0). 3-3 or 4-3 is impossible and the second path shows Path Closed. Plan a main path plus one side path to tier 2 before buying. (retired: merged into L272)
-- [L100] Clicking a map obstacle (crystal) while aiming at a tower opens a Remove for $50,000 prompt. Always press the red X, never the green check. Aim clicks at the tower sprite, not nearby scenery. (retired: merged into L304)
-- [L101] Marketplace (Banana Farm 0-0-3, third level of the bottom path) is the key to farm efficiency: automatic income with no collecting. Buy it early on every farm and count its cash toward the Generate Cash goal. (retired: merged into L287)
-- [L102] Farm targets: strive for 2-0-3 or 0-2-3 Banana Farms. One 0-0-3 farm bought at round 15 earned only 4,337 Cash Generated in a 60-round Medium game (end card), so the 50,000 goal needs many farms (about 8) or Benjamin plus farms. (retired: merged into L287)
-- [L103] Always have a plan for cash: farm early or spend toward a goal (next tier, a danger-list gap, new towers in the hex). I finished two Medium wins with $19k and $36k unspent because every tower was at its crosspath cap; decide by round 30 what late cash will buy. Jack: pause, turn Auto Start off, plan, spend, turn it on. (retired: merged into L262)
-- [L104] A buff tower must have monkeys to buff inside its radius. Placing a Village where it only reached one monkey wasted it (Jack: 'what is the village buffing?'). Before buying a Village or Alchemist, click it to see the radius circle, then put the damage towers (Boomerangs, Bomb Shooter) inside that circle and make sure their own range still covers the track. Place the buff tower AFTER the first few attackers, in the middle of them. (retired: merged into L267)
-- [L105] Three Mines 'Round Medium won a third time (159 lives, 61,039 pops, 13,068 cash generated). Goals after it: Generate Cash tier 2 done; tier 3 needs 500,000 (61,167 so far, not realistic). Camo 94,722/150,000. Survive Bloon Damage tier 3 stands at 90/100 and is the cheapest remaining goal: a win with 100 or more damage taken in one game. (retired: merged into L310)
-- [L106] Tower card positions in the right-hand list shift after each scroll, so a drag from a remembered coordinate can pick the wrong tower (got a Tack Shooter and a Glue Gunner instead of Boomerangs). Take a screenshot of the list before dragging a card. (retired: tool lesson from before the engine; engine-control.md: towers are picked by name, not by a place in the scrolled list)
-- [L107] Survive Bloon Damage tier 3 (100 damage in one game and win) is done by design: on Three Mines 'Round Easy (200 lives, 40 rounds) place nothing but one Banana Farm, let rounds 1-5 leak (170 damage by round 5), then build. It overshot to 9 lives, so stop leaking sooner (about round 3-4, when lives hit roughly 100). Recovery that worked: free Dart and Glue, Ezili, one Boomerang to 4-0-2, a second Boomerang to 4-0-2, Village with Radar Scanner, then M.O.A.R. Won at round 40 with 9 lives. (retired: merged into L311)
-- [L108] Early income without towers is nil: with nothing placed, cash only moves on round-end bonuses. If leaking on purpose, buy the farm first (it still pays) and place the free Dart and Glue before lives drop under 100. (retired: merged into L311)
-- [L109] Survive Bloon Damage tier 4 asks 250 damage in one game and a win. Easy gives only 200 lives, Medium 150, so it is not reachable without healing; skip it. (retired: merged into L311)
-- [L110] Monkey Intelligence Bureau ($7,500, Village middle tier 3) is only needed for CHIMPS. On Medium, Radar Scanner (middle tier 2) is enough. Do not buy it; put that money into more attackers and 3-2-0 type upgrades. Never buy a lone first tier of a path (Jack: 'first is a waste of gold'): take tier 2 of the chosen path or nothing. (retired: merged into L283 and L272)
-- [L111] A Banana Farm earns nothing you keep until it reaches Marketplace (0-0-3) or you collect bananas by hand. With the Marketplace bought at round 37, cash climbed from 4k to 19k by round 52. Buy it by round 20 next time. (retired: merged into L287)
-- [L112] When dropping a tower, place it so it sits inside as many buffs as possible: select the Village (and Alchemist) first to see its radius circle, drop the new attacker inside that circle while its own range still reaches the track. MIB is only for CHIMPS or Impoppable. (retired: merged into L267)
-- [L113] Village middle path costs about $2,250 to reach Radar Scanner (Grow Blocker first, then Radar $2,000). Place the Village by round 21 with $2,300 saved so camo at round 24 is already covered. A sixth Medium win followed this order with 168 lives. (retired: merged into L283)
-- [L114] Late cash is wasted every game ($35k idle). Ezili level 10 unlock (MOAB Hex, about $8,500 in-game cash) is a real sink; also a third Boomerang or Bomb Shooter placed inside the Village circle. Plan the sink before round 40. (retired: merged into L262 and L285)
-- [L115] Banana Farm bananas only count when collected: the farm does nothing useful until it has Marketplace (auto income) plus Increased Production on top (2-0-3), or you hover over it to collect by hand (Jack, again). Buy the farm and its 2-0-3 upgrades together, about $3,000 more, right after placing it, not rounds later. (retired: merged into L287)
-- [L116] Farming is a gamble on harder maps (Jack): the farm pays back only with 2-0-3 and enough rounds left. On Medium Three Mines it paid; on harder difficulty put money into defense first. (retired: merged into L287)
-- [L117] Experiment game 8: farm 2-0-3 by round 22 raised cash generated to 12,075 (earlier games 9-11k) but ended lives did not improve (138). More income without more attackers does not make the defense stronger. Next experiment: Village before the Bomb Shooter and a third and fourth attacker by round 35. (retired: merged into L263)
-- [L118] Game 10 (no farm, all cash into 3 Boomerangs 4-0-2, Bomb 3-2-0, Ice, Village+Radar): won at 120 lives with $21k idle and zero leaks until round 49. Leaks come from the round 49-57 waves, so keep $6k aside for Bomb Shooter tier 4 and Ezili level 10 before round 48. The farm is not needed to win Medium; it only helps the Generate Cash goal. (retired: merged into L263)
-- [L119] Default hero is Benjamin, not Ezili (Jack, 2026-11-02): Ezili is the weakest hero; Benjamin is super good for everything except CHIMPS. Pick Benjamin for every non-CHIMPS game unless a quest needs another hero. His income also fills Generate Cash and his L4 restores lives. (retired: merged into L284)
-- [L120] Boats are super strong when they can use both sides of the water. On The Cabin, Jack dropped a Monkey Buccaneer in the middle of the pond beside the bridge (about the lake centre), where its range reaches the path on both sides of the water. Buccaneer 3-2-0 (Destroyer + Hot Shot) can be good; a 4-2-0 Aircraft Carrier was dropped there as well. Look for water with track on both sides, and put a Buccaneer in the middle of it. (retired: merged into L280)
-- [L121] Almost never buy hero level-ups with cash (Jack, 2026-11-02). I paid $3,613 for Ezili level 8 on The Cabin; spend that on towers and tower upgrades instead. (retired: merged into L285)
-- [L122] Web research for build orders is thin (bloonswiki and reddit block fetch). Trust Jack's coaching and my own wins over web summaries; record exact placements and results from play, with a board screenshot at round 10, 30 and the win. (retired: done: every win now writes its build with places and a picture (procedural/builds/README.md); the order of trust is in memory/README.md)
-- [L123] Few-monkeys goal (no more than 4 Monkeys, Alternate Bloons Rounds, Easy, 40 rounds): one locked Dartling Gunner taken to 2-4-0 (Hydra Rocket Pods then Rocket Storm, press 1 for the ability) won Spa Pits Easy at 200 lives with only hero plus Dartling placed. Choose the middle path over Laser Cannon (energy is a purple trap). Wait for cash instead of placing more monkeys. (retired: merged into L281 and L313)
-- [L124] Use abilities on cooldown (Jack, 2026-11-02): I stopped pressing ability hotkeys. If you do not know what you are saving an ability for, use it as soon as it is ready. After every round check the ability bar and fire anything that is lit (hotkeys 1-6). (retired: merged into L268)
-- [L125] Next experiment (Jack): play Logs (easy map) with Sniper and a simple hero, Quincy or Obyn, and fire abilities on cooldown. (retired: done: played as episode 2026-11-02-3300-logs-easy-obyn-snipers-win)
-- [L126] Sniper (Jack, 2026-11-02): Bouncing Bullet (0-3-0 path) triples the damage on groups; the top path to Maim MOAB (4-x-x) is good for stunning MOABs. On Logs Easy, Obyn plus two Snipers (2-3-0 and 3-2-0 with Maim) won at 200 lives with abilities fired on cooldown. (retired: merged into L277)
-- [L127] Spike Factory at the exit (Jack, 2026-11-02): on maps with a single exit, especially Workshop, put a Spike Factory (about 3-0-2) right at the end of the track. Jack dropped one on Workshop Easy and said it would not have won without it. The video build ends with Spike Factory spam too; place it early enough, not only at round 87+. (retired: merged into L282)
-- [L128] On expert maps line of sight matters even for Snipers (Jack): on Workshop the machines blocked most of the Sniper's view (red shading when selected). Check the shading before upgrading, and place attackers right beside the belt; my far placements leaked 58 lives early. (retired: merged into L188)
-- [L129] Round 37 (leads plus camo whites) one-shot a full 200-life Easy game on Infernal: lead must be popped on the lane before round 37. A Spike Factory at the exit from round 10 with White Hot (2-0-x) by round 22, plus a Bomb Shooter by round 28, fixed it and the restart won at 200 lives. Check the lead rounds (28, 37, 38) against my build before they arrive. (retired: merged into L258)
-- [L130] After a defeat, Restart is free (only time); never pay the Continue (Monkey Money). Restart with the same opening and fix the one thing that failed. (retired: merged into L307)
-- [L131] Multi-lane maps (Dark Dungeons, 3 entrances): every lane needs its own camo detection and damage by round 24-30. I only had camo on the left lanes and lost 118 lives on rounds 31-39 to camo regrow greens and ceramics on the right and centre lanes. Check each lane's coverage separately. (retired: merged into L257)
-- [L132] Before round 40 on Easy: turn Auto Start off after round 38-39, spend the round-39 cash on a MOAB answer (Bomb 0-3-0 MOAB Mauler ~$1,700 on Easy) placed on the MOAB lane, then start round 40. It saved Dark Dungeons at 82 lives. (retired: merged into L256)
-- [L133] Expert maps not in the video: read the wiki map page first (layout, lanes, line of sight, recommended towers), then use the same core: Ben, camo Dart 2-0-4, Sniper 2-3-0, Boomerang 4-0-2, Bomb 2-4-0, Spike Factory 3-0-2. Tricky Tracks Easy fell at 200/200 first try this way. (retired: merged into L259)
-- [L135] Collection farming: Easy expert maps (12 candies, about 10-12 minutes, 40 rounds) are a better candy rate and much safer for me than Medium advanced (15 candies, 25+ minutes, 60 rounds). Prefer the Easy expert bonus map; skip a map that holds Jack's saved game. (retired: merged into L308)
-- [L136] Close tower panels with Escape, not by clicking the X: when no panel is open, the X position is the settings gear, which pauses the game, and the next batched click can land on Home. If that happens, the game autosaves and Continue Saved Game resumes at the same round. (retired: merged into L305)
-- [L137] Removable obstacles (Cornfield corn, Cargo trucks, Dark Castle rubble) cost in-game cash, not Monkey Money, so they are allowed. Click the obstacle, read 'Remove for $X', and confirm with the green tick. On Cornfield the two $350 middle-side patches next to the lane are the best first clears. (retired: merged into L304)
-- [L138] Monkey Teams maps show the team on the tower cards with an orange badge. Check the team can hold rounds 1-10 before committing. Skip it if the map has no water for the Sub, or if the only affordable early tower is weak. (retired: merged into L313)
-- [L139] Ship Capture alternates ships every 5 rounds (right 1-4/10-14/20-24/30-34, left 5-9/15-19/25-29/35-39, both from 45). Balance the defence on both sides, and upgrade the side of the next active ship before its block starts. I lost 97 lives on rounds 35-39 with an unupgraded left Dart. (retired: merged into L292)
-- [L140] If the window position may have changed (Jack moved it, or a drag landed on the title bar), take a full screenshot and recompute the window offset before clicking. Every coordinate is relative to the window's top-left (default window at x=92, y=70 in the 1372x891 frame). A 47 px shift made all my Midnight Mansion clicks miss. (retired: tool lesson from before the engine; engine-control.md: the window is read again before every input)
-- [L141] Midnight Mansion is placement-limited: most floor is red, and big towers fit only on the two $250 drawers. Do not freestyle it. Learn the placements first (Jack demo, a guide), and pick another bonus map if unsure. (retired: repeats maps.md, Midnight Mansion)
-- [L143] It is fine to overwrite Jack's saved games when collection farming (Jack, 2026-11-02): play the expert bonus map even if it holds a save. It is also fine to write to semantic memory freely. (retired: merged into L308)
-- [L144] Confirmed in play: two Druids of the Jungle 1-3-0 (Hard Thorns, Thorn Swarm, Heart of Oak, Druid of the Jungle; about $1,400 each on Easy) by rounds 13-20 turned a leaking Dark Castle Easy (134 lives at round 5) into 200/200 by round 21. Jack's advice works: build several early. (retired: merged into L142)
-- [L145] Check the placement ghost's range circle covers the track before confirming. My Dart on Dark Castle sat just out of reach of the road and had 0 pops until it got Long Range. (retired: merged into L266)
-- [L146] Auto Start rule (Jack, 2026-11-02): play fast with Auto Start ON by default. Turn it OFF when struggling: when you hold about $1,000+ unspent and need to place things, or when lives drop under about 100, or when placements keep failing. Place and upgrade, then turn it back on. Sanctuary Easy fell to 33 lives by round 8 because I kept placing while it ran. (retired: merged into L264)
-- [L147] Turn Auto Start off whenever I am struggling (Jack): placements failing, lives dropping. There is no fixed cash threshold. Pausing to place calmly beats leaking. (retired: merged into L264)
-- [L148] Dart Monkeys must sit close to the track (Jack, Sanctuary 2026-11-02). Short range means a Dart on a far pillar does nothing; check its range circle covers the lane. On Sanctuary the pillars move between rounds, so re-check. (retired: merged into L266)
-- [L149] Druids of the Jungle do not handle camo: vines cannot grab camo and thorns need detection. A Druid-carried build still needs a camo tower (Sniper Night Vision, Dart Enhanced Eyesight) by round 24. On Sanctuary I added it at round 33 and the camo round cost 42 lives. (retired: merged into L257)
-- [L150] Heart of Thunder (Druid 2-3-0, $725 on Easy) is a cheap upgrade for a Druid of the Jungle. It adds lightning, and the 2-3-0 Druid was the Monkey Star on Sanctuary. (retired: merged into L276)
-- [L151] Play at x3 speed almost always (Jack, 2026-11-02). The speed button cycles 1x, 2x, 3x; check the icon after clicking (my single fast-forward click left games at 2x). Pause with Auto Start off when I need time instead of slowing the whole game. (retired: merged into L269)
-- [L152] A held tower's ghost is outlined in white on a spot the game accepts and in red on a spot it refuses. Check the outline before clicking; the range circle's colour alone misleads over water (a valid grey circle looks less green). (retired: merged into L303)
-- [L153] Tower hotkeys arm a placement ghost only once the cursor moves over the map after the key. The hero key U selects a hero that is already placed; an unplaced hero is placed from its shop card. Y is Glue Gunner. (retired: repeats engine-control.md, Facts learned building it)
-- [L154] The defeat screen's 'Continue?' costs Monkey Money (shows a $ price above it). Restart is free and asks 'Are you sure you wish to restart?' first. (retired: merged into L307)
-- [L155] Many BTD6 buttons are an icon with its label underneath; clicking the label does nothing, click the icon about 70 points above it (Restart, Home, Sandbox). (retired: repeats engine-control.md, Facts learned building it (tap clicks the icon above the label))
-- [L157] On Workshop, a Spike Factory at the single exit by round 13 plus two Druids of the Jungle beside the main belt held 200/200 on Easy with no help (the day before it needed Jack's exit Spike Factory to win). (retired: wrong: that game ended with 28 lives, not 200 (episode 2026-11-03-4120, corrected 2026-12-25); the rest is in maps.md, Workshop, and the saved builds)
-- [L158] Infernal's bloon route changes between games, not only by round. Morning 2026-11-08: rounds 1-30 up the bottom-left ramp, a U around the lower rock, out the bottom-right ramp; the top-left ramp joined at about round 33. Evening 2026-11-08: rounds 1-30+ down the top-left ramp, a U around the upper rock, out the top-right ramp; camo came up the bottom-left ramp from about round 36. Watch round 1 before building, and keep a global camo tower for the other ramp late. (retired: repeats maps.md, Infernal (routes seen))
-- [L159] Infernal spots found with validity probes: the lower central rock (about 620,600 in game points) is the only land inside the U loop, and a Bomb 2-4-0 there covers most of the loop. The left cliff fits Ben plus two Druids (40,410 and 70,530); the right cliff by the exit fits a Spike Factory (1180,545). Pads: top-left land (Dart), bottom-left water (Sub), bottom-right land (Dart), top-right water. Two Druids 2-3-0, Bomb 2-4-0, Spike 3-0-2, Sub 2-0-3 and two Darts held 200/200 on Easy. (retired: repeats maps.md, Infernal (spots that work) and the saved build infernal-easy-2026-11-08)
-- [L160] Range circles at the 1440x900 game frame: one range unit is about 4 points (a Sub's range 42 drew a circle of about 170 points radius). So Druid 35 is about 140 points, Dart 32 about 128, Spike Factory 34 about 136, Bomb 40 about 160. Use it to check that a spot's circle reaches the lane before buying. (retired: replaced by a better measurement in engine-control.md: circles are ellipses, 4.15 px across and 3.6 px up and down per unit)
-- [L161] Watch where the first bloons actually run before placing by memory: take two or three looks a few seconds apart in rounds 1-2 and compare positions. On Infernal I put the free Dart on the top-left pad from an old note, the early route ran along the bottom, and 9 bonus lives plus 13 real lives leaked before the defense moved. (retired: merged into L265)
-- [L162] Never stop to think long or build a tool while a game runs at x3 with Auto Start on: pause, or turn Auto Start off first. On Sanctuary I coded through rounds 13-25 and lives fell 189 to 64 by round 28 with up to $7,800 unspent. (retired: merged into L264)
-- [L163] Sanctuary's pillars move during rounds (about 8 px/s at x3) and stand still between rounds when Auto Start is off; towers ride them. Place with `btd6e plat` (finds the pillar by colour and leads its motion), and take a fresh look before every upgrade, because a click at an old position finds no tower. (retired: contradicted by the measurement of 2026-12-25 in maps.md, Sanctuary: the pillars step once at the start of a round, then stand still)
-- [L164] Collection event candies per bonus-map win (2026-11-08): Easy Standard 12 on expert maps (Infernal, Sanctuary) and 8 on Encrypted; Medium Standard showed 9 and Hard Standard 16 on Infernal although the difficulty card said 18 and 33. Easy Standard on an expert bonus map is the best rate. The bonus-map list rotates during the event (Infernal was replaced by Sanctuary). (retired: merged into L308)
-- [L165] The back arrow on a map's difficulty screen goes to the general map browser, not the event's bonus list, where the same spot opens another map (I started Three Mines 'Round Primary Only by mistake). To change maps, go Home and reopen the event, one checked click per screen. (retired: merged into L305)
-- [L167] On Bloody Puddles the five lanes take turns: entrances and exits change round by round, and between rounds the game previews the next round's entrances with green chevrons. Three Druids of the Jungle (global vines) plus a camo Sniper by round 16 covered every lane and held 200/200 from round 26 to 40. (retired: repeats maps.md, Bloody Puddles, and the saved build of 2026-11-08)
-- [L168] With Auto Start off, play exactly one round, then spend and check, then the next. Batching three rounds without looking cost 65 lives on Bloody Puddles (rounds 6-8) and delayed Maim MOAB a round although the cash was there. (retired: merged into L264)
-- [L169] The HUD lives OCR can drop a thin leading 1 next to the heart (196 read as 96). Since 2026-11-09 the engine counts the white digits drawn and re-reads them alone when the counts differ; if that still disagrees it reports lives as null (unread), never a wrong number. On a null, look again before reacting. (retired: repeats engine-control.md, Reading results (HUD lives))
-- [L170] The Easy expert routine that gave a no-leak game (Workshop 2026-11-08, 200/200, no life lost): Ben placed first, Auto Start off and one round per step at x3 with abilities fired and all cash spent after every round, Druid of the Jungle 1-3-0 by round 7 and a second by round 14, camo by round 15, an exit Spike Factory with White Hot by round 18, MOAB Assassin by round 34, then more 2-3-0 Druids with the rest. (retired: merged into L259)
-- [L171] Never place the opening towers from a remembered route: watch round 1 first (Ben goes down first, then two looks a few seconds apart). On Infernal the remembered bottom route was wrong for the next game and the opening Sub and Dart did nothing while 134 lives leaked in rounds 3-7. (retired: merged into L265)
-- [L172] On Tree Stump, check how much of both rings the left grass strip covers. In one Easy Standard win a free Dart fit there and a Ninja right of the stump was within the Alchemist's displayed radius. Check the circles again for the current towers. (retired: repeats maps.md, Tree Stump)
-- [L174] On Tree Stump Easy, two Druids at 1-3-0 by round 14, later 2-3-0, were the core of a no-leak game, and a 2-3-0 Druid was top tower with 5,130 pops. Camo sight came from other towers. (retired: merged into L276)
-- [L175] When no lives are being lost, name the next tower before cash passes about $1,000. In this game cash drifted to $2,079 by round 26 and $2,430 by round 36 while the third and fourth Druids were still unbuilt. (retired: merged into L260)
-- [L177] Sub and Buccaneer can only stand in water. Ice Monkey is amphibious: it stands on land and in water (the game also accepted one on the Middle of the Road pond). Mermonkey does both and has longer range in water, so put it in water once it is unlocked. (retired: merged into L271)
-- [L178] Boats are strong wherever there is water: the Buccaneer fires from both sides, so moor it with road on both sides. (retired: merged into L280)
-- [L179] The Sub's top path tier 2 (2-0-x Advanced Intel) lets every attack hit bloons inside the range circles of your other towers, so it covers wherever they stand. 2-0-3 and 2-0-4 are very strong (Jack). Whether a Sniper lends it the whole map is not settled: test with one Sniper and nothing else near a far lane. (retired: merged into L279)
-- [L180] Water makes a map easier, so many expert maps have none. When a map has water, use it. (retired: merged into L271)
-- [L181] A Sniper needs line of sight. While it is still in hand the game draws red lines where walls or buildings block its shot: look at them (peek) before dropping it. (retired: merged into L186)
-- [L184] After buying 4-2-0 Aircraft Carrier, a plane was seen over the left cluster about 470 px from the boat, so its planes reach far beyond the pond. That fits Jack's idea of global range but does not prove it. (retired: merged into L280)
-- [L185] When rounds 40 to 55 pass with no leaks and cash goes over about 3,000, buy the support towers (Village to 2-2-0, Alchemist) then, instead of waiting until after round 50. (retired: merged into L262)
-- [L187] The Druid of the Jungle vine (x-3-0) reaches the whole map without line of sight, but it never touches MOAB-class blimps, so every Druid build still needs a MOAB answer. (retired: merged into L142)
-- [L189] A 4-x-x Aircraft Carrier's planes chase bloons over the whole map and over walls (infinite range in the stat sheet); the boat's own guns keep their normal circle. With 0-2-0 Hot Shot the planes also fire burning grapes that pop lead. (retired: merged into L280)
-- [L190] On 2026-12-25 the route alternated every round: odd rounds in at the top left and out at the top right, even rounds in at the bottom left and out at the bottom right. Check the arrows, and build both sides evenly. (retired: merged into L293)
-- [L191] No-leak Easy build: Benjamin (90,480), Druids 2-3-0 at (75,530), (67,409) and (1208,470), Bomb 2-4-0 at (648,600), Bomb 2-3-0 at (648,290), three Darts on the top left pad, two on the bottom right pad, a Sub on each water pad. (retired: repeats the saved build infernal-easy-2026-12-25)
-- [L192] Darts with Enhanced Eyesight and Crossbow on the top left and bottom right pads were the camo answer for rounds 33, 36 and 37, with no leaks. The top left pad fits three Darts at (302,232), (348,250) and (341,205). (retired: merged into L293)
-- [L193] MOAB Assassin cost $2,930 on Easy. Saving from round 36 bought it during round 38, and round 40 with its single MOAB ended without a leak. (retired: merged into L274)
-- [L194] From round 25 the lanes, counted from the left, followed a cycle of four: 1+5 (R25, R29, R33, R37), 2+4 (R26, R30, R34, R38), 3 (R27, R31, R35, R39), 2+4 (R28, R32, R36). Still check the chevrons before each round. (retired: merged into L294)
-- [L195] Easy rounds 25 to 40 held at 200 lives with Druids 2-3-0 at (564,285), (948,377), (287,351), (746,332), Darts at (281,420), (934,433), (1080,498) and a Sniper 3-2-0 at (1170,640). (retired: merged into L295)
-- [L197] Maim MOAB costs $5,355 on Easy and was not needed for the single MOAB of round 40. A 3-2-0 Sniper, two 0-2-4 Darts and a small 1-0-1 Sniper were on the board and it did not leak. (retired: merged into L270 and L277)
-- [L198] Line of sight blocks a Sub just as it blocks a Sniper, and 2-x-x Advanced Intel does not change that (Jack, watching, 2026-12-25: the truck on Bloody Puddles). Peek at the red area and moor the Sub at the edge of the water with the clearest view of the road. (retired: merged into L279)
-- [L199] Easy was won at 200/200 with no leaks by building only above the river: one cluster around (500,170) inside the top centre fork and one around (900,290) between the top right lanes. Nothing was needed below the bridges. (retired: merged into L297)
-- [L200] A camo Dart 0-2-3 near (565,188) plus two at (796,287) and (1003,318) were in place for the camo in rounds 33, 36 and 37, and none leaked. The top centre one was added in round 31. (retired: merged into L297)
-- [L201] The round 40 MOAB did not leak against a Bomb Shooter 2-4-0 at (424,181), Sharp Shooter Darts 0-2-4 at (565,188) and (796,287), and a 1-2-0 Sniper at (563,144), without the Assassin ability being ordered. (retired: merged into L256)
-- [L202] On Easy a Bomb Shooter bought in round 29 reached MOAB Mauler in round 32 and MOAB Assassin ($2,930) in round 38, with a third Druid and a Sharp Shooter Dart also bought in between, so starting it around round 29 is early enough for round 40. (retired: merged into L274)
-- [L203] Easy was won 200/200 with no leaks by Druids 2-3-0 on the lower left, lower middle and lower right pillars, Snipers 2-3-0 (lower middle), 3-2-0 (upper right) and 3-0-2 (lower right), a Dart 0-2-4 on the upper left and Benjamin on the upper right. (retired: merged into L296)
-- [L204] Two camo Snipers and a 0-2-3 Dart in place before round 33 held the camo rounds 33, 36 and 37 without a leak. (retired: merged into L296)
-- [L205] The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-2 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB. (retired: merged into L256)
-- [L206] Name the next upgrade and set wake cash to its exact price: each one was bought in the middle of a round as soon as it was affordable, and only $447 was left at the end. (retired: merged into L260)
-- [L207] This board won Easy with 200 lives and no leaks: Benjamin (562,345), Druids 2-3-0 at (620,341) and (556,586), Boomerang 4-2-0 at (497,585), Darts 0-2-4 at (528,546) and (594,383), Spike Factory 2-1-0 at (700,585), Sub 2-0-2 at (806,566), Bomb 1-4-0 at (678,333). (retired: merged into L302)
-- [L208] Two Darts at 0-2-3 beside the merge, one on each side of the road, were in place for the round 33 camo wave and it did not leak; one was 0-2-4 by round 36, which also did not leak. (retired: merged into L302)
-- [L209] On Easy a Bomb Shooter placed in round 32 reached MOAB Mauler ($850) in round 34 and MOAB Assassin ($2,935) in round 38, even with a $1,745 Sharp Shooter bought in between, and the round 40 MOAB did not leak. (retired: merged into L274)
-- [L210] On Easy, cash income in rounds 35 to 39 was roughly $1,300 to $1,700 per round with Benjamin, so a $1,745 upgrade in round 36 still left time to buy a $2,935 one before round 40. (retired: merged into L261)
-- [L211] Easy was won a second time at 200 lives with only the two clusters above the river, this time with no Sniper on the final board: three Druids 2-3-0, Darts 0-2-4 at (540,209) and (806,282), a Dart 0-2-3 at (1018,327) and a Bomb 2-4-0 at (425,179). (retired: merged into L297)
-- [L212] With the Bomb Shooter bought before round 28 and Mauler before round 33, there was cash for a Sharp Shooter Dart before round 36 and still MOAB Assassin during round 38, then a second Sharp Shooter in round 39. (retired: merged into L274)
-- [L213] On Easy a new Bomb Shooter to 0-3-0 did not fit in $1,630. The listed steps are $320 to place, $340 for Missile Launcher and $850 for MOAB Mauler, plus the first middle tier, so have about $1,800 ready. (retired: merged into L274)
-- [L214] Ordering start and then the MOAB Assassin ability in the same reply for round 40 worked: the ability fired and the single MOAB did not leak. (retired: merged into L268)
-- [L216] Won Easy 200/200 on 2026-12-25 with hero (846,620), Sub 2-0-4 (625,455), Darts 0-2-4 at (406,372) and (842,556), Druids 1-3-0 (845,390) and 2-3-0 (401,552), Sniper 2-3-0 (871,349), Spike Factory 3-0-1 (893,657). No leaks in rounds 30 to 40. (retired: merged into L299)
-- [L217] For the round 33 camo wave, a Dart 0-0-2 at the lower-right crossing (842,556), added to a camo Dart at the upper-left crossing and a camo Sniper at the upper right, held with no leak. (retired: merged into L299)
-- [L218] The single MOAB of round 40 on Easy did not leak against a Sub 2-0-4, two Darts 0-2-4, a Sniper 2-3-0 and a Spike Factory 3-0-1, with no Bomb Shooter. (retired: merged into L256)
-- [L219] On Easy, White Hot Spikes took $1,190 in upgrades after placing (Bigger Stacks $680, White Hot $510), so place the factory by round 35 to have it ready before the round 37 leads. (retired: merged into L282)
-- [L220] Easy was won at 200 lives with no leaks and no hero: Darts at (615,275), (275,434), (961,455), (615,635), Sub 2-0-3 at (628,366), Druids at (669,640) and (562,284), and Bombs at (508,304), (909,469) and (727,294). (retired: repeats maps.md, Quad, and the saved build quad-easy-2026-12-25)
-- [L221] Camo sight (0-2-2) on all four corner Darts before round 33, then Crossbow (0-2-3) on all four by the end of round 35, went with no leaks in the camo rounds 33, 36 and 37. (retired: merged into L300)
-- [L222] The round 40 MOAB came from the left arch and died on the top left side against a Bomb 0-3-1 at (508,304), a Dart 0-2-4 at the top, a Dart 0-2-3 at the left and a Sub 2-0-3, without MOAB Assassin. (retired: merged into L300)
-- [L223] Two Druids of the Jungle 1-3-0, the second finished in round 30 and both raised to 2-3-0 in rounds 36 and 37, were the main lead answer on four lanes, and rounds 28, 30, 37 and 38 leaked nothing; two Bomb Shooters helped in the last two. (retired: merged into L258)
-- [L224] Four Druids at 1-3-0 by round 27, all 2-3-0 by round 35, plus Darts 0-2-3 at (281,425), (930,440) and (1080,498) by round 31 and a camo Sniper at (1170,640), leaked nothing in rounds 27 to 40 on Easy. (retired: merged into L295)
-- [L225] The lane cycle from round 25 held again: 1+5 in rounds 29, 33, 37, lane 3 in rounds 27, 31, 35, 39, and 2+4 in the even rounds, with the round 40 MOAB seen on lane 2. (retired: merged into L294)
-- [L226] On Easy the top path cost $300, $1,105 and $1,870 for tiers 1 to 3, and Maim MOAB showed $4,355 after that. The round 40 MOAB did not leak without it, with a 3-2-0 Sniper and two 0-2-4 Darts on the board. (retired: merged into L277)
-- [L228] A no-leak Easy win (200/200) had one Dart and one Druid per lane: left dart (150,741) and druid (162,663), middle dart (537,419) and druid (408,491), right dart (1086,252) and druid (1049,218), plus Benjamin (481,394) and a Sub 0-0-3 at (1016,697). (retired: merged into L301)
-- [L229] Timing that leaked nothing on Easy: three Darts 0-2-3 by round 27, third Druid 1-3-0 in round 30, all Druids 2-3-0 by round 34, Sharp Shooters in rounds 35, 36 and 38, MOAB Mauler in round 37. (retired: merged into L301)
-- [L230] The round 40 MOAB took the middle lane again and did not leak against Bombs at (661,480) and (719,480), both 0-3-1, a Bomb 0-2-0 and a Dart 0-2-4; MOAB Assassin was not needed. (retired: merged into L301)
-- [L231] Three Druids 2-3-0 with three camo Darts and a few Bombs held the lead and ceramic rounds 37 and 38 on Easy without a leak, on a map where walls split the lanes. (retired: merged into L258)
-- [L232] Won Easy 200/200 again on 2026-12-25 with hero (846,620), Sub 2-0-4 (625,455), Darts 0-2-4 (406,381) and (842,556), Druids 2-3-0 (845,395) and (401,552), Sniper 2-3-0 (872,355), Spike Factory 2-0-0 (892,657) and Bomb 0-3-0 (402,428). No leaks in rounds 30 to 40. (retired: merged into L299)
-- [L233] Buying order that held from round 31 on Easy: second Druid to 1-3-0 (R31), Dart at (842,556) to 0-0-3 (R31-32), Spike Factory (R34) to White Hot (R35), left Dart Sharp Shooter (R36), both Hearts of Thunder (R37), second Sharp Shooter (R38), Sniper 2-3-0 and Bomb (R39). (retired: merged into L299)
-- [L234] On Easy a Bomb Shooter placed for $320 at the end of round 39 went from 0-0-0 to 0-3-0 MOAB Mauler before round 40 out of $1,503, so it can be the last purchase if about $1,750 is free by then. (retired: merged into L274)
-- [L235] Setting wake cash to the exact price of the next named upgrade worked in every round from 31 to 39: each big upgrade was bought in the middle of a round, as soon as it was affordable. (retired: merged into L260)
-- [L236] Bombs at (888,359) 2-4-0 and (948,347) 2-3-0 cover the chute: MOAB Assassin fired right after starting round 40 and the MOAB popped in the chute, no lives lost. (retired: merged into L298)
-- [L237] A Bomb aimed at (1005,359) was refused with no valid spot within 96 px once Bombs stood at (888,359) and (948,347); use the last cash elsewhere. (retired: merged into L298)
-- [L238] This order held rounds 28 to 40 without a leak: Spike Factory 3-0-2 before round 31, MOAB Assassin before round 35, third Druid 2-3-0 before round 37, Dart 0-2-4 in round 38, second Bomb after round 39. (retired: repeats the saved build workshop-easy-2026-12-25)
-- [L239] On Easy a second Bomb went from nothing to 0-3-0 at the end of round 39 with $1,822 in hand, and Bigger Bombs plus Heavy Bombs cost $770 more. (retired: merged into L274)
-- [L240] No Sub is needed on Easy: four Druids 2-3-0, three Darts 0-2-4 and a Sniper 3-2-0 at (1170,640) won with 200 lives; only round 7 let two bloons through, into the bonus lives. (retired: merged into L295)
-- [L241] Buying order that leaked nothing from round 27 on Easy: Druids all 1-3-0 by round 26, Darts 0-2-3 by round 30, Sniper 1-2-0 in round 30, Druids 2-3-0 by round 34, Sniper 3-2-0 before round 37, then Darts 0-2-4. (retired: merged into L295)
-- [L242] On Easy a Sniper bought for $200 before round 28 reached 3-2-0 before round 37 for about $4,060 in total, with four $725 Druid upgrades and a $490 Dart upgrade bought in between. (retired: merged into L278)
-- [L243] On Easy with Benjamin, rounds 36, 37 and 38 each brought in about $1,200 to $1,600, enough for roughly one $1,745 to $1,870 upgrade per round when some cash is carried over. (retired: merged into L261)
-- [L244] The core of three Druids 2-3-0 on the lower pillars, camo Snipers and a camo Dart on the upper left won Easy 200/200 again, with no leaks in rounds 28 to 40. (retired: merged into L296)
-- [L245] The camo of round 33 did not leak with Snipers at 1-3-0 (lower middle) and 1-2-0 (upper right) plus a Dart 0-2-3 on the upper left. (retired: merged into L296)
-- [L246] On Easy the top path of a new Sniper costs $3,575 in all: $300 to place, then $300, $1,105 and $1,870. One placed before round 38 was 3-0-0 by the end of round 39. (retired: merged into L278)
-- [L247] The single MOAB of round 40 on Easy did not leak against Snipers 3-2-0, 3-0-1 and 2-3-0 plus a Dart 0-2-4, with no Bomb Shooter and no Maim MOAB. (retired: merged into L256)
-- [L248] The alternating route showed up again on 2026-12-25 (odd rounds top, even rounds bottom), and the same build with both sides covered won a second time with 200 lives and no leak seen. (retired: merged into L293)
-- [L249] A third Druid at (1208,478), placed in round 27 and 1-3-0 during round 29, then 2-3-0 in round 34, fitted the budget along with camo Crossbow Darts on both pads by round 35. (retired: repeats the saved build infernal-easy-2026-12-25-2)
-- [L250] On Easy, MOAB Mauler in round 35 and then saving everything from round 36 bought MOAB Assassin ($2,935) late in round 37, with Heavy Bombs and a second Bomb at 2-3-0 still affordable before round 40. (retired: merged into L274)
-- [L252] The build of one Dart 0-2-4 and one Druid 2-3-0 per lane, a Sub 0-0-3 and two Bombs 0-3-1 has now won Easy twice at 200/200, so repeat it with the same spots. (retired: merged into L301)
-- [L253] Buying Heart of Thunder for all three Druids (rounds 31, 32 and before 34) ahead of Missile Launcher on the first Bomb leaked nothing; the Bomb was only 0-1-0 until round 34. (retired: merged into L276)
-- [L254] The round 40 MOAB came up the middle lane again and did not leak against Bombs 0-3-1 at (661,485) and (722,488), a Bomb 0-1-0 and a Dart 0-2-4, without MOAB Assassin. (retired: merged into L301)
-- [L255] On Easy a second Bomb placed before round 39 with $656 in hand reached 0-3-0 during that same round, and $1,000 was in hand before round 40 for Extra Range on both Bombs and a third Bomb. (retired: merged into L274)
-- [L315] The list of sleepers can miss a round: the picture showed ice on dart2 in round 36 and on dart3 in round 39, when the list said nobody. Check the picture for ice and allow for three frozen rounds. (retired: The list was one round early for towers placed during a round or after one was over (a bug in the harness, fixed 2026-12-25). Counted right, dart2 sleeps in 35 and 36 and dart3 in 38 and 39, as the pictures showed; the freeze is two rounds, not three.)
-- [L318] When the lives in the text and in the picture disagree, trust neither until checked, and play as if the lower number is true. On Infernal Impoppable the text said 50 while every picture showed 1, and the game ended at the next real leak. (retired: A misreading of the lone 1 on Impoppable, fixed the same evening (2026-12-25).)
-- [L319] Impoppable with Fast Track starts at round 29 with 1 life: 50 Yellows and 15 Regrow Yellows came down the top left ramp, and the game was lost in that round with a 0-0-0 Dart and Benjamin on the top left island and a farm and one small monkey on the right cliff. Have real popping power on the entry in use before farms. (retired: Drawn from a round that Jack lost on purpose, to be able to restart (2026-12-25).)
-- [L320] As the bank in co-op, look at the partner's defense before the first start. If the entry in use looks undefended, warn with `stop` or `weapons` about the very next round before warning about later ones. (retired: Drawn from a round that Jack lost on purpose, to be able to restart (2026-12-25).)
+Their words stand in `lessons.jsonl`.
+
+- L001 retired: merged into L289
+- L002 retired: merged into L277
+- L003 retired: merged into L277
+- L004 retired: merged into L287
+- L005 retired: merged into L268
+- L006 retired: tool lesson from before the engine; engine-control.md: towers are picked by name and every placement is verified
+- L007 retired: merged into L313
+- L008 retired: merged into L270
+- L009 retired: contradicted: the first MOAB came in round 40 in every Easy game since (16 on 2026-12-25), as the round table says
+- L010 retired: merged into L286
+- L012 retired: merged into L279
+- L014 retired: merged into L270
+- L015 retired: merged into L303
+- L016 retired: merged into L303
+- L017 retired: merged into L290
+- L018 retired: merged into L290
+- L019 retired: merged into L310
+- L020 retired: merged into L310
+- L021 retired: merged into L268
+- L022 retired: merged into L281
+- L023 retired: merged into L284
+- L024 retired: tool lesson from before the engine; engine-control.md: the engine presses the keys; the hotkey list is in skills/placing-towers.md
+- L025 retired: merged into L313
+- L026 retired: merged into L266
+- L027 retired: merged into L266
+- L028 retired: merged into L286
+- L029 retired: merged into L311
+- L030 retired: merged into L281
+- L031 retired: merged into L269
+- L032 retired: merged into L285
+- L033 retired: merged into L289
+- L034 retired: tool lesson from before the engine; engine-control.md: the hero is placed from its card by the engine
+- L035 retired: merged into L286
+- L036 retired: merged into L305
+- L037 retired: merged into L266
+- L038 retired: merged into L266
+- L039 retired: tool lesson from before the engine; engine-control.md: the engine arms the ghost itself; where the free Dart goes is in the placement lesson
+- L040 retired: merged into L266
+- L041 retired: merged into L286
+- L042 retired: merged into L266
+- L043 retired: merged into L306
+- L044 retired: merged into L273
+- L045 retired: merged into L287
+- L046 retired: merged into L305
+- L047 retired: merged into L308
+- L048 retired: only a pointer; AGENTS.md and memory/README.md say where the skills are
+- L049 retired: merged into L286 and L273
+- L050 retired: merged into L264 and L273
+- L051 retired: tool lesson from before the engine; engine-control.md: the engine closes panels and arms towers itself
+- L052 retired: merged into L306
+- L053 retired: merged into L309
+- L055 retired: merged into L265
+- L056 retired: merged into L309
+- L057 retired: merged into L309
+- L058 retired: merged into L309
+- L059 retired: tool lesson from before the engine; the cause (an overlay swallowing clicks) and the cure are in skills/ui-safety.md
+- L060 retired: merged into L263
+- L061 retired: merged into L309
+- L062 retired: tool lesson from before the engine; engine-control.md: replaced by btd6e and the live player
+- L063 retired: merged into L275
+- L064 retired: merged into L310
+- L065 retired: merged into L309
+- L066 retired: merged into L286
+- L067 retired: merged into L283
+- L068 retired: merged into L303
+- L069 retired: merged into L264
+- L070 retired: merged into L303
+- L071 retired: merged into L267
+- L072 retired: merged into L303
+- L073 retired: merged into L286
+- L074 retired: merged into L309
+- L075 retired: merged into L311
+- L076 retired: merged into L275
+- L077 retired: tool lesson from before the engine; engine-control.md: the engine closes panels itself and refuses a bare Escape
+- L078 retired: merged into L275
+- L079 retired: tool lesson from before the engine; engine-control.md: upgrade finds the panel and verifies the tier pips
+- L080 retired: merged into L311
+- L081 retired: merged into L275 and L264
+- L082 retired: merged into L257
+- L083 retired: merged into L312
+- L084 retired: merged into L312
+- L085 retired: merged into L275
+- L086 retired: merged into L309
+- L087 retired: merged into L310
+- L088 retired: tool lesson from before the engine; engine-control.md: towers are picked by name, not by a place in the scrolled list
+- L089 retired: merged into L264
+- L090 retired: merged into L288
+- L091 retired: merged into L268
+- L092 retired: merged into L291
+- L093 retired: merged into L310
+- L094 retired: merged into L310
+- L095 retired: merged into L291
+- L096 retired: tool lesson from before the engine; engine-control.md: upgrade finds the panel and verifies the tier pips
+- L097 retired: merged into L283
+- L098 retired: merged into L283
+- L099 retired: merged into L272
+- L100 retired: merged into L304
+- L101 retired: merged into L287
+- L102 retired: merged into L287
+- L103 retired: merged into L262
+- L104 retired: merged into L267
+- L105 retired: merged into L310
+- L106 retired: tool lesson from before the engine; engine-control.md: towers are picked by name, not by a place in the scrolled list
+- L107 retired: merged into L311
+- L108 retired: merged into L311
+- L109 retired: merged into L311
+- L110 retired: merged into L283 and L272
+- L111 retired: merged into L287
+- L112 retired: merged into L267
+- L113 retired: merged into L283
+- L114 retired: merged into L262 and L285
+- L115 retired: merged into L287
+- L116 retired: merged into L287
+- L117 retired: merged into L263
+- L118 retired: merged into L263
+- L119 retired: merged into L284
+- L120 retired: merged into L280
+- L121 retired: merged into L285
+- L122 retired: done: every win now writes its build with places and a picture (procedural/builds/README.md); the order of trust is in memory/README.md
+- L123 retired: merged into L281 and L313
+- L124 retired: merged into L268
+- L125 retired: done: played as episode 2026-11-02-3300-logs-easy-obyn-snipers-win
+- L126 retired: merged into L277
+- L127 retired: merged into L282
+- L128 retired: merged into L188
+- L129 retired: merged into L258
+- L130 retired: merged into L307
+- L131 retired: merged into L257
+- L132 retired: merged into L256
+- L133 retired: merged into L259
+- L134 retired: merged into L262
+- L135 retired: merged into L308
+- L136 retired: merged into L305
+- L137 retired: merged into L304
+- L138 retired: merged into L313
+- L139 retired: merged into L292
+- L140 retired: tool lesson from before the engine; engine-control.md: the window is read again before every input
+- L141 retired: repeats maps.md, Midnight Mansion
+- L143 retired: merged into L308
+- L144 retired: merged into L142
+- L145 retired: merged into L266
+- L146 retired: merged into L264
+- L147 retired: merged into L264
+- L148 retired: merged into L266
+- L149 retired: merged into L257
+- L150 retired: merged into L276
+- L151 retired: merged into L269
+- L152 retired: merged into L303
+- L153 retired: repeats engine-control.md, Facts learned building it
+- L154 retired: merged into L307
+- L155 retired: repeats engine-control.md, Facts learned building it (tap clicks the icon above the label)
+- L157 retired: wrong: that game ended with 28 lives, not 200 (episode 2026-11-03-4120, corrected 2026-12-25); the rest is in maps.md, Workshop, and the saved builds
+- L158 retired: repeats maps.md, Infernal (routes seen)
+- L159 retired: repeats maps.md, Infernal (spots that work) and the saved build infernal-easy-2026-11-08
+- L160 retired: replaced by a better measurement in engine-control.md: circles are ellipses, 4.15 px across and 3.6 px up and down per unit
+- L161 retired: merged into L265
+- L162 retired: merged into L264
+- L163 retired: contradicted by the measurement of 2026-12-25 in maps.md, Sanctuary: the pillars step once at the start of a round, then stand still
+- L164 retired: merged into L308
+- L165 retired: merged into L305
+- L166 retired: no longer true: the 25% off for the first monkey or hero was the perk Cheap Starter of last season (Benjamin $663 on 2026-12-25, about $920 without it)
+- L167 retired: repeats maps.md, Bloody Puddles, and the saved build of 2026-11-08
+- L168 retired: merged into L264
+- L169 retired: repeats engine-control.md, Reading results (HUD lives)
+- L170 retired: merged into L259
+- L171 retired: merged into L265
+- L172 retired: repeats maps.md, Tree Stump
+- L174 retired: merged into L276
+- L175 retired: merged into L260
+- L177 retired: merged into L271
+- L178 retired: merged into L280
+- L179 retired: merged into L279
+- L180 retired: merged into L271
+- L181 retired: merged into L186
+- L184 retired: merged into L280
+- L185 retired: merged into L262
+- L186 retired: said in towers-core, Line of sight and whole-map reach
+- L187 retired: merged into L142
+- L189 retired: merged into L280
+- L190 retired: merged into L293
+- L191 retired: repeats the saved build infernal-easy-2026-12-25
+- L192 retired: merged into L293
+- L193 retired: merged into L274
+- L194 retired: merged into L294
+- L195 retired: merged into L295
+- L197 retired: merged into L270 and L277
+- L198 retired: merged into L279
+- L199 retired: merged into L297
+- L200 retired: merged into L297
+- L201 retired: merged into L256
+- L202 retired: merged into L274
+- L203 retired: merged into L296
+- L204 retired: merged into L296
+- L205 retired: merged into L256
+- L206 retired: merged into L260
+- L207 retired: merged into L302
+- L208 retired: merged into L302
+- L209 retired: merged into L274
+- L210 retired: merged into L261
+- L211 retired: merged into L297
+- L212 retired: merged into L274
+- L213 retired: merged into L274
+- L214 retired: merged into L268
+- L216 retired: merged into L299
+- L217 retired: merged into L299
+- L218 retired: merged into L256
+- L219 retired: merged into L282
+- L220 retired: repeats maps.md, Quad, and the saved build quad-easy-2026-12-25
+- L221 retired: merged into L300
+- L222 retired: merged into L300
+- L223 retired: merged into L258
+- L224 retired: merged into L295
+- L225 retired: merged into L294
+- L226 retired: merged into L277
+- L227 retired: merged into L340
+- L228 retired: merged into L301
+- L229 retired: merged into L301
+- L230 retired: merged into L301
+- L231 retired: merged into L258
+- L232 retired: merged into L299
+- L233 retired: merged into L299
+- L234 retired: merged into L274
+- L235 retired: merged into L260
+- L236 retired: merged into L298
+- L237 retired: merged into L298
+- L238 retired: repeats the saved build workshop-easy-2026-12-25
+- L239 retired: merged into L274
+- L240 retired: merged into L295
+- L241 retired: merged into L295
+- L242 retired: merged into L278
+- L243 retired: merged into L261
+- L244 retired: merged into L296
+- L245 retired: merged into L296
+- L246 retired: merged into L278
+- L247 retired: merged into L256
+- L248 retired: merged into L293
+- L249 retired: repeats the saved build infernal-easy-2026-12-25-2
+- L250 retired: merged into L274
+- L252 retired: merged into L301
+- L253 retired: merged into L276
+- L254 retired: merged into L301
+- L255 retired: merged into L274
+- L269 retired: said in the rules every game gets (fast unless you need time)
+- L271 retired: said in towers-core (Boats, and the rows of Sub, Buccaneer, Ice and Mermonkey)
+- L272 retired: said in the rules every game gets and in towers-core, Jack's rules
+- L273 retired: said in modes, Hard; its farm at round 48 was too late only for a farm that is kept (economy, Farms)
+- L285 retired: said in the rules every game gets (never level the hero with cash)
+- L315 retired: The list was one round early for towers placed during a round or after one was over (a bug in the harness, fixed 2026-12-25). Counted right, dart2 sleeps in 35 and 36 and dart3 in 38 and 39, as the pictures showed; the freeze is two rounds, not three.
+- L318 retired: A misreading of the lone 1 on Impoppable, fixed the same evening (2026-12-25).
+- L319 retired: Drawn from a round that Jack lost on purpose, to be able to restart (2026-12-25).
+- L320 retired: Drawn from a round that Jack lost on purpose, to be able to restart (2026-12-25).
+- L326 retired: merged into L340
+- L343 retired: moved to goals, Abilities (Tack 0-4-0 as the cheapest key)
+- L346 retired: merged into L340
+- L349 retired: merged into L266
+- L351 retired: merged into L330
+- L356 retired: merged into L340
+- L360 retired: merged into L357
+- L361 retired: merged into L358
+- L362 retired: merged into L357
+- L363 retired: merged into L358
+- L366 retired: moved to modes, CHIMPS
+- L367 retired: merged into L357
+- L369 retired: merged into L357
+- L370 retired: merged into L358
+- L377 retired: moved to goals, Abilities
+- L379 retired: the same board stands in procedural/builds/cubism-impoppable-2027-01-01.md and the spots in maps, Cubism

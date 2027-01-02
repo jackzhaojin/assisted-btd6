@@ -13,5 +13,8 @@ Written by Claude from its own play and from Jack's coaching on 2026-11-01 (Bloo
 | [coop-session.md](coop-session.md) | Playing a private co-op match with Jack |
 | [unlocking-upgrades.md](unlocking-upgrades.md) | Only when a new monkey is being leveled: unlock its upgrades with experience |
 | [team-goals.md](team-goals.md) | Social season (team) goals and quests |
+| [engine-control.md](engine-control.md) | Driving the game with single `btd6e` orders |
+| [collection-event-expert-impoppable.md](collection-event-expert-impoppable.md) | A round of event games, or an Expert map on Impoppable |
+| [dreaming.md](dreaming.md) | Putting the memory in order, without playing |
 
 Skills are living: when play confirms or contradicts one, edit it and say why, do not silently overwrite.

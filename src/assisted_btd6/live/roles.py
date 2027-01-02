@@ -1,10 +1,10 @@
 """Roles: what the one live player is this time. A role is a small file in memory/procedural/roles/ that names the orders
-it may give, the memory it reads before the game, and what its job is. The loop, the eyes and the hands are the same for all.
+it may give, which lessons concern it, and what its job is. The loop, the eyes and the hands are the same for all. What it
+reads besides stands in memory/loading.md.
 
     ---
     about: one line for people
     orders: place peek up sell ability auto wake plan wait send
-    reads: map lessons coop#Cash towers-core
     lessons: general map tower:farm coop
     ---
     What the job is, in plain words.
@@ -14,13 +14,12 @@ A role describes a job. It never holds spots, build orders or "at round N buy X"
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .orders import VERBS
 
 SOLO_ORDERS = ("place", "peek", "up", "sell", "aim", "clear", "ability", "auto", "collect", "start", "speed", "wake", "plan", "wait")
-SOLO_READS = ("map", "builds", "past", "lessons", "towers-core")
 
 
 @dataclass(frozen=True)
@@ -28,7 +27,6 @@ class Role:
     name: str = "solo"
     about: str = "plays the whole game alone"
     orders: tuple[str, ...] = SOLO_ORDERS
-    reads: tuple[str, ...] = SOLO_READS  # in this order: map, builds, past, lessons, or a topic of semantic memory (coop#Cash)
     lessons: tuple[str, ...] = ()  # scopes to keep; empty means what a solo game gets
     job: str = ""
 
@@ -73,5 +71,10 @@ def load(memory_root: Path, name: str = "solo") -> Role:
     unknown = [o for o in orders if o not in VERBS]
     if unknown:
         raise BadRole(f"{path.name} names orders that do not exist: {', '.join(unknown)}")
-    reads = tuple(r.replace("_", " ") for r in head.get("reads", "").split()) or SOLO_READS
-    return Role(name, head.get("about", ""), orders, reads, tuple(head.get("lessons", "").split()), m[2].strip())
+    return Role(name, head.get("about", ""), orders, tuple(head.get("lessons", "").split()), m[2].strip())
+
+
+def fit(role: Role, true: frozenset[str]) -> Role:
+    """Without the orders this kind of game has no use for: nothing is sold in CHIMPS, and no farm stands there to collect from."""
+    useless = {o for o, needs in (("sell", "selling"), ("collect", "income")) if needs not in true}
+    return replace(role, orders=tuple(o for o in role.orders if o not in useless))

@@ -1,7 +1,6 @@
 ---
 about: puts Benjamin down, earns, and hands the money over
 orders: place peek ability auto share send pour say wake plan wait
-reads: map coop#Cash coop#Ways_to_play_together lessons
 lessons: coop tower:hero
 ---
 You are the bank for a person who does the playing. Put Benjamin on a safe spot out of your partner's way, and the free Dart Monkey if there is one. After that you build nothing.

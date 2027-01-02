@@ -7,6 +7,7 @@ from collections import deque
 from pathlib import Path
 
 import pytest
+from pages import small
 
 from assisted_btd6.engine.actions import Result
 from assisted_btd6.engine.perceive import Hud
@@ -453,10 +454,10 @@ def test_standing_instructions_carry_the_knowledge_and_the_rules():
     text = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Tree Stump", "easy")
     assert "place TOWER X Y" in text and "Never spend account currency" in text
     assert (ROOT / "memory/semantic/towers-core.md").read_text()[:200] in text
-    assert "Tree Stump" in text and "LESSONS FROM EARLIER GAMES" in text and len(text) < 60_000
+    assert "Tree Stump" in text and "LESSONS FROM EARLIER GAMES" in text
     # Play knowledge comes from memory, not from the code (rule 1): the hero lessons must arrive that way.
     lessons = Memory.open(ROOT / "memory").semantic.lessons
-    assert all(lessons.get(i).text in text for i in ("L166", "L142", "L186", "L188"))
+    assert all(lessons.get(i).text in text for i in ("L284", "L142", "L257", "L188"))
     assert "Benjamin" not in brief.RULES and "Druid" not in brief.RULES
 
 
@@ -479,6 +480,7 @@ def test_a_win_is_recorded_even_when_the_game_ends_mid_answer(tmp_path, monkeypa
     for name, path in (("LIVE", tmp_path / "live"), ("STATE", tmp_path / "live/state.json"), ("SAY", tmp_path / "live/say.txt")):
         monkeypatch.setattr(run, name, path)
     monkeypatch.setattr(run.Diary, "picture", lambda self, name, image: None)  # the pretend game has no pictures
+    small(tmp_path / "memory")
     (tmp_path / "memory/semantic").mkdir(parents=True)
     shutil.copy(TOWERS, tmp_path / "memory/semantic/towers.json")
     w = World(length=2.0, rounds=2)
@@ -522,6 +524,7 @@ def test_a_win_keeps_its_build_and_the_next_game_reads_it(tmp_path):
     assert "won with 196 lives" in text and "Lives lost by round: R5 4." in text and first.with_suffix(".jpg").exists()
     assert "- R1: place hero at (55,440); place druid1 at (70,530)" in text and "- R6: druid1 to 0-3-0\n" in text and "- R9: sell druid1" in text
     assert keep().name == "dark-castle-easy-2026-12-25-2.md"  # a second win the same day does not overwrite the first
+    small(tmp_path)
     told = brief.standing(mem, tmp_path, "Dark Castle", "easy")
     assert "BUILDS THAT WON HERE" in told and "druid1 to 0-3-0" in told
     assert "BUILDS THAT WON HERE" not in brief.standing(mem, tmp_path, "Tree Stump", "easy")
@@ -619,6 +622,7 @@ def test_words_for_this_game_reach_the_first_look_and_old_ones_do_not(tmp_path, 
     monkeypatch.setattr(run, "STATE", tmp_path / "state.json")
     monkeypatch.setattr(run, "SAY", tmp_path / "say.txt")
     monkeypatch.setattr(run.Diary, "picture", lambda self, name, image: None)
+    small(tmp_path / "memory")
     (tmp_path / "memory/semantic").mkdir(parents=True)
     shutil.copy(TOWERS, tmp_path / "memory/semantic/towers.json")
     run.tell("words of the last game")
@@ -636,7 +640,7 @@ def test_words_for_this_game_reach_the_first_look_and_old_ones_do_not(tmp_path, 
 
 
 def test_alternate_bloons_rounds_have_their_own_list():
-    normal, other = (brief.threats(ROOT / "memory/semantic" / brief.MODES[m][0]) for m in ("standard", "abr"))
+    normal, other = (brief.threats(ROOT / "memory/semantic" / brief.ROUNDS[m]) for m in ("standard", "abr"))
     assert set(range(3, 81)) <= set(other) and "Camo Reds" in other[5] and "[First camo" in other[5] and "Fortified MOAB" in other[40]
     assert normal[40] != other[40] and "2 ZOMGs" in other[80]
     told = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "hard abr", mode="abr")
@@ -674,8 +678,8 @@ def test_a_tier_cap_holds_in_the_player_and_in_the_engine(monkeypatch):
 
 
 def test_chimps_has_its_own_rules_and_prices():
-    told = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "chimps", mode="chimps", top=3)
-    assert "CHIMPS: rounds 6 to 100 with one life" in told and "HIGHEST TIER IN THIS GAME IS 3" in told and "Range Enhancer" not in told
+    told = brief.standing(Memory.open(ROOT / "memory"), ROOT / "memory", "Logs", "hard chimps", mode="chimps", top=3)
+    assert "CHIMPS: rounds 6 to 100 with one life" in told and "sell NAME" not in told and "HIGHEST TIER IN THIS GAME IS 3" in told and "Range Enhancer" not in told
     assert Prices(TOWERS, "hard").base("dart") == 215
 
 
@@ -785,7 +789,7 @@ def test_a_game_sees_the_nearest_build_when_its_own_difficulty_never_won(tmp_pat
     from assisted_btd6.live import brief
     from assisted_btd6.memory import Memory
 
-    mem = Memory.open(tmp_path)
+    mem = Memory.open(small(tmp_path))
     keep = lambda level, board: mem.builds.save(map_name="Cubism", difficulty=level, day="2026-12-31", lives=100, moves=[], history=[], board=board, episode="e")
     keep("easy", "easy board"), keep("hard", "hard board")
     assert "hard board" in (text := brief.standing(mem, tmp_path, "Cubism", "impoppable")) and "easy board" not in text

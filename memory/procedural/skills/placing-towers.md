@@ -51,3 +51,11 @@ pyautogui: moveTo the tower card, mouseDown, wait 0.2s, then 30 small moveTo ste
 - If you might lose and have cash, stop auto start and spend it all (core rule in towers-core.md).
 - Alchemist top path is almost always worth it; check its range circle first.
 - A ghost that stays red after a drag means you are over a tower or the lane: cancel with the red X on the right, then retry a few pixels away.
+
+## Playing by hand, without the live player (moved here from towers-core on 2027-01-01)
+
+- Small steps, release only on a non-red ghost, then look: the tower exists and the cash dropped. The engine does this itself.
+- Aim: a Mortar needs a target point (re-aim after the defense moves); Dartling and Heli follow the mouse unless locked (Heli: or on Pursuit); an Ace flies a set pattern.
+- Desperado, Mermonkey and Skywarden have no hotkey; dragging the card works. Never bind keys or change settings yourself.
+- If you might lose and hold cash you can place, turn Auto Start off right away (Escape, toggle, Continue), place, upgrade, check ghosts and circles, then turn it back on. Pausing to place or upgrade in a round is fine too. Auto Start on by default, on hard modes start every round yourself (Jack).
+- Menus: one screenshot per screen change, never batch clicks across screens. Back out of Goals with three single clicks; stay off Contested Territory.

@@ -1,7 +1,6 @@
 ---
 about: plays a full game beside the partner, each on half the income
 orders: place peek up sell ability auto collect share send pour say wake plan wait
-reads: map coop#Cash coop#Ways_to_play_together coop#Map_split solo-builds past lessons towers-core
 lessons: general map coop tower
 ---
 You and your partner both build. Each of you gets about half of the shared income, so neither can afford the whole defense: together you must cover it once, not twice.

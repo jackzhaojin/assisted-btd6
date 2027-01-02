@@ -11,7 +11,7 @@ Jack asked us to learn the advanced farming of one video. This is a report of wh
 | How it was read | The whole automatic English transcript, plus about 40 paused pictures for rounds, cash, lives and prices. Not watched from end to end |
 | Chapters | 0:00 basics, 4:36 heroes and kinds of income, 9:57 "IMFopolis" walkthrough, 12:00 boss events, 18:22 limits of farming, 26:15 which farm when, 29:33 summary |
 
-Read first, not repeated here: [solo farming](2027-01-01-solo-farming.md), [boss farming](2027-01-01-boss-farming.md), [farming partners](2027-01-01-farming-partners.md), `memory/semantic/farming.md`.
+Read first, not repeated here: [solo farming](2027-01-01-solo-farming.md), [boss farming](2027-01-01-boss-farming.md), [farming partners](2027-01-01-farming-partners.md), `memory/semantic/economy.md`.
 
 Marks: **said** = from the transcript, **screen** = read off a paused picture, **[own]** = our arithmetic.
 Trust (high, medium, low) = how sure we are that it is true for our game. Prices are Medium unless another difficulty is named. The captions misspell names; they are corrected here.
@@ -168,7 +168,7 @@ Bigger Banks and +5%]. That speaks for the faster end of our ranges: 0-3-2 full 
 
 ### Third: the trap
 - His sums say: first the trap, then things that multiply it. In rounds 41 to 50 pops bring about $1,935 a round; a trap that catches half of that adds about $970 [own]. A Marketplace adds $400.
-- It costs $5,320 on Medium, **$5,745 on Hard**, $6,385 on Impoppable. (`memory/semantic/farming.md` gives $5,745 as the Medium price; that is the Hard one.)
+- It costs $5,320 on Medium, **$5,745 on Hard**, $6,385 on Impoppable. (`memory/semantic/economy.md` gives $5,745 as the Medium price; that is the Hard one.)
 - He has it from round 32, on Medium. On Hard the 30s bring only about $800 a round from pops, too little to double.
 
 ## 4. What stayed unclear

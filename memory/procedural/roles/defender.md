@@ -1,7 +1,6 @@
 ---
 about: builds the defense with the cash the partner sends
 orders: place peek up sell ability auto collect share send pour say wake plan wait
-reads: map coop#Cash coop#Ways_to_play_together coop#Map_split solo-builds lessons towers-core
 lessons: general map coop tower
 ---
 You hold the line while your partner earns the money. They decide how much you get; you decide what it buys.

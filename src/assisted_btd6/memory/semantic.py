@@ -13,7 +13,7 @@ import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 KINDS = ("do", "avoid", "fact")
 
@@ -43,6 +43,7 @@ class Lesson:
     # Patches change the game, so an old, unconfirmed lesson deserves less trust.
     last_seen: str | None = None
     version: str | None = None
+    when: str = ""  # in which kind of game it holds, in the words of memory/loading.md ("easy", "long, not chimps"); empty: in every one
 
     @property
     def strength(self) -> float:
@@ -52,7 +53,7 @@ class Lesson:
     def line(self) -> str:
         seen = (self.last_seen or self.created)[:10]
         ver = f", {self.version}" if self.version else ""
-        return f"[{self.id}] ({self.kind}, {self.scope}, +{self.confirmed}/-{self.contradicted}, seen {seen}{ver}) {self.text}"
+        return f"[{self.id}] ({self.kind}, {self.scope}, +{self.confirmed}/-{self.contradicted}, seen {seen}{ver}{f"; only: {self.when}" if self.when else ""}) {self.text}"
 
 
 class LessonStore:
@@ -139,6 +140,15 @@ class LessonStore:
             self._save()
         return l
 
+    def limit(self, lesson_id: str, when: str) -> Lesson | None:
+        """Say in which kind of game a lesson holds. Its text and its count stay."""
+        self._load()
+        l = self.get(lesson_id)
+        if l:
+            l.when = when.strip()
+            self._save()
+        return l
+
     def retire(self, lesson_id: str, reason: str) -> Lesson | None:
         self._load()
         l = self.get(lesson_id)
@@ -148,11 +158,12 @@ class LessonStore:
             self._save()
         return l
 
-    def relevant(self, map_slug: str | None, round_no: int | None, towers: set[str], limit: int = 14, scopes: tuple[str, ...] = ()) -> list[Lesson]:
+    def relevant(self, map_slug: str | None, round_no: int | None, towers: set[str], limit: int = 14, scopes: tuple[str, ...] = (),
+                 holds: Callable[[Lesson], bool] = lambda l: True) -> list[Lesson]:
         """The lessons that fit this moment, strongest and newest first. `scopes` narrows them for a role: general, map, coop,
-        or tower:NAME. Co-op lessons (coop, coop:MAP) only come when asked for."""
+        or tower:NAME. Co-op lessons (coop, coop:MAP) only come when asked for. `holds` says whether a lesson's own condition (`when`) is met."""
         def fits(l: Lesson) -> bool:
-            if l.retired or l.strength <= -1:
+            if l.retired or l.strength <= -1 or not holds(l):
                 return False
             if l.scope == "coop" or l.scope.startswith("coop:"):
                 return "coop" in scopes and l.scope in ("coop", f"coop:{map_slug}")
@@ -191,7 +202,8 @@ class LessonStore:
             out.append("")
         retired = [l for l in self.items if l.retired]
         if retired:
-            out += ["## Retired", ""] + [f"- [{l.id}] {l.text} ({l.notes[-1]})" for l in retired] + [""]
+            out += ["## Retired", "", "Their words stand in `lessons.jsonl`.", ""]
+            out += [f"- {l.id} {next((n for n in reversed(l.notes) if n.startswith('retired: ')), 'retired')}" for l in retired] + [""]
         return "\n".join(out)
 
 

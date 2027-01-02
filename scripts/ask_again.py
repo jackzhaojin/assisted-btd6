@@ -81,6 +81,9 @@ def main() -> None:
     ap.add_argument("--look", help="a made-up look instead: a text file")
     ap.add_argument("--map", help="the map for a made-up look")
     ap.add_argument("--difficulty", default="easy")
+    ap.add_argument("--mode", default="standard", help="for a made-up look; a saved game knows its own")
+    ap.add_argument("--top", type=int, default=5)
+    ap.add_argument("--looks", nargs="*", type=int, help="only these look numbers of a game")
     ap.add_argument("--role", nargs="*", default=["solo"], help="compare roles")
     ap.add_argument("--then", action="store_true", help="also compare with the instructions the game was played with")
     ap.add_argument("--times", type=int, default=2)
@@ -91,14 +94,15 @@ def main() -> None:
     memory = Memory.open(root)
     jobs = []
     if a.look:
-        jobs.append((a.map, a.difficulty, None, [("made-up look", Path(a.look).read_text(), None)]))
+        jobs.append((a.map, a.difficulty, a.mode, a.top, None, [("made-up look", Path(a.look).read_text(), None)]))
     for part in a.games:
         for g in sorted(p for p in LIVE.iterdir() if p.is_dir() and part in p.name):
             start = json.loads((g / "log.jsonl").read_text().splitlines()[0])
-            jobs.append((start["map"], start["difficulty"], g, [(f"{g.name} look {n}", t, s) for n, t, s in moments(g)]))
-    for map_name, difficulty, game, questions in jobs:
+            mode = start.get("mode", "standard")
+            jobs.append((start["map"], start["difficulty"] + ("" if mode == "standard" else f" {mode}"), mode, a.top, g, [(f"{g.name} look {n}", t, s) for n, t, s in moments(g) if not a.looks or n in a.looks]))
+    for map_name, difficulty, mode, top, game, questions in jobs:
         parts = {r: roles.load(root, r) for r in a.role}
-        systems = {(r if len(parts) > 1 else "now"): brief.standing(memory, root, map_name, difficulty, p) for r, p in parts.items()}
+        systems = {(r if len(parts) > 1 else "now"): brief.standing(memory, root, map_name, difficulty, p, mode, top) for r, p in parts.items()}
         if a.then and game is not None:
             systems = {"then": (game / "system.md").read_text()} | systems
         got = ask(systems, questions, a.times, a.model, a.effort)

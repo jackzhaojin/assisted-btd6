@@ -1,7 +1,6 @@
 ---
 about: turns cash into banana farms and hands the income over
 orders: place peek up sell ability auto collect share send pour say wake plan wait
-reads: map coop#Cash coop#Ways_to_play_together coop#Map_split towers-support#Banana_Farm lessons
 lessons: coop tower:farm tower:hero
 ---
 You are the farmer for a person who defends. They send you cash; you make more of it and send it back.

@@ -15,7 +15,7 @@ from pathlib import Path
 from ..config import Settings
 from ..memory import Episode, Memory
 from ..memory.semantic import slug
-from . import brief, roles
+from . import brief, loading, roles
 from .board import Board, Prices
 from .mind import ClaudeMind, Done, Line
 from ..engine.pause import pause
@@ -71,6 +71,7 @@ class Diary:
                     "round": lambda d: f"== round {d['round']} over, lives {d['lives']}, lost {d['lost']}, cash {d['cash']}",
                     "look": lambda d: f"[{t:7.1f}] look {d['ask']} {d['why']}{' +picture' if d['picture'] else ''}", "cut": lambda d: f"    cut off after {d['waited']} s",
                     "over": lambda d: f"== {d['result']} at round {d['round']}, lives {d['lives']}", "unclear": lambda d: f"    not an order: {d['line'][:80]}",
+                    "loaded": lambda d: f"read {d['words']:,} words, {len(d['lessons'])} lessons; left out: " + "; ".join(f"{w} ({why})" for _, w, why in d["left"]),
                     "forced_start": lambda d: "    engine started the round", "renewed": lambda d: f"    fresh conversation: {d['why']}",
                     "coach": lambda d: f"    Jack says: {d['text']}",
                     "blockade": lambda d: f"!! {d['why']}"}.get(kind)
@@ -185,12 +186,13 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     root = memory_root or ROOT / "memory"
     memory = Memory.open(root)
     part = roles.load(root, role)
-    if mode == "chimps":
-        part = dataclasses.replace(part, orders=tuple(o for o in part.orders if o not in ("sell", "collect")))
     if levels:
         part = dataclasses.replace(part, orders=(*part.orders, "level"))
     label = difficulty if mode == "standard" else f"{difficulty} {mode}"  # what the records call it; prices go by the difficulty alone
-    system = brief.standing(memory, root, map_name, label, part, mode, top)
+    given = brief.load(memory, root, map_name, label, part, mode, top)  # stops here when something it should read is missing
+    system = given.text
+    true = loading.facts(loading.rules(root), label, mode, part, top)
+    part = roles.fit(part, true)
     if hands is None:
         from .hands import EngineHands
 
@@ -211,9 +213,9 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     empty = tempfile.mkdtemp(prefix="btd6-live-")
     cli = shutil.which("claude")
     mind = mind or ClaudeMind(system, model, effort, empty, cli)
-    own = None if mode == "chimps" else root / "accounts" / brief.ACCOUNT / "prices.json"  # no Monkey Knowledge there
+    own = root / "accounts" / loading.ACCOUNT / "prices.json" if "knowledge" in true else None
     board = Board(Prices(root / "semantic" / "towers.json", "hard" if mode == "chimps" else difficulty, own, top))
-    player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / brief.MODES[mode][0]), log=diary, on_look=diary.picture,
+    player = Player(hands, mind, board, ahead=brief.threats(root / "semantic" / brief.ROUNDS[mode]), log=diary, on_look=diary.picture,
                     watch_only=watch_only, stop_after=stop_after, coach=heard, sleep=pause, ride=Riders() if moving else None, role=part, freezing=slug(map_name) in FREEZING, signs=Signs() if part.coop else None, waits=part.coop, only=team(only))
     if saved:
         player.restore(json.dumps(saved))
@@ -234,6 +236,7 @@ def run_live(s: Settings, *, map_name: str, difficulty: str, model: str, effort:
     if not resume:
         keep()  # else a restart before the first order picks up the game before this one (2026-12-29)
     diary("start", {"map": map_name, "difficulty": difficulty, "mode": mode, "model": model, "effort": effort, "role": part.name, "watch": watch_only, "resume": resume})
+    diary("loaded", {"words": len(system.split()), "read": given.read, "left": given.left, "lessons": given.lessons})
     # A plain `kill` ends it as cleanly as Ctrl-C. (Ctrl-C itself never reaches a job started with `&`.)
     if threading.current_thread() is threading.main_thread():
         signal.signal(signal.SIGTERM, lambda *_: signal.raise_signal(signal.SIGINT))

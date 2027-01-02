@@ -10,11 +10,15 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
 | Episodic | What happened? | `episodic/<game>/` | Recorded automatically, plus moments the agent chooses to keep |
 | Account | What is true of this account? | `accounts/<name>/` | Unlocks, Monkey Knowledge, currencies, goals, per-account settings |
 
+**[loading.md](loading.md) decides who reads what.** Every file stands there, with the kind of game that loads it (mode, difficulty, role) or the moment it is looked up. The code keeps to that page and a
+game does not start when something on it is missing. `uv run btd6 brief --map Cubism --mode chimps` shows the result. Putting all this in order again is a skill of its own: [dreaming](procedural/skills/dreaming.md), with a record of each time in `dreams/`.
+
 ## Semantic
 
 - `game-basics.md`, `bloons-and-rounds.md`, `towers.md`, `strategies.md`, `coop.md`: the
   reference shelf, researched from the Bloons Wiki, Ninja Kiwi and community guides, with
   sources and dates. The agent reads them with `recall`.
+- `modes.md` (what is different on Easy, Hard, Impoppable, in CHIMPS and so on) and `economy.md` (buying cheaper, farms, Monkey Town): read by section, each by the games it holds for.
 - **Tower knowledge, in two layers (core memory).** `towers-core.md` is the fundamental layer: one
   line per monkey (why and when it is built, go-to builds, the catch), the patch facts that change
   play, and the gotchas for an agent. It is loaded into the player's and reviewer's instructions every
@@ -32,7 +36,7 @@ along, correct it, or wipe a part and watch it relearn. Three kinds, as in peopl
   harder and trusts habits less.
 - `lessons.jsonl` (source of truth) and `lessons.md` (readable): what it concluded from its
   own games. Each lesson counts how often later play confirmed or contradicted it. Lessons
-  that keep being wrong fade out of the brief; the post-game review merges and retires them.
+  that keep being wrong fade out of the brief. `when` says in which kind of game a lesson holds ("easy", "long, not chimps"). Dreaming merges and retires them; a retired one keeps its number, its words and the reason.
 - `research/`: notes from web lookups it made when stuck, with sources.
 
 ## Procedural

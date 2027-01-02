@@ -3,7 +3,7 @@
 Question: how do experienced players farm in boss events, where people speak of $60,000 to $70,000 by round 40 to 60, and what of it works alone on Hard (rounds 3 to 80, 100 lives) or Impoppable
 (rounds 6 to 100, one life), without leaking, Powers, double cash or Monkey Money, with about 20 towers to manage?
 
-Read first, not repeated here: [2027-01-01-solo-farming.md](2027-01-01-solo-farming.md) and `memory/semantic/farming.md`.
+Read first, not repeated here: [2027-01-01-solo-farming.md](2027-01-01-solo-farming.md) and `memory/semantic/economy.md`.
 This is knowledge, not a build order. "At round N he did X" is a report of what a named source says.
 
 Trust: **high** = game data, or a run read by me; **medium** = a credible source or a strong inference; **low** = one opinion, old, or a guess. **[own]** = our arithmetic.
@@ -145,7 +145,7 @@ nothing leaks. Farms are sold for 80% after round 72 (Hard) or 93 (Impoppable).
 | Impoppable, 5 Marketplaces, stop after 50 | $8,400 | $60,100 | $143,200 | $277,900 |
 | Impoppable, 8 Marketplaces, stop after 56 | $8,400 | $48,200 | $155,300 | $322,100 |
 
-- **Check against our own game**: Lotus Island on Hard, five Marketplaces by round 54, brought in $156,768 by round 80 (`memory/semantic/farming.md`). The model says $168,300 in all for five, 7% too much.
+- **Check against our own game**: Lotus Island on Hard, five Marketplaces by round 54, brought in $156,768 by round 80 (`memory/semantic/economy.md`). The model says $168,300 in all for five, 7% too much.
 - **Three Marketplaces already give half the gain of eight, and the defense money is level with the no-farm game again by round 50 (Hard) or soon after (Impoppable).**
 - The sixth to eighth farm pay only after round 60. On Impoppable they leave less for the wall in 60 than no farm at all ($48,200 against $54,400).
 - The weak point is the same in every plan: half the defense money by round 40. With 30% of the cash in farms it is $12,100 on Hard by round 40, and the final sum with five farms is $147,500 (stop after 56).

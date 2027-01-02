@@ -33,11 +33,12 @@ Botting BTD6 is easy without AI; that is not the point.
 6. **A person can always stop it.** pyautogui's fail-safe stays on (mouse into a screen
    corner). Hotkeys go only to the BTD6 window, which is brought to the front first.
 7. **Load the knowledge before you play, every run.** The base model has no BTD6 training, so
-   starting a game blind plays badly. Before the first tower of any game, run
-   `uv run python scripts/preflight.py <towers you plan to use>` (prints towers-core.md plus each
-   tower's section), and read the relevant `knowledge/` research. Choose each tower's path by its
-   job (camo, lead, blimps, crowds) from that text, not from memory of other games. The harness
-   already puts towers-core.md in every call; interactive sessions must do this by hand.
+   starting a game blind plays badly. `memory/loading.md` says what each kind of game reads (mode,
+   difficulty, role); `btd6 live` follows it by itself and does not start when something is missing.
+   New knowledge gets its row there in the same change (a test fails otherwise). Before playing by
+   hand run `uv run python scripts/preflight.py --map M --difficulty D --mode X <towers you plan to use>`,
+   and before menu work `uv run btd6 brief --role session`. Choose each tower's path by its job (camo,
+   lead, blimps, crowds) from that text, not from memory of other games.
 
 ## Practice
 
@@ -53,7 +54,7 @@ Botting BTD6 is easy without AI; that is not the point.
   lines carried out as they are written. It must never add a build of its own (rule 1; a test checks this). Keep `hands` and
   `mind` injectable: the tests play whole games on a simulated one.
 - One live player, several roles (`--role`, files in `memory/procedural/roles/`): solo, and bank, farmer, defender, teammate for co-op. A role decides the orders and the
-  reading; it holds no spots or build orders. Co-op records stay apart from solo ones. Try a change of instructions on saved moments first: `scripts/ask_again.py`.
+  reading; it holds no spots or build orders, and what it reads stands in `memory/loading.md`. Co-op records stay apart from solo ones. Try a change of instructions on saved moments first: `scripts/ask_again.py`.
 - Every win of the live player is kept as text and a picture in `memory/procedural/builds/`, and read back before that map is played
   again. That is memory, not a script: it reaches the player as a report of a past game. Do not turn it into code that buys.
 - Play the game in a window (Jack, 2026-12-25), not full screen: any 16:10 size, on whatever monitor there is.
@@ -62,6 +63,7 @@ Botting BTD6 is easy without AI; that is not the point.
 - Research and decisions go in [knowledge/](knowledge/README.md), dated, with sources, in
   the same change as the code they shaped. Game facts for the agent go in
   `memory/semantic/` instead.
+- Putting the memory in order without playing ("dreaming", Jack) has its own skill and command: `memory/procedural/skills/dreaming.md`, `uv run btd6 dream`. Only on Jack's word, never while a game runs.
 - Tower knowledge is core memory: `memory/semantic/towers-core.md` is loaded into every game's
   instructions, and the `towers-<category>.md` guides under it hold the detail (see
   `knowledge/2026-11-02-tower-guides-research.md`). When BTD6 patches, re-check the guides

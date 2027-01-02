@@ -15,7 +15,7 @@ from assisted_btd6.memory import Memory
 from test_live import World, play
 
 MEMORY = Path(__file__).resolve().parents[1] / "memory"
-HELPER = Role("helper", "helps", ("place", "up", "send", "collect", "plan", "wait", "wake"), ("map", "lessons"), ("general", "coop"), "Help.")
+HELPER = Role("helper", "helps", ("place", "up", "send", "collect", "plan", "wait", "wake"), ("general", "coop"), "Help.")
 
 
 class Together(World):
@@ -157,7 +157,7 @@ def test_solo_and_coop_records_stay_apart(tmp_path):
 # -- standing orders and the person's word -------------------------------------------------------------
 
 
-BANK = Role("bank", "earns", ("place", "share", "send", "plan", "wait", "wake"), ("map",), (), "Bank.")
+BANK = Role("bank", "earns", ("place", "share", "send", "plan", "wait", "wake"), (), "Bank.")
 
 
 def test_sharing_happens_once_after_every_round_and_stops_when_told():
