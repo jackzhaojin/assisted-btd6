@@ -31,3 +31,6 @@ rather than starting a new one. BTD6 game facts for the agent go in `memory/sema
 - [2027-01-01-farming-partners.md](2027-01-01-farming-partners.md) - discount Village, Monkey Town, Banks against Marketplaces in a simulation, Benjamin against Striker Jones, Spike Factory as insurance
 - [2027-01-01-farming-video.md](2027-01-01-farming-video.md) - the farming video Jack sent (Dollar $ign, November 2026): Bank and Marketplace openings compared, loans and Monkeyopolis, Jungle's Bounty Druids, and what a solo Hard or Impoppable game can use
 - [2027-01-01-chimps-economy.md](2027-01-01-chimps-economy.md) - money in CHIMPS: what is off, the discount Villages with break-even sums, when to place one, other habits
+- [2027-01-02-game-agent-architectures.md](2027-01-02-game-agent-architectures.md) - how other projects structure games, engines, agents and benchmarks, with their interfaces, statistics and regrets
+- [2027-01-02-agent-harnesses.md](2027-01-02-agent-harnesses.md) - Codex, Gemini through Antigravity and OpenCode as players: exact messages, speed, terms
+- [2027-01-02-engines.md](2027-01-02-engines.md) - Mac window, Android, browser and simulator behind one contract; how to play while a person uses the laptop
