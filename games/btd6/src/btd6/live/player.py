@@ -25,6 +25,16 @@ from .roles import SOLO, Role
 RUNNING = ("normal", "fast")
 
 
+def thin_ones(read: int, known: int) -> int:
+    """The life count `read`, with a thin 1 that was read as a 7 put right. It stood for more lives than there were, and the next
+    good reading was "Lost 60 lives" (113 as 173, 181 as 187 on Scrapyard, 2027-01-02; 121 as 721 before). Lives come back a few at a
+    time, so of all ways to read the 7s the smallest count that is not below the known one is the true one."""
+    ways = {""}
+    for d in str(read):
+        ways = {w + c for w in ways for c in ((d, "1") if d == "7" else (d,))}
+    return min((int(w) for w in ways if int(w) >= known), default=read)
+
+
 @dataclass
 class Pace:
     busy: float = 4.0  # seconds between looks in a round when there is cash to use
@@ -192,8 +202,8 @@ class Player:
         """A drop counts once two sights agree, so one misread digit is not a disaster."""
         if self.lives is not None and now >= 1000 and abs(now % 1000 - self.lives) <= 10:
             now %= 1000  # an edge of the heart read as a digit in front: 2129 for 129 (Moon Landing, 2026-12-31)
-        if self.lives is not None and 700 <= now < 800 and abs(now - 600 - self.lives) <= 10:
-            now -= 600  # the thin 1 of 121 read as a 7, all through the last ten rounds of a Hard game (2026-12-31)
+        if self.lives is not None and now > self.lives:
+            now = thin_ones(now, self.lives)
         if self.lives is not None and now > self.lives + (10 if self.lives <= 10 else 50):
             # 200 read once as 1200 became "Lost 1000 lives" a moment later, and a lone 1 is read as 50 now and then (2026-12-25)
             self._lives_seen = self._lives_seen + 1 if self._maybe_lives == now else 1

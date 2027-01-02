@@ -373,6 +373,16 @@ def test_a_thin_one_read_as_a_seven_is_put_right():
     for n in (720, 720, 721, 121, 2121, 2121, 722):
         p._lives(n)
     assert p.lives == 122 and not any("Lost" in n for n in p.news)
+    # Scrapyard on Hard, 2027-01-02: nothing leaked, and the player heard "Lost 60 lives" and twice "Lost 6 lives"
+    for known, seen, true in ((110, (173, 173, 113, 113, 177, 177, 117, 117), 117), (177, (181, 187, 187, 181, 181, 185), 185)):
+        p.lives = known
+        for n in seen:
+            p._lives(n)
+        assert p.lives == true and not any("Lost" in n for n in p.news)
+    p.lives = 181
+    for n in (173, 173, 173):  # a true loss is still one
+        p._lives(n)
+    assert p.lives == 173 and any("Lost 8 lives" in n for n in p.news)
 
 
 def test_no_start_is_asked_for_and_finally_given():
